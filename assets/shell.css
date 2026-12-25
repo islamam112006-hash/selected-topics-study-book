@@ -360,3 +360,12 @@ body.dark .trap .qline{border-inline-start-color:color-mix(in oklch,var(--bad) 8
   .kx-nav{flex-wrap:wrap;overflow-x:visible;row-gap:8px;padding:6px 4px;position:static}
   .kx-nav a{flex:0 0 auto}
 }
+
+/* Arabic label on one line, its English/code on the next, LTR */
+li.pl{list-style:none}
+.pl-k{display:block;font-weight:700;color:var(--ink);margin-bottom:3px;direction:rtl;text-align:start}
+.pl-v{display:block;direction:ltr;text-align:left;font-family:var(--mono);font-size:.9em;line-height:1.55;color:var(--ink2);overflow-wrap:anywhere;unicode-bidi:isolate}
+.kx-pts li.pl{padding-left:0}
+body.dark .pl-v{color:var(--ink2)}
+.pl-k{unicode-bidi:isolate}
+li.pl{unicode-bidi:isolate}
