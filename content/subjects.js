@@ -179,14 +179,14 @@ window.STUDY = {
   "ar": "نظم التشغيل",
   "meta": "بنها · FCAI · الفرقة التالتة",
   "accent": "indigo",
-  "data": "content/os/data.js",
+  "data": "content/os/content/os/data.js",
   "chapters": [
     {
       "id": "ch-01",
       "num": "01",
       "ar": "الـ OS إيه أصلاً · المحاضرة الأولى",
       "en": "What an operating system is",
-      "file": "content/os/ch-01.html",
+      "file": "content/os/content/os/ch-01.html",
       "accent": "indigo",
       "topics": [
         "topic-11",
@@ -210,7 +210,7 @@ window.STUDY = {
       "num": "02",
       "ar": "خدمات النظام والـ system calls والعمليات",
       "en": "Services, system calls, processes",
-      "file": "content/os/ch-02.html",
+      "file": "content/os/content/os/ch-02.html",
       "accent": "teal",
       "topics": [
         "topic-t11",
@@ -236,7 +236,7 @@ window.STUDY = {
       "num": "03",
       "ar": "الـ threads وجدولة المعالج",
       "en": "Threads and CPU scheduling",
-      "file": "content/os/ch-03.html",
+      "file": "content/os/content/os/ch-03.html",
       "accent": "amber",
       "topics": [
         "topic-t41",
@@ -257,7 +257,7 @@ window.STUDY = {
       "num": "04",
       "ar": "الأولوية والدوران والمسائل",
       "en": "Priority, Round Robin, the problems",
-      "file": "content/os/ch-04.html",
+      "file": "content/os/content/os/ch-04.html",
       "accent": "rose",
       "topics": [
         "topic-t71",
