@@ -103,7 +103,7 @@
         <li><b>Protection</b>: الوصول للموارد متحكم فيه من جوّه، والعمليات ما تتداخلش في بعض.</li>
         <li><b>Security</b>: الدفاع من برّه — <span class="nb"><bdi dir="ltr" class="nw">authentication</bdi>،</span> والأجهزة الخارجية.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> لو السؤال قال <span class="qen">«control access to resources»</span> دي <bdi dir="ltr" class="nw">protection</bdi>؛ لو قال <span class="qen">«user authentication»</span> <span class="nb">دي <bdi dir="ltr" class="nw">security</bdi>مش حاجة تانية.</span></div>
+    <div class="trap"><b>فخ:</b> لو السؤال قال <span class="qen"><span class="qline-ltr" dir="ltr">«control access to resources»</span></span> دي <bdi dir="ltr" class="nw">protection</bdi>؛ لو قال <span class="qen"><span class="qline-ltr" dir="ltr">«user authentication»</span></span> <span class="nb">دي <bdi dir="ltr" class="nw">security</bdi>مش حاجة تانية.</span></div>
     </div>
   </details>
 </article>
@@ -134,7 +134,7 @@
         <li><bdi dir="ltr" class="nw">GUI</bdi> = أيقونات + ماوس + سطح مكتب. <bdi dir="ltr" class="nw">Touch</bdi> = إيماءات وكيبورد افتراضي. <bdi dir="ltr" class="nw">Voice</bdi> = أوامر صوتية.</li>
         <li>أنظمة كتير فيها الاتنين مع بعض: <bdi dir="ltr" class="nw">CLI</bdi> و<span class="nb"><bdi dir="ltr" class="nw">GUI</bdi>مع بعض.</span></li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> الـ <bdi dir="ltr" class="nw">shell</bdi> مش لازم تكون جزء من الـ <bdi dir="ltr" class="nw">kernel</bdi> — السلايد بتقول <span class="qen">«sometimes»</span>.</div>
+    <div class="trap"><b>فخ:</b> الـ <bdi dir="ltr" class="nw">shell</bdi> مش لازم تكون جزء من الـ <bdi dir="ltr" class="nw">kernel</bdi> — السلايد بتقول <span class="qen"><span class="qline-ltr" dir="ltr">«sometimes»</span></span>.</div>
     </div>
   </details>
 </article>
@@ -183,7 +183,7 @@
     <div class="trap"><b>Trap:</b> answering <b>API</b> or <b>library</b> to “the interface to the services of the OS is provided by …”. The answer is <b>system calls</b>. The API is what the program is written against; the interface itself is the system call.</div>
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h"><span class="exref">🔴 الجملة اللي بيتسأل عليها</span></div>
-      <p dir="rtl">السلايد:</p><p class="qline-ltr" dir="ltr"><span class="qen">«The caller need know nothing about how the system call is implemented»</span></p><p dir="rtl">— والقصد إن الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي بتخفي التفاصيل، ومكتبة الدعم وقت التشغيل هي اللي بتنفّذ. وبرضه: <span class="qen">«a number is associated with each system call»</span> — الرقم ده هو مفتاح الجدول.</p>
+      <p dir="rtl">السلايد:</p><p class="qline-ltr" dir="ltr"><span class="qen">«The caller need know nothing about how the system call is implemented»</span></p><p dir="rtl">— والقصد إن الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي بتخفي التفاصيل، ومكتبة الدعم وقت التشغيل هي اللي بتنفّذ. وبرضه: <span class="qen"><span class="qline-ltr" dir="ltr">«a number is associated with each system call»</span></span> — الرقم ده هو مفتاح الجدول.</p>
     </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ system call والـ API</small></span><span class="ar-plus"></span></summary>
@@ -195,7 +195,7 @@
         <li>كل <bdi dir="ltr" class="nw">system call</bdi> ليها <b>رقم</b>، والواجهة عندها <b>جدول</b> بالفهارس دي.</li>
         <li>اللي بينادي مش محتاج يعرف التنفيذ — الـ <bdi dir="ltr" class="nw">API</bdi> ومكتبة الدعم بيخفوا التفاصيل.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> سؤال <span class="qen">«the interface to the services of the OS is provided by …»</span> الإجابة <bdi dir="ltr" class="nw">system calls</bdi> — مش <bdi dir="ltr" class="nw">API</bdi> <span class="nb">ومش <bdi dir="ltr" class="nw">library</bdi>ولا حاجة.</span> الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي البرنامج بيكتبها، بس الواجهة نفسها هي <span class="nb">الـ <bdi dir="ltr" class="nw">system call</bdi>نفسها.</span></div>
+    <div class="trap"><b>فخ:</b> سؤال <span class="qen"><span class="qline-ltr" dir="ltr">«the interface to the services of the OS is provided by …»</span></span> الإجابة <bdi dir="ltr" class="nw">system calls</bdi> — مش <bdi dir="ltr" class="nw">API</bdi> <span class="nb">ومش <bdi dir="ltr" class="nw">library</bdi>ولا حاجة.</span> الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي البرنامج بيكتبها، بس الواجهة نفسها هي <span class="nb">الـ <bdi dir="ltr" class="nw">system call</bdi>نفسها.</span></div>
     </div>
   </details>
 </article>
@@ -225,7 +225,7 @@
         <li><b>Stack</b>: البرنامج بيـ<bdi dir="ltr" class="nw">push</bdi> والـ OS بتـ<span class="nb"><bdi dir="ltr" class="nw">pop</bdi>هي.</span></li>
         <li>البلوك والـ stack مش بيحدّوا عدد ولا طول الـ parameters، وخلاص.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> لو السؤال <span class="qen">«which approach is taken by Linux and Solaris»</span> الإجابة <b>block/table</b>، مش الـ stack خالص.</div>
+    <div class="trap"><b>فخ:</b> لو السؤال <span class="qen"><span class="qline-ltr" dir="ltr">«which approach is taken by Linux and Solaris»</span></span> الإجابة <b>block/table</b>، مش الـ stack خالص.</div>
     </div>
   </details>
 </article>
@@ -302,7 +302,7 @@
     <div class="trap"><b>Trap:</b> forgetting that the instructions of <b>one</b> process run in order. Parallel execution is between processes or threads, not inside a single process.</div>
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 التعريف الحرفي</div>
-      <p dir="rtl">السلايد:</p><p class="qline-ltr" dir="ltr"><span class="qen">«Process – a program in execution»</span></p><p dir="rtl">و<span class="qen">«Program is passive entity stored on disk; process is active»</span>. التعريفين دول هما الإجابة النموذجية لأي سؤال <span class="qen">«define a process»</span>.</p>
+      <p dir="rtl">السلايد:</p><p class="qline-ltr" dir="ltr"><span class="qen">«Process – a program in execution»</span></p><p dir="rtl">و<span class="qen"><span class="qline-ltr" dir="ltr">«Program is passive entity stored on disk; process is active»</span></span>. التعريفين دول هما الإجابة النموذجية لأي سؤال <span class="qen"><span class="qline-ltr" dir="ltr">«define a process»</span></span>.</p>
     </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الفرق بين البرنامج والعملية</small></span><span class="ar-plus"></span></summary>
@@ -314,7 +314,7 @@
         <li>الـ <bdi dir="ltr" class="nw">PC</bdi> والـ <bdi dir="ltr" class="nw">registers</bdi> = النشاط الحالي.</li>
         <li>برنامج واحد ممكن يبقى كذا عملية — نفس البرنامج عند كذا مستخدم.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> <span class="qen">«no parallel execution of instructions of a single process»</span> — العملية الواحدة تعليماتها بتتنفذ بالترتيب؛ التوازي بيبقى بين عمليات أو threads، وده الفرق.</div>
+    <div class="trap"><b>فخ:</b> <span class="qen"><span class="qline-ltr" dir="ltr">«no parallel execution of instructions of a single process»</span></span> — العملية الواحدة تعليماتها بتتنفذ بالترتيب؛ التوازي بيبقى بين عمليات أو threads، وده الفرق.</div>
     </div>
   </details>
 </article>
@@ -338,7 +338,7 @@
     <div class="trap"><b>Trap:</b> <b>running → ready</b> happens when the scheduler takes the CPU away, as when the quantum ends. It is not the process asking for I/O — that is running → waiting.</div>
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 الحالات الخمسة</div>
-      <p dir="rtl">السلايد بتسمّي الحالات بنفس الكلمات:</p><p class="qline-ltr" dir="ltr"><span class="qen">«New, Running, Waiting, Ready, Terminated»</span></p><p dir="rtl">، و<bdi dir="ltr" class="nw">Waiting</bdi> معرّفة إنها <span class="qen">«waiting for some event to occur»</span> و<bdi dir="ltr" class="nw">Ready</bdi> إنها <span class="qen">«waiting to be assigned to a processor»</span>. الفرق بين الاتنين هو نص السؤال.</p>
+      <p dir="rtl">السلايد بتسمّي الحالات بنفس الكلمات:</p><p class="qline-ltr" dir="ltr"><span class="qen">«New, Running, Waiting, Ready, Terminated»</span></p><p dir="rtl">، و<bdi dir="ltr" class="nw">Waiting</bdi> معرّفة إنها <span class="qen"><span class="qline-ltr" dir="ltr">«waiting for some event to occur»</span></span> و<bdi dir="ltr" class="nw">Ready</bdi> إنها <span class="qen"><span class="qline-ltr" dir="ltr">«waiting to be assigned to a processor»</span></span>. الفرق بين الاتنين هو نص السؤال.</p>
     </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الخمس حالات — السؤال الطويل</small></span><span class="ar-plus"></span></summary>
@@ -385,7 +385,7 @@
         <li><b>معلومات الحساب</b>: وقت المعالج والوقت الكلي والحدود.</li>
         <li><b>حالة الـ I/O</b>: الأجهزة والملفات المفتوحة.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> سؤال <span class="qen">«a PCB does not contain …»</span> — مفيش فيه <b>الكود نفسه</b> ولا محتوى الملفات؛ هو بيانات إدارة، مش الداتا.</div>
+    <div class="trap"><b>فخ:</b> سؤال <span class="qen"><span class="qline-ltr" dir="ltr">«a PCB does not contain …»</span></span> — مفيش فيه <b>الكود نفسه</b> ولا محتوى الملفات؛ هو بيانات إدارة، مش الداتا.</div>
     </div>
   </details>
 </article>
@@ -440,7 +440,7 @@
         <li>العمليات بتتنقل بينهم مع تغيّر الحالة، والطوابير معمولة من <span class="nb">الـ <bdi dir="ltr" class="nw">PCBs</bdi>دول.</span></li>
         <li>هدف <span class="nb">الـ <bdi dir="ltr" class="nw">scheduler</bdi>:</span> استخدام أعلى للـ <bdi dir="ltr" class="nw">CPU</bdi> وتبديل سريع.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> «الـ <bdi dir="ltr" class="nw">PCBs</bdi> بتاعة العمليات الحالية في …» <span class="nb">الإجابة <bdi dir="ltr" class="nw">ready queue</bdi>،</span> مش <span class="nb">الـ <bdi dir="ltr" class="nw">job queue</bdi>خالص.</span></div>
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">PCBs</bdi> بتاعة العمليات الحالية في …»</span> <span class="nb">الإجابة <bdi dir="ltr" class="nw">ready queue</bdi>،</span> مش <span class="nb">الـ <bdi dir="ltr" class="nw">job queue</bdi>خالص.</span></div>
     </div>
   </details>
 </article>
@@ -460,7 +460,7 @@
     <div class="trap"><b>Trap:</b> in a switch-counting question a switch happens at every change of the running process — including when a process ends or asks for I/O, not only when its quantum ends.</div>
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h"><span class="exref">🔴 الجملة اللي بتتسأل حرفيًا</span></div>
-      <p class="qline-ltr" dir="ltr"><span class="qen">«Context-switch time is pure overhead; the system does no useful work while switching»</span></p><p dir="rtl">— الجملة دي هي الإجابة على أي سؤال <span class="qen">«is context switching useful work?»</span>. والسلايد بتضيف إن الوقت بيعتمد على دعم الهاردوير.</p>
+      <p class="qline-ltr" dir="ltr"><span class="qen">«Context-switch time is pure overhead; the system does no useful work while switching»</span></p><p dir="rtl">— الجملة دي هي الإجابة على أي سؤال <span class="qen"><span class="qline-ltr" dir="ltr">«is context switching useful work?»</span></span>. والسلايد بتضيف إن الوقت بيعتمد على دعم الهاردوير.</p>
     </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ context switch</small></span><span class="ar-plus"></span></summary>
@@ -524,7 +524,7 @@
         <li>خيارات الموارد: كل حاجة مشتركة، أو جزء، أو مفيش.</li>
         <li>خيارات التنفيذ: متزامنين، أو الأب يستنى.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> <span class="qen">«Which system call creates the new process?»</span> = <span class="nb"><bdi dir="ltr" class="nw">fork</bdi>،</span> و<span class="qen">«used by a parent to determine the termination of a child»</span> = <span class="nb"><bdi dir="ltr" class="nw">wait</bdi>.</span> متبدلهمش.</div>
+    <div class="trap"><b>فخ:</b> <span class="qen"><span class="qline-ltr" dir="ltr">«Which system call creates the new process?»</span></span> = <span class="nb"><bdi dir="ltr" class="nw">fork</bdi>،</span> و<span class="qen"><span class="qline-ltr" dir="ltr">«used by a parent to determine the termination of a child»</span></span> = <span class="nb"><bdi dir="ltr" class="nw">wait</bdi>.</span> متبدلهمش.</div>
     </div>
   </details>
 </article>
@@ -594,7 +594,7 @@
     <div class="trap"><b>Trap:</b> with shared memory the OS does not place the data or organise it — the processes are responsible. The OS only lifts the protection from the region.</div>
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 المقارنة الحرفية</div>
-      <p class="qline-ltr" dir="ltr"><span class="qen">«Shared memory is faster than message passing, as message-passing systems are typically implemented using system calls and thus require the more time-consuming task of kernel intervention»</span></p><p dir="rtl">. و<span class="qen">«message passing is useful for exchanging smaller amounts of data, because no conflicts need be avoided»</span>.</p>
+      <p class="qline-ltr" dir="ltr"><span class="qen">«Shared memory is faster than message passing, as message-passing systems are typically implemented using system calls and thus require the more time-consuming task of kernel intervention»</span></p><p dir="rtl">. و<span class="qen"><span class="qline-ltr" dir="ltr">«message passing is useful for exchanging smaller amounts of data, because no conflicts need be avoided»</span></span>.</p>
     </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الذاكرة المشتركة والـ producer-consumer</small></span><span class="ar-plus"></span></summary>
