@@ -703,3 +703,13 @@ body.dark .exref,.dark .exref{background:linear-gradient(transparent 58%,oklch(0
 
 .part .exref,.part h2 .exref,.part-k .exref,.part-ar .exref,.part-en .exref{background:none!important;padding:0!important}
 .qline-ltr{display:block;direction:ltr;text-align:left;margin:8px 0;unicode-bidi:isolate}
+
+/* term lists: Arabic sentence on its own line, Latin terms stacked underneath */
+.term-list{list-style:none;margin:8px 0 0;padding:0;direction:ltr;text-align:left}
+.term-list>li{display:block;margin:5px 0;padding:7px 10px;border-radius:9px;background:rgba(0,0,0,.045);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.95em;line-height:1.45;overflow-wrap:break-word;word-break:normal}
+.term-list>li .gloss{display:block;direction:rtl;text-align:right;font-family:inherit;font-size:.9em;opacity:.78;margin-top:3px;overflow-wrap:break-word;word-break:normal}
+li.term-li>span.ar-line{display:block;direction:rtl;text-align:right;overflow-wrap:break-word;word-break:normal}
+.pl-k{display:block}
+.pl-v{display:block;margin-top:2px;overflow-wrap:break-word;word-break:normal}
+@media (prefers-color-scheme: dark){.term-list>li{background:rgba(255,255,255,.07)}}
+[data-theme="dark"] .term-list>li{background:rgba(255,255,255,.07)}
