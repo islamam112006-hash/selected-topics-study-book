@@ -1,0 +1,320 @@
+<section class="part" id="p1" data-c="oklch(0.6 0.12 185)">
+  <div class="part-num">01</div>
+  <div class="part-k">Threads</div>
+  <h2>الـ threads والتزامن</h2>
+  <p class="part-en">What a thread owns and what it shares, the four benefits, concurrency against parallelism, and the three multithreading models.</p>
+  <p class="part-ar" dir="rtl">الـ thread بيملك إيه وبيشارك إيه، والفوايد الأربعة، والفرق بين التزامن والتوازي، وتلات موديلات للـ multithreading.</p>
+</section>
+
+<article class="topic" id="topic-t41" data-topic="t41">
+  <header class="t-head"><span class="t-num">١.١</span><div><h3>Thread against process</h3><p class="t-ar" dir="rtl">الفرق بين الـ thread والـ process</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> It has its own id, program counter, register set and stack, and it <b>shares</b> the code section, the data section, the free memory and the open files with the other threads of the same process — that shared list is exactly where people slip. The process itself has an independent address space, and moving between two processes costs more because the memory maps change.</p>
+    <p>A <b>thread</b> is the basic unit of execution inside a process. It owns a <b>thread ID</b>, a <b>program counter</b>, a set of <b>registers</b>, and a <b>stack</b>.</p><p>It <b>shares</b> with the other threads of the same process: the <b>code section</b>, the <b>data section</b>, the <b>heap</b>, and the <b>open files</b>.</p><p>A process, by contrast, has its own address space, and switching between processes costs more because the memory maps change.</p><p>This exact comparison is a written question in both sets: "clarify the difference between Process and thread". Answer with two columns, what is private and what is shared, and one line on cost.</p>
+    <div class="trap"><b>Trap:</b> writing that a thread has its own memory space. Only its <b>stack and registers</b> are private; the code, data, memory and files are shared.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الفرق بين الـ thread والـ process</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>الـ <bdi dir="ltr">thread</bdi> هو وحدة التنفيذ الأساسية جوه العملية. وليه رقم خاص، وعدّاد برنامج، ومجموعة مسجلات، ومكدس.</p><p>وبيشارك مع باقي الـ <bdi dir="ltr">threads</bdi> في نفس العملية: قسم الكود، وقسم البيانات، والذاكرة الحرة، والملفات المفتوحة. <span class="exref">ودي الحاجات اللي بتتسأل عليها بالتحديد.</span></p><p>والعملية نفسها ليها مساحة عناوين مستقلة، والتنقل بين عمليتين بيكلّف أكتر لأن خرائط الذاكرة بتتغير.</p><p><span class="exref">والمقارنة دي سؤال مكتوب في الورقتين: وضّح الفرق بين العملية والـ </span><bdi dir="ltr">thread.</bdi> جاوب بعمودين، واحد للخاص وواحد للمشترك، وسطر عن التكلفة، وده اللي بياخد السؤال كامل.</p>
+    <div class="trap">فخ: الطالب بيكتب إن الـ <bdi dir="ltr">thread</bdi> ليه مساحة ذاكرة خاصة، والصح إن اللي خاص بيه هو المكدس والمسجلات بس، أما الذاكرة والكود والملفات فمشتركة بين كل اللي في نفس العملية.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t42" data-topic="t42">
+  <header class="t-head"><span class="t-num">١.٢</span><div><h3>The four benefits of multithreading</h3><p class="t-ar" dir="rtl">الفوايد الأربعة للـ multithreading</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The four benefits, in order: <b>responsiveness</b> — the program keeps reacting while one thread waits, so it does not freeze; <b>resource sharing</b> — threads of one process share memory and files by default, so no extra mechanism is needed to move data between them; <b>economy</b> — creating a thread and switching to it is cheaper than creating a process or switching between processes, because the address space already exists; <b>scalability</b> — the work can run on more than one core, since each thread can be scheduled on a different processor.</p>
+    <p>The book gives exactly four, and the question asks for three:</p><ul><li><b>Responsiveness</b> — a program keeps interacting with the user while one thread is blocked, so it does not freeze.</li><li><b>Resource sharing</b> — threads of one process share memory and files by default, so no extra mechanism is needed to pass data between them.</li><li><b>Economy</b> — creating a thread and switching to it is cheaper than creating or switching a process, because the address space is already there.</li><li><b>Scalability</b> — the work can run on several cores at once, because each thread can be scheduled on a different processor.</li></ul><p>Write the name of the benefit first, then one clause explaining it. The name is what counts.</p>
+    <div class="trap"><b>Trap:</b> writing <b>faster</b> as the benefit on its own. The name wanted is <b>economy</b>, and it has to be written with the point that creating and switching is cheaper than for a process.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الفوايد الأربعة للـ multithreading</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p><span class="exref">الكتاب بيدي أربع فوايد بالظبط، والورقة بتطلب تلاتة.</span> أول واحدة الاستجابة، يعني البرنامج يفضل بيتفاعل مع المستخدم في الوقت اللي فيه <bdi dir="ltr">thread</bdi> مستني، فما يتجمّدش.</p><p>والتانية مشاركة الموارد، يعني الـ <bdi dir="ltr">threads</bdi> في نفس العملية بتشارك الذاكرة والملفات بشكل افتراضي، فمش محتاجة آلية زيادة لنقل البيانات بينها.</p><p>والتالتة الاقتصاد، يعني إنشاء <bdi dir="ltr">thread</bdi> والتنقل إليه أرخص من إنشاء عملية أو التنقل بين عمليتين، لأن مساحة العناوين موجودة أصلاً.</p><p>والرابعة القابلية للتوسع، يعني الشغل يقدر يشتغل على أكتر من نواة في نفس الوقت، لأن كل <bdi dir="ltr">thread</bdi> ممكن يتجدول على معالج مختلف. اكتب اسم الفايدة الأول وبعدها جملة توضيح، لأن التركيز على الاسم.</p>
+    <div class="trap">فخ: الطالب بيكتب «أسرع» كفايدة لوحدها. الاسم المطلوب هو <bdi dir="ltr">economy</bdi>، ولازم يتكتب معاه إن الإنشاء والتبديل أرخص من العملية.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t43" data-topic="t43">
+  <header class="t-head"><span class="t-num">١.٣</span><div><h3>Concurrency against parallelism</h3><p class="t-ar" dir="rtl">التزامن مقابل التوازي</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> <b>Concurrency</b> means the system has more than one task making progress, and it can happen on a single core by switching quickly between them. <b>Parallelism</b> means more than one task is actually executing at the same instant, which needs more than one core. Every parallel system is concurrent, but a concurrent system need not be parallel. Multi-core programming splits two ways: <b>data parallelism</b>, where the same operation is applied to different parts of the data across the cores, and <b>task parallelism</b>, where different threads run different operations.</p>
+    <p><b>Concurrency</b> means the system supports more than one task making progress, and it can happen on a single core by switching quickly between them.</p><p><b>Parallelism</b> means more than one task actually runs at the same instant, which needs more than one core.</p><p>So every parallel system is concurrent, but a concurrent system is not necessarily parallel. That sentence is the answer to the MCQ.</p><p><b>Multicore programming</b> splits into two kinds of parallelism: <b>data parallelism</b>, where the same operation is applied to different parts of the data across cores, and <b>task parallelism</b>, where different threads run different operations.</p>
+    <div class="trap"><b>Trap:</b> defining concurrency as “at the same time”. Concurrency is interleaved progress; parallelism is what happens at the same instant.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التزامن مقابل التوازي</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>التزامن معناه إن النظام بيشيل أكتر من مهمة بتتقدم، وممكن يحصل على نواة واحدة بالتبديل السريع بينهم.</p><p>والتوازي معناه إن أكتر من مهمة بتتنفذ فعلاً في نفس اللحظة، وده محتاج أكتر من نواة.</p><p>يعني كل نظام متوازي هو متزامن بالضرورة، لكن النظام المتزامن مش لازم يكون متوازي. والجملة دي هي إجابة الاختيار من متعدد بالظبط.</p><p>والبرمجة متعددة الأنوية بتتقسم لنوعين: توازي البيانات، وفيه نفس العملية بتتطبق على أجزاء مختلفة من البيانات على النوى. وتوازي المهام، وفيه <bdi dir="ltr">threads</bdi> مختلفة بتنفذ عمليات مختلفة.</p>
+    <div class="trap">فخ: الطالب بيعرّف التزامن إنه «في نفس الوقت». لأ، التزامن تقدم متداخل، والتوازي هو اللي في نفس اللحظة فعلاً.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t44" data-topic="t44">
+  <header class="t-head"><span class="t-num">١.٤</span><div><h3>Multithreading models and thread libraries</h3><p class="t-ar" dir="rtl">موديلات الـ multithreading ومكتباتها</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> A model describes how user threads are tied to kernel threads. <b>Many-to-one</b>: many user threads on one kernel thread — efficient, but one blocking call blocks them all and it cannot use more than one core. <b>One-to-one</b>: each user thread gets its own kernel thread, so parallelism is real; Linux and Windows use it, at the cost of one kernel thread per user thread. <b>Many-to-many</b>: many user threads onto an equal or smaller number of kernel threads — flexible, but complex to implement. The libraries to name: <b>pthreads</b>, the POSIX standard on Linux and macOS, <b>Windows threads</b>, and <b>Java threads</b>.</p>
+    <p>The model describes how user threads are mapped onto kernel threads:</p><table class="rb-cmp"><tr><th>Model</th><th>Mapping</th><th>Note</th></tr><tr><td>Many-to-one<br><span class="ar-gl" dir="rtl">متعدد لواحد</span></td><td>Many user threads onto one kernel thread<br><span class="ar-gl" dir="rtl">كثير من threads المستخدم على thread واحد في النواة</span></td><td>Efficient, but one blocking call blocks them all, and it cannot run on several cores<br><span class="ar-gl" dir="rtl">فعّال، بس نداء واحد بيحجب الكل، وما يقدرش يشتغل على أكتر من نواة</span></td></tr><tr><td>One-to-one<br><span class="ar-gl" dir="rtl">واحد لواحد</span></td><td>Each user thread gets its own kernel thread<br><span class="ar-gl" dir="rtl">كل thread مستخدم بياخد thread خاص في النواة</span></td><td>True concurrency, used by Linux and Windows, but each thread costs a kernel thread<br><span class="ar-gl" dir="rtl">توازي حقيقي، وبيستخدمه لينكس وويندوز، بس كل thread بيكلّف thread في النواة</span></td></tr><tr><td>Many-to-many<br><span class="ar-gl" dir="rtl">متعدد لمتعدد</span></td><td>Many user threads onto a smaller or equal number of kernel threads<br><span class="ar-gl" dir="rtl">كثير من threads المستخدم على عدد أقل أو مساوي من threads النواة</span></td><td>Flexible, but complex to implement<br><span class="ar-gl" dir="rtl">مرن، بس تنفيذه معقّد</span></td></tr></table><p><b>Thread libraries</b> to name: <b>pthreads</b> (POSIX, works on Linux and macOS), <b>Windows threads</b>, and <b>Java threads</b>.</p><p>The form is an MCQ: which model gives true parallelism, or which one does Linux use. One-to-one is the answer to both.</p>
+    <div class="trap"><b>Trap:</b> picking <b>many-to-one</b> because it is “more efficient”. Efficiency is not the question; real parallelism is, and the answer is <b>one-to-one</b>.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>موديلات الـ multithreading ومكتباتها</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>الموديل بيوصف إزاي الـ <bdi dir="ltr">threads</bdi> بتاعة المستخدم بتتربط بالـ <bdi dir="ltr">threads</bdi> بتاعة النواة. التلاتة: متعدد لواحد، وكثير من <bdi dir="ltr">threads</bdi> المستخدم بتتربط بـ <bdi dir="ltr">thread</bdi> واحد في النواة، فهو فعّال بس نداء واحد بيحجب الكل وما يقدرش يشتغل على أكتر من نواة.</p><p>وواحد لواحد، وكل <bdi dir="ltr">thread</bdi> مستخدم بياخد <bdi dir="ltr">thread</bdi> خاص في النواة، فالتوازي حقيقي، وهو اللي بيستخدمه لينكس وويندوز، بس كل <bdi dir="ltr">thread</bdi> بيكلّف <bdi dir="ltr">thread</bdi> في النواة.</p><p>ومتعدد لمتعدد، وكثير من <bdi dir="ltr">threads</bdi> المستخدم بتتربط بعدد أقل أو مساوي من <bdi dir="ltr">threads</bdi> النواة، فهو مرن بس تنفيذه معقّد.</p><p>والمكتبات اللي بتتسمّى: <bdi dir="ltr">pthreads</bdi> وهي معيار بوزيكس وبتشتغل على لينكس وماك، وويندوز ثريدز، وجافا ثريدز.</p><p>وصيغة السؤال اختيار من متعدد: أنهي موديل بيدي توازي حقيقي، أو أنهي واحد بيستخدمه لينكس. الإجابة واحدة في الحالتين وهي واحد لواحد.</p>
+    <div class="trap">فخ: الطالب بيختار متعدد لواحد لأنه «أكتر كفاءة». الكفاءة مش السؤال، السؤال عن التوازي الحقيقي، والإجابة واحد لواحد.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="part" id="p2" data-c="oklch(0.62 0.16 40)">
+  <div class="part-num">02</div>
+  <div class="part-k">Scheduling basics</div>
+  <h2>أساسيات جدولة المعالج</h2>
+  <p class="part-en">The CPU and I/O burst cycle, the five criteria, when scheduling decisions happen, preemptive against non-preemptive, and FCFS with its convoy effect.</p>
+  <p class="part-ar" dir="rtl">دورة التنفيذ والانتظار، والمعايير الخمسة، وإمتى قرار الجدولة بيحصل، والاستباقي مقابل غير الاستباقي، و FCFS وعيبه.</p>
+</section>
+
+<article class="topic" id="topic-t51" data-topic="t51">
+  <header class="t-head"><span class="t-num">٢.١</span><div><h3>The CPU and I/O burst cycle</h3><p class="t-ar" dir="rtl">دورة التنفيذ والانتظار</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> A process alternates: a burst on the CPU, then a wait for I/O, then the CPU again. A process is <b>CPU-bound</b> when its bursts are long and <b>I/O-bound</b> when they are short and frequent. The <b>short-term scheduler</b> picks a process from the ready queue; the <b>dispatcher</b> is what actually hands the CPU to the chosen process, and the time that takes is <b>dispatch latency</b>, which includes the context switch. Three terms to keep apart: the dispatcher hands over the CPU, the scheduler chooses who gets it, the context switch saves one process and restores the next.</p>
+    <p>Process execution is a cycle: a <b>CPU burst</b>, then an <b>I/O burst</b>, then CPU again. A process is described as <b>CPU-bound</b> when its bursts are long and I/O-bound when its bursts are short and frequent.</p><p>The <b>CPU scheduler</b> (short-term scheduler) picks one process from the <b>ready queue</b> and gives it the CPU.</p><p>The <b>dispatcher</b> is the module that actually hands control of the CPU to the chosen process. The time it takes is the <b>dispatch latency</b>, and it includes the context switch.</p><p>Three terms the MCQ keeps using: the <b>dispatcher</b> gives the CPU, the <b>scheduler</b> chooses who gets it, and the <b>context switch</b> saves one process and restores the next.</p>
+    <div class="trap"><b>Trap:</b> mixing the <b>scheduler</b> and the <b>dispatcher</b>. The choice belongs to the scheduler, the handover to the dispatcher — and a question asking who gives control is answered <b>dispatcher</b>.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>دورة التنفيذ والانتظار</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>تنفيذ العملية دورة: فترة تنفيذ على المعالج، وبعدها فترة انتظار إدخال وإخراج، وبعدها المعالج تاني. <span class="exref">والعملية توصف بأنها معتمدة على المعالج لما فترات تنفيذها طويلة، ومعتمدة على الإدخال والإخراج لما فتراتها قصيرة ومتكررة.</span></p><p>وجَدوِل المعالج قصير المدى بيختار عملية من طابور الجاهزية ويديها المعالج.</p><p>والموزّع هو الوحدة اللي بتسلّم التحكم في المعالج للعملية المختارة فعلاً. والوقت اللي بياخده اسمه زمن التوزيع، وجواه التنقل بين العمليات.</p><p><span class="exref">وتلات مصطلحات بيتكرروا في الاختيار من متعدد: الموزّع بيدي المعالج، والجَدوِل بيختار مين ياخده، والتنقل بيحفظ عملية ويسترجع اللي بعدها.</span></p>
+    <div class="trap">فخ: الطالب بيخلط بين الجَدوِل والموزّع. الاختيار للجَدوِل، والتسليم للموزّع، والسؤال بيسأل مين بيدي التحكم، والإجابة الموزّع.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t52" data-topic="t52">
+  <header class="t-head"><span class="t-num">٢.٢</span><div><h3>Preemptive against non-preemptive</h3><p class="t-ar" dir="rtl">الاستباقي مقابل غير الاستباقي</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> <b>Preemptive</b>: the running process can be taken off, either because its time slice ended or because a higher-priority process arrived. Scheduling decisions happen in four places: running → waiting, running → ready (when preempted), waiting → ready (when the I/O completes), and termination. Only the middle two need a choice under preemption, because the process is still runnable and is being taken off the CPU while it could run.</p>
+    <p><b>Non-preemptive</b>: once a process has the CPU it keeps it until it finishes or blocks for I/O.</p><p><b>Preemptive</b>: the running process can be interrupted and moved back to the ready queue, either because its time quantum ended or because a higher-priority process arrived.</p><p>Scheduling decisions happen in four situations, and the question lists them: a process switches from <b>running to waiting</b>, from <b>running to ready</b> (interrupted), from <b>waiting to ready</b> (I/O finished), and when a process <b>terminates</b>.</p><p>Only the second and third require a choice under preemptive scheduling, because a process is still runnable and is being taken off the CPU.</p>
+    <div class="trap"><b>Trap:</b> thinking the four decisions exist only in a preemptive system. All four exist in both; the difference is who decides and when.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الاستباقي مقابل غير الاستباقي</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>غير الاستباقي معناه إن العملية لما تاخد المعالج تفضل ماسكاه لحد ما تخلص أو تتوقف عشان إدخال وإخراج. والاستباقي معناه إن العملية الشغالة ممكن تتقطع وترجع لطابور الجاهزية، إما لأن شريحتها الزمنية خلصت أو لأن عملية بأولوية أعلى وصلت.</p><p><span class="exref">وقرارات الجدولة بتحصل في أربع حالات، والورقة بتذكرهم: العملية تنتقل من التنفيذ للانتظار، ومن التنفيذ للجاهزية لما تتقطع، ومن الانتظار للجاهزية لما الإدخال والإخراج يخلص، ولما العملية تنتهي.</span></p><p>واتنين بس من الأربعة بيحتاجوا اختيار في الجدولة الاستباقية، وهما التاني والتالت، لأن العملية لسه قابلة للتنفيذ وبتتشال من المعالج وهي شغالة.</p>
+    <div class="trap">فخ: الطالب بيفتكر إن كل قرارات الجدولة بتحصل في النظام الاستباقي بس. الأربع حالات موجودة في الاتنين، والفرق في مين بياخد القرار وإمتى.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t53" data-topic="t53">
+  <header class="t-head"><span class="t-num">٢.٣</span><div><h3>The five scheduling criteria</h3><p class="t-ar" dir="rtl">المعايير الخمسة</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Know the direction of each: <b>CPU utilisation</b> up, <b>throughput</b> up, <b>turnaround time</b> down, <b>waiting time</b> down, <b>response time</b> down. Turnaround runs from submission to completion. Waiting time is the total spent in the ready queue. Response time runs from submission to the first reply. Waiting time is the one you compute, and it is easy: turnaround minus burst — it does not include time spent waiting for I/O.</p>
+    <p>the question asks which criterion is maximised and which is minimised, so learn the direction of each:</p><table class="rb-cmp"><tr><th>Criterion</th><th>Meaning</th><th>Goal</th></tr><tr><td>CPU utilisation<br><span class="ar-gl" dir="rtl">استخدام المعالج</span></td><td>How much of the time the CPU is doing work<br><span class="ar-gl" dir="rtl">نسبة الوقت اللي المعالج شغال فيه</span></td><td>Maximise<br><span class="ar-gl" dir="rtl">يزيد</span></td></tr><tr><td>Throughput<br><span class="ar-gl" dir="rtl">الإنتاجية</span></td><td>How many processes finish per unit time<br><span class="ar-gl" dir="rtl">كام عملية بتخلص في وحدة الوقت</span></td><td>Maximise<br><span class="ar-gl" dir="rtl">يزيد</span></td></tr><tr><td>Turnaround time<br><span class="ar-gl" dir="rtl">زمن الإنجاز</span></td><td>From submission to completion<br><span class="ar-gl" dir="rtl">من التقديم لحد الإكمال</span></td><td>Minimise<br><span class="ar-gl" dir="rtl">يقل</span></td></tr><tr><td>Waiting time<br><span class="ar-gl" dir="rtl">زمن الانتظار</span></td><td>Total time spent waiting in the ready queue<br><span class="ar-gl" dir="rtl">مجموع الوقت اللي قعدته في طابور الجاهزية</span></td><td>Minimise<br><span class="ar-gl" dir="rtl">يقل</span></td></tr><tr><td>Response time<br><span class="ar-gl" dir="rtl">زمن الاستجابة</span></td><td>From submission to the first response<br><span class="ar-gl" dir="rtl">من التقديم لحد أول رد</span></td><td>Minimise<br><span class="ar-gl" dir="rtl">يقل</span></td></tr></table><p>Waiting time is the one you compute, because it is easy: turnaround time minus burst time, and it does not include I/O waiting.</p>
+    <div class="trap"><b>Trap:</b> computing <b>waiting time</b> as if it were turnaround time. Waiting = turnaround − burst; the difference between them is the burst itself.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>المعايير الخمسة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>المطلوب أنهي معيار بيتزوّد وأنهي بيتقلل، فاحفظ اتجاه كل واحد. استخدام المعالج بنسبة أكبر، والإنتاجية بعدد أكبر، وزمن الإنجاز أقل، وزمن الانتظار أقل، وزمن الاستجابة أقل.</p><p>وزمن الإنجاز من لحظة التقديم لحد الإكمال. وزمن الانتظار هو مجموع الوقت اللي العملية قعدته في طابور الجاهزية. وزمن الاستجابة من التقديم لحد أول رد.</p><p><span class="exref">وزمن الانتظار هو اللي الامتحان بيخليك تحسبه، لأنه سهل: زمن الإنجاز ناقص زمن التنفيذ، وهو ما بيشملش وقت انتظار الإدخال والإخراج.</span></p>
+    <div class="trap">فخ: الطالب بيحسب زمن الانتظار على إنه زمن الإنجاز. زمن الانتظار = الإنجاز ناقص التنفيذ، والفرق بينهم هو التنفيذ نفسه.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t54" data-topic="t54">
+  <header class="t-head"><span class="t-num">٢.٤</span><div><h3>First come, first served and the convoy effect</h3><p class="t-ar" dir="rtl">FCFS وتأثير القافلة</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> <b>FCFS</b> runs processes in arrival order and is non-preemptive. It is simple and fair in the sense that nobody is skipped. Its flaw is the <b>convoy effect</b>: one long CPU-bound process at the head of the queue makes every short process behind it wait, so average waiting climbs. That is the answer to “the drawback of FCFS”, and it is also why shortest-job-first beats it on average waiting.</p>
+    <p><b>FCFS</b> runs processes in the order they arrive, and it is non-preemptive. It is simple and fair in the sense that nobody is skipped.</p><p>Its fault is the <b>convoy effect</b>: one long CPU-bound process at the head of the queue makes every short process behind it wait, so the average waiting time jumps.</p><p>That is the answer to the "disadvantage of FCFS" question, and it is also why SJF beats it on average waiting time.</p>
+    <div class="trap"><b>Trap:</b> writing the drawback as “it is unfair”. The name is the <b>convoy effect</b>, and that is the word that counts.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>FCFS وتأثير القافلة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>الخدمة بالأسبقية بتشغّل العمليات بترتيب وصولها، وهي غير استباقية. وهي بسيطة وعادلة بمعنى إن محدش بيتخطى حد.</p><p>وعيبها تأثير القافلة: عملية واحدة طويلة معتمدة على المعالج في أول الطابور بتخلي كل العمليات القصيرة اللي وراها تستنى، فمتوسط الانتظار بيطلع عالي.</p><p>وده إجابة سؤال عيب الخدمة بالأسبقية، وهو كمان السبب اللي بيخلي الأقصر أولاً أحسن منها في متوسط الانتظار.</p>
+    <div class="trap">فخ: الطالب بيكتب إن عيبها إنها «مش عادلة». العيب بالاسم هو تأثير القافلة، والكلمة دي هي اللي بتتحسب.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="part" id="p3" data-c="oklch(0.55 0.13 230)">
+  <div class="part-num">03</div>
+  <div class="part-k">SJF & numbers</div>
+  <h2>الأقصر أولاً والأرقام</h2>
+  <p class="part-en">Shortest job first, its preemptive form, why it is optimal and why it starves, then the two worked tables the question actually gives.</p>
+  <p class="part-ar" dir="rtl">الأقصر أولاً، وشكله الاستباقي، وليه هو الأمثل وليه بيجوّع، وبعدها الجدولين اللي المطلوبهم محلولين.</p>
+</section>
+
+<article class="topic" id="topic-t61" data-topic="t61">
+  <header class="t-head"><span class="t-num">٣.١</span><div><h3>Shortest job first and SRTF</h3><p class="t-ar" dir="rtl">الأقصر أولاً وشكله الاستباقي</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> <b>SJF</b> picks the process with the shortest next burst. It is optimal because it gives the lowest average waiting of any non-preemptive algorithm. Two drawbacks: the next burst is not known in advance, so it is predicted from past bursts with an exponential average, and a long process can be postponed forever by a stream of short ones, which is <b>starvation</b>. The preemptive version (SRTF) takes the CPU the moment a new process arrives whose remaining burst is shorter than the running one's.</p>
+    <p><b>SJF</b> picks the process with the shortest next CPU burst. It is <b>optimal</b>: it gives the minimum average waiting time of any non-preemptive algorithm.</p><p>Its two problems: the next burst cannot be known in advance, so it is <b>predicted</b> from past bursts by exponential averaging; and a long process can be pushed back forever by a stream of short ones, which is <b>starvation</b>.</p><p><b>SRTF</b> is the preemptive version: when a new process arrives with a shorter remaining burst than the running one, it takes the CPU immediately.</p>
+    <div class="trap"><b>Trap:</b> saying SJF is optimal, full stop. It is optimal for <b>average waiting among non-preemptive</b> algorithms, and that limit has to be in the answer.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الأقصر أولاً وشكله الاستباقي</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>الأقصر أولاً بيختار العملية اللي فترة تنفيذها الجاية أقصر. وهو الأمثل، لأنه بيدي أقل متوسط انتظار بين كل الخوارزميات غير الاستباقية.</p><p>وعيوبه اتنين: إن فترة التنفيذ الجاية مش معروفة مقدمًا، فبتتوقع من الفترات السابقة بمتوسط أسي. وإن العملية الطويلة ممكن تتأجل للأبد بسبب سيل من العمليات القصيرة، وده التجويع.</p><p>والنسخة الاستباقية بتاخد المعالج فوراً لما توصل عملية جديدة فترة تنفيذها المتبقية أقصر من الشغالة.</p>
+    <div class="trap">فخ: الطالب بيكتب إن الأقصر أولاً هو الأمثل عموماً. الأمثل في متوسط الانتظار للأنظمة غير الاستباقية، ولازم تقول القيد ده.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t62" data-topic="t62">
+  <header class="t-head"><span class="t-num">٣.٢</span><div><h3>The six-process table, solved with SJF</h3><p class="t-ar" dir="rtl">جدول المسألة محلول بالأقصر أولاً</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Six processes: arrival 1, 3, 5, 10, 12, 15 and burst 8, 4, 9, 6, 1, 10. The bursts total 38 and the first arrival is at 1, so every correct table closes at <b>39</b> — use that as your check. Non-preemptive SJF: at time 1 only the first process is there, so it runs 1 to 9; at 9 the second (4) and third (9) are waiting, so the second runs 9 to 13; at 13 the fifth has arrived with a burst of 1, so it runs 13 to 14; then the fourth 14 to 20, the third 20 to 29, the sixth 29 to 39. Waiting times: 0, 6, 15, 4, 1, 14. Total 40, average <b>6.67</b>.</p>
+    <p>These are the six processes of the 10 January  arrivals 1, 3, 5, 10, 12, 15 and bursts 8, 4, 9, 6, 1, 10. The total burst is 38, and the first arrival is at 1, so every schedule ends at 39. Use that as a check.</p><p><b>SJF, non-preemptive:</b> at time 1 only P1 is there, so it runs 1 to 9. At 9, P2 (4) and P3 (9) are waiting, so P2 runs 9 to 13. At 13, P5 has arrived with a burst of 1, so it runs 13 to 14. Then P4 (6) runs 14 to 20, P3 (9) runs 20 to 29, and P6 (10) runs 29 to 39.</p><p><b>Waiting times:</b> P1 0, P2 6, P3 15, P4 4, P5 1, P6 14. The total is 40, so the average is 6.67.</p><p>Check each one the same way every time: waiting = start time − arrival time, and the sum of all bursts plus the first arrival must equal the end of the chart.</p>
+    <div class="trap"><b>Trap:</b> computing waiting from the start of the whole table instead of from each process's own arrival, which inflates every number. Waiting runs from a process's arrival to its start.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>جدول المسألة محلول بالأقصر أولاً</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>دول ست عمليات من المسألة: الوصول ١ و٣ و٥ و١٠ و١٢ و١٥، والتنفيذ ٨ و٤ و٩ و٦ و١ و١٠. ومجموع التنفيذ ٣٨، وأول وصول عند ١، فكل جدول بيقفل عند ٣٩، واستخدم ده كاختبار.</p><p>وبالأقصر أولاً غير الاستباقي: عند الزمن ١ مفيش غير العملية الأولى، فبتشتغل من ١ لـ ٩. وعند ٩ فيه التانية بأربعة والتالتة بتسعة، فالتانية بتشتغل من ٩ لـ ١٣.</p><p>وعند ١٣ الخامسة وصلت بتنفيذ واحد، فبتشتغل من ١٣ لـ ١٤. وبعدها الرابعة بستة من ١٤ لـ ٢٠، والتالتة بتسعة من ٢٠ لـ ٢٩، والسادسة  من ٢٩ لـ ٣٩.</p><p>وأزمنة الانتظار: صفر وستة وخمستاشر وأربعة وواحد وأربعتاشر. والمجموع أربعين، فالمتوسط ٦٫٦٧.</p><p>واتأكد كل مرة بنفس الطريقة: الانتظار = زمن البداية ناقص زمن الوصول، ومجموع فترات التنفيذ زائد أول وصول لازم يساوي نهاية الجدول.</p>
+    <div class="trap">فخ: الطالب بيحسب الانتظار من وقت الوصول للجدول كله بدل وقت بداية العملية نفسها، فالأرقام بتطلع أكبر من اللازم. الانتظار من وصول العملية لبدايتها هي.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t63" data-topic="t63">
+  <header class="t-head"><span class="t-num">٣.٣</span><div><h3>The same table with FCFS</h3><p class="t-ar" dir="rtl">نفس الجدول بالخدمة بالأسبقية</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Waiting times: 0, 6, 8, 12, 16, 14. Total 56, average <b>9.33</b>. Against SJF on the same data the average falls from 9.33 to 6.67, and comparing the two on the same numbers is the quickest way to remember why SJF wins and what the convoy effect costs. The table closes at 39 in both cases, which is the check that nothing went wrong.</p>
+    <p><b>FCFS</b> on the same six processes, in arrival order: P1 runs 1 to 9, P2 9 to 13, P3 13 to 22, P4 22 to 28, P5 28 to 29, P6 29 to 39.</p><p><b>Waiting times:</b> P1 0, P2 6, P3 8, P4 12, P5 16, P6 14. The total is 56, so the average is 9.33.</p><p>Put beside SJF on the same data, the average goes from 9.33 down to 6.67. That comparison, on the question's own numbers, is the fastest way to remember why SJF wins and what the convoy effect costs.</p><p>The end of the chart is 39 in both, which is the check that neither answer is wrong.</p>
+    <div class="trap"><b>Trap:</b> leaving the average as an un-divided fraction, or dividing by the wrong count. Divide by the number of processes and write the average to two decimals.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>نفس الجدول بالخدمة بالأسبقية</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>وبالأسبقية على نفس الست عمليات وبترتيب الوصول: الأولى من ١ لـ ٩، والتانية من ٩ لـ ١٣، والتالتة من ١٣ لـ ٢٢، والرابعة من ٢٢ لـ ٢٨، والخامسة من ٢٨ لـ ٢٩، والسادسة من ٢٩ لـ ٣٩.</p><p>وأزمنة الانتظار: صفر وستة وتمانية واتناشر وستاشر وأربعتاشر. والمجموع ٥٦، فالمتوسط ٩٫٣٣.</p><p>وبالمقارنة مع الأقصر أولاً على نفس البيانات، المتوسط بينزل من ٩٫٣٣ لـ ٦٫٦٧. <span class="exref">والمقارنة دي على أرقام الورقة نفسها أسرع طريقة تفتكر بيها ليه الأقصر أولاً بيكسب وتكلفة تأثير القافلة قد إيه.</span></p><p>ونهاية الجدول ٣٩ في الحالتين، وده التحقق إن مفيش إجابة غلط.</p>
+    <div class="trap">فخ: الطالب بيسيب المتوسط ككسر من غير قسمة، أو بيقسم على عدد غلط. اقسم على عدد العمليات، واكتب المتوسط لرقمين عشريين.</div>
+    </div>
+  </details>
+</article>
+
+
+</div>
+
+<section class="block" id="map-sec">
+  <div class="wrap">
+    <div class="sec-h"><h2>خريطة <em>اليوم</em></h2><p>حداشر توبيك في تلات أجزاء — خريطة اليوم كله.</p></div>
+    <div class="map" id="map">
+      <div class="map-ch"><h4>الـ threads</h4>
+        <a href="#topic-t41"><em>١.١</em>الفرق بين الـ thread والـ process</a>
+        <a href="#topic-t42"><em>١.٢</em>الفوايد الأربعة للـ multithreading</a>
+        <a href="#topic-t43"><em>١.٣</em>التزامن مقابل التوازي</a>
+        <a href="#topic-t44"><em>١.٤</em>موديلات الـ multithreading ومكتباتها</a>
+      </div>
+      <div class="map-ch"><h4>أساسيات الجدولة</h4>
+        <a href="#topic-t51"><em>٢.١</em>دورة التنفيذ والانتظار</a>
+        <a href="#topic-t52"><em>٢.٢</em>الاستباقي مقابل غير الاستباقي</a>
+        <a href="#topic-t53"><em>٢.٣</em>المعايير الخمسة</a>
+        <a href="#topic-t54"><em>٢.٤</em>FCFS وتأثير القافلة</a>
+      </div>
+      <div class="map-ch"><h4>الأقصر أولاً والأرقام</h4>
+        <a href="#topic-t61"><em>٣.١</em>الأقصر أولاً وشكله الاستباقي</a>
+        <a href="#topic-t62"><em>٣.٢</em>جدول المسألة محلول بالأقصر أولاً</a>
+        <a href="#topic-t63"><em>٣.٣</em>نفس الجدول بالخدمة بالأسبقية</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="cheat">
+  <div class="wrap">
+    <div class="sec-h"><h2>خلاصة <em>الخلاويص</em></h2><p><span class="exref">آخر ساعة قبل الامتحان — جزء النهارده كله في صفحة واحدة.</span></p></div>
+    <nav class="kx-nav"><a href="#kx-1">Threads</a><a href="#kx-2">أساسيات الجدولة</a><a href="#kx-3">الخدمة بالأسبقية</a><a href="#kx-4">الأقصر أولاً</a></nav>
+
+    <section class="kx-ch" id="kx-1" style="--kc:oklch(0.6 0.12 185)"><header><i>&#9670;</i><div><b>Threads</b></div></header><div class="kx-body" dir="rtl">
+      <ul><li>الـ <bdi dir="ltr">thread</bdi> ليه رقم وعدّاد برنامج ومسجلات ومكدس، وبيشارك الكود والبيانات والملفات.</li><li>الفوايد الأربعة: <bdi dir="ltr">responsiveness</bdi> و <bdi dir="ltr">resource sharing</bdi> و <bdi dir="ltr">economy</bdi> و <bdi dir="ltr">scalability</bdi>، وأي تلاتة منهم كفاية في السؤال.</li><li>التزامن تقدم متداخل وممكن على نواة واحدة، والتوازي تنفيذ فعلي في نفس اللحظة ومحتاج أكتر من نواة.</li><li>الموديلات: <bdi dir="ltr">many-to-one</bdi> و <bdi dir="ltr">one-to-one</bdi> و <bdi dir="ltr">many-to-many</bdi>، ولينكس وويندوز على واحد لواحد.</li><li>المكتبات: <bdi dir="ltr">pthreads</bdi> و <bdi dir="ltr">Windows threads</bdi> و <bdi dir="ltr">Java threads</bdi>، وأي واحدة فيهم بتتحسب.</li></ul>
+    </div></section>
+
+    <section class="kx-ch" id="kx-2" style="--kc:oklch(0.62 0.16 40)"><header><i>&#9670;</i><div><b>أساسيات الجدولة</b></div></header><div class="kx-body" dir="rtl">
+      <ul><li>التنفيذ دورة: فترة معالج ثم فترة إدخال وإخراج، والعملية معتمدة على المعالج أو عليه.</li><li>الجَدوِل بيختار، والموزّع بيسلّم المعالج، والتنقل بيحفظ ويسترجع.</li><li>المعايير: استخدام المعالج والإنتاجية بيزيدوا، والإنجاز والانتظار والاستجابة بيقلوا.</li><li>قرار الجدولة في أربع حالات: من التنفيذ للانتظار، ومن التنفيذ للجاهزية، ومن الانتظار للجاهزية، وعند الانتهاء.</li><li>غير الاستباقي بيكمّل لحد ما يخلص أو يتوقف، والاستباقي بيتقطع بالشريحة أو بأولوية أعلى.</li></ul>
+    </div></section>
+
+    <section class="kx-ch" id="kx-3" style="--kc:oklch(0.55 0.13 230)"><header><i>&#9670;</i><div><b>الخدمة بالأسبقية</b></div></header><div class="kx-body" dir="rtl">
+      <ul><li>بترتيب الوصول وهي غير استباقية، وأبسط خوارزمية.</li><li>عيبها تأثير القافلة: عملية طويلة في الأول بتحبس اللي وراها.</li><li>زمن الانتظار = زمن البداية ناقص زمن الوصول، وزمن الإنجاز = الإنجاز ناقص التنفيذ.</li><li>على جدول المسألة: المتوسط ٩٫٣٣، ونهاية الجدول ٣٩.</li></ul>
+    </div></section>
+
+    <section class="kx-ch" id="kx-4" style="--kc:oklch(0.55 0.2 300)"><header><i>&#9670;</i><div><b>الأقصر أولاً</b></div></header><div class="kx-body" dir="rtl">
+      <ul><li>بيختار أقصر فترة تنفيذ جاية، وهو الأمثل في متوسط الانتظار بين غير الاستباقية.</li><li>عيوبه: التنفيذ الجاي مش معروف فبيتوقع، والعملية الطويلة ممكن تتجوّع.</li><li>النسخة الاستباقية بتاخد المعالج لو المتبقي أقصر من الشغالة.</li><li>على جدول المسألة: المتوسط ٦٫٦٧، ونهاية الجدول ٣٩ برضه.</li><li>الفرق بينه وبين الأسبقية على نفس البيانات: ٩٫٣٣ مقابل ٦٫٦٧.</li></ul>
+    </div></section>
+  </div>
+</section>
+
+<section class="block" id="quiz-sec"><div class="wrap">
+<div class="sec-h"><h2>Quick <em>check</em></h2><p>Twelve questions on threads, the scheduling basics, FCFS and SJF — tap one for the answer and the rule behind it.</p></div>
+<section class="quiz" dir="ltr">
+  <div class="q-head"><div class="q-ring"><b>0/12</b><small>correct</small></div><div class="q-title"><h4>Operating Systems · day 9</h4><p>the question and question number sit beside each question; where the item comes from the book it says so instead.</p></div></div>
+  <div class="q-list">
+    <details class="q" data-a="2"><summary><span class="qn">Q1</span><span>A thread shares which of the following with the other threads of the same process?</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Program counter</button><button class="opt" data-i="1">Stack</button><button class="opt" data-i="2">Code and data sections</button><button class="opt" data-i="3">Registers</button></div>
+      <div class="why">A thread has its own thread ID, program counter, registers and stack; code, data, heap and open files are shared.</div>
+    </details>
+    <details class="q" data-a="3"><summary><span class="qn">Q2</span><span>Which is NOT a benefit of multithreading?</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Responsiveness</button><button class="opt" data-i="1">Resource sharing</button><button class="opt" data-i="2">Economy</button><button class="opt" data-i="3">Larger address space</button></div>
+      <div class="why">The four benefits are responsiveness, resource sharing, economy and scalability. Threads share the existing address space; they do not enlarge it.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q3</span><span>More than one task running at the same instant on different cores is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Concurrency</button><button class="opt" data-i="1">Parallelism</button><button class="opt" data-i="2">Multiprogramming</button><button class="opt" data-i="3">Time sharing</button></div>
+      <div class="why">Concurrency is interleaved progress and can happen on one core. Running at the same instant needs more than one core, which is parallelism.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q4</span><span>Linux and Windows map each user thread to a kernel thread. The model is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Many-to-one</button><button class="opt" data-i="1">One-to-one</button><button class="opt" data-i="2">Many-to-many</button><button class="opt" data-i="3">One-to-many</button></div>
+      <div class="why">One-to-one gives true concurrency. Many-to-one cannot run threads on several cores, and one blocking call blocks them all.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q5</span><span>A scheduling method in which a process can be interrupted whether or not it has completed its current task is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Preemptive</button><button class="opt" data-i="1">Non-preemptive</button><button class="opt" data-i="2">Batch</button><button class="opt" data-i="3">Static</button></div>
+      <div class="why">Preemptive scheduling can take the CPU away from a running process; non-preemptive lets it run until it finishes or blocks.</div>
+    </details>
+    <details class="q" data-a="2"><summary><span class="qn">Q6</span><span>The interval from submission of a process to its completion is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Waiting time</button><button class="opt" data-i="1">Response time</button><button class="opt" data-i="2">Turnaround time</button><button class="opt" data-i="3">Throughput</button></div>
+      <div class="why">Turnaround time is submission to completion. Response time stops at the first response, and waiting time excludes the burst itself.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q7</span><span>The module that gives control of the CPU to the process selected by the short-term scheduler is the:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Dispatcher</button><button class="opt" data-i="1">Interrupt handler</button><button class="opt" data-i="2">Long-term scheduler</button><button class="opt" data-i="3">Context switch</button></div>
+      <div class="why">The scheduler chooses; the dispatcher hands over control. The time it takes is the dispatch latency.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q8</span><span>One long CPU-bound process at the head of an FCFS queue makes every short process wait. This is called:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Starvation</button><button class="opt" data-i="1">The convoy effect</button><button class="opt" data-i="2">Aging</button><button class="opt" data-i="3">Thrashing</button></div>
+      <div class="why">The convoy effect is FCFS with a long process in front, and it is the reason SJF gives a lower average waiting time.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q9</span><span>Which scheduling algorithm gives the minimum average waiting time among non-preemptive algorithms?</span></summary>
+      <div class="opts"><button class="opt" data-i="0">FCFS</button><button class="opt" data-i="1">SJF</button><button class="opt" data-i="2">Priority</button><button class="opt" data-i="3">Round Robin</button></div>
+      <div class="why">SJF is optimal for average waiting time, which is exactly why it is used as the baseline in the comparison questions.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q10</span><span>On the 2026 six-process table, the average waiting time under FCFS is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">6.67</button><button class="opt" data-i="1">9.33</button><button class="opt" data-i="2">11.83</button><button class="opt" data-i="3">8.00</button></div>
+      <div class="why">Waiting times are 0, 6, 8, 12, 16, 14, totalling 56 over six processes, so 9.33. The chart ends at 39.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q11</span><span>On the same table, the average waiting time under non-preemptive SJF is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">6.67</button><button class="opt" data-i="1">9.33</button><button class="opt" data-i="2">11.83</button><button class="opt" data-i="3">5.00</button></div>
+      <div class="why">Waiting times are 0, 6, 15, 4, 1, 14, totalling 40 over six processes, so 6.67. Same chart end, 39.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q12</span><span>A new process arrives with a shorter remaining burst than the running one and takes the CPU. The policy is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">SJF</button><button class="opt" data-i="1">SRTF</button><button class="opt" data-i="2">FCFS</button><button class="opt" data-i="3">Priority with aging</button></div>
+      <div class="why">SRTF is the preemptive form of SJF: it compares the remaining burst of the running process with the new arrival.</div>
+    </details>
+  </div>
+</section>
+
+</div></section>
+
+<footer>Operating Systems · يوم ٩ · ٩ يناير — الـ threads وأساسيات الجدولة والخدمة بالأسبقية والأقصر أولاً.</footer>
