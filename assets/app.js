@@ -190,6 +190,30 @@
     updateScore(q.closest('.quiz'));
   });
 
+  /* ---------------- inline quizzes (OS pages markup) ---------------- */
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest('section.quiz .opt');
+    if (!b) return;
+    var q = b.closest('.q');
+    if (!q || q.dataset.done) return;
+    var ans = +(q.dataset.a || q.dataset.ans || 0);
+    var pick = +(b.dataset.i || 0);
+    q.dataset.done = '1';
+    $$('.opt', q).forEach(function (o, i) {
+      o.disabled = true;
+      if (i === ans) o.classList.add('ok');
+      else if (i === pick) o.classList.add('bad');
+      else o.classList.add('dim');
+    });
+    q.classList.add(pick === ans ? 'okq' : 'badq');
+    var w = $('.why', q); if (w) w.hidden = false;
+    var box = q.closest('.quiz'), ring = $('.q-ring b', box);
+    if (ring) {
+      var total = $$('.q', box).length, ok = $$('.q.okq', box).length;
+      ring.textContent = ok + '/' + total;
+    }
+  });
+
   /* ---------------- chapter decoration ---------------- */
   function topicTitle(art) {
     var h3 = $('h3', art);
