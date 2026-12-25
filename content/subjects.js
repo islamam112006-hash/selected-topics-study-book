@@ -20,7 +20,7 @@ window.STUDY = {
     {
      "id": "p1",
      "num": "01",
-     "ar": "الامتحان والورقة",
+     "ar": "الورقة والخطوات",
      "en": "The exam & the sheet",
      "file": "content/selected-topics/ch-01.html",
      "accent": "teal",
@@ -168,7 +168,7 @@ window.STUDY = {
    "footer": {
     "title": "Selected Topics in Scientific Computing · Study Book",
     "en": "Built from Dr. Tamer A. Abassy's \"7 Phases — Customer Churn Prediction\" deck and the seven phase notebooks (00 → 06) of the telco-churn project · Benha University · FCAI",
-    "ar": "المادة أول سنة تتدرّس فمفيش امتحانات سابقة، فكل الأسئلة مبنية من سلايدات الدكتور والنوتبوكس ومتراجعة 🎯 بالتوفيق!"
+    "ar": "المادة مبنية من سلايدات الدكتور والنوتبوكس ومتراجعة 🎯 بالتوفيق!"
    }
   }
  ]
