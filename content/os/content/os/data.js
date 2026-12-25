@@ -1,0 +1,2 @@
+var QUESTIONS = [];
+var ESSAYS = [];
