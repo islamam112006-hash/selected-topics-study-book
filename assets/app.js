@@ -416,6 +416,8 @@
     document.body.classList.toggle('sb-lock', on);
     burger.setAttribute('aria-expanded', String(on));
   });
+  var sideX = document.getElementById('sb-side-x');
+  if (sideX) sideX.addEventListener('click', closeSide);
   if (veil) veil.addEventListener('click', closeSide);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSide(); });
   side.addEventListener('click', function (e) { if (e.target.closest('.sb-chap')) closeSide(); });
