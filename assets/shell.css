@@ -100,8 +100,8 @@ body.sb-lock{overflow:hidden}
 #sb-topbar{
   position:fixed;top:0;right:var(--side);left:0;height:var(--barh);z-index:50;
   display:flex;align-items:center;gap:12px;padding:0 20px;
-  background:color-mix(in oklch,var(--paper) 84%,transparent);
-  backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);
+  background:var(--paper);
+  box-shadow:0 1px 0 color-mix(in oklch,var(--line) 70%,transparent),0 6px 18px -14px rgba(0,0,0,.35);
   border-bottom:1px solid color-mix(in oklch,var(--line) 70%,transparent);
 }
 #sb-burger{
