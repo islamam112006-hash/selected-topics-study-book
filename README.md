@@ -1,6 +1,6 @@
 # Selected Topics in Scientific Computing — group study book
 
-A single-page study site: the seven phases, the exam sheet section, 48 topics with practice quizzes, the cheat sheet, and 14 audio notes.
+A single-page study site: the seven phases, the exam-sheet section with its decision procedure, 49 topics with 227 practice questions, the cheat sheet, and 14 audio notes.
 
 ## Publish it on GitHub Pages
 
@@ -13,7 +13,7 @@ The folder is self-contained: no external requests, no build step. Fonts are in 
 
 ## Size
 
-- First load: about 344 KB (HTML 137 KB gzipped + 207 KB of font files). Audio is not downloaded until a play button is pressed: 7.46 MB in total, fetched one file at a time.
+- First load: about 348 KB (HTML 141 KB gzipped + 207 KB of font files). Audio is not downloaded until a play button is pressed: 7.46 MB in total, fetched one file at a time.
 - The whole folder is about 7.7 MB.
 
 ## Notes
