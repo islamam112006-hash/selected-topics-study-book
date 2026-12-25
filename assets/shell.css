@@ -326,3 +326,30 @@ html:has(body.dark){background:#15141A}
   .listen-row .ap{grid-column:auto;width:300px;margin-top:0}
 }
 body.dark .ap{background:color-mix(in oklch,var(--card) 80%,black);border-color:var(--line)}
+
+/* ---- quoted English inside Arabic prose: its own line, Arabic above and below ---- */
+.qline{
+  display:block;
+  margin:.5em 0 .4em;
+  padding:.45em .7em;
+  text-align:start;
+  unicode-bidi:isolate;
+  font-family:var(--mono);
+  font-size:.86em;
+  line-height:1.55;
+  letter-spacing:0;
+  color:var(--ink);
+  background:color-mix(in oklch,var(--ink) 5%,transparent);
+  border-inline-start:3px solid color-mix(in oklch,var(--c) 60%,transparent);
+  border-radius:12px;
+  overflow-wrap:anywhere;
+  -webkit-user-select:text;
+  user-select:text;
+}
+.qline::after{content:'';display:table;clear:both}
+body.dark .qline{
+  background:color-mix(in oklch,var(--ink) 14%,transparent);
+  border-inline-start-color:color-mix(in oklch,var(--c) 75%,transparent);
+}
+.trap .qline{border-inline-start-color:color-mix(in oklch,var(--bad) 65%,transparent)}
+body.dark .trap .qline{border-inline-start-color:color-mix(in oklch,var(--bad) 80%,transparent)}
