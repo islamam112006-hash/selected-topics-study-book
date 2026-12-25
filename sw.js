@@ -1,6 +1,6 @@
 /* Service worker: يحفظ الموقع كله على الجهاز عشان يفتح من غير نت.
    لو غيّرت أي ملف في الموقع، غيّر رقم BUILD تحت (v1 -> v2) عشان الأجهزة تنزّل النسخة الجديدة. */
-const BUILD = 'v10';
+const BUILD = 'v11';
 const CORE = 'sb-core-' + BUILD;
 const MEDIA = 'sb-media-' + BUILD;
 
@@ -42,7 +42,7 @@ const CORE_FILES = ['./',
   'fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-6zUTjnTLgNs.woff2',
   'fonts/jizBRFtNs2ka5fXjeivQ4LroWlx-6zsTjnTLgNuZ5w.woff2'];
 
-const AUDIO = ['audio/01_exam_shape_and_analysis_vs_analytics.ogg',
+const AUDIO = ['audio/01_sheet_structure.ogg',
   'audio/02_phase0_part1.ogg',
   'audio/03_phase0_part2.ogg',
   'audio/04_phase1.ogg',
