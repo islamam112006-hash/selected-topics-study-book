@@ -1,0 +1,739 @@
+<section class="part" id="p1" data-c="teal">
+  <div class="part-num">01</div>
+  <div class="part-k"><span class="exref">PART 01 · قبل ما تذاكر · الشابترين في الامتحان</span></div>
+  <h2>What these two chapters <em>cover</em></h2>
+  <p class="part-en">Chapter 2 is services and system calls; Chapter 3 is processes. Everything in both chapters is vocabulary and one diagram: the process state diagram.</p>
+  <p class="part-ar" dir="rtl"><span class="exref">الشابترين دول مش صفحات كتير، بس كل سؤال فيهم تقريبًا بيتكرر بنفس الصيغة.</span> <span class="exref">الجزء ده بيوريك السؤال اللي بيتكرر بكام ورقة، والباقي بيتفكّك توبيك توبيك.</span></p>
+</section>
+
+<article class="topic" id="topic-t11" data-topic="t11">
+  <header class="t-head"><span class="t-num">1.1</span><div><h3><span class="exref">The exam, counted from four papers</span></h3><p class="t-ar" dir="rtl">نقاط الجزء ده — من المادة نفسها</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> These two chapters are vocabulary plus one diagram: the <b>process state diagram</b>. There is no arithmetic. The most important idea across both is the <b>context switch</b> — when it happens and what it costs. After that come system calls, process states and the PCB, each a short definition with a difference that gets confused. The plan: the six services and the six kinds of system call, the five states and the seven fields of the PCB, and drawing the states without missing the <b>waiting → ready</b> arrow.</p>
+    <p><span class="hy">Two chapters, one shape</span>: Chapter 2 gives the services an OS offers and the call that reaches them; Chapter 3 gives the process — its states, its PCB, its scheduling and how it is created and how processes talk to each other.</p>
+      <p class="small">The MCQ block asks definitions; the long question asks the state diagram. Nothing in Ch.2 or Ch.3 needs a calculation — the arithmetic belongs to Ch.5 scheduling.</p>
+    <div class="trap"><b>Trap:</b> memorising the five states but forgetting that <b>waiting</b> never goes straight to <b>running</b> — it passes through <b>ready</b> first. That arrow is the point.</div>
+  </div>
+  <div class="rf rf-doc"><div class="rf-h">🔴 اللي لازم تثبت</div><ul><li><b>System calls</b> هي الواجهة لخدمات الـ OS.</li><li><b>حالات العملية</b>: blocked → ready، ودورة الـ CPU/IO burst، ورسم الـ state diagram.</li><li><b>الـ PCB</b>: فيه إيه، ومش فيه إيه.</li><li><b>Context switch</b>: إمتى بيحصل وكلفته.</li><li>أنهي system call بيعمل عملية، وأنهي واحد بيستنى التانية.</li><li><b>IPC</b>: ليه العمليات بتتعاون، والـ message passing.</li></ul></div>
+  <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h"><span class="exref">🔴 جُمل السلايدات اللي بتتسأل حرفيًا</span></div>
+      <ul>
+        <li><span class="qen">«The caller need know nothing about how the system call is implemented»</span></li>
+        <li><span class="qen">«Context-switch time is pure overhead; the system does no useful work while switching»</span></li>
+        <li><span class="qen">«Shared memory is faster than message passing … require the more time-consuming task of kernel intervention»</span></li>
+        <li><span class="qen">«Process – a program in execution»</span> · <span class="qen">«Program is passive entity stored on disk; process is active»</span></li>
+      </ul>
+    </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>نقاط الجزء ده — من المادة نفسها</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+      <ol> <li>الشابترين محتواهم كله <b>مصطلحات</b> و<b>رسمة واحدة</b>: الـ <bdi dir="ltr" class="nw">process state diagram</bdi>. مفيش حسابات.</li> <li>أهم فكرة في الشابترين هي الـ <b>context switch</b>: بيحصل إمتى، وكلفته إيه.</li> <li>بعدها <b>system calls</b> و<b>process states</b> و<b>PCB</b>: كل واحد فيهم تعريف قصير وفرق بيتلخبط.</li> <li>يعني خطة اليوم: تفهم الـ ٦ خدمات والـ ٦ أنواع system calls، وتثبّت الـ ٥ حالات والـ ٧ حقول في الـ <bdi dir="ltr" class="nw">PCB</b>، وتعرف ترسم الحالات من غير ما تنسى <span class="nb">سهم <bdi dir="ltr" class="nw">waiting → ready</bdi>بالظبط.</span></li> </ol></div>
+    <div class="trap"><b>فخ:</b> ناس بتحفظ الحالات الخمسة وبتنسى إن <bdi dir="ltr" class="nw">waiting</bdi> مش بتروح لـ <bdi dir="ltr" class="nw">running</bdi> على طول — لازم تعدي <span class="nb">على <bdi dir="ltr" class="nw">ready</bdi>الأول.</span><span class="exref"> السهم ده هو اللي بيتسأل.</span></div>
+    </div>
+  </details>
+</article>
+
+
+<section class="part" id="p2" data-c="amber">
+  <div class="part-num">02</div>
+  <div class="part-k">PART 02 · CHAPTER 2 · خدمات نظام التشغيل</div>
+  <h2>The services an OS <em>sells</em></h2>
+  <p class="part-en">One set of services helps the user directly (interface, program execution, I/O, files, communication, error detection). A second set keeps the machine itself alive (resource allocation, logging, protection and security).</p>
+  <p class="part-ar" dir="rtl">الـ OS بيقدّم خدمات لمجموعتين: المستخدم، والجهاز نفسه. <span class="exref">الفرق بين الورقتين مهم، وكل خدمة ليها مثال.</span></p>
+</section>
+
+<article class="topic" id="topic-t21" data-topic="t21">
+  <header class="t-head"><span class="t-num">2.1</span><div><h3>The six services that help the user</h3><p class="t-ar" dir="rtl">الستة اللي بتريّح المستخدم</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The six in one line: <b>user interface</b> (CLI, GUI, touch, or batch); <b>program execution</b> (load into memory, run, end normally or with an error); <b>I/O operations</b> (the program never touches the device itself); <b>file-system manipulation</b> (read, write, create, delete, search, permissions); <b>communications</b> (between processes, locally or over a network, by shared memory or message passing); <b>error detection</b> (in the CPU, memory, devices and user programs).</p>
+    <p><span class="hy">Almost every operating system provides the same first set of services.</span><span class="exref"> What matters is naming them and matching an example to each one.</span></p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Service</th><th>What it does</th></tr>
+        <tr><td><b>User interface</b></td><td>CLI, GUI, touch screen or batch — every OS has some form of it<span class="tr-ar">يعني الطريقة اللي بتكلم بيها الجهاز، أوامر مكتوبة أو أيقونات أو لمس، وأي نظام لازم يكون فيه واحدة منهم.</span></td></tr>
+        <tr><td><b>Program execution</b></td><td>Load a program into memory, run it, end it normally or with an error<span class="tr-ar">يعني يشيل البرنامج في الذاكرة ويشغله، ويقفله في الآخر سواء خلص كويس أو وقع بغلطة.</span></td></tr>
+        <tr><td><b>I/O operations</b></td><td>A running program reads or writes a file or a device; the OS cannot let it touch the hardware directly<span class="tr-ar">يعني البرنامج يقرا ويكتب من غير ما يلمس الجهاز بإيده، النظام هو اللي يعملها عنه.</span></td></tr>
+        <tr><td><b>File-system manipulation</b></td><td>Read, write, create, delete, search files and directories, list information, manage permissions<span class="tr-ar">يعني تعمل ملف وتحذفه وتدور فيه، وتشوف محتويات الفولدرات، وتحدد مين مسموح له.</span></td></tr>
+        <tr><td><b>Communications</b></td><td>Processes exchange information, on one machine or across a network — by <b>shared memory</b> or <b>message passing</b><span class="tr-ar">يعني البرامج تتبادل بيانات بينها، في نفس الجهاز أو على الشبكة، يا بذاكرة مشتركة يا برسايل.</span></td></tr>
+        <tr><td><b>Error detection</b></td><td>The OS stays aware of errors in the CPU, memory, I/O devices and user programs, and takes the right action; debugging tools help here<span class="tr-ar">يعني النظام حاطط عينه على أي غلط في المعالج أو الذاكرة أو الأجهزة أو البرامج، ويتصرف على طول، وفيه أدوات بتساعد في تتبع الأخطاء.</span></td></tr>
+      </table></div>
+    <div class="trap"><b>Trap:</b> treating <b>error detection</b> as protection. Error detection finds a fault and acts on it; protection stops a process touching another process's resources.</div>
+  </div>
+  <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 الخدمات الستة اللي بتساعد المستخدم</div>
+      <p>السلايد بتقول حرفيًا: <span class="qen">«One set of operating-system services provides functions that are helpful to the user»</span> — يعني المجموعة دي معرّفة بإنها للمستخدم، والتانية للجهاز. و<bdi dir="ltr" class="nw">Communications</bdi> جوّاها متقسّمة لموديلين: <bdi dir="ltr" class="nw">shared memory</bdi> و<bdi dir="ltr" class="nw">message passing</bdi> — وده اللي بيربط الشابتر التالت.</p>
+    </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الستة اللي بتريّح المستخدم</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 الستة في سطر</h5>
+      <ol>
+        <li><b>واجهة</b> (<bdi dir="ltr" class="nw">UI</bdi>): <bdi dir="ltr" class="nw">CLI</bdi> أو <bdi dir="ltr" class="nw">GUI</bdi> أو تاتش <span class="nb">أو <bdi dir="ltr" class="nw">batch</bdi>كمان.</span></li>
+        <li><b>تشغيل برنامج</b>: تحميل في الذاكرة، تشغيل، وإنهاء طبيعي أو بخطأ.</li>
+        <li><b>عمليات دخول/خروج</b>: البرنامج مش بيلمس الجهاز بنفسه.</li>
+        <li><b>التعامل مع الملفات</b>: قراءة، كتابة، إنشاء، حذف، بحث، صلاحيات.</li>
+        <li><b>الاتصال</b>: بين العمليات، محليًا أو على الشبكة — <bdi dir="ltr" class="nw">shared memory</bdi> <span class="nb">أو <bdi dir="ltr" class="nw">message passing</bdi>الاتنين.</span></li>
+        <li><b>كشف الأخطاء</b>: في المعالج والذاكرة والأجهزة وبرامج المستخدم.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">Error detection</bdi> <span class="nb">مش <bdi dir="ltr" class="nw">protection</bdi>خالص.</span> الأول بيكتشف الخطأ وياخد إجراء، والتاني بيمنع عملية إنها تلمس موارد عملية تانية.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t22" data-topic="t22">
+  <header class="t-head"><span class="t-num">2.2</span><div><h3>The services that keep the machine alive</h3><p class="t-ar" dir="rtl">التلاتة اللي بيحتاجها الجهاز نفسه</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> <b>Resource allocation</b> decides who gets the CPU, memory and I/O when more than one job wants them. <b>Logging</b> records who used what and for how long, and accounting comes out of it. <b>Protection</b> controls access to resources from inside, keeping processes out of each other. <b>Security</b> is the defence from outside: authentication and external devices.</p>
+    <p><span class="hy">A second set of services exists for the system, not for the user.</span> They matter because they explain why the OS must sit between programs and hardware at all.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Service</th><th>What it does</th><th>Example</th></tr>
+        <tr><td><b>Resource allocation</b></td><td>When several users or jobs run at once, resources are handed out to each of them<span class="tr-ar">يعني لما كذا مستخدم أو شغل يشتغلوا في نفس الوقت، كل واحد ياخد نصيبه من الموارد.</span></td><td>CPU cycles, main memory, file storage, I/O devices</td></tr>
+        <tr><td><b>Logging</b></td><td>Keeps track of who used how much of which resource<span class="tr-ar">يعني يسجل مين استخدم إيه وقد إيه، عشان المحاسبة والإحصائيات.</span></td><td>Accounting and billing, usage statistics</td></tr>
+        <tr><td><b>Protection and security</b></td><td>Protection: all access to resources is controlled. Security: the system defends itself from outsiders<span class="tr-ar">يعني الحماية إن كل وصول للموارد تحت السيطرة، والأمان إن النظام يدافع عن نفسه ضد اللي بره.</span></td><td>Concurrent processes must not interfere; user authentication; external I/O devices guarded against invalid access</td></tr>
+      </table></div>
+      <p>Protection is about the inside, security is about the outside. The slides define them that way in one sentence each, and the MCQ uses exactly that split.</p>
+    <div class="trap"><b>Trap:</b> if the wording is <b>control access to resources</b> the answer is protection; if it is <b>user authentication</b> the answer is security, and nothing else.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التلاتة اللي بيحتاجها الجهاز نفسه</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5><span class="exref">📌 الفرق اللي بيتسأل</span></h5>
+      <ol>
+        <li><b>Resource allocation</b>: مين هياخد الـ <bdi dir="ltr" class="nw">CPU</bdi> والذاكرة والـ <bdi dir="ltr" class="nw">I/O</bdi> لما فيه أكتر من شغل في نفس الوقت.</li>
+        <li><b>Logging</b>: تسجيل مين استخدم إيه وقد إيه — منه بيجي حساب الاستهلاك.</li>
+        <li><b>Protection</b>: الوصول للموارد متحكم فيه من جوّه، والعمليات ما تتداخلش في بعض.</li>
+        <li><b>Security</b>: الدفاع من برّه — <span class="nb"><bdi dir="ltr" class="nw">authentication</bdi>،</span> والأجهزة الخارجية.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> لو السؤال قال <span class="qen">«control access to resources»</span> دي <bdi dir="ltr" class="nw">protection</bdi>؛ لو قال <span class="qen">«user authentication»</span> <span class="nb">دي <bdi dir="ltr" class="nw">security</bdi>مش حاجة تانية.</span></div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t23" data-topic="t23">
+  <header class="t-head"><span class="t-num">2.3</span><div><h3>The interface: CLI, GUI, touch, voice</h3><p class="t-ar" dir="rtl">الواجهة اللي إنت بتشوفها</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The CLI may sit inside the kernel or be a system program, and there is more than one shell. If a command is simply the name of a program, adding a new feature needs no change to the shell — that point is worth holding. GUI is icons, a mouse and a desktop; touch is gestures and a virtual keyboard; voice is spoken commands. Many systems carry the CLI and the GUI side by side.</p>
+    <p><span class="hy">The user interface is one of the six services, but the deck gives each kind its own slide.</span></p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Interface</th><th>What defines it</th></tr>
+        <tr><td><b>CLI</b> (command line)</td><td>Direct command entry. Sometimes implemented in the kernel, sometimes as a system program. Multiple flavours exist (the shells). It fetches a command and executes it; commands are either built in or just the names of programs — which is why adding a feature needs no change to the shell<span class="tr-ar">يعني تكتب الأوامر بإيدك سطر ورا سطر، وأي أمر جديد بيتضاف كبرنامج لوحده من غير ما تعدل القشرة نفسها.</span></td></tr>
+        <tr><td><b>GUI</b></td><td>Desktop metaphor: mouse, keyboard, monitor; icons for files, programs and actions; mouse buttons on an object give information, options, execution, or open a folder<span class="tr-ar">يعني تشتغل بالماوس والأيقونات زي مكتب قدامك، وتكليك يمين على حاجة تلاقي معلوماتها وخياراتها وأوامرها.</span></td></tr>
+        <tr><td><b>Touch screen</b></td><td>No mouse: gestures for action and selection, a virtual keyboard for text<span class="tr-ar">يعني مفيش ماوس، بتلمس وتعمل حركات بإصبعك، والكتابة على كيبورد على الشاشة.</span></td></tr>
+        <tr><td><b>Voice</b></td><td>Commands spoken instead of typed<span class="tr-ar">يعني تقول الأمر بصوتك بدل ما تكتبه.</span></td></tr>
+      </table></div>
+      <p>Most modern systems ship both a CLI and a GUI at once — the deck says so explicitly.</p>
+    <div class="trap"><b>Trap:</b> assuming the <b>shell</b> must be part of the <b>kernel</b>. It does not have to be.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الواجهة اللي إنت بتشوفها</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 اللي بيتحفظ</h5>
+      <ol>
+        <li><bdi dir="ltr" class="nw">CLI</bdi> ممكن تكون جوّه الـ <bdi dir="ltr" class="nw">kernel</bdi> أو برنامج نظام، وليها أكتر <span class="nb">من <bdi dir="ltr" class="nw">shell</bdi>واحد.</span></li>
+        <li>لو الأمر مجرد اسم برنامج، إضافة ميزة جديدة مش محتاجة تعديل الـ <bdi dir="ltr" class="nw">shell</bdi><span class="exref"> — دي نقطة بتتسأل.</span></li>
+        <li><bdi dir="ltr" class="nw">GUI</bdi> = أيقونات + ماوس + سطح مكتب. <bdi dir="ltr" class="nw">Touch</bdi> = إيماءات وكيبورد افتراضي. <bdi dir="ltr" class="nw">Voice</bdi> = أوامر صوتية.</li>
+        <li>أنظمة كتير فيها الاتنين مع بعض: <bdi dir="ltr" class="nw">CLI</bdi> و<span class="nb"><bdi dir="ltr" class="nw">GUI</bdi>مع بعض.</span></li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> الـ <bdi dir="ltr" class="nw">shell</bdi> مش لازم تكون جزء من الـ <bdi dir="ltr" class="nw">kernel</bdi> — السلايد بتقول <span class="qen">«sometimes»</span>.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="quiz" dir="ltr">
+  <div class="q-head"><div class="q-ring"><b>0/3</b><small>correct</small></div><div class="q-title"><h4>Questions on this part</h4><p>Choose an answer — the right one and the reason appear at once</p></div></div>
+  <div class="q-list">
+    <details class="q" data-a="0"><summary><span class="qn">Q1</span><span>The interface through which a program reaches the services of the operating system is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">System calls</button><button class="opt" data-i="1">Library</button><button class="opt" data-i="2">API</button><button class="opt" data-i="3">Assembly instructions</button></div>
+      <div class="why">word for word: to access the services of the operating system the interface is provided by system calls.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q2</span><span>The service that records who used what, and how much, is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Logging</button><button class="opt" data-i="1">Protection</button><button class="opt" data-i="2">Error detection</button><button class="opt" data-i="3">Program execution</button></div>
+      <div class="why">Logging tracks the use of resources.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q3</span><span>Security differs from protection in that it:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Defends against what is outside the system</button><button class="opt" data-i="1">Controls access inside the system</button><button class="opt" data-i="2">Allocates resources</button><button class="opt" data-i="3">Records usage</button></div>
+      <div class="why">Protection is inside, security is outside: authentication and external devices.</div>
+    </details>
+  </div>
+</section>
+
+<section class="part" id="p3" data-c="rose">
+  <div class="part-num">03</div>
+  <div class="part-k">PART 03 · CHAPTER 2 · System calls</div>
+  <h2>The <em>door</em> into the kernel</h2>
+  <p class="part-en">A system call is the programming interface to the services the OS provides. It is reached through an API, it is numbered and looked up in a table, and its parameters travel by register, by table or on the stack.</p>
+  <p class="part-ar" dir="rtl">الـ system call هي الباب اللي البرنامج بيدخل منه على خدمات الـ OS. <span class="exref">النوع ده أكتر حاجة بتتسأل في الشابتر التاني، وأشهر سؤال: الواجهة بتتقدم عن طريق إيه.</span></p>
+</section>
+
+<article class="topic" id="topic-t31" data-topic="t31">
+  <header class="t-head"><span class="t-num">3.1</span><div><h3>What a system call is, and the API in front of it</h3><p class="t-ar" dir="rtl">الـ system call والـ API</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Programs reach it through an <b>API</b>: Win32 on Windows, the Java API for Java. Every system call has a <b>number</b>, and the interface holds a table indexed by those numbers. The caller need not know the implementation — the API and the run-time support library hide it.</p>
+    <p><span class="hy">A system call is the programming interface to the services provided by the OS.</span> Programs almost never call it directly: they go through a high-level API.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Point</th><th>Detail</th></tr>
+        <tr><td>Written in</td><td>Usually C or C++<span class="tr-ar">يعني مكتوب بلغة قريبة من الهاردوير عشان يبقى سريع، والغالب سي أو سي بلس بلس.</span></td></tr>
+        <tr><td>Accessed through</td><td>An API, not the raw call: <b>Win32 API</b> on Windows, the <b>Java API</b> for the JVM<span class="tr-ar">يعني البرامج بتكلمه من خلال واجهة جاهزة مش بالنداء الخام، وكل نظام عنده واجهته.</span></td></tr>
+        <tr><td>How it is found</td><td>Each system call has a <b>number</b>; the system-call interface keeps a <b>table indexed by those numbers</b><span class="tr-ar">يعني كل نداء له رقم، والواجهة عندها جدول بالأرقام دي بتوصل بيه للنداء اللي عايزه.</span></td></tr>
+        <tr><td>What it returns</td><td>The status of the call and any return values<span class="tr-ar">يعني بيرجعلك حالة النداء نجح ولا فشل، وأي قيمة راجعة معاه.</span></td></tr>
+        <tr><td>What the caller must know</td><td>Only what the OS will do — not how it is implemented. The details are hidden by the API, managed by a run-time support library linked in by the compiler<span class="tr-ar">يعني انت محتاج تعرف هو هيعمل إيه بس، مش إزاي اتعمل من جوه، والتفاصيل مخبية عنك في مكتبة بتتربط وقت الترجمة.</span></td></tr>
+      </table></div>
+      <p><span class="exref">That last row is the exam sentence: the programmer is shielded from the implementation by the API and its library.</span></p>
+    <div class="trap"><b>Trap:</b> answering <b>API</b> or <b>library</b> to “the interface to the services of the OS is provided by …”. The answer is <b>system calls</b>. The API is what the program is written against; the interface itself is the system call.</div>
+  </div>
+  <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h"><span class="exref">🔴 الجملة اللي بيتسأل عليها</span></div>
+      <p>السلايد: <span class="qen">«The caller need know nothing about how the system call is implemented»</span> — والقصد إن الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي بتخفي التفاصيل، ومكتبة الدعم وقت التشغيل هي اللي بتنفّذ. وبرضه: <span class="qen">«a number is associated with each system call»</span> — الرقم ده هو مفتاح الجدول.</p>
+    </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ system call والـ API</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 اللي بيتحفظ</h5>
+      <ol>
+        <li>الـ <bdi dir="ltr" class="nw">system call</bdi> = الواجهة البرمجية لخدمات <span class="nb">الـ <bdi dir="ltr" class="nw">OS</bdi>،</span> ومكتوبة عادة <span class="nb">بـ <bdi dir="ltr" class="nw">C/C++</bdi>أغلب الوقت.</span></li>
+        <li>البرامج بتوصلها عن <span class="nb">طريق <bdi dir="ltr" class="nw">API</bdi>:</span> <bdi dir="ltr" class="nw">Win32</bdi> على ويندوز، و<bdi dir="ltr" class="nw">Java API</bdi> للجافا.</li>
+        <li>كل <bdi dir="ltr" class="nw">system call</bdi> ليها <b>رقم</b>، والواجهة عندها <b>جدول</b> بالفهارس دي.</li>
+        <li>اللي بينادي مش محتاج يعرف التنفيذ — الـ <bdi dir="ltr" class="nw">API</bdi> ومكتبة الدعم بيخفوا التفاصيل.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> سؤال <span class="qen">«the interface to the services of the OS is provided by …»</span> الإجابة <bdi dir="ltr" class="nw">system calls</bdi> — مش <bdi dir="ltr" class="nw">API</bdi> <span class="nb">ومش <bdi dir="ltr" class="nw">library</bdi>ولا حاجة.</span> الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي البرنامج بيكتبها، بس الواجهة نفسها هي <span class="nb">الـ <bdi dir="ltr" class="nw">system call</bdi>نفسها.</span></div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t32" data-topic="t32">
+  <header class="t-head"><span class="t-num">3.2</span><div><h3>How the parameters reach the OS</h3><p class="t-ar" dir="rtl">إزاي الـ parameters بتوصل</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Three ways to pass the parameters. <b>Registers</b>: fastest and simplest, but limited by how many registers there are. <b>Block or table</b>: the parameters sit in a block in memory and a register holds the block's address — the way Linux and Solaris do it. <b>Stack</b>: the program pushes and the OS pops. Block and stack put no limit on the number or length of the parameters.</p>
+    <p><span class="hy">Three methods are used to pass parameters to the OS.</span><span class="exref"> The exam asks which one Linux and Solaris use.</span></p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Method</th><th>How</th><th>Limit</th></tr>
+        <tr><td><b>Registers</b></td><td>The simplest: parameters are placed in registers</td><td>Sometimes there are more parameters than registers</td></tr>
+        <tr><td><b>Block or table</b></td><td>Parameters are stored in a block in memory, and the <b>address</b> of that block is passed in a register</td><td>No limit — used by <b>Linux and Solaris</b></td></tr>
+        <tr><td><b>Stack</b></td><td>The program pushes the parameters; the OS pops them</td><td>No limit</td></tr>
+      </table></div>
+      <p>Block and stack do not limit the number or the length of the parameters; registers do.</p>
+    <div class="trap"><b>Trap:</b> answering <b>stack</b> to “which approach is taken by Linux and Solaris”. It is the <b>block/table</b>.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>إزاي الـ parameters بتوصل</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 التلات طرق</h5>
+      <ol>
+        <li><b>Registers</b>: أسرع وأبسط، بس محدودة بعدد الـ registers، ودي القاعدة.</li>
+        <li><b>Block/Table</b>: الـ parameters في بلوك في الذاكرة، والـ register شايل <b>عنوان</b> البلوك. دي طريقة <bdi dir="ltr" class="nw">Linux</bdi> و<span class="nb"><bdi dir="ltr" class="nw">Solaris</bdi>الاتنين.</span></li>
+        <li><b>Stack</b>: البرنامج بيـ<bdi dir="ltr" class="nw">push</bdi> والـ OS بتـ<span class="nb"><bdi dir="ltr" class="nw">pop</bdi>هي.</span></li>
+        <li>البلوك والـ stack مش بيحدّوا عدد ولا طول الـ parameters، وخلاص.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> لو السؤال <span class="qen">«which approach is taken by Linux and Solaris»</span> الإجابة <b>block/table</b>، مش الـ stack خالص.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t33" data-topic="t33">
+  <header class="t-head"><span class="t-num">3.3</span><div><h3>The six types of system calls</h3><p class="t-ar" dir="rtl">الستة أنواع</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Telling them apart: anything about a process being created, ending, or calling another process is <b>process control</b>. Files are <b>file management</b>; devices are <b>device management</b>. Messages or shared memory are <b>communications</b>. Time, date and attributes are <b>information maintenance</b>. Permissions, denying and allowing are <b>protection</b>.</p>
+    <p><span class="hy">The deck groups system calls into six families.</span> An MCQ gives you a call and asks which family it belongs to.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Type</th><th>Calls in it</th></tr>
+        <tr><td><b>Process control</b></td><td>create / terminate a process, end, abort, load, execute, get and set process attributes, wait for time, wait for an event, signal an event, allocate and free memory, dump memory on error, debuggers and single stepping, locks for shared data</td></tr>
+        <tr><td><b>File management</b></td><td>create, delete, open, close, read, write, reposition, get and set file attributes</td></tr>
+        <tr><td><b>Device management</b></td><td>request and release a device, read, write, reposition, get and set device attributes, logically attach or detach devices</td></tr>
+        <tr><td><b>Communications</b></td><td>create and delete a connection, send and receive messages (message-passing model), shared-memory model: create and gain access to memory regions, transfer status, attach and detach remote devices</td></tr>
+        <tr><td><b>Information maintenance</b></td><td>get or set the time and date, get or set system data, get and set process, file or device attributes</td></tr>
+        <tr><td><b>Protection</b></td><td>control access to resources, get and set permissions, allow and deny user access</td></tr>
+      </table></div>
+    <div class="trap"><b>Trap:</b> <b>get time</b> is information maintenance, not process control, even though a process is the one calling it.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الستة أنواع</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 إزاي تفرّق بينهم في سؤال</h5>
+      <ol>
+        <li>أي حاجة ليها علاقة بعملية بتتولد أو بتموت أو بتنادي عملية تانية → <span class="nb"><bdi dir="ltr" class="nw">process control</bdi>على طول.</span></li>
+        <li>ملفات → <bdi dir="ltr" class="nw">file management</bdi>؛ أجهزة → <span class="nb"><bdi dir="ltr" class="nw">device management</bdi>على طول.</span></li>
+        <li>رسايل أو ذاكرة مشتركة → <span class="nb"><bdi dir="ltr" class="nw">communications</bdi>على طول.</span></li>
+        <li>وقت وتاريخ وخصائص → <bdi dir="ltr" class="wrap nw">information maintenance</bdi>؛ صلاحيات ومنع وسماح → <span class="nb"><bdi dir="ltr" class="nw">protection</bdi>على طول.</span></li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">get time</bdi> دي <bdi dir="ltr" class="wrap nw">information maintenance</bdi> <span class="nb">مش <bdi dir="ltr" class="nw">process control</bdi>،</span> رغم إنها بتتنده من عملية.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="quiz" dir="ltr">
+  <div class="q-head"><div class="q-ring"><b>0/2</b><small>correct</small></div><div class="q-title"><h4>Questions on this part</h4><p>Choose an answer — the right one and the reason appear at once</p></div></div>
+  <div class="q-list">
+    <details class="q" data-a="0"><summary><span class="qn">Q1</span><span>Linux and Solaris pass system-call parameters by:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">A block in memory whose address is in a register</button><button class="opt" data-i="1">The registers only</button><button class="opt" data-i="2">The stack only</button><button class="opt" data-i="3">The cache</button></div>
+      <div class="why">The slide's block/table approach is the one used by Linux and Solaris.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q2</span><span>Which of these is not one of the six kinds of system call?</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Memory compaction</button><button class="opt" data-i="1">Process control</button><button class="opt" data-i="2">File management</button><button class="opt" data-i="3">Protection</button></div>
+      <div class="why">The six: process control, file management, device management, communications, information maintenance, protection.</div>
+    </details>
+  </div>
+</section>
+
+<section class="part" id="p4" data-c="violet">
+  <div class="part-num">04</div>
+  <div class="part-k">PART 04 · CHAPTER 3 · العملية</div>
+  <h2>A program that <em>came alive</em></h2>
+  <p class="part-en">A program on disk is passive; a process is that program in execution. It lives in memory in four parts, it moves between five states, and the OS keeps one PCB for it with everything needed to stop it and resume it.</p>
+  <p class="part-ar" dir="rtl"><span class="exref">الشابتر التالت هو اللي بيجيله سؤال طويل في كل ورقة تقريبًا: حالات العملية.</span> والباقي تعريفات صغيرة في الـ MCQ، وخلاص.</p>
+</section>
+
+<article class="topic" id="topic-t41" data-topic="t41">
+  <header class="t-head"><span class="t-num">4.1</span><div><h3>Program vs process, and the four parts in memory</h3><p class="t-ar" dir="rtl">الفرق بين البرنامج والعملية</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The four parts in memory: <b>text</b> is the code, <b>data</b> is the global variables, <b>heap</b> is memory taken at run time, <b>stack</b> holds function parameters, return addresses and local variables. The PC and the registers are the current activity. One program can be several processes — the same program running for several users.</p>
+    <p><span class="hy">A program is a passive entity stored on disk; a process is active.</span> The program becomes a process when its executable file is loaded into memory.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Part</th><th>What sits there</th></tr>
+        <tr><td><b>Text</b> (the program code)</td><td>The instructions themselves</td></tr>
+        <tr><td><b>Program counter and registers</b></td><td>The current activity: which instruction is next, and the register contents</td></tr>
+        <tr><td><b>Stack</b></td><td>Temporary data: function parameters, return addresses, local variables</td></tr>
+        <tr><td><b>Data</b></td><td>Global variables</td></tr>
+        <tr><td><b>Heap</b></td><td>Memory allocated dynamically while the program runs</td></tr>
+      </table></div>
+      <p>Two more facts the deck states: execution of a single process progresses sequentially — no two instructions of one process run in parallel — and one program can be several processes, for example several users running the same program.</p>
+    <div class="trap"><b>Trap:</b> forgetting that the instructions of <b>one</b> process run in order. Parallel execution is between processes or threads, not inside a single process.</div>
+  </div>
+  <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 التعريف الحرفي</div>
+      <p>السلايد: <span class="qen">«Process – a program in execution»</span> و<span class="qen">«Program is passive entity stored on disk; process is active»</span>. التعريفين دول هما الإجابة النموذجية لأي سؤال <span class="qen">«define a process»</span>.</p>
+    </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الفرق بين البرنامج والعملية</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 الجزئين في الذاكرة</h5>
+      <ol>
+        <li><bdi dir="ltr" class="nw">Text</bdi> = الكود. <bdi dir="ltr" class="nw">Data</bdi> = المتغيرات العامة.</li>
+        <li><bdi dir="ltr" class="nw">Heap</bdi> = الذاكرة اللي بتتحجز وقت التشغيل. <bdi dir="ltr" class="nw">Stack</bdi> = باراميترات الدوال وعناوين الرجوع والمتغيرات المحلية.</li>
+        <li>الـ <bdi dir="ltr" class="nw">PC</bdi> والـ <bdi dir="ltr" class="nw">registers</bdi> = النشاط الحالي.</li>
+        <li>برنامج واحد ممكن يبقى كذا عملية — نفس البرنامج عند كذا مستخدم.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> <span class="qen">«no parallel execution of instructions of a single process»</span> — العملية الواحدة تعليماتها بتتنفذ بالترتيب؛ التوازي بيبقى بين عمليات أو threads، وده الفرق.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t42" data-topic="t42">
+  <header class="t-head"><span class="t-num">4.2</span><div><h3>The five states, and the arrows between them</h3><p class="t-ar" dir="rtl">الخمس حالات — السؤال الطويل</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Five circles: <b>new, ready, running, waiting, terminated</b>. The arrows: new → ready; ready → running (the scheduler); running → waiting (an I/O request); waiting → ready (the event happened); running → ready (the quantum ran out); running → terminated. There is no arrow from waiting to running: it passes through ready. One line under each circle in your own words is what makes the drawing yours.</p>
+    <p><span class="hy">As a process executes it changes state, and the diagram of those states is the long question that repeats.</span></p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>State</th><th>Meaning</th></tr>
+        <tr><td><b>New</b></td><td>The process is being created<span class="tr-ar">يعني البرنامج لسه بيتولد، النظام بيجهز له اللي محتاجه قبل ما يبقى جاهز يشتغل.</span></td></tr>
+        <tr><td><b>Ready</b></td><td>Waiting to be assigned to a processor<span class="tr-ar">يعني خلص تجهيزه ومستني دوره، واقف في الطابور لحد ما المعالج يفضى له.</span></td></tr>
+        <tr><td><b>Running</b></td><td>Instructions are being executed<span class="tr-ar">يعني هو اللي شغال على المعالج دلوقتي، بينفذ أمر ورا أمر.</span></td></tr>
+        <tr><td><b>Waiting</b></td><td>Waiting for some event to occur (an I/O completion, a signal)<span class="tr-ar">يعني واقف مستني حاجة تحصل من بره، زي إن القرص يخلص القراية، وبعدها يرجع يستنى دوره تاني.</span></td></tr>
+        <tr><td><b>Terminated</b></td><td>The process has finished execution<span class="tr-ar">يعني خلص خالص، مبقى له لازمة، والنظام بيرجع الموارد اللي كان ماسكها.</span></td></tr>
+      </table></div>
+      <p>The transitions are what earn the points: new → ready → running → terminated, running → waiting when it asks for I/O, waiting → ready when the event happens, and running → ready when the scheduler takes the CPU away. <b>Waiting never goes straight to running.</b></p>
+      <p>one set asks it as an MCQ: a blocked process whose I/O completes goes to <b>ready</b>, not to running or terminated. one set asks you to draw the diagram and describe each state.</p>
+    <div class="trap"><b>Trap:</b> <b>running → ready</b> happens when the scheduler takes the CPU away, as when the quantum ends. It is not the process asking for I/O — that is running → waiting.</div>
+  </div>
+  <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 الحالات الخمسة</div>
+      <p>السلايد بتسمّي الحالات بنفس الكلمات: <span class="qen">«New, Running, Waiting, Ready, Terminated»</span>، و<bdi dir="ltr" class="nw">Waiting</bdi> معرّفة إنها <span class="qen">«waiting for some event to occur»</span> و<bdi dir="ltr" class="nw">Ready</bdi> إنها <span class="qen">«waiting to be assigned to a processor»</span>. الفرق بين الاتنين هو نص السؤال.</p>
+    </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الخمس حالات — السؤال الطويل</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 إزاي ترسمها صح</h5>
+      <ol>
+        <li>ارسم خمس دوائر: <bdi dir="ltr" class="nw">new</bdi> · <bdi dir="ltr" class="nw">ready</bdi> · <bdi dir="ltr" class="nw">running</bdi> · <bdi dir="ltr" class="nw">waiting</bdi> · <span class="nb"><bdi dir="ltr" class="nw">terminated</bdi>.</span></li>
+        <li>الأسهم: <span class="nb"><bdi dir="ltr" class="nw">new→ready</bdi>،</span> <bdi dir="ltr" class="nw">ready→running</bdi> (الجدولة)، <bdi dir="ltr" class="nw">running→waiting</bdi> (طلب <bdi dir="ltr" class="nw">I/O</bdi>)، <bdi dir="ltr" class="nw">waiting→ready</bdi> (الحدث حصل)، <bdi dir="ltr" class="nw">running→ready</bdi> (الـ <bdi dir="ltr" class="nw">quantum</bdi> خلص)<span class="nb">، <bdi dir="ltr" class="nw">running→terminated</bdi>على طول.</span></li>
+        <li><b>مفيش سهم</b> من <bdi dir="ltr" class="nw">waiting</bdi> لـ <bdi dir="ltr" class="nw">running</bdi> — لازم تعدي <span class="nb">على <bdi dir="ltr" class="nw">ready</bdi>الأول.</span></li>
+        <li>اكتب تحت كل دايرة سطر واحد بالمعنى — ده اللي بيفرق.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">Running → ready</bdi> بيحصل لما الـ <bdi dir="ltr" class="nw">scheduler</bdi> يسحب الـ <bdi dir="ltr" class="nw">CPU</bdi> (زي ما الـ <bdi dir="ltr" class="nw">quantum</bdi> يخلص)، مش لما العملية <span class="nb">تطلب <bdi dir="ltr" class="nw">I/O</bdi>مش العكس.</span></div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t43" data-topic="t43">
+  <header class="t-head"><span class="t-num">4.3</span><div><h3>The PCB: everything the OS needs to resume you</h3><p class="t-ar" dir="rtl">الـ PCB — سبعة حقول</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The seven fields: <b>state</b>, the <b>PC</b> and the <b>registers</b> — those three are what put the process back where it stopped. <b>Scheduling information</b>: priority and queue pointers. <b>Memory information</b>: the memory reserved for the process. <b>Accounting information</b>: CPU time used, elapsed time, limits. <b>I/O status</b>: devices and open files.</p>
+    <p><span class="hy">Each process has one process control block (also called a task control block).</span> It is the record the OS saves and reloads on every switch.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Field</th><th>Content</th></tr>
+        <tr><td><b>Process state</b></td><td>running, waiting, ready, …<span class="tr-ar">يعني هو دلوقتي في أنهي حالة، شغال ولا مستني ولا واقف.</span></td></tr>
+        <tr><td><b>Program counter</b></td><td>Location of the next instruction to execute<span class="tr-ar">يعني مؤشر على الأمر الجاي اللي المفروض يتنفذ، عشان لو قاطعته يرجع يكمل من نفس المكان.</span></td></tr>
+        <tr><td><b>CPU registers</b></td><td>Contents of all process-centric registers<span class="tr-ar">يعني القيم اللي كانت في رجسترات المعالج وقت ما وقف، لازم تتحفظ له عشان يرجع زي ما كان.</span></td></tr>
+        <tr><td><b>CPU scheduling information</b></td><td>Priority, pointers to scheduling queues<span class="tr-ar">يعني أهميته قد إيه وله أولوية، وواقف في أنهي طابور.</span></td></tr>
+        <tr><td><b>Memory-management information</b></td><td>Memory allocated to the process<span class="tr-ar">يعني الذاكرة اللي متخصصة له، وفين في الرام بالظبط.</span></td></tr>
+        <tr><td><b>Accounting information</b></td><td>CPU used, clock time elapsed since start, time limits<span class="tr-ar">يعني حسابات عنه: استهلك قد إيه معالج، وقعد قد إيه من ساعة ما بدأ، وله حد أقصى ولا لأ.</span></td></tr>
+        <tr><td><b>I/O status information</b></td><td>Devices allocated to the process, list of open files<span class="tr-ar">يعني هو ماسك أنهي أجهزة، وفاتح أنهي ملفات، عشان محدش ياخدها منه.</span></td></tr>
+      </table></div>
+      <p>In Linux the PCB is the C structure <b>task_struct</b>: it holds <code>pid</code>, <code>state</code>, <code>time_slice</code>, <code>parent</code>, <code>children</code>, <code>files</code> and <code>mm</code>.</p>
+    <div class="trap"><b>Trap:</b> “a PCB does not contain …” — it holds no code and no file contents. It is management data, not the data itself.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ PCB — سبعة حقول</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 السبعة</h5>
+      <ol>
+        <li><b>الحالة</b> · <b>الـ PC</b> · <b>الـ registers</b> — التلاتة دول اللي بترجّع العملية من حيث ما وقفت.</li>
+        <li><b>معلومات الجدولة</b>: الأولوية ومؤشرات الطوابير.</li>
+        <li><b>معلومات الذاكرة</b>: الذاكرة المحجوزة للعملية.</li>
+        <li><b>معلومات الحساب</b>: وقت المعالج والوقت الكلي والحدود.</li>
+        <li><b>حالة الـ I/O</b>: الأجهزة والملفات المفتوحة.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> سؤال <span class="qen">«a PCB does not contain …»</span> — مفيش فيه <b>الكود نفسه</b> ولا محتوى الملفات؛ هو بيانات إدارة، مش الداتا.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="quiz" dir="ltr">
+  <div class="q-head"><div class="q-ring"><b>0/3</b><small>correct</small></div><div class="q-title"><h4>Questions on this part</h4><p>Choose an answer — the right one and the reason appear at once</p></div></div>
+  <div class="q-list">
+    <details class="q" data-a="0"><summary><span class="qn">Q1</span><span>A process in the blocked state, once its I/O completes, moves to:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Ready</button><button class="opt" data-i="1">Running</button><button class="opt" data-i="2">Terminated</button><button class="opt" data-i="3">New</button></div>
+      <div class="why"> a blocked process waiting for I/O, when the service is completed, goes to ready.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q2</span><span>Process execution consists of a cycle of:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">A CPU burst followed by an I/O burst</button><button class="opt" data-i="1">An I/O burst followed by a CPU burst only</button><button class="opt" data-i="2">A CPU burst only</button><button class="opt" data-i="3">New followed by terminated</button></div>
+      <div class="why"> process execution consists of a cycle of CPU burst and I/O burst.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q3</span><span>The PCB does not contain:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">The program code itself</button><button class="opt" data-i="1">The process state</button><button class="opt" data-i="2">The program counter</button><button class="opt" data-i="3">The CPU registers</button></div>
+      <div class="why"> a PCB does not contain the program code. The PCB holds management data, not the code.</div>
+    </details>
+  </div>
+</section>
+
+<section class="part" id="p5" data-c="indigo">
+  <div class="part-num">05</div>
+  <div class="part-k">PART 05 · CHAPTER 3 · الجدولة والـ context switch</div>
+  <h2>Who gets the CPU, and what it <em>costs</em> to change your mind</h2>
+  <p class="part-en">The scheduler keeps a ready queue and a set of wait queues, and processes migrate between them. Switching from one process to another means saving one context and loading another, and that time is pure overhead.</p>
+  <p class="part-ar" dir="rtl">الجزء ده صغير بس فيه أكتر سؤال في الشابترين: الـ context switch. اتأكد إنك عارف إنه overhead ومش شغل مفيد.</p>
+</section>
+
+<article class="topic" id="topic-t51" data-topic="t51">
+  <header class="t-head"><span class="t-num">5.1</span><div><h3>Queues, and what the scheduler is trying to do</h3><p class="t-ar" dir="rtl">الطوابير والهدف</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Two queues. The <b>ready queue</b> holds everything in memory waiting for the CPU; the <b>wait queues</b> hold everything waiting for an event, usually I/O. Processes move between them as their state changes, and the queues are made of the PCBs. The scheduler's goal: high CPU utilisation and fast switching.</p>
+    <p><span class="hy">The process scheduler selects among available processes for the next execution on a CPU core.</span> Its goal: maximise CPU use and switch processes onto the core quickly.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Queue</th><th>Holds</th></tr>
+        <tr><td><b>Ready queue</b></td><td>All processes in main memory, ready and waiting to execute</td></tr>
+        <tr><td><b>Wait queue</b></td><td>Processes waiting for an event, such as I/O completion</td></tr>
+      </table></div>
+      <p>Processes migrate between the queues as their state changes, and the OS keeps the queues as linked lists of PCBs. one set asks exactly that: the PCBs of the current processes are in the <b>ready queue</b>.</p>
+    <div class="trap"><b>Trap:</b> the PCBs of the running processes are in the <b>ready queue</b>, not in the job queue.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الطوابير والهدف</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 الطابورين</h5>
+      <ol>
+        <li><b>Ready queue</b>: كل اللي في الذاكرة وجاهز يستنى <span class="nb">الـ <bdi dir="ltr" class="nw">CPU</bdi>على طول.</span></li>
+        <li><b>Wait queues</b>: كل اللي مستني حدث — <span class="nb">غالبًا <bdi dir="ltr" class="nw">I/O</bdi>على طول.</span></li>
+        <li>العمليات بتتنقل بينهم مع تغيّر الحالة، والطوابير معمولة من <span class="nb">الـ <bdi dir="ltr" class="nw">PCBs</bdi>دول.</span></li>
+        <li>هدف <span class="nb">الـ <bdi dir="ltr" class="nw">scheduler</bdi>:</span> استخدام أعلى للـ <bdi dir="ltr" class="nw">CPU</bdi> وتبديل سريع.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> «الـ <bdi dir="ltr" class="nw">PCBs</bdi> بتاعة العمليات الحالية في …» <span class="nb">الإجابة <bdi dir="ltr" class="nw">ready queue</bdi>،</span> مش <span class="nb">الـ <bdi dir="ltr" class="nw">job queue</bdi>خالص.</span></div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t52" data-topic="t52">
+  <header class="t-head"><span class="t-num">5.2</span><div><h3>Context switch: pure overhead</h3><p class="t-ar" dir="rtl">الـ context switch</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> A context switch saves the state of the old process in its PCB and loads the state of the new one. That time is <b>overhead</b>: no useful work is done. The more complex the OS and the PCB, the longer the switch. A small quantum in RR means more context switches and more time lost.</p>
+    <p><span class="hy">A context switch happens when the CPU switches from one process to another.</span> The system saves the state of the old process and loads the saved state of the new one; the context lives in the PCB.</p>
+      <ul>
+        <li><b>Context-switch time is pure overhead</b>: the system does no useful work while switching.</li>
+        <li>The more complex the OS and the PCB, the longer the switch.</li>
+        <li>The time depends on hardware support: some hardware has several sets of registers per CPU, so several contexts load at once.</li>
+      </ul>
+      <p>This comes up again: One set makes you count the switches in an RR quantum-2 schedule (5 points), Another set asks what context switching is part of, one set Shadia asks what happens when the quantum is small — more context switches.</p>
+    <div class="trap"><b>Trap:</b> in a switch-counting question a switch happens at every change of the running process — including when a process ends or asks for I/O, not only when its quantum ends.</div>
+  </div>
+  <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h"><span class="exref">🔴 الجملة اللي بتتسأل حرفيًا</span></div>
+      <p><span class="qen">«Context-switch time is pure overhead; the system does no useful work while switching»</span> — الجملة دي هي الإجابة على أي سؤال <span class="qen">«is context switching useful work?»</span>. والسلايد بتضيف إن الوقت بيعتمد على دعم الهاردوير.</p>
+    </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ context switch</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 اللي بيتحفظ</h5>
+      <ol>
+        <li>الـ <bdi dir="ltr" class="nw">context switch</bdi> = احفظ حالة القديم في الـ <bdi dir="ltr" class="nw">PCB</bdi> وحمّل حالة الجديد.</li>
+        <li>الوقت ده <b>overhead</b> — مفيش شغل مفيد.</li>
+        <li>كل ما الـ <bdi dir="ltr" class="nw">OS</bdi> والـ <bdi dir="ltr" class="nw">PCB</bdi> أعقد، التبديل أطول.</li>
+        <li><bdi dir="ltr" class="nw">quantum</bdi> صغير في <bdi dir="ltr" class="nw">RR</bdi> = <bdi dir="ltr" class="nw">context switches</bdi> أكتر = وقت ضايع أكتر.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> في سؤال عدّ الـ switches، الـ switch بيحصل عند كل تغيير للعملية اللي شغالة — بما فيها لما العملية تخلص أو <span class="nb">تطلب <bdi dir="ltr" class="nw">I/O</bdi>،</span> مش بس لما الـ <bdi dir="ltr" class="nw">quantum</bdi> يخلص.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="quiz" dir="ltr">
+  <div class="q-head"><div class="q-ring"><b>0/2</b><small>correct</small></div><div class="q-title"><h4>Questions on this part</h4><p>Choose an answer — the right one and the reason appear at once</p></div></div>
+  <div class="q-list">
+    <details class="q" data-a="0"><summary><span class="qn">Q1</span><span>Context-switch time is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Pure overhead</button><button class="opt" data-i="1">Useful work</button><button class="opt" data-i="2">Part of the quantum</button><button class="opt" data-i="3">A CPU burst</button></div>
+      <div class="why">The slide's sentence: context-switch time is pure overhead.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q2</span><span>The PCBs of the current processes are held in:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">The ready queue</button><button class="opt" data-i="1">The job queue</button><button class="opt" data-i="2">The device queue</button><button class="opt" data-i="3">The file table</button></div>
+      <div class="why"> the PCBs of the current processes are in the ready queue.</div>
+    </details>
+  </div>
+</section>
+
+<section class="part" id="p6" data-c="teal">
+  <div class="part-num">06</div>
+  <div class="part-k">PART 06 · CHAPTER 3 · إنشاء وإنهاء العمليات</div>
+  <h2>Making a process, and <em>killing</em> one</h2>
+  <p class="part-en">A parent creates children with fork, replaces its own memory with exec, and waits with wait. A process ends itself with exit and returns a status; a parent can abort a child with abort. <span class="exref">Chrome is the example of why one process per tab is worth it.</span></p>
+  <p class="part-ar" dir="rtl"><span class="exref">الجزء ده فيه الأوامر الأربعة اللي بيتسألوا كـ MCQ: fork · exec · wait · exit، ومقابلهم abort، وخلاص.</span></p>
+</section>
+
+<article class="topic" id="topic-t61" data-topic="t61">
+  <header class="t-head"><span class="t-num">6.1</span><div><h3>fork, exec and wait</h3><p class="t-ar" dir="rtl">التلاتة اللي بيعملوا العملية</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> <b>fork</b> creates a new process; <b>exec</b> replaces the process's memory with another program; <b>wait</b> lets the parent wait for the child and collect its status. The tree is parent, children, grandchildren, each with its own <b>pid</b>. Resources: everything shared, some shared, or nothing shared. Execution: the two run concurrently, or the parent waits.</p>
+    <p><span class="hy">A parent creates children, which create more processes, forming a tree.</span> Each process is identified and managed by a process identifier, the pid.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Call</th><th>What it does</th></tr>
+        <tr><td><b>fork</b></td><td>Creates a new process</td></tr>
+        <tr><td><b>exec</b></td><td>Used after a fork to replace the process's memory space with a new program</td></tr>
+        <tr><td><b>wait</b></td><td>The parent waits for the child to terminate, and collects its status</td></tr>
+      </table></div>
+      <p>Two sets of options the deck lists: resource sharing (parent and child share everything, share a subset, or share nothing) and execution (they run concurrently, or the parent waits for the children).</p>
+    <div class="trap"><b>Trap:</b> swapping the two answers. “Which system call creates the new process?” is <b>fork</b>; “used by a parent to determine the termination of a child” is <b>wait</b>.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التلاتة اللي بيعملوا العملية</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 الأربعة في سطر</h5>
+      <ol>
+        <li><bdi dir="ltr" class="nw">fork</bdi> = عملية جديدة. <bdi dir="ltr" class="nw">exec</bdi> = استبدال ذاكرة العملية ببرنامج تاني. <bdi dir="ltr" class="nw">wait</bdi> = الأب يستنى الابن وياخد حالته.</li>
+        <li>الشجرة: أب → أبناء → أحفاد، وكل واحد <span class="nb">ليه <bdi dir="ltr" class="nw">pid</bdi>خاص بيه.</span></li>
+        <li>خيارات الموارد: كل حاجة مشتركة، أو جزء، أو مفيش.</li>
+        <li>خيارات التنفيذ: متزامنين، أو الأب يستنى.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> <span class="qen">«Which system call creates the new process?»</span> = <span class="nb"><bdi dir="ltr" class="nw">fork</bdi>،</span> و<span class="qen">«used by a parent to determine the termination of a child»</span> = <span class="nb"><bdi dir="ltr" class="nw">wait</bdi>.</span> متبدلهمش.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t62" data-topic="t62">
+  <header class="t-head"><span class="t-num">6.2</span><div><h3><span class="exref">exit, abort, and the Chrome example</span></h3><p class="t-ar" dir="rtl">الإنهاء — وليه كروم كذا عملية</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> <b>exit</b>: the process ends itself, returns a status to the parent through <b>wait</b>, and the OS frees its resources. <b>abort</b>: the parent ends the child — it used too many resources, its task is done, or the parent is exiting. <b>Chrome</b>: a browser process, a renderer per website, and a plug-in process per plug-in type, so one hung site does not drag the whole browser down.</p>
+    <p><span class="hy">A process ends itself with exit; a parent can end a child with abort.</span></p>
+      <ul>
+        <li><b>exit</b>: the process executes its last statement and asks the OS to delete it. Status data returns to the parent through wait, and the OS deallocates the resources.</li>
+        <li><b>abort</b>: the parent terminates a child. Three reasons the deck gives: the child exceeded its allocated resources, the task is no longer required, or the parent is exiting and the OS does not allow a child to outlive its parent.</li>
+      </ul>
+      <p><span class="exref">The Chrome example: browsers used to run as one process, so one bad website could hang the whole browser.</span> Chrome runs three kinds of process — the <b>browser</b> process (UI, disk, network), a <b>renderer</b> per website (HTML, JavaScript), and a <b>plug-in</b> process per plug-in type.</p>
+    <div class="trap"><b>Trap:</b> a <b>renderer per website</b> and a <b>plug-in process per plug-in type</b>. The two get swapped in the question.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الإنهاء — وليه كروم كذا عملية</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 إيه الفرق بين exit و abort</h5>
+      <ol>
+        <li><span class="nb"><bdi dir="ltr" class="nw">exit</bdi>:</span> العملية هي اللي بتنهي نفسها، وبترجّع حالة للأب عن <span class="nb">طريق <bdi dir="ltr" class="nw">wait</bdi>،</span> والـ <bdi dir="ltr" class="nw">OS</bdi> بتفضّي مواردها.</li>
+        <li><span class="nb"><bdi dir="ltr" class="nw">abort</bdi>:</span> الأب هو اللي بينهي الابن — موارد زيادة، أو المهمة خلصت، أو الأب نفسه بيخرج.</li>
+        <li><span class="nb"><bdi dir="ltr" class="nw">Chrome</bdi>:</span> <bdi dir="ltr" class="nw">browser</bdi> + <bdi dir="ltr" class="nw">renderer</bdi> لكل موقع + <bdi dir="ltr" class="nw">plug-in</bdi> لكل نوع.</li>
+        <li>الفايدة: موقع يهنج ميسحبش المتصفح كله.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">renderer</bdi> لكل <b>موقع</b>، و<bdi dir="ltr" class="nw">plug-in</bdi> لكل <b>نوع إضافة</b> — الاتنين بيتلخبطوا في السؤال.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="quiz" dir="ltr">
+  <div class="q-head"><div class="q-ring"><b>0/2</b><small>correct</small></div><div class="q-title"><h4>Questions on this part</h4><p>Choose an answer — the right one and the reason appear at once</p></div></div>
+  <div class="q-list">
+    <details class="q" data-a="0"><summary><span class="qn">Q1</span><span>Which system call creates a new process?</span></summary>
+      <div class="opts"><button class="opt" data-i="0">fork</button><button class="opt" data-i="1">exec</button><button class="opt" data-i="2">wait</button><button class="opt" data-i="3">exit</button></div>
+      <div class="why"> which system call creates the new process — fork.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q2</span><span>Which system call can a parent process use to determine the termination of a child?</span></summary>
+      <div class="opts"><button class="opt" data-i="0">wait</button><button class="opt" data-i="1">fork</button><button class="opt" data-i="2">exec</button><button class="opt" data-i="3">abort</button></div>
+      <div class="why">word for word: wait.</div>
+    </details>
+  </div>
+</section>
+
+<section class="part" id="p7" data-c="amber">
+  <div class="part-num">07</div>
+  <div class="part-k">PART 07 · CHAPTER 3 · الـ IPC</div>
+  <h2>Two processes, <em>one conversation</em></h2>
+  <p class="part-en">Independent processes share nothing; cooperating processes affect each other and need interprocess communication. There are two models: shared memory, which is faster, and message passing, which is easier across machines.</p>
+  <p class="part-ar" dir="rtl">آخر جزء: ليه العمليات بتتعاون، والموديلين اللي بتتكلم بيهم، ومشكلة المنتج والمستهلك.</p>
+</section>
+
+<article class="topic" id="topic-t71" data-topic="t71">
+  <header class="t-head"><span class="t-num">7.1</span><div><h3>Shared memory, and the producer-consumer problem</h3><p class="t-ar" dir="rtl">الذاكرة المشتركة والـ producer-consumer</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> <b>Shared memory</b> is faster because there is no system call per message, but the processes themselves must not write the same place at the same moment. <b>Message passing</b> is easier in distributed systems and better for small data. Processes cooperate to share information, speed up computation, and for modularity and convenience. <b>Unbounded</b> buffer: the producer never waits. <b>Bounded</b>: it waits when the buffer is full.</p>
+    <p><span class="hy">A process is independent if it shares no data; it is cooperating if it can affect, or be affected by, other processes.</span> Three reasons to cooperate: information sharing, computation speedup, and modularity.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Model</th><th>How it works</th><th>Trade-off</th></tr>
+        <tr><td><b>Shared memory</b></td><td>A region of memory shared by the cooperating processes; they read and write it directly</td><td><b>Faster</b>: no kernel intervention per message. But the processes themselves must agree not to write to the same place at the same time</td></tr>
+        <tr><td><b>Message passing</b></td><td>Messages exchanged between the processes</td><td>Better for <b>smaller amounts of data</b> (no conflicts to avoid) and <b>easier in a distributed system</b>; slower, because every message is a system call</td></tr>
+      </table></div>
+      <p>The producer-consumer problem is the paradigm: a producer makes items, a consumer takes them, and they share a buffer. <b>Unbounded buffer</b>: the producer never waits, the consumer waits when the buffer is empty. <b>Bounded buffer</b>: the producer also waits when the buffer is full.</p>
+    <div class="trap"><b>Trap:</b> with shared memory the OS does not place the data or organise it — the processes are responsible. The OS only lifts the protection from the region.</div>
+  </div>
+  <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 المقارنة الحرفية</div>
+      <p><span class="qen">«Shared memory is faster than message passing, as message-passing systems are typically implemented using system calls and thus require the more time-consuming task of kernel intervention»</span>. و<span class="qen">«message passing is useful for exchanging smaller amounts of data, because no conflicts need be avoided»</span>.</p>
+    </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الذاكرة المشتركة والـ producer-consumer</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 الموديلين</h5>
+      <ol>
+        <li><b>Shared memory</b> أسرع، لأن مفيش <bdi dir="ltr" class="nw">system call</bdi> لكل رسالة. بس العمليات نفسها مسؤولة إنها ما تكتبش في نفس المكان في نفس اللحظة.</li>
+        <li><b>Message passing</b> أسهل في الأنظمة الموزّعة، وأحسن لداتا صغيرة.</li>
+        <li>ليه بتتعاونوا؟ مشاركة معلومات، تسريع <span class="nb">حساب، <bdi dir="ltr" class="nw">modularity</bdi>وكفاية.</span></li>
+        <li><span class="nb"><bdi dir="ltr" class="nw">Unbounded</bdi>:</span> المنتج ما بيستناش. <span class="nb"><bdi dir="ltr" class="nw">Bounded</bdi>:</span> بيستنى لو الـ buffer اتملى.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> <span class="nb">في <bdi dir="ltr" class="nw">shared memory</bdi>،</span> الـ <bdi dir="ltr" class="nw">OS</bdi> مش هي اللي بتحدد مكان الداتا ولا بتنظّمها — العمليات هي المسؤولة. الـ <bdi dir="ltr" class="nw">OS</bdi> بس بتسمح بإلغاء الحماية عن المنطقة.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t72" data-topic="t72">
+  <header class="t-head"><span class="t-num">7.2</span><div><h3>Message passing: direct, indirect, synchronous</h3><p class="t-ar" dir="rtl">الرسايل: مباشر وغير مباشر</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Two operations only: <b>send</b> and <b>receive</b>, with a fixed or a variable message size. <b>Direct</b> names the other party; <b>indirect</b> goes through a mailbox or port with its own id. A direct link belongs to one pair; an indirect one can serve more than two processes. The design choices: direct or indirect, synchronous or asynchronous, automatic or explicit buffering.</p>
+    <p><span class="hy">Message passing lets processes communicate and synchronise without sharing an address space.</span> It provides two operations: send(message) and receive(message), with messages of fixed or variable size.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th></th><th>Direct</th><th>Indirect</th></tr>
+        <tr><td>Naming</td><td>The processes name each other: send(P, message), receive(Q, message)</td><td>Messages go to a <b>mailbox</b> (port) with a unique id; processes must share the mailbox</td></tr>
+        <tr><td>Link</td><td>Established automatically, exactly one link per pair, usually bi-directional</td><td>A link exists only if both share the mailbox; one link can serve more than two processes; a pair may share several links</td></tr>
+      </table></div>
+      <p>Implementation issues the deck lists for a link: how links are established, whether a link can serve more than two processes, how many links per pair, the capacity, whether message size is fixed or variable, and whether the link is unidirectional or bi-directional. Links are physical (bus, network) or logical — direct or indirect, synchronous or asynchronous, automatic or explicit buffering.</p>
+    <div class="trap"><b>Trap:</b> <b>rendezvous</b> means both sides wait for each other, full synchronisation. It does not mean an empty message.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الرسايل: مباشر وغير مباشر</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 اللي بيتحفظ</h5>
+      <ol>
+        <li>عمليتين بس: <bdi dir="ltr" class="nw">send</bdi> و<span class="nb"><bdi dir="ltr" class="nw">receive</bdi>،</span> وحجم الرسالة ثابت أو متغير.</li>
+        <li><b>Direct</b>: بتسمّي الطرف التاني بالاسم. <b>Indirect</b>: عن طريق <bdi dir="ltr" class="nw">mailbox/port</bdi> <span class="nb">ليه <bdi dir="ltr" class="nw">id</bdi>بتاعها.</span></li>
+        <li>الـ link في المباشر واحد لكل زوج؛ في غير المباشر ممكن يخدم أكتر من عمليتين.</li>
+        <li>الخصائص المنطقية: <bdi dir="ltr" class="nw">direct/indirect</bdi> · <bdi dir="ltr" class="nw">sync/async</bdi> · <span class="nb"><bdi dir="ltr" class="wrap nw">automatic/explicit buffering</bdi>.</span></li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> الـ <bdi dir="ltr" class="nw">rendezvous</bdi> معناها إن الاتنين مستنيين بعض (تزامن كامل) — مش معناها رسالة فاضية.</div>
+    </div>
+  </details>
+</article>
+
+<section class="quiz" dir="ltr">
+  <div class="q-head"><div class="q-ring"><b>0/2</b><small>correct</small></div><div class="q-title"><h4>Questions on this part</h4><p>Choose an answer — the right one and the reason appear at once</p></div></div>
+  <div class="q-list">
+    <details class="q" data-a="0"><summary><span class="qn">Q1</span><span>Shared memory is faster than message passing because:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">There is no system call for every message</button><button class="opt" data-i="1">It is encrypted</button><button class="opt" data-i="2">It uses the network</button><button class="opt" data-i="3">It bypasses the CPU</button></div>
+      <div class="why">The slide: message passing is implemented with system calls, so every message needs the kernel.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q2</span><span>A mailbox is used in:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Indirect communication</button><button class="opt" data-i="1">Direct communication</button><button class="opt" data-i="2">Scheduling</button><button class="opt" data-i="3">The file system</button></div>
+      <div class="why">Indirect communication goes through a mailbox or port that has its own id.</div>
+    </details>
+  </div>
+</section>
+
+<section class="block" id="map-sec">
+  <div class="wrap">
+    <div class="sec-h"><h2>خريطة <em>الشابترين</em></h2><p>الشابترين في شبكة واحدة — كل بلوك جزء، ودوس عليه يوديك له.</p></div>
+    <div class="map" id="map">
+      <div class="map-ch"><h4>الجزء الأول — الشابترين</h4>
+        <a href="#topic-t11"><em>1.1</em>نقاط الجزء ده — من المادة نفسها</a>
+      </div>
+      <div class="map-ch"><h4>الجزء التاني — خدمات النظام</h4>
+        <a href="#topic-t21"><em>2.1</em>الستة اللي بتريّح المستخدم</a>
+        <a href="#topic-t22"><em>2.2</em>التلاتة اللي بيحتاجها الجهاز نفسه</a>
+        <a href="#topic-t23"><em>2.3</em>الواجهة اللي إنت بتشوفها</a>
+      </div>
+      <div class="map-ch"><h4>الجزء التالت — System calls</h4>
+        <a href="#topic-t31"><em>3.1</em>الـ system call والـ API</a>
+        <a href="#topic-t32"><em>3.2</em>إزاي الـ parameters بتوصل</a>
+        <a href="#topic-t33"><em>3.3</em>الستة أنواع</a>
+      </div>
+      <div class="map-ch"><h4>الجزء الرابع — العملية</h4>
+        <a href="#topic-t41"><em>4.1</em>الفرق بين البرنامج والعملية</a>
+        <a href="#topic-t42"><em>4.2</em>الخمس حالات — السؤال الطويل</a>
+        <a href="#topic-t43"><em>4.3</em>الـ PCB — سبعة حقول</a>
+      </div>
+      <div class="map-ch"><h4>الجزء الخامس — الجدولة</h4>
+        <a href="#topic-t51"><em>5.1</em>الطوابير والهدف</a>
+        <a href="#topic-t52"><em>5.2</em>الـ context switch</a>
+      </div>
+      <div class="map-ch"><h4>الجزء السادس — الإنشاء والإنهاء</h4>
+        <a href="#topic-t61"><em>6.1</em>التلاتة اللي بيعملوا العملية</a>
+        <a href="#topic-t62"><em>6.2</em>الإنهاء — وليه كروم كذا عملية</a>
+      </div>
+      <div class="map-ch"><h4>الجزء السابع — الـ IPC</h4>
+        <a href="#topic-t71"><em>7.1</em>الذاكرة المشتركة والـ producer-consumer</a>
+        <a href="#topic-t72"><em>7.2</em>الرسايل: مباشر وغير مباشر</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="cheat">
+  <div class="wrap">
+    <div class="sec-h"><h2>خلاصة <em>الخلاويص</em></h2><p><span class="exref">آخر ساعة قبل الامتحان — الشابترين في صفحة واحدة.</span></p></div>
+    <nav class="kx-nav"><a href="#kx-1">١ · الخدمات والـ system calls</a><a href="#kx-2">٢ · العملية وحالاتها</a><a href="#kx-3">٣ · الجدولة والـ switch</a><a href="#kx-4">٤ · الإنشاء والـ IPC</a></nav>
+
+    <section class="kx-ch" id="kx-1" style="--kc:oklch(0.6 0.12 185)"><header><i>📞</i><div><b>الخدمات والـ system calls</b><small>الستة + التلاتة + الأنواع</small></div></header><div class="kx-body" dir="rtl">
+      <ul class="kx-pts"><li>للمستخدم: <b>UI</b> · <b>program execution</b> · <b>I/O</b> · <b>file system</b> · <b>communications</b> · <b>error detection</b>.</li>
+     <li>للجهاز: <b>resource allocation</b> · <b>logging</b> · <b>protection &amp; security</b>.</li>
+     <li><b>System call</b> = الواجهة لخدمات الـ <bdi dir="ltr" class="nw">OS</bdi>؛ بتتكتب بـ <bdi dir="ltr" class="nw">C/C++</bdi> وبتتنده عن طريق <bdi dir="ltr" class="nw">API</bdi> (<bdi dir="ltr" class="nw">Win32</bdi> · <bdi dir="ltr" class="nw">Java API</bdi>).</li>
+     <li>كل <bdi dir="ltr" class="nw">call</bdi> ليها رقم، والواجهة عندها <bdi dir="ltr" class="nw">table</bdi> بالفهارس.</li>
+     <li>الباراميترز: <b>registers</b> (محدود) · <b>block/table</b> (<bdi dir="ltr" class="nw">Linux</bdi> و<bdi dir="ltr" class="nw">Solaris</bdi>) · <b>stack</b>.</li>
+     <li>٦ أنواع: <bdi dir="ltr" class="nw">process control</bdi> · <bdi dir="ltr" class="nw">file</bdi> · <bdi dir="ltr" class="nw">device</bdi> · <bdi dir="ltr" class="nw">communications</bdi> · <bdi dir="ltr" class="wrap nw">information maintenance</bdi> · <span class="nb"><bdi dir="ltr" class="nw">protection</bdi>.</span></li></ul>
+     <div class="kx-trap"><bdi dir="ltr" class="nw">API</bdi> مش هي الواجهة · الواجهة هي <span class="nb">الـ <bdi dir="ltr" class="nw">system call</bdi>نفسها.</span></div>
+    </div></section>
+
+    <section class="kx-ch" id="kx-2" style="--kc:oklch(0.62 0.16 40)"><header><i>🔄</i><div><b>العملية وحالاتها</b><small>الخمسة + الـ PCB</small></div></header><div class="kx-body" dir="rtl">
+      <ul class="kx-pts"><li><bdi dir="ltr" class="nw">program</bdi> سلبي على الديسك · <bdi dir="ltr" class="nw">process</bdi> = برنامج في التنفيذ.</li>
+     <li>الذاكرة: <bdi dir="ltr" class="nw">text</bdi> · <bdi dir="ltr" class="nw">data</bdi> · <bdi dir="ltr" class="nw">heap</bdi> · <bdi dir="ltr" class="nw">stack</bdi> + <bdi dir="ltr" class="nw">PC</bdi> و<span class="nb"><bdi dir="ltr" class="nw">registers</bdi>ودول.</span></li>
+     <li>٥ حالات: <bdi dir="ltr" class="nw">new</bdi> · <bdi dir="ltr" class="nw">ready</bdi> · <bdi dir="ltr" class="nw">running</bdi> · <bdi dir="ltr" class="nw">waiting</bdi> · <span class="nb"><bdi dir="ltr" class="nw">terminated</bdi>.</span></li>
+     <li>الأسهم: <bdi dir="ltr" class="nw">waiting→ready</bdi> لما الحدث يحصل · <bdi dir="ltr" class="nw">running→ready</bdi> لما الـ <bdi dir="ltr" class="nw">quantum</bdi> يخلص. <b>مفيش waiting→running</b>.</li>
+     <li><span class="nb"><bdi dir="ltr" class="nw">PCB</bdi>:</span> الحالة · <bdi dir="ltr" class="nw">PC</bdi> · <bdi dir="ltr" class="nw">registers</bdi> · الجدولة · الذاكرة · الحساب · <span class="nb"><bdi dir="ltr" class="nw">I/O</bdi>ودول.</span> في لينكس = <span class="nb"><bdi dir="ltr" class="nw">task_struct</bdi>في لينكس.</span></li></ul>
+     <div class="kx-trap"><bdi dir="ltr" class="nw">blocked → ready</bdi> <span class="nb">مش <bdi dir="ltr" class="nw">blocked → running</bdi>خالص.</span></div>
+    </div></section>
+
+    <section class="kx-ch" id="kx-3" style="--kc:oklch(0.55 0.13 230)"><header><i>⏱️</i><div><b>الجدولة والـ switch</b><small>الطوابير + التكلفة</small></div></header><div class="kx-body" dir="rtl">
+      <ul class="kx-pts"><li><bdi dir="ltr" class="nw">ready queue</bdi> = جاهزين للـ <bdi dir="ltr" class="nw">CPU</bdi> · <bdi dir="ltr" class="nw">wait queue</bdi> = مستنيين حدث.</li>
+     <li>هدف <span class="nb">الـ <bdi dir="ltr" class="nw">scheduler</bdi>:</span> استخدام أعلى للـ <bdi dir="ltr" class="nw">CPU</bdi> وتبديل سريع.</li>
+     <li><bdi dir="ltr" class="nw">context switch</bdi> = احفظ القديم في الـ <bdi dir="ltr" class="nw">PCB</bdi> وحمّل الجديد.</li>
+     <li>وقته <b>overhead</b> — مفيش شغل مفيد. كل ما الـ <bdi dir="ltr" class="nw">PCB</bdi> أعقد، أطول.</li>
+     <li><bdi dir="ltr" class="nw">quantum</bdi> صغير → switches أكتر → وقت ضايع أكتر.</li></ul>
+     <div class="kx-trap">الـ <bdi dir="ltr" class="nw">PCBs</bdi> الحالية في <span class="nb">الـ <bdi dir="ltr" class="nw">ready queue</bdi>على طول.</span></div>
+    </div></section>
+
+    <section class="kx-ch" id="kx-4" style="--kc:oklch(0.55 0.2 300)"><header><i>🔗</i><div><b>الإنشاء والـ IPC</b><small>fork · exec · wait + الموديلين</small></div></header><div class="kx-body" dir="rtl">
+      <ul class="kx-pts"><li><bdi dir="ltr" class="nw">fork</bdi> ينشئ · <bdi dir="ltr" class="nw">exec</bdi> يستبدل الذاكرة · <bdi dir="ltr" class="nw">wait</bdi> يستنى وياخد الحالة · <bdi dir="ltr" class="nw">exit</bdi> تنهي نفسها · <bdi dir="ltr" class="nw">abort</bdi> الأب ينهي الابن.</li>
+     <li>ليه تعاون؟ مشاركة معلومات · تسريع · <span class="nb"><bdi dir="ltr" class="nw">modularity</bdi>وكفاية.</span></li>
+     <li><bdi dir="ltr" class="nw">shared memory</bdi> أسرع (مفيش <bdi dir="ltr" class="nw">system calls</bdi>) · <bdi dir="ltr" class="nw">message passing</bdi> أسهل موزّع وأحسن لداتا صغيرة.</li>
+     <li><bdi dir="ltr" class="nw">direct</bdi> بالاسم · <bdi dir="ltr" class="nw">indirect</bdi> بـ <bdi dir="ltr" class="nw">mailbox</bdi> · <bdi dir="ltr" class="nw">sync/async</bdi> · <span class="nb"><bdi dir="ltr" class="nw">buffering</bdi>.</span></li>
+     <li><span class="nb"><bdi dir="ltr" class="nw">unbounded</bdi>:</span> المنتج ما بيستناش · <span class="nb"><bdi dir="ltr" class="nw">bounded</bdi>:</span> بيستنى لو اتملى.</li></ul>
+     <div class="kx-trap">في <bdi dir="ltr" class="nw">shared memory</bdi> العمليات هي المسؤولة عن التزامن، مش <span class="nb">الـ <bdi dir="ltr" class="nw">OS</bdi>خالص.</span></div>
+    </div></section>
+  </div>
+</section>
+
+<footer><div class="wrap"><p>Operating Systems · Chapters 2 + 3 · صفحة يوم ٣١ ديسمبر — مبنية من محاضرات د. <span class="exref">مصطفى الجندي (Silberschatz 10th) وامتحانات 2024 · 2025 · 2026.</span></p></div></footer>
