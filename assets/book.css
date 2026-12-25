@@ -639,7 +639,7 @@ body.dark .vac,body.dark .envgame,body.dark .puz,body.dark .slab,body.dark .roml
 .alg ul{margin:6px 0 0;padding-left:18px;font-size:14px}
 .alg li{margin:3px 0}
 .alg .warn{color:var(--bad);font-size:13.5px}
-@media (max-width:760px){.quad,.peas2,.lr-g,
+@media (max-width:760px){.quad,.peas2,.lr-g,.four,.four.three,.vac8{grid-template-columns:1fr}.ladder>div{margin-left:0!important}}
 
 
 @media(max-width:640px){
