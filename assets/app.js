@@ -214,7 +214,7 @@
     if (c.id === 'contents' && s.footer) {
       var f = document.createElement('div');
       f.className = 'sb-foot';
-      f.innerHTML = '<div class="in"><b>' + esc(s.footer.title || s.title) + '</b>' +
+      f.innerHTML = '<div class="sb-foot-in"><b>' + esc(s.footer.title || s.title) + '</b>' +
         '<p>' + esc(s.footer.en || '') + '</p>' +
         '<p dir="rtl">' + esc(s.footer.ar || '') + '</p></div>';
       view.appendChild(f);
@@ -224,16 +224,16 @@
   function chapterNav(s, c) {
     var i = idxOf(s.id, c.id), list = chapters(s.id);
     var prev = i > 0 ? list[i - 1] : null, next = i >= 0 && i < list.length - 1 ? list[i + 1] : null;
-    var h = '<div class="sb-nav"><div class="row">';
+    var h = '<div class="sb-nav"><div class="sb-row">';
     h += prev
       ? '<a class="prev" href="#/' + esc(s.id) + '/' + esc(prev.id) + '"><small>اللي قبله</small><b>' + esc(prev.ar) + '</b></a>'
       : '<span></span>';
     h += next
       ? '<a class="next" href="#/' + esc(s.id) + '/' + esc(next.id) + '"><small>اللي بعده</small><b>' + esc(next.ar) + '</b></a>'
       : '<span></span>';
-    h += '</div><div class="tools">';
-    h += '<a class="mini" href="#/' + esc(s.id) + '/contents">فهرس المادة</a>';
-    if (c.topics && c.topics.length) h += '<button class="mini" id="reset-ans" type="button">امسح إجاباتي في الجزء ده</button>';
+    h += '</div><div class="sb-navtools">';
+    h += '<a class="sb-mini" href="#/' + esc(s.id) + '/contents">فهرس المادة</a>';
+    if (c.topics && c.topics.length) h += '<button class="sb-mini" id="reset-ans" type="button">امسح إجاباتي في الجزء ده</button>';
     h += '</div></div>';
     return h;
   }
@@ -342,7 +342,7 @@
       if (loading !== token) return;
       view.innerHTML = '<div class="sb-err"><b>الجزء ده مش راضي يفتح</b>' +
         '<p>يمكن النت فصل والجزء ده لسه ما اتحفظش على الجهاز.</p>' +
-        '<button class="mini" onclick="location.reload()">جرّب تاني</button></div>';
+        '<button class="sb-mini" onclick="location.reload()">جرّب تاني</button></div>';
     });
   }
 
@@ -434,14 +434,83 @@
 
   /* audio: only fetch a note when it is played (same as the single-page version) */
   var players = [];
+  function fmtTime(t) {
+    if (!isFinite(t) || t < 0) t = 0;
+    t = Math.round(t);
+    var m = Math.floor(t / 60), s = t % 60;
+    return m + ':' + (s < 10 ? '0' : '') + s;
+  }
+
+  /* our own audio controls: the browser's own chrome is invisible in the night
+     theme and its play button sits under the floating scroll-to-top button */
+  function buildPlayer(a) {
+    var row = a.closest('.listen-row') || a.parentNode;
+    var durEl = row ? row.querySelector('.listen-t small') : null;
+    var shown = durEl ? durEl.textContent.trim() : '0:00';
+
+    var wrap = document.createElement('div');
+    wrap.className = 'ap';
+    wrap.innerHTML =
+      '<button class="ap-b" type="button" aria-label="تشغيل">' +
+        '<svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z"/></svg>' +
+        '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></svg>' +
+      '</button>' +
+      '<input class="ap-r" type="range" min="0" max="1000" value="0" step="1" aria-label="موضع التشغيل">' +
+      '<span class="ap-t">0:00 / ' + shown + '</span>';
+
+    a.parentNode.insertBefore(wrap, a.nextSibling);
+    a.classList.add('ap-native');
+
+    var btn = wrap.querySelector('.ap-b');
+    var range = wrap.querySelector('.ap-r');
+    var label = wrap.querySelector('.ap-t');
+    var total = 0;
+
+    var load = function () { if (!a.getAttribute('src') && a.dataset.src) a.src = a.dataset.src; };
+
+    var paint = function () {
+      var cur = a.currentTime || 0;
+      total = isFinite(a.duration) && a.duration > 0 ? a.duration : total;
+      label.textContent = fmtTime(cur) + ' / ' + (total ? fmtTime(total) : shown);
+      range.value = total ? String(Math.round((cur / total) * 1000)) : '0';
+      wrap.classList.toggle('playing', !a.paused && !a.ended);
+      btn.setAttribute('aria-label', a.paused ? 'تشغيل' : 'إيقاف مؤقت');
+    };
+
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      load();
+      if (a.paused) {
+        players.forEach(function (o) { if (o !== a && !o.paused) o.pause(); });
+        var pr = a.play();
+        if (pr && pr.catch) pr.catch(function () {});
+      } else {
+        a.pause();
+      }
+    });
+
+    range.addEventListener('input', function () {
+      if (!total) return;
+      load();
+      a.currentTime = (range.value / 1000) * total;
+      paint();
+    });
+
+    a.addEventListener('loadedmetadata', function () { total = a.duration; paint(); });
+    a.addEventListener('timeupdate', paint);
+    a.addEventListener('play', paint);
+    a.addEventListener('pause', paint);
+    a.addEventListener('ended', function () { paint(); });
+    paint();
+  }
+
   function wireAudio(root) {
     $$('audio', root).forEach(function (a) {
       if (a.dataset.wired) return;
       a.dataset.wired = '1';
       players.push(a);
-      var load = function () { if (!a.getAttribute('src') && a.dataset.src) a.src = a.dataset.src; };
-      a.addEventListener('pointerdown', load);
-      a.addEventListener('play', function () { load(); players.forEach(function (o) { if (o !== a && !o.paused) o.pause(); }); });
+      buildPlayer(a);
     });
   }
   var origDecorate = decorate;
