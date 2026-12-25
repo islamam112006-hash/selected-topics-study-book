@@ -458,10 +458,16 @@
         '<svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="5" width="3.6" height="14" rx="1.2"/><rect x="13.4" y="5" width="3.6" height="14" rx="1.2"/></svg>' +
       '</button>' +
       '<input class="ap-r" type="range" min="0" max="1000" value="0" step="1" aria-label="موضع التشغيل">' +
-      '<span class="ap-t">0:00 / ' + shown + '</span>';
+      '<span class="ap-t" dir="ltr">0:00 / ' + shown + '</span>';
 
     a.parentNode.insertBefore(wrap, a.nextSibling);
+    /* hide the browser's own player for real: inline, so no stale stylesheet can bring it back */
     a.classList.add('ap-native');
+    a.removeAttribute('controls');
+    a.setAttribute('hidden', '');
+    a.setAttribute('aria-hidden', 'true');
+    a.tabIndex = -1;
+    a.style.cssText = 'display:none!important;width:0!important;height:0!important;position:absolute!important;left:-9999px!important;pointer-events:none!important';
 
     var btn = wrap.querySelector('.ap-b');
     var range = wrap.querySelector('.ap-r');
@@ -564,6 +570,14 @@
         warming = false;
         setChip('act', 'الصوت لسه ما اتحملش — دوس تحمّله', forceWarm);
       }
+    });
+    var hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      /* a new build took over: reload once so page and cached files never mix */
+      if (!hadController) return;
+      if (window.__sbReload) return;
+      window.__sbReload = 1;
+      location.reload();
     });
     navigator.serviceWorker.register('sw.js', { scope: './' }).then(function (reg) {
       swReg = reg;
