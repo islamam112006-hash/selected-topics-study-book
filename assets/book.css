@@ -702,3 +702,4 @@ body.dark .exref,.dark .exref{background:linear-gradient(transparent 58%,oklch(0
 @media(max-width:700px){#sb-view .nw:not(code):not(.kw){white-space:normal!important;overflow-wrap:anywhere!important}}
 
 .part .exref,.part h2 .exref,.part-k .exref,.part-ar .exref,.part-en .exref{background:none!important;padding:0!important}
+.qline-ltr{display:block;direction:ltr;text-align:left;margin:8px 0;unicode-bidi:isolate}
