@@ -77,7 +77,7 @@
       if (!dataReady[ch && key.split('/')[0]]) return;
       var n = 0;
       ch.topics.forEach(function (t) { n += (Q[t] || []).length; });
-      el.textContent = n ? n + ' سؤال' : '';
+      el.textContent = '';
     });
   }
 
@@ -163,7 +163,7 @@
         h += '</div><div class="q-fb" hidden>' + q.why + '</div></div>';
       });
       es.forEach(function (e) {
-        h += '<details class="essay"><summary><b>Essay question</b>' + e.q + '</summary><div class="essay-in"><h6>Plan</h6><ul>';
+        h += '<details class="essay"><summary>' + e.q + '</summary><div class="essay-in"><h6>Plan</h6><ul>';
         (e.plan || []).forEach(function (p) { h += '<li><b>' + p.t + '</b>: ' + p.ar + '</li>'; });
         h += '</ul><h6>Model answer</h6>' + e.model + '</div></details>';
       });
@@ -203,7 +203,7 @@
       var chips = document.createElement('nav');
       chips.className = 'sb-chips';
       chips.setAttribute('aria-label', 'توبيكس الجزء');
-      chips.innerHTML = '<b class="sb-chips-h">في الجزء ده · ' + topics.length + ' توبيك</b><div class="grid">' +
+      chips.innerHTML = '<div class="grid">' +
         topics.map(function (a) {
           var num = $('.t-num', a) ? $('.t-num', a).textContent.trim() : '';
           return '<a href="#/' + esc(s.id) + '/' + esc(c.id) + '/' + esc(a.id) + '"><b>' + esc(num) + '</b><span>' + esc(topicTitle(a)) + '</span></a>';
