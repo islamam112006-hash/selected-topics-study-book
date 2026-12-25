@@ -353,3 +353,10 @@ body.dark .qline{
 }
 .trap .qline{border-inline-start-color:color-mix(in oklch,var(--bad) 65%,transparent)}
 body.dark .trap .qline{border-inline-start-color:color-mix(in oklch,var(--bad) 80%,transparent)}
+
+/* cheat-sheet chips: no counts, and on phones they wrap instead of being clipped */
+.kx-nav a{font-weight:700}
+@media (max-width:700px){
+  .kx-nav{flex-wrap:wrap;overflow-x:visible;row-gap:8px;padding:6px 4px;position:static}
+  .kx-nav a{flex:0 0 auto}
+}
