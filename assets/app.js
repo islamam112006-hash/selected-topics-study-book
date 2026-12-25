@@ -163,7 +163,7 @@
         h += '</div><div class="q-fb" hidden>' + q.why + '</div></div>';
       });
       es.forEach(function (e) {
-        h += '<details class="essay"><summary>' + e.q + '</summary><div class="essay-in"><h6>Plan</h6><ul>';
+        h += '<details class="essay"><summary><b>Essay question</b>' + e.q + '</summary><div class="essay-in"><h6>Plan</h6><ul>';
         (e.plan || []).forEach(function (p) { h += '<li><b>' + p.t + '</b>: ' + p.ar + '</li>'; });
         h += '</ul><h6>Model answer</h6>' + e.model + '</div></details>';
       });
