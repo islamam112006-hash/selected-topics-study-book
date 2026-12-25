@@ -713,3 +713,8 @@ li.term-li>span.ar-line{display:block;direction:rtl;text-align:right;overflow-wr
 .pl-v{display:block;margin-top:2px;overflow-wrap:break-word;word-break:normal}
 @media (prefers-color-scheme: dark){.term-list>li{background:rgba(255,255,255,.07)}}
 [data-theme="dark"] .term-list>li{background:rgba(255,255,255,.07)}
+
+/* term list rows: each row takes its direction from its own text; no word breaking, no stretched justification */
+.term-list>li{unicode-bidi:plaintext;direction:ltr;text-align:start;word-break:normal;overflow-wrap:break-word;letter-spacing:normal;word-spacing:normal}
+.term-list>li .gloss{text-align:right;text-align-last:right;word-break:normal;overflow-wrap:break-word;letter-spacing:normal;word-spacing:normal;white-space:normal}
+li.term-li>span.ar-line{text-align:right;text-align-last:right;word-break:normal;overflow-wrap:break-word;letter-spacing:normal;word-spacing:normal}
