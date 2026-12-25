@@ -21,7 +21,7 @@ window.STUDY = {
      "id": "p1",
      "num": "01",
      "ar": "الورقة والخطوات",
-     "en": "The exam & the sheet",
+     "en": "The sheet & its steps",
      "file": "content/selected-topics/ch-01.html",
      "accent": "teal",
      "topics": [
