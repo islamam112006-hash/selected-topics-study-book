@@ -183,9 +183,132 @@
     <div class="trap"><b>Trap:</b> answering <b>API</b> or <b>library</b> to “the interface to the services of the OS is provided by …”. The answer is <b>system calls</b>. The API is what the program is written against; the interface itself is the system call.</div>
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h"><span class="exref">🔴 الجملة اللي بيتسأل عليها</span></div>
-      <p dir="rtl">السلايد:</p><p class="qline-ltr" dir="ltr"><span class="qen">«Process – a program in execution»</span></p><p class="qline-ltr" dir="ltr"><span class="qen">«Program is passive entity stored on disk; process is active»</span></p><p dir="rtl">التعريفين دول هما الإجابة النموذجية لأي سؤال زي:</p><p class="qline-ltr" dir="ltr"><span class="qen">«define a process»</span></p>
+      <p dir="rtl">السلايد:</p><p class="qline-ltr" dir="ltr"><span class="qen">«The caller need know nothing about how the system call is implemented»</span></p><p dir="rtl">— والقصد إن الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي بتخفي التفاصيل، ومكتبة الدعم وقت التشغيل هي اللي بتنفّذ. وبرضه: <span class="qline-ltr" dir="ltr"><span class="qen">«a number is associated with each system call»</span></span> — الرقم ده هو مفتاح الجدول.</p>
     </div>
   <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ system call والـ API</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 اللي بيتحفظ</h5>
+      <ol>
+        <li>الـ <bdi dir="ltr" class="nw">system call</bdi> = الواجهة البرمجية لخدمات <span class="nb">الـ <bdi dir="ltr" class="nw">OS</bdi>،</span> ومكتوبة عادة <span class="nb">بـ <bdi dir="ltr" class="nw">C/C++</bdi>أغلب الوقت.</span></li>
+        <li>البرامج بتوصلها عن <span class="nb">طريق <bdi dir="ltr" class="nw">API</bdi>:</span> <bdi dir="ltr" class="nw">Win32</bdi> على ويندوز، و<bdi dir="ltr" class="nw">Java API</bdi> للجافا.</li>
+        <li>كل <bdi dir="ltr" class="nw">system call</bdi> ليها <b>رقم</b>، والواجهة عندها <b>جدول</b> بالفهارس دي.</li>
+        <li>اللي بينادي مش محتاج يعرف التنفيذ — الـ <bdi dir="ltr" class="nw">API</bdi> ومكتبة الدعم بيخفوا التفاصيل.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> سؤال <span class="qline-ltr" dir="ltr"><span class="qen">«the interface to the services of the OS is provided by …»</span></span> الإجابة <bdi dir="ltr" class="nw">system calls</bdi> — مش <bdi dir="ltr" class="nw">API</bdi> <span class="nb">ومش <bdi dir="ltr" class="nw">library</bdi>ولا حاجة.</span> الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي البرنامج بيكتبها، بس الواجهة نفسها هي <span class="nb">الـ <bdi dir="ltr" class="nw">system call</bdi>نفسها.</span></div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t32" data-topic="t32">
+  <header class="t-head"><span class="t-num">3.2</span><div><h3>How the parameters reach the OS</h3><p class="t-ar" dir="rtl">إزاي الـ parameters بتوصل</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Three ways to pass the parameters. <b>Registers</b>: fastest and simplest, but limited by how many registers there are. <b>Block or table</b>: the parameters sit in a block in memory and a register holds the block's address — the way Linux and Solaris do it. <b>Stack</b>: the program pushes and the OS pops. Block and stack put no limit on the number or length of the parameters.</p>
+    <p><span class="hy">Three methods are used to pass parameters to the OS.</span><span class="exref"> The exam asks which one Linux and Solaris use.</span></p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Method</th><th>How</th><th>Limit</th></tr>
+        <tr><td><b>Registers</b></td><td>The simplest: parameters are placed in registers</td><td>Sometimes there are more parameters than registers</td></tr>
+        <tr><td><b>Block or table</b></td><td>Parameters are stored in a block in memory, and the <b>address</b> of that block is passed in a register</td><td>No limit — used by <b>Linux and Solaris</b></td></tr>
+        <tr><td><b>Stack</b></td><td>The program pushes the parameters; the OS pops them</td><td>No limit</td></tr>
+      </table></div>
+      <p>Block and stack do not limit the number or the length of the parameters; registers do.</p>
+    <div class="trap"><b>Trap:</b> answering <b>stack</b> to “which approach is taken by Linux and Solaris”. It is the <b>block/table</b>.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>إزاي الـ parameters بتوصل</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 التلات طرق</h5>
+      <ol>
+        <li><b>Registers</b>: أسرع وأبسط، بس محدودة بعدد الـ registers، ودي القاعدة.</li>
+        <li><b>Block/Table</b>: الـ parameters في بلوك في الذاكرة، والـ register شايل <b>عنوان</b> البلوك. دي طريقة <bdi dir="ltr" class="nw">Linux</bdi> و<span class="nb"><bdi dir="ltr" class="nw">Solaris</bdi>الاتنين.</span></li>
+        <li><b>Stack</b>: البرنامج بيـ<bdi dir="ltr" class="nw">push</bdi> والـ OS بتـ<span class="nb"><bdi dir="ltr" class="nw">pop</bdi>هي.</span></li>
+        <li>البلوك والـ stack مش بيحدّوا عدد ولا طول الـ parameters، وخلاص.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> لو السؤال <span class="qline-ltr" dir="ltr"><span class="qen">«which approach is taken by Linux and Solaris»</span></span> الإجابة <b>block/table</b>، مش الـ stack خالص.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t33" data-topic="t33">
+  <header class="t-head"><span class="t-num">3.3</span><div><h3>The six types of system calls</h3><p class="t-ar" dir="rtl">الستة أنواع</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Telling them apart: anything about a process being created, ending, or calling another process is <b>process control</b>. Files are <b>file management</b>; devices are <b>device management</b>. Messages or shared memory are <b>communications</b>. Time, date and attributes are <b>information maintenance</b>. Permissions, denying and allowing are <b>protection</b>.</p>
+    <p><span class="hy">The deck groups system calls into six families.</span> An MCQ gives you a call and asks which family it belongs to.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Type</th><th>Calls in it</th></tr>
+        <tr><td><b>Process control</b></td><td>create / terminate a process, end, abort, load, execute, get and set process attributes, wait for time, wait for an event, signal an event, allocate and free memory, dump memory on error, debuggers and single stepping, locks for shared data</td></tr>
+        <tr><td><b>File management</b></td><td>create, delete, open, close, read, write, reposition, get and set file attributes</td></tr>
+        <tr><td><b>Device management</b></td><td>request and release a device, read, write, reposition, get and set device attributes, logically attach or detach devices</td></tr>
+        <tr><td><b>Communications</b></td><td>create and delete a connection, send and receive messages (message-passing model), shared-memory model: create and gain access to memory regions, transfer status, attach and detach remote devices</td></tr>
+        <tr><td><b>Information maintenance</b></td><td>get or set the time and date, get or set system data, get and set process, file or device attributes</td></tr>
+        <tr><td><b>Protection</b></td><td>control access to resources, get and set permissions, allow and deny user access</td></tr>
+      </table></div>
+    <div class="trap"><b>Trap:</b> <b>get time</b> is information maintenance, not process control, even though a process is the one calling it.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الستة أنواع</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 إزاي تفرّق بينهم في سؤال</h5>
+      <ol>
+        <li>أي حاجة ليها علاقة بعملية بتتولد أو بتموت أو بتنادي عملية تانية → <span class="nb"><bdi dir="ltr" class="nw">process control</bdi>على طول.</span></li>
+        <li>ملفات → <bdi dir="ltr" class="nw">file management</bdi>؛ أجهزة → <span class="nb"><bdi dir="ltr" class="nw">device management</bdi>على طول.</span></li>
+        <li>رسايل أو ذاكرة مشتركة → <span class="nb"><bdi dir="ltr" class="nw">communications</bdi>على طول.</span></li>
+        <li>وقت وتاريخ وخصائص → <bdi dir="ltr" class="wrap nw">information maintenance</bdi>؛ صلاحيات ومنع وسماح → <span class="nb"><bdi dir="ltr" class="nw">protection</bdi>على طول.</span></li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">get time</bdi> دي <bdi dir="ltr" class="wrap nw">information maintenance</bdi> <span class="nb">مش <bdi dir="ltr" class="nw">process control</bdi>،</span> رغم إنها بتتنده من عملية.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="quiz" dir="ltr">
+  <div class="q-head"><div class="q-ring"><b>0/2</b><small>correct</small></div><div class="q-title"><h4>Questions on this part</h4><p>Choose an answer — the right one and the reason appear at once</p></div></div>
+  <div class="q-list">
+    <details class="q" data-a="0"><summary><span class="qn">Q1</span><span>Linux and Solaris pass system-call parameters by:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">A block in memory whose address is in a register</button><button class="opt" data-i="1">The registers only</button><button class="opt" data-i="2">The stack only</button><button class="opt" data-i="3">The cache</button></div>
+      <div class="why">The slide's block/table approach is the one used by Linux and Solaris.</div>
+    </details>
+    <details class="q" data-a="0"><summary><span class="qn">Q2</span><span>Which of these is not one of the six kinds of system call?</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Memory compaction</button><button class="opt" data-i="1">Process control</button><button class="opt" data-i="2">File management</button><button class="opt" data-i="3">Protection</button></div>
+      <div class="why">The six: process control, file management, device management, communications, information maintenance, protection.</div>
+    </details>
+  </div>
+</section>
+
+<section class="part" id="p4" data-c="violet">
+  <div class="part-num">04</div>
+  <div class="part-k">PART 04 · CHAPTER 3 · العملية</div>
+  <h2>A program that <em>came alive</em></h2>
+  <p class="part-en">A program on disk is passive; a process is that program in execution. It lives in memory in four parts, it moves between five states, and the OS keeps one PCB for it with everything needed to stop it and resume it.</p>
+  <p class="part-ar" dir="rtl"><span class="exref">الشابتر التالت هو اللي بيجيله سؤال طويل في كل ورقة تقريبًا: حالات العملية.</span> والباقي تعريفات صغيرة في الـ MCQ، وخلاص.</p>
+</section>
+
+<article class="topic" id="topic-t41" data-topic="t41">
+  <header class="t-head"><span class="t-num">4.1</span><div><h3>Program vs process, and the four parts in memory</h3><p class="t-ar" dir="rtl">الفرق بين البرنامج والعملية</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The four parts in memory: <b>text</b> is the code, <b>data</b> is the global variables, <b>heap</b> is memory taken at run time, <b>stack</b> holds function parameters, return addresses and local variables. The PC and the registers are the current activity. One program can be several processes — the same program running for several users.</p>
+    <p><span class="hy">A program is a passive entity stored on disk; a process is active.</span> The program becomes a process when its executable file is loaded into memory.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Part</th><th>What sits there</th></tr>
+        <tr><td><b>Text</b> (the program code)</td><td>The instructions themselves</td></tr>
+        <tr><td><b>Program counter and registers</b></td><td>The current activity: which instruction is next, and the register contents</td></tr>
+        <tr><td><b>Stack</b></td><td>Temporary data: function parameters, return addresses, local variables</td></tr>
+        <tr><td><b>Data</b></td><td>Global variables</td></tr>
+        <tr><td><b>Heap</b></td><td>Memory allocated dynamically while the program runs</td></tr>
+      </table></div>
+      <p>Two more facts the deck states: execution of a single process progresses sequentially — no two instructions of one process run in parallel — and one program can be several processes, for example several users running the same program.</p>
+    <div class="trap"><b>Trap:</b> forgetting that the instructions of <b>one</b> process run in order. Parallel execution is between processes or threads, not inside a single process.</div>
+  </div>
+  <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 التعريف الحرفي</div>
+<p dir="rtl">السلايد:</p>
+<p class="qline-ltr" dir="ltr"><span class="qen">«Process – a program in execution»</span></p>
+<p class="qline-ltr" dir="ltr"><span class="qen">«Program is passive entity stored on disk; process is active»</span></p>
+<p dir="rtl">التعريفين دول هما الإجابة النموذجية لأي سؤال زي:</p>
+<p class="qline-ltr" dir="ltr"><span class="qen">«define a process»</span></p>
+    </div>
+    <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الفرق بين البرنامج والعملية</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
     <div class="ar-deep"><h5>📌 الجزئين في الذاكرة</h5>
