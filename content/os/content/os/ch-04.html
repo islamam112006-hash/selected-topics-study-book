@@ -1,0 +1,288 @@
+<section class="part" id="p1" data-c="oklch(0.6 0.12 185)">
+  <div class="part-num">01</div>
+  <div class="part-k">Priority</div>
+  <h2>الأولوية والتجويع والشيخوخة</h2>
+  <p class="part-en">Priority scheduling, why it starves a low-priority process, the aging fix, and the multilevel queues with their feedback variant.</p>
+  <p class="part-ar" dir="rtl">جدولة الأولوية، وليه بتجوّع العملية قليلة الأولوية، وحل الشيخوخة، والطوابير متعددة المستويات ونسختها المرتدة.</p>
+</section>
+
+<article class="topic" id="topic-t71" data-topic="t71">
+  <header class="t-head"><span class="t-num">١.١</span><div><h3>Priority scheduling</h3><p class="t-ar" dir="rtl">جدولة الأولوية</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Every process gets a <b>priority</b> and the CPU goes to the highest one. <b>SJF is a special case</b> of priority scheduling, with the priority inverted against the next burst, so the shortest wins. Non-preemptive: the running process finishes its burst. Preemptive: a newly arrived higher-priority process takes the CPU at once. The comparison is against the process running now, not against everything in the queue, and when two processes share a priority the question states the rule — shortest first, or FCFS. Follow the rule as written, because the answer changes with it.</p>
+    <p>Each process gets a <b>priority</b>, and the CPU goes to the highest one. <b>SJF</b> is a special case of priority scheduling where the priority is the inverse of the next burst, so the shortest burst wins.</p><p>In <b>non-preemptive</b> priority, a running process finishes its burst. In <b>preemptive</b> priority, a newly arrived higher-priority process takes the CPU immediately.</p><p>the question asks how the priority is compared: when a process arrives at the ready queue, its priority is compared with the priority of the <b>currently running process</b>, not with all the processes in the queue.</p><p>When two processes have the same priority, the question adds a rule in the question itself, usually "use SJF" or "use FCFS". Follow the stated rule; it is there because the answer depends on it.</p>
+    <div class="trap"><b>Trap:</b> comparing the new priority with everything in the ready queue. The comparison is with the <b>running process only</b>.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>جدولة الأولوية</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>كل عملية بتاخد أولوية، والمعالج بيروح للأعلى أولوية. والأقصر أولاً حالة خاصة من جدولة الأولوية، والأولوية فيها معكوسة بالنسبة لفترة التنفيذ الجاية، فالأقصر بيكسب.</p><p>وفي الأولوية غير الاستباقية العملية الشغالة بتكمّل فترتها. وفي الاستباقية العملية الجديدة الأعلى أولوية بتاخد المعالج فوراً.</p><p>والمطلوب الأولوية بتتقارن بمين: لما عملية توصل لطابور الجاهزية، أولويتها بتتقارن بأولوية العملية الشغالة دلوقتي، مش بكل العمليات اللي في الطابور.</p><p><span class="exref">ولما عمليتين ليهم نفس الأولوية، الورقة بتحط قاعدة في السؤال نفسه، غالباً استخدم الأقصر أولاً أو استخدم الأسبقية.</span> امشي على القاعدة المكتوبة، لأن الإجابة بتتغير بسببها.</p>
+    <div class="trap">فخ: الطالب بيقارن الأولوية بكل اللي في الطابور. المقارنة مع العملية الشغالة بس، وده نص السؤال في المسألة.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t72" data-topic="t72">
+  <header class="t-head"><span class="t-num">١.٢</span><div><h3>Starvation and aging</h3><p class="t-ar" dir="rtl">التجويع والشيخوخة</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> <b>Starvation</b> is a low-priority process waiting forever because higher-priority processes keep arriving. Under SJF the long process starves; under priority scheduling the low-priority one does. <b>Aging</b> is the fix: a waiting process's priority rises gradually the longer it waits, until it is high enough to run. Hold the word itself, not the explanation.</p>
+    <p><b>Starvation</b> (indefinite blocking) is a low-priority process waiting forever because higher-priority processes keep arriving. In SJF the long process starves, and in priority scheduling the low-priority process starves.</p><p><b>Aging</b> is the fix: the priority of a waiting process is increased gradually the longer it waits, until it becomes high enough to run.</p><p>This is a direct MCQ in both the 2024 and the worked problems: the solution to indefinite blocking of low-priority processes is aging. Learn the word, not the description.</p>
+    <div class="trap"><b>Trap:</b> answering <b>multilevel queue</b> as the fix for starvation. Multilevel queues only organise the work; the named fix is <b>aging</b>.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التجويع والشيخوخة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>التجويع يعني إن عملية قليلة الأولوية تستنى للأبد لأن عمليات أعلى أولوية بتوصل باستمرار. وفي الأقصر أولاً العملية الطويلة هي اللي بتتجوّع، وفي جدولة الأولوية العملية القليلة هي اللي بتتجوّع.</p><p>والشيخوخة هي الحل: أولوية العملية اللي بتستنى بتزيد تدريجياً كل ما وقت انتظارها يطول، لحد ما تبقى عالية كفاية إنها تشتغل.</p><p><span class="exref">وده سؤال اختيار من متعدد مباشر في الأربع ورقات: حل الحجب غير المحدود للعمليات قليلة الأولوية هو الشيخوخة.</span> احفظ الكلمة نفسها مش الشرح.</p>
+    <div class="trap">فخ: الطالب بيكتب <bdi dir="ltr">multilevel queue</bdi> كحل للتجويع. الطوابير متعددة المستويات بتنظّم الشغل بس، والحل المسمّى هو الشيخوخة.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t73" data-topic="t73">
+  <header class="t-head"><span class="t-num">١.٣</span><div><h3>Multilevel and feedback queues</h3><p class="t-ar" dir="rtl">الطوابير متعددة المستويات والمرتدة</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> A <b>multilevel queue</b> splits the ready queue into several queues with different priorities: interactive processes in a high queue running RR, batch processes in a low queue running FCFS. A process normally stays in its queue for good, and the queues are served in priority order. The <b>feedback</b> version is the same idea but a process can <b>move</b> between queues: one that uses too much CPU is pushed down, one that waits too long is moved up — aging built into the structure. The parameters to name: the number of queues, the algorithm inside each, the rule for moving up, the rule for moving down, and the rule for choosing which queue gets the CPU.</p>
+    <p><b>Multilevel queue</b><span class="exref">: the ready queue is split into several queues with different priorities, for example interactive processes in a high-priority queue run with RR and batch processes in a low-priority queue run with FCFS.</span> A process normally stays in its queue forever, and the queues are served in priority order.</p><p><b>Multilevel feedback queue</b>: the same, but a process can <b>move</b> between queues. A process that uses too much CPU is pushed down, and a process that waits too long is moved up, which is aging built into the structure.</p><p>The parameters to name: the number of queues, the scheduling algorithm inside each queue, the rule for moving a process up, the rule for moving it down, and the rule for choosing which queue gets the CPU.</p>
+    <div class="trap"><b>Trap:</b> thinking multilevel queues prevent starvation. It is the <b>feedback</b> version that does, because it allows movement between queues.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الطوابير متعددة المستويات والمرتدة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>الطابور متعدد المستويات معناه إن طابور الجاهزية بيتقسم لعدة طوابير بأولويات مختلفة، مثلاً العمليات التفاعلية في طابور عالي بتشتغل بالدوران، وعمليات الدفعات في طابور واطي بتشتغل بالأسبقية. والعملية عادة بتفضل في طابورها للأبد، والطوابير بتخدم بترتيب الأولوية.</p><p>والنسخة المرتدة نفس الفكرة بس العملية بتتنقل بين الطوابير. اللي بتستهلك معالج كتير بتنزل لتحت، واللي بتستنى كتير بتطلع لفوق، وده شيخوخة مبنية في التركيب نفسه.</p><p>والمعاملات اللي بتتسمّى: عدد الطوابير، والخوارزمية جوه كل طابور، وقاعدة الصعود، وقاعدة الهبوط، وقاعدة اختيار الطابور اللي بياخد المعالج.</p>
+    <div class="trap">فخ: الطالب بيفتكر إن الطوابير متعددة المستويات بتمنع التجويع. اللي بيمنعه هو النسخة المرتدة، لأن فيها انتقال بين الطوابير.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="part" id="p2" data-c="oklch(0.62 0.16 40)">
+  <div class="part-num">02</div>
+  <div class="part-k">Round Robin</div>
+  <h2>الدوران والشريحة الزمنية</h2>
+  <p class="part-en">How Round Robin cycles the ready queue, what a small or large quantum costs, and the 2026 table traced under a quantum of two.</p>
+  <p class="part-ar" dir="rtl">إزاي الدوران بيلف على الطابور، وتكلفة الشريحة الصغيرة أو الكبيرة، وجدول ٢٠٢٦ متتبَّع بشريحة اثنين.</p>
+</section>
+
+<article class="topic" id="topic-t81" data-topic="t81">
+  <header class="t-head"><span class="t-num">٢.١</span><div><h3>Round Robin mechanics</h3><p class="t-ar" dir="rtl">طريقة عمل الدوران</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Each process gets one time slice, usually 10 to 100 milliseconds, then it is preempted and put at the tail. If it finishes before the slice ends it leaves and the next one starts at once. The slice size is the whole question: too small and there are many context switches, whose cost eats the useful work; too large and RR behaves like FCFS and the response-time advantage disappears.</p>
+    <p>The ready queue is treated as a circle. Each process gets the CPU for one <b>time quantum</b>, usually 10 to 100 ms, and is then preempted and put at the back of the queue.</p><p>If a process finishes before its quantum ends, it leaves, and the next one starts immediately.</p><p>The quantum size is the whole question:</p><ul><li><b>Too small</b> — too many context switches, so the overhead eats the useful work.</li><li><b>Too large</b> — Round Robin behaves like <b>FCFS</b>, and the response time advantage disappears.</li></ul><p>Both of those are MCQs, in the worked problems.</p>
+    <div class="trap"><b>Trap:</b> assuming a smaller slice is always better because it is “fairer”. A smaller slice adds switches and cost, and the question is about that cost.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>طريقة عمل الدوران</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>طابور الجاهزية بيتعامل كإنه دايرة. كل عملية بتاخد المعالج لشريحة زمنية واحدة، عادة من عشرة لمية مللي ثانية، وبعدها بتتقطع وبتتحط في آخر الطابور.</p><p>ولو العملية خلصت قبل نهاية شريحتها، بتخرج واللي بعدها بيبدأ فوراً.</p><p>وحجم الشريحة هو السؤال كله: لو صغيرة جداً، بيتحصل تنقل كتير بين العمليات والتكلفة بتاكل الشغل المفيد. ولو كبيرة جداً، الدوران بيتصرف زي الأسبقية وميزة زمن الاستجابة بتختفي.</p><p>والنقطتين دول اختيار من متعدد في المسألة والمسألة.</p>
+    <div class="trap">فخ: الطالب بيفتكر إن الشريحة الأصغر دايماً أحسن لأنها «أعدل». الأصغر بتزوّد التنقل والتكلفة، والسؤال بيسأل على تكلفة الشريحة الصغيرة.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t82" data-topic="t82">
+  <header class="t-head"><span class="t-num">٢.٢</span><div><h3>The 2026 table under Round Robin</h3><p class="t-ar" dir="rtl">جدول ٢٠٢٦ بالدوران</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The same six processes with a slice of 2. The run order: P1 1-3, P2 3-5, P1 5-7, P3 7-9, P2 9-11, P1 11-13, P3 13-15, then P4 15-17, P5 17-18, P1 18-20, P6 20-22, P3 22-24, P4 24-26, P6 26-28, then P3 28-30, P4 30-32, P6 32-34, P3 34-35, P6 35-37, P6 37-39. Completion times: 20, 11, 35, 32, 38, 39. Waiting times: 11, 4, 21, 16, 5, 14 — total 71, average <b>11.83</b>. Turnaround: 19, 8, 38, 22, 6, 24 — total 109, average <b>18.17</b>. The table closes at 39 again, so the sequence is consistent. RR gives a worse average waiting than FCFS here but a better response time, which is what it is for.</p>
+    <p>Same six processes, quantum 2. The trace, in order:</p><p>P1 1–3, P2 3–5, P1 5–7, P3 7–9, P2 9–11, P1 11–13, P3 13–15, P4 15–17, P5 17–18, P1 18–20, P6 20–22, P3 22–24, P4 24–26, P6 26–28, P3 28–30, P4 30–32, P6 32–34, P3 34–35, P6 35–37, P6 37–39.</p><p><b>Completion times:</b> P1 20, P2 11, P3 35, P4 32, P5 18, P6 39.</p><p><b>Waiting times</b> = completion − arrival − burst: P1 11, P2 4, P3 21, P4 16, P5 5, P6 14. Total 71, average 11.83.</p><p><b>Turnaround times</b> = completion − arrival: 19, 8, 30, 22, 6, 24. Total 109, average 18.17.</p><p>The chart still ends at 39, so the trace is consistent. Note that RR gives a worse average waiting time than FCFS here but a better response time, which is the point of the algorithm.</p>
+    <div class="trap"><b>Trap:</b> forgetting that a process finishing before its slice ends leaves at once. If it has 1 left and the slice is 2, it finishes at 1 and the next one starts immediately.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>جدول ٢٠٢٦ بالدوران</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>نفس الست عمليات بشريحة ٢. والتتابع بالترتيب: الأولى من ١ لـ ٣، والتانية من ٣ لـ ٥، والأولى من ٥ لـ ٧، والتالتة من ٧ لـ ٩، والتانية من ٩ لـ ١١، والأولى من ١١ لـ ١٣، والتالتة من ١٣ لـ ١٥.</p><p>وبعدها الرابعة من ١٥ لـ ١٧، والخامسة من ١٧ لـ ١٨، والأولى من ١٨ لـ ٢٠، والسادسة من ٢٠ لـ ٢٢، والتالتة من ٢٢ لـ ٢٤، والرابعة من ٢٤ لـ ٢٦، والسادسة من ٢٦ لـ ٢٨.</p><p>وبعدها التالتة من ٢٨ لـ ٣٠، والرابعة من ٣٠ لـ ٣٢، والسادسة من ٣٢ لـ ٣٤، والتالتة من ٣٤ لـ ٣٥، والسادسة من ٣٥ لـ ٣٧، والسادسة من ٣٧ لـ ٣٩.</p><p>وأزمنة الإكمال: عشرين وأحداشر وخمسة وتلاتين واتنين وتلاتين وتمانية وتلاتين وتسعة وتلاتين. وأزمنة الانتظار: أحداشر وأربعة وواحد وعشرين وستة عشر وخمسة وأربعتاشر، والمجموع ٧١ والمتوسط ١١٫٨٣.</p><p>وأزمنة الإنجاز: تسعتاشر وتمانية وتلاتين واتنين وعشرين وستة وأربعة وعشرين، والمجموع ١٠٩ والمتوسط ١٨٫١٧. والجدول بيقفل عند ٣٩ برضه، فالتتابع متسق. وخد بالك إن الدوران هنا بيدي متوسط انتظار أسوأ من الأسبقية بس زمن استجابة أحسن، وده هدفه أصلاً.</p>
+    <div class="trap">فخ: الطالب بينسى إن العملية اللي بتخلص قبل نهاية شريحتها بتخرج فوراً. لو العملية عندها بقية واحد والشريحة اثنين، بتخلص في واحد وبعدها اللي بعدها بيبدأ على طول.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t83" data-topic="t83">
+  <header class="t-head"><span class="t-num">٢.٣</span><div><h3>Counting context switches</h3><p class="t-ar" dir="rtl">عدّ التنقلات</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> A different question on the same picture: how many context switches happen under RR with a slice of 2. Method: draw the table, then count how many times the CPU moved from one process to another. Every piece of the table is one handover, and the number of switches is the number of pieces <b>minus one</b>, because the first handover is the start, not a switch. Two details shift the count by one: a process that finishes exactly at the end of its slice still needs a handover to the next, and the last piece is a process finishing, not switching out. State the convention in the answer.</p>
+    <p>One worked problem asks a different question on the same chart: how many context switches happen under RR with quantum 2.</p><p>The method: draw the Gantt chart, then count how many times the CPU is handed from one process to another. Each <b>segment</b> of the chart is one dispatch, and the number of switches is the number of segments minus one, since the first dispatch is the start and not a switch.</p><p>Two details that change the count by one: a process that finishes exactly at the end of its quantum still causes a switch to the next one, and the final segment is the process finishing, not a switch out.</p><p>So state your convention in the answer: the count of segments, and the switches as segments minus one. That way the marker follows your reasoning even if their key counts the first dispatch.</p>
+    <div class="trap"><b>Trap:</b> counting the pieces and calling them switches. The pieces include the first handover, so the switches are one fewer.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>عدّ التنقلات</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>المسألة بتسأل سؤال مختلف على نفس الرسم: كام تنقل بين العمليات بيحصل في الدوران بشريحة ٢.</p><p>والطريقة: ارسم الجدول، وبعدين عد كام مرة المعالج انتقل من عملية لعملية. وكل جزء في الجدول هو تسليم واحد، وعدد التنقلات هو عدد الأجزاء ناقص واحد، لأن أول تسليم هو البداية ومش تنقل.</p><p>وفيه تفصيلتين بيغيّروا العد بواحد: العملية اللي بتخلص بالظبط في نهاية شريحتها بتحتاج تنقل لللي بعدها، والجزء الأخير هو العملية وهي بتخلص مش تنقل خارج.</p><p>فاكتب الاتفاق اللي ماشي عليه في الإجابة: عدد الأجزاء، والتنقلات على إنها الأجزاء ناقص واحد. كده المصحح بيمشي ورا منطقك حتى لو مفتاحه بيعد أول تسليم.</p>
+    <div class="trap">فخ: الطالب بيعد الأجزاء ويسميها تنقلات. الأجزاء فيها أول تسليم، فالتنقلات أقل بواحد، والفرق ده بيتحسب.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="part" id="p3" data-c="oklch(0.55 0.13 230)">
+  <div class="part-num">03</div>
+  <div class="part-k">the question & the plan</div>
+  <h2>المسائل والخطة</h2>
+  <p class="part-en">The same six processes under all three policies with turnaround, the priority question the worked problems ask, and the plan to remember day.</p>
+  <p class="part-ar" dir="rtl"><span class="exref">نفس الست عمليات تحت التلات خوارزميات مع زمن الإنجاز، وسؤال الأولوية اللي الورقتين بيسألوه، وخطة يوم المراجعة.</span></p>
+</section>
+
+<article class="topic" id="topic-t91" data-topic="t91">
+  <header class="t-head"><span class="t-num">٣.١</span><div><h3>All three policies side by side</h3><p class="t-ar" dir="rtl">التلات خوارزميات جنب بعض</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> On the six-process table, which closes at 39 every time: <b>FCFS</b> average waiting 9.33 and average turnaround 15.67; <b>non-preemptive SJF</b> 6.67 and 13.00; <b>RR with a slice of 2</b> 11.83 and 18.17. That order is the lesson: SJF wins on both because it is optimal for that measure, FCFS sits in the middle, RR is worst on both because it spreads the CPU, and yet RR is the only one that gives every process an early first reply. If the question asks which algorithm to choose, say what the system is for: interactive systems take RR for response time, batch systems take SJF for throughput.</p>
+    <p>On the 2026 six-process table, with the chart ending at 39 every time:</p><table class="rb-cmp"><tr><th>Policy</th><th>Average waiting</th><th>Average turnaround</th></tr><tr><td>FCFS<br><span class="ar-gl" dir="rtl">الأسبقية</span></td><td>9.33</td><td>15.67</td></tr><tr><td>SJF, non-preemptive<br><span class="ar-gl" dir="rtl">الأقصر أولاً، غير استباقي</span></td><td>6.67</td><td>13.00</td></tr><tr><td>RR, quantum 2<br><span class="ar-gl" dir="rtl">الدوران بشريحة ٢</span></td><td>11.83</td><td>18.17</td></tr></table><p>The order is the lesson: SJF wins on average waiting and turnaround because it is optimal for that measure; FCFS sits in the middle; RR is worst on both averages because it spreads the CPU thin, but it is the only one that gives every process an early first response.</p><p>If the question asks which policy you would choose, say what the system is for: interactive systems take RR for response time, batch systems take SJF for throughput.</p>
+    <div class="trap"><b>Trap:</b> assuming RR must win because it is “fairest”. RR wins on response time, SJF wins on average waiting, and the question says which measure it means.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التلات خوارزميات جنب بعض</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p>على جدول ٢٠٢٦ بست عمليات، والجدول بيقفل عند ٣٩ كل مرة: الأسبقية متوسط انتظار ٩٫٣٣ ومتوسط إنجاز ١٥٫٦٧. والأقصر أولاً غير الاستباقي ٦٫٦٧ و١٣٫٠٠. والدوران بشريحة ٢ ١١٫٨٣ و١٨٫١٧.</p><p>والترتيب ده هو الدرس: الأقصر أولاً بيكسب في متوسط الانتظار والإنجاز لأنه الأمثل في المقياس ده، والأسبقية في النص، والدوران الأسوأ في الاتنين لأنه بيفرّق المعالج، بس هو الوحيد اللي بيدي كل عملية أول رد بدري.</p><p>ولو السؤال سأل تختار أنهي خوارزمية، قول النظام معمول لإيه: الأنظمة التفاعلية بتاخد الدوران عشان زمن الاستجابة، وأنظمة الدفعات بتاخد الأقصر أولاً عشان الإنتاجية.</p>
+    <div class="trap">فخ: الطالب بيفتكر إن الدوران لازم يكسب لأنه «الأعدل». الدوران بيكسب في زمن الاستجابة، والأقصر أولاً بيكسب في متوسط الانتظار، والسؤال بيقول على أنهي مقياس.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t92" data-topic="t92">
+  <header class="t-head"><span class="t-num">٣.٢</span><div><h3>The priority question, as the question writes it</h3><p class="t-ar" dir="rtl"><span class="exref">سؤال الأولوية زي ما الورقة بتكتبه</span></p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Both problems give a table of arrival, burst and priority, then ask for the table and the averages under a named algorithm. The method is fixed. Sort by arrival and lay out the time axis from the first arrival. At each moment write down only the processes that have arrived and are not finished. Apply the stated rule: highest priority first, and on a tie the rule the question gives, shortest first or FCFS. If the algorithm is preemptive, re-check at every arrival; if not, re-check only when a process ends. Then waiting = start − arrival for each process and average it, and turnaround = completion − arrival. Check that the table ends at the first arrival plus the total burst. Draw the table with the process names above the axis and the times below it.</p>
+    <p>Both the worked problems give a table of processes with arrival, burst and priority, then ask for the Gantt chart and the averages under a named policy.</p><p>The method, in fixed order:</p><ol><li>Sort by arrival, and write the time axis from the first arrival.</li><li>At each moment, list only the processes that have arrived and not finished.</li><li>Apply the stated rule: highest priority first; on a tie, the rule the question gives (SJF or FCFS).</li><li>If it is preemptive, re-check at every arrival; if not, only when a process finishes.</li><li>Compute waiting = start − arrival for each process, then the average. Turnaround = completion − arrival.</li><li>Check: the chart must end at the first arrival plus the sum of all bursts.</li></ol><p>Write the chart with the process names above the axis and the times below it. That layout is what gets the chart right.</p>
+    <div class="trap"><b>Trap:</b> computing waiting from the start of the table for every process, which gives numbers that are too large. Waiting runs from each process's own arrival to its start.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>سؤال الأولوية زي ما هو مكتوب</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p><span class="exref">الورقتين بيدوا جدول فيه الوصول والتنفيذ والأولوية، وبعدها يطلبوا الجدول والمتوسطات تحت خوارزمية مسمّاة.</span> والطريقة بترتيب ثابت.</p><p>رتّب بالوصول واكتب محور الزمن من أول وصول. وفي كل لحظة اكتب بس العمليات اللي وصلت ولسه ما خلصتش.</p><p>طبّق القاعدة المكتوبة: الأعلى أولوية الأول، وعند التساوي القاعدة اللي السؤال بيقولها، أقصر أولاً أو أسبقية. ولو الخوارزمية استباقية، راجع عند كل وصول. ولو مش استباقية، راجع بس لما عملية تخلص.</p><p>واحسب الانتظار = البداية ناقص الوصول لكل عملية، وبعدها المتوسط. والإنجاز = الإكمال ناقص الوصول. وتحقق إن الجدول بينتهي عند أول وصول زائد مجموع فترات التنفيذ.</p><p>وارسم الجدول وأسماء العمليات فوق المحور والأزمنة تحته، والشكل ده هو اللي بياخد شكل الرسم.</p>
+    <div class="trap">فخ: الطالب بيحسب الانتظار من أول الجدول لكل العمليات، فيطلع أرقام كبيرة. الانتظار من وصول العملية نفسها لبدايتها.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-t93" data-topic="t93">
+  <header class="t-head"><span class="t-num">٣.٣</span><div><h3>the revision plan for these chapters</h3><p class="t-ar" dir="rtl">خطة يوم المراجعة للفصلين دول</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Scheduling is the biggest question in the problem sets and it comes every time, while threads come as multiple choice with one written definition. For the last revision hour: draw the six-process table by hand once with FCFS and once with SJF, and check that both close at 39. Write the two equations from memory: waiting = start − arrival, turnaround = completion − arrival. Say the three facts about the slice out loud: too small means many switches, too large behaves like FCFS, and SJF is priority with the burst inverted. Write the thread column: it owns the program counter, registers, stack and id, and shares the code, data, free memory and files. In the solution draw the table first and take the numbers from the drawing.</p>
+    <p>From the three sets read, the scheduling question is the biggest one, and the threads material is MCQ plus one written definition.</p><p>What to do in the last hour before the revision:</p><ol><li>Draw the 2026 six-process table once by hand under FCFS and SJF, and check both charts end at 39.</li><li>Write the two formulas from memory: waiting = start − arrival, turnaround = completion − arrival.</li><li>Say out loud the three quantum facts: too small means many switches, too large means it behaves like FCFS, and SJF is priority with the burst inverted.</li><li>Write the thread column list: owns PC, registers, stack, ID; shares code, data, heap, files.</li></ol><p>In the question, draw the chart first and the numbers second. A correct chart with one arithmetic slip loses one line; a wrong chart with correct arithmetic loses all of them.</p>
+    <div class="trap"><b>Trap:</b> starting with the arithmetic before drawing, which puts the whole order wrong. Draw first; the numbers come out of the drawing.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>خطة يوم المراجعة للفصلين دول</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <p><span class="exref">من التلات ورقات اللي اتقروا، سؤال الجدولة هو الأكبر وبييجي كل مرة، ومادة الـ </span><bdi dir="ltr">threads</bdi> بتيجي اختيار من متعدد مع تعريف مكتوب واحد.</p><p>وآخر ساعة مراجعة: ارسم جدول ٢٠٢٦ بست عمليات بإيدك مرة بالأسبقية ومرة بالأقصر أولاً، وتأكد إن الجدولين بيقفلوا عند ٣٩.</p><p>واكتب المعادلتين من دماغك: الانتظار = البداية ناقص الوصول، والإنجاز = الإكمال ناقص الوصول.</p><p>وقول بصوت عالي التلات حقائق عن الشريحة: الصغيرة جداً تنقل كتير، والكبيرة جداً بتتصرف زي الأسبقية، والأقصر أولاً هو أولوية بفترة تنفيذ معكوسة.</p><p>واكتب عمود الـ <bdi dir="ltr">thread:</bdi> بيملك عدّاد البرنامج والمسجلات والمكدس والرقم، وبيشارك الكود والبيانات والذاكرة الحرة والملفات.</p><p><span class="exref">وفي الامتحان ارسم الجدول الأول وبعدها الأرقام.</span> الجدول الصح مع غلطة حسابية بيغلط، والجدول الغلط مع حساب صح بيغلط في الإجابة كلها.</p>
+    <div class="trap">فخ: الطالب بيبدأ بالحساب قبل الرسم، فبيغلط في الترتيب كله. ارسم الأول، والأرقام بتطلع من الرسم.</div>
+    </div>
+  </details>
+</article>
+
+
+</div>
+
+<section class="block" id="map-sec">
+  <div class="wrap">
+    <div class="sec-h"><h2>خريطة <em>اليوم</em></h2><p>حداشر توبيك في تلات أجزاء — خريطة اليوم كله.</p></div>
+    <div class="map" id="map">
+      <div class="map-ch"><h4>الأولوية</h4>
+        <a href="#topic-t71"><em>١.١</em>جدولة الأولوية</a>
+        <a href="#topic-t72"><em>١.٢</em>التجويع والشيخوخة</a>
+        <a href="#topic-t73"><em>١.٣</em>الطوابير متعددة المستويات والمرتدة</a>
+      </div>
+      <div class="map-ch"><h4>الدوران</h4>
+        <a href="#topic-t81"><em>٢.١</em>طريقة عمل الدوران</a>
+        <a href="#topic-t82"><em>٢.٢</em>جدول ٢٠٢٦ بالدوران</a>
+        <a href="#topic-t83"><em>٢.٣</em>عدّ التنقلات</a>
+      </div>
+      <div class="map-ch"><h4>المسائل والخطة</h4>
+        <a href="#topic-t91"><em>٣.١</em>التلات خوارزميات جنب بعض</a>
+        <a href="#topic-t92"><em>٣.٢</em>سؤال الأولوية زي ما هو مكتوب</a>
+        <a href="#topic-t93"><em>٣.٣</em>خطة يوم المراجعة للفصلين دول</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="cheat">
+  <div class="wrap">
+    <div class="sec-h"><h2>خلاصة <em>الخلاويص</em></h2><p>آخر ساعة مراجعة — جزء النهارده كله في صفحة واحدة.</p></div>
+    <nav class="kx-nav"><a href="#kx-1">الأولوية</a><a href="#kx-2">الطوابير</a><a href="#kx-3">الدوران</a><a href="#kx-4">أرقام ٢٠٢٦</a><a href="#kx-5">خطة المراجعة</a></nav>
+
+    <section class="kx-ch" id="kx-1" style="--kc:oklch(0.6 0.12 185)"><header><i>&#9670;</i><div><b>الأولوية</b></div></header><div class="kx-body" dir="rtl">
+      <ul><li>الأعلى أولوية بياخد المعالج، والأقصر أولاً حالة خاصة بفترة تنفيذ معكوسة.</li><li>غير الاستباقي بيكمّل فترته، والاستباقي بيتقطع لو وصل أعلى أولوية.</li><li>الأولوية بتتقارن بالعملية الشغالة، مش بكل اللي في الطابور.</li><li>عند تساوي الأولوية اتبع القاعدة المكتوبة في السؤال، أقصر أولاً أو أسبقية.</li><li>التجويع هو الحجب غير المحدود، وحله الشيخوخة بزيادة الأولوية مع الانتظار.</li></ul>
+    </div></section>
+
+    <section class="kx-ch" id="kx-2" style="--kc:oklch(0.62 0.16 40)"><header><i>&#9670;</i><div><b>الطوابير</b></div></header><div class="kx-body" dir="rtl">
+      <ul><li>متعددة المستويات: طوابير ثابتة بأولويات، والعملية بتفضل في طابورها.</li><li>مرتدة: العملية بتتنقل، واللي بتستهلك كتير بتنزل واللي بتستنى كتير بتطلع.</li><li>معاملاتها: عدد الطوابير والخوارزمية جوه كل واحد وقواعد الصعود والهبوط والاختيار.</li><li>النسخة المرتدة هي اللي بتمنع التجويع، مش الثابتة.</li></ul>
+    </div></section>
+
+    <section class="kx-ch" id="kx-3" style="--kc:oklch(0.55 0.13 230)"><header><i>&#9670;</i><div><b>الدوران</b></div></header><div class="kx-body" dir="rtl">
+      <ul><li>شريحة زمنية لكل عملية، وبعدها ترجع لآخر الطابور.</li><li>شريحة صغيرة جداً يعني تنقل كتير وتكلفة عالية.</li><li>شريحة كبيرة جداً يعني إنه بيتصرف زي الأسبقية.</li><li>العملية اللي بتخلص قبل الشريحة بتخرج فوراً واللي بعدها بيبدأ على طول.</li><li>عدد التنقلات = عدد أجزاء الجدول ناقص واحد، واكتب الاتفاق ده في الإجابة.</li></ul>
+    </div></section>
+
+    <section class="kx-ch" id="kx-4" style="--kc:oklch(0.55 0.2 300)"><header><i>&#9670;</i><div><b>أرقام ٢٠٢٦</b></div></header><div class="kx-body" dir="rtl">
+      <ul><li>الأسبقية: متوسط انتظار ٩٫٣٣ ومتوسط إنجاز ١٥٫٦٧.</li><li>الأقصر أولاً: ٦٫٦٧ و١٣٫٠٠.</li><li>الدوران بشريحة ٢: ١١٫٨٣ و١٨٫١٧.</li><li>الجدول بيقفل عند ٣٩ في التلاتة، وده أسرع تحقق.</li><li>الدوران بيكسب في زمن الاستجابة، والأقصر أولاً بيكسب في متوسط الانتظار.</li></ul>
+    </div></section>
+
+    <section class="kx-ch" id="kx-5" style="--kc:oklch(0.6 0.12 185)"><header><i>&#9670;</i><div><b>خطة المراجعة</b></div></header><div class="kx-body" dir="rtl">
+      <ul><li>ارسم الجدول الأول وبعدها احسب، والرسم هو اللي بياخد شكله.</li><li>الانتظار = البداية ناقص الوصول، والإنجاز = الإكمال ناقص الوصول.</li><li>تحقق إن نهاية الجدول = أول وصول + مجموع فترات التنفيذ.</li><li>اكتب اسم الخوارزمية والقاعدة اللي طبّقتها فوق الرسم.</li></ul>
+    </div></section>
+  </div>
+</section>
+
+<section class="block" id="quiz-sec"><div class="wrap">
+<div class="sec-h"><h2>Quick <em>check</em></h2><p>Twelve questions on priority, aging, Round Robin and the 2026 table — tap one for the answer and the rule behind it.</p></div>
+<section class="quiz" dir="ltr">
+  <div class="q-head"><div class="q-ring"><b>0/12</b><small>correct</small></div><div class="q-title"><h4>Operating Systems · day 10</h4><p>the question and question number sit beside each question; where the item comes from the book it says so instead.</p></div></div>
+  <div class="q-list">
+    <details class="q" data-a="1"><summary><span class="qn">Q1</span><span>When a process arrives at the ready queue in priority scheduling, its priority is compared with:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">All processes in the queue</button><button class="opt" data-i="1">The currently running process</button><button class="opt" data-i="2">Its parent process</button><button class="opt" data-i="3">The init process</button></div>
+      <div class="why">The comparison is with the running process, which is what decides whether a preemptive switch happens.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q2</span><span>The solution to indefinite blocking of low-priority processes is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Multilevel queue</button><button class="opt" data-i="1">Aging</button><button class="opt" data-i="2">Starvation</button><button class="opt" data-i="3">Round Robin</button></div>
+      <div class="why">Aging raises the priority of a waiting process gradually until it runs. Starvation is the problem, not the fix.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q3</span><span>If the Round Robin quantum is too large, then:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">More context switches occur</button><button class="opt" data-i="1">Scheduling is the same as FCFS</button><button class="opt" data-i="2">Turnaround time decreases</button><button class="opt" data-i="3">There is no effect</button></div>
+      <div class="why">A quantum larger than every burst means each process runs to completion, which is exactly FCFS.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q4</span><span>If the Round Robin quantum is too small, the cost is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Starvation of long processes</button><button class="opt" data-i="1">Too many context switches and overhead</button><button class="opt" data-i="2">The queue becomes FCFS</button><button class="opt" data-i="3">Priority inversion</button></div>
+      <div class="why">Small quanta mean frequent switching, and the switching overhead reduces useful CPU time.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q5</span><span>In a multilevel feedback queue, a process that uses too much CPU:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Stays in its queue forever</button><button class="opt" data-i="1">Is moved to a lower-priority queue</button><button class="opt" data-i="2">Is terminated</button><button class="opt" data-i="3">Gets a higher priority</button></div>
+      <div class="why">Feedback allows movement: heavy CPU users move down, long waiters move up, which is aging built into the structure.</div>
+    </details>
+    <details class="q" data-a="2"><summary><span class="qn">Q6</span><span>On the 2026 table with quantum 2, the average waiting time under RR is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">9.33</button><button class="opt" data-i="1">6.67</button><button class="opt" data-i="2">11.83</button><button class="opt" data-i="3">18.17</button></div>
+      <div class="why">Waiting times are 11, 4, 21, 16, 5, 14, totalling 71 over six processes, so 11.83. 18.17 is the average turnaround.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q7</span><span>On the same table, which policy gives the lowest average turnaround time?</span></summary>
+      <div class="opts"><button class="opt" data-i="0">FCFS</button><button class="opt" data-i="1">SJF</button><button class="opt" data-i="2">RR with quantum 2</button><button class="opt" data-i="3">All three are equal</button></div>
+      <div class="why">SJF gives 13.00, FCFS 15.67 and RR 18.17. SJF is optimal for average waiting time, which carries into turnaround on this table.</div>
+    </details>
+    <details class="q" data-a="2"><summary><span class="qn">Q8</span><span>Under RR with quantum 2, the completion time of P1 on the 2026 table is:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">13</button><button class="opt" data-i="1">18</button><button class="opt" data-i="2">20</button><button class="opt" data-i="3">39</button></div>
+      <div class="why">P1 needs 8 units and gets them in four slices: 1-3, 5-7, 11-13 and 18-20. It finishes at 20.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q9</span><span>Number of context switches equals:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">The number of segments in the Gantt chart</button><button class="opt" data-i="1">The number of segments minus one</button><button class="opt" data-i="2">The number of processes</button><button class="opt" data-i="3">The number of arrivals</button></div>
+      <div class="why">Each segment is one dispatch, and the first dispatch is the start rather than a switch, so switches = segments − 1.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q10</span><span>When two processes have the same priority, the question tells you to:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">Pick the one with the longer burst</button><button class="opt" data-i="1">Use SJF</button><button class="opt" data-i="2">Use the process ID</button><button class="opt" data-i="3">Stop and ask</button></div>
+      <div class="why">The 2025 question adds "if two processes have the same priority use SJF". The tie rule is part of the question and changes the order.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q11</span><span>A multilevel queue differs from a multilevel feedback queue in that:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">It has more queues</button><button class="opt" data-i="1">A process cannot move between queues</button><button class="opt" data-i="2">It has no priorities</button><button class="opt" data-i="3">It is always preemptive</button></div>
+      <div class="why">In a plain multilevel queue the process stays in its queue for life; feedback allows movement between queues.</div>
+    </details>
+    <details class="q" data-a="1"><summary><span class="qn">Q12</span><span>On the 2026 table, all three policies produce a Gantt chart ending at:</span></summary>
+      <div class="opts"><button class="opt" data-i="0">38</button><button class="opt" data-i="1">39</button><button class="opt" data-i="2">40</button><button class="opt" data-i="3">56</button></div>
+      <div class="why">The bursts total 38 and the first arrival is at 1, so every chart ends at 39. Use it to check your own answer.</div>
+    </details>
+  </div>
+</section>
+
+</div></section>
+
+<footer>Operating Systems · يوم ١٠ · ١٠ يناير — الأولوية والتجويع والشيخوخة والدوران وجدول ٢٠٢٦ بثلاث خوارزميات.</footer>
