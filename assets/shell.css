@@ -227,7 +227,7 @@ body.sb-open #sb-veil{opacity:1;pointer-events:auto}
   #sb-burger{display:flex}
   #sb-crumb .sb-cs,#sb-crumb .sb-sep{display:none}
   #sb-crumb .sb-cc{font-size:13px}
-  #top{left:auto;right:16px;bottom:16px;width:44px;height:44px;border-radius:14px}
+  #top{right:auto;left:16px;bottom:16px;width:44px;height:44px;border-radius:14px}
   /* touch targets */
   .sb-chap{min-height:44px}
   .sb-off{min-height:40px}
@@ -292,3 +292,37 @@ body.dark .sb-off{background:color-mix(in oklch,var(--ok) 20%,var(--card))}
 body.dark #sb-burger{box-shadow:0 3px 0 color-mix(in oklch,var(--line) 80%,black)}
 
 html:has(body.dark){background:#15141A}
+
+/* audio rows: our own controls, readable in both themes */
+.ap{
+  display:flex;align-items:center;gap:10px;direction:ltr;
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:6px 12px 6px 6px;min-height:44px;width:100%;
+}
+.ap-b{
+  flex:none;width:34px;height:34px;border-radius:11px;border:0;cursor:pointer;
+  background:var(--c);color:#fff;display:grid;place-items:center;padding:0;
+  transition:transform 160ms var(--spring),background 160ms var(--soft);
+  box-shadow:0 2px 0 var(--c-deep);
+}
+.ap-b:active{transform:translateY(2px);box-shadow:none}
+.ap-b svg{width:16px;height:16px;fill:currentColor}
+.ap-b .i-pause{display:none}
+.ap.playing .ap-b .i-pause{display:block}
+.ap.playing .ap-b .i-play{display:none}
+.ap-r{
+  flex:1;min-width:60px;height:4px;appearance:none;-webkit-appearance:none;
+  background:color-mix(in oklch,var(--c) 28%,var(--line));border-radius:4px;outline-offset:6px;
+}
+.ap-r::-webkit-slider-thumb{
+  -webkit-appearance:none;width:14px;height:14px;border-radius:50%;
+  background:var(--c);border:2px solid var(--card);box-shadow:0 0 0 1px var(--c);
+}
+.ap-r::-moz-range-thumb{width:12px;height:12px;border:2px solid var(--card);border-radius:50%;background:var(--c)}
+.ap-t{flex:none;font-family:var(--mono);font-size:10.5px;color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ap-native{display:none!important}
+.listen-row .ap{grid-column:1/-1;margin-top:6px}
+@media (min-width:820px){
+  .listen-row .ap{grid-column:auto;width:300px;margin-top:0}
+}
+body.dark .ap{background:color-mix(in oklch,var(--card) 80%,black);border-color:var(--line)}
