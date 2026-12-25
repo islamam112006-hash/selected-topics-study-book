@@ -171,5 +171,106 @@ window.STUDY = {
     "ar": "المادة مبنية من سلايدات الدكتور والنوتبوكس ومتراجعة 🎯 بالتوفيق!"
    }
   }
- ]
+ ,
+{
+  "id": "os",
+  "title": "Operating Systems",
+  "short": "Operating Systems",
+  "ar": "نظم التشغيل",
+  "meta": "بنها · FCAI · الفرقة التالتة",
+  "accent": "indigo",
+  "data": "content/os/data.js",
+  "chapters": [
+    {
+      "id": "ch-01",
+      "num": "01",
+      "ar": "الـ OS إيه أصلاً · المحاضرة الأولى",
+      "en": "What an operating system is",
+      "file": "content/os/ch-01.html",
+      "accent": "indigo",
+      "topics": [
+        "topic-11",
+        "topic-12",
+        "topic-21",
+        "topic-22",
+        "topic-31",
+        "topic-32",
+        "topic-41",
+        "topic-51",
+        "topic-61",
+        "topic-62",
+        "topic-71",
+        "topic-72",
+        "topic-81",
+        "topic-82"
+      ]
+    },
+    {
+      "id": "ch-02",
+      "num": "02",
+      "ar": "خدمات النظام والـ system calls والعمليات",
+      "en": "Services, system calls, processes",
+      "file": "content/os/ch-02.html",
+      "accent": "teal",
+      "topics": [
+        "topic-t11",
+        "topic-t21",
+        "topic-t22",
+        "topic-t23",
+        "topic-t31",
+        "topic-t32",
+        "topic-t33",
+        "topic-t41",
+        "topic-t42",
+        "topic-t43",
+        "topic-t51",
+        "topic-t52",
+        "topic-t61",
+        "topic-t62",
+        "topic-t71",
+        "topic-t72"
+      ]
+    },
+    {
+      "id": "ch-03",
+      "num": "03",
+      "ar": "الـ threads وجدولة المعالج",
+      "en": "Threads and CPU scheduling",
+      "file": "content/os/ch-03.html",
+      "accent": "amber",
+      "topics": [
+        "topic-t41",
+        "topic-t42",
+        "topic-t43",
+        "topic-t44",
+        "topic-t51",
+        "topic-t52",
+        "topic-t53",
+        "topic-t54",
+        "topic-t61",
+        "topic-t62",
+        "topic-t63"
+      ]
+    },
+    {
+      "id": "ch-04",
+      "num": "04",
+      "ar": "الأولوية والدوران والمسائل",
+      "en": "Priority, Round Robin, the problems",
+      "file": "content/os/ch-04.html",
+      "accent": "rose",
+      "topics": [
+        "topic-t71",
+        "topic-t72",
+        "topic-t73",
+        "topic-t81",
+        "topic-t82",
+        "topic-t83",
+        "topic-t91",
+        "topic-t92",
+        "topic-t93"
+      ]
+    }
+  ]
+}]
 };
