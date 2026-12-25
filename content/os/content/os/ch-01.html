@@ -24,7 +24,7 @@
     <div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
     <ol> <li>الشابتر ده هو قاموس المادة: تعريف الـ <bdi dir="ltr" class="nw">OS</bdi>، والـ <bdi dir="ltr" class="nw">interrupt</bdi>، والـ <bdi dir="ltr" class="nw">DMA</bdi>، والـ <bdi dir="ltr" class="nw">bootstrap</bdi>، والتخزين، والحماية.</li> <li>كل اللي بعده في المادة مبني عليه: الـ <bdi dir="ltr" class="nw">process</bdi> والـ <bdi dir="ltr" class="nw">scheduling</bdi> والذاكرة — كلهم بيفترضوا إنك عارف المصطلحات دي.</li> <li>مفيش حسابات هنا. اللي مطلوب: <b>تفهم</b> ٨ أفكار، و<b>تثبّت</b> ١٠ تعريفات صغيرة.</li> </ol></div>
     
-    <div class="trap"><b>فخ:</b> تحفظ <span class="qen">«OS = Windows/Linux»</span> بس. السؤال بيجي «إيه اللي بيعمله الـ <bdi dir="ltr" class="nw">OS</bdi>» مش «اذكر أمثلة».</div>
+    <div class="trap"><b>فخ:</b> تحفظ <span class="qen"><span class="qline-ltr" dir="ltr">«OS = Windows/Linux»</span></span> بس. السؤال بيجي <span class="qline-ltr" dir="ltr">«إيه اللي بيعمله الـ <bdi dir="ltr" class="nw">OS</bdi>»</span> مش «اذكر أمثلة».</div>
     </div>
   </details>
 </article>
@@ -87,7 +87,7 @@
       <li>مكونات أي نظام ٤: <b>هاردوير</b> → <b>OS</b> → <b>برامج</b> → <b>مستخدمين</b>. بالترتيب ده من تحت لفوق.</li>
     </ol></div>
     
-    <div class="trap"><b>فخ:</b> «الـ <bdi dir="ltr" class="nw">OS</bdi> هو الـ <bdi dir="ltr" class="nw">hardware</bdi>» أو «هو التطبيقات» ← غلط. الـ <bdi dir="ltr" class="nw">OS</bdi> طبقة في النص.</div>
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">OS</bdi> هو الـ <bdi dir="ltr" class="nw">hardware</bdi>»</span> أو «هو التطبيقات» ← غلط. الـ <bdi dir="ltr" class="nw">OS</bdi> طبقة في النص.</div>
     </div>
   </details>
 </article>
@@ -114,7 +114,7 @@
       <li>أي سؤال «مين المسؤول عن …» الإجابة واحدة من الستة دول.</li>
       <li><span class="exref">الحاجة اللي اتسألت في تلات ورقات: الفرق بين </span><b>protection</b> (حماية العمليات من بعض جوه الجهاز) و<b>security</b> (حماية النظام من حد بره).</li>
     </ul>
-    <div class="trap"><b>فخ:</b> «الـ <bdi dir="ltr" class="nw">compiler</bdi> جزء من الـ <bdi dir="ltr" class="nw">OS</bdi>» ← لأ، ده <bdi dir="ltr" class="nw">system program</bdi> مش جزء من الـ <bdi dir="ltr" class="nw">kernel</bdi> على طول.</div>
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">compiler</bdi> جزء من الـ <bdi dir="ltr" class="nw">OS</bdi>»</span> ← لأ، ده <bdi dir="ltr" class="nw">system program</bdi> مش جزء من الـ <bdi dir="ltr" class="nw">kernel</bdi> على طول.</div>
     </div>
   </details>
 </article>
@@ -175,7 +175,7 @@
     </ol></div>
     
     
-    <div class="trap"><b>فخ:</b> «الـ <bdi dir="ltr" class="nw">DMA</bdi> بيلغي الـ <bdi dir="ltr" class="nw">interrupt</bdi>» ← لأ، بيقلله: <b>واحد لكل بلوك</b> مش لكل بايت.</div>
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">DMA</bdi> بيلغي الـ <bdi dir="ltr" class="nw">interrupt</bdi>»</span> ← لأ، بيقلله: <b>واحد لكل بلوك</b> مش لكل بايت.</div>
     <div class="trap"><b>فخ:</b> تخلط بين <bdi dir="ltr" class="nw">interrupt vector</bdi> و<bdi dir="ltr" class="nw">page table</bdi>، وكل واحد فيهم ليه شغل مختلف. الأول عناوين <span class="nb">الـ <bdi dir="ltr" class="nw">service routines</bdi>،</span> التاني عناوين صفحات الميموري.</div>
     </div>
   </details>
@@ -193,11 +193,11 @@
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>٤ قطع + سلك واحد</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
     <ul>
-      <li><b>CPU</b> · <b>الكنترولرات</b> · <b>الـ bus</b> · <b>الميموري المشتركة</b>. أي سؤال <span class="qen">«computer system can be divided into»</span> إجابته القطع دي.</li>
+      <li><b>CPU</b> · <b>الكنترولرات</b> · <b>الـ bus</b> · <b>الميموري المشتركة</b>. أي سؤال <span class="qen"><span class="qline-ltr" dir="ltr">«computer system can be divided into»</span></span> إجابته القطع دي.</li>
       <li>الـ <bdi dir="ltr" class="nw">controller</bdi> فيه <b>buffer</b> محلي، وبيشتغل في نفس الوقت مع الـ <bdi dir="ltr" class="nw">CPU</bdi> — والاتنين بيتنافسوا على الميموري.</li>
       <li>الـ <bdi dir="ltr" class="nw">bus</bdi> هو الطريق المشترك: عنوان + بيانات + تحكم.</li>
     </ul>
-    <div class="trap"><b>فخ:</b> «الـ <bdi dir="ltr" class="nw">CPU</bdi> بيعمل <bdi dir="ltr" class="nw">polling</bdi> للـ <bdi dir="ltr" class="nw">I/O</bdi>» ← النظام <span class="nb">الحديث <bdi dir="ltr" class="nw">interrupt-driven</bdi>،</span> والـ <bdi dir="ltr" class="nw">polling</bdi> طريقة قديمة/بديلة.</div>
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">CPU</bdi> بيعمل <bdi dir="ltr" class="nw">polling</bdi> للـ <bdi dir="ltr" class="nw">I/O</bdi>»</span> ← النظام <span class="nb">الحديث <bdi dir="ltr" class="nw">interrupt-driven</bdi>،</span> والـ <bdi dir="ltr" class="nw">polling</bdi> طريقة قديمة/بديلة.</div>
     </div>
   </details>
 </article>
@@ -245,7 +245,7 @@
     <div class="trap"><b>Trap:</b> calling the <b>SSD volatile</b>. It keeps its data after the power is cut.</div>
   </div>
   <div class="rf rf-rep"><div class="rf-h">📌 خلاصة الجزء</div>
-      <p dir="rtl"><b></p><p class="qline-ltr" dir="ltr"><span class="qen">«Which storage medium is the slowest / fastest?»</span></p><p dir="rtl"></b> ظهرت بصيغتين: <span class="qen">«slowest regarding access speed»</span> (الإجابة: <span class="nb"><bdi dir="ltr" class="nw">magnetic tape</bdi>،</span><span class="exref"> ولو كانت الاختيارات في ورقة 2025 </span><bdi dir="ltr" class="wrap nw">cache/main/register/SSD</bdi> فالإجابة <bdi dir="ltr" class="nw">SSD</bdi>) و<span class="qen">«fastest»</span> (الإجابة: <bdi dir="ltr" class="nw">register</bdi>). <b>اقرا الاختيارات الأول</b> — السؤال واحد والإجابة بتتغير حسب اللي معروض.</p>
+      <p dir="rtl"><b></p><p class="qline-ltr" dir="ltr"><span class="qen">«Which storage medium is the slowest / fastest?»</span></p><p dir="rtl"></b> ظهرت بصيغتين: <span class="qen"><span class="qline-ltr" dir="ltr">«slowest regarding access speed»</span></span> (الإجابة: <span class="nb"><bdi dir="ltr" class="nw">magnetic tape</bdi>،</span><span class="exref"> ولو كانت الاختيارات في ورقة 2025 </span><bdi dir="ltr" class="wrap nw">cache/main/register/SSD</bdi> فالإجابة <bdi dir="ltr" class="nw">SSD</bdi>) و<span class="qen"><span class="qline-ltr" dir="ltr">«fastest»</span></span> (الإجابة: <bdi dir="ltr" class="nw">register</bdi>). <b>اقرا الاختيارات الأول</b> — السؤال واحد والإجابة بتتغير حسب اللي معروض.</p>
     </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>أسرع = أغلى = أصغر</small></span><span class="ar-plus"></span></summary>
@@ -259,7 +259,7 @@
     </ol></div>
     
     <div class="trap"><b>فخ:</b> تعتبر الـ <bdi dir="ltr" class="nw">cache</bdi> أسرع من الـ <bdi dir="ltr" class="nw">register</bdi>، وده غلط. الريجستر جوه الـ <bdi dir="ltr" class="nw">CPU</bdi> وهو الأسرع على الإطلاق.</div>
-    <div class="trap"><b>فخ:</b> «الـ <bdi dir="ltr" class="nw">SSD</bdi> <bdi dir="ltr" class="nw">volatile</bdi>» ← لأ، الـ <bdi dir="ltr" class="nw">SSD</bdi> بيحفظ بعد الكهرباء.</div>
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">SSD</bdi> <bdi dir="ltr" class="nw">volatile</bdi>»</span> ← لأ، الـ <bdi dir="ltr" class="nw">SSD</bdi> بيحفظ بعد الكهرباء.</div>
     </div>
   </details>
 </article>
@@ -357,7 +357,7 @@
       <li>وظيفته: يظبط الجهاز، وبعدين <b>يحمّل الـ <bdi dir="ltr" class="nw">kernel</bdi></b> ويشغله.</li>
     </ul>
     
-    <div class="trap"><b>فخ:</b> «الـ <bdi dir="ltr" class="nw">bootstrap</bdi> في الـ <bdi dir="ltr" class="nw">RAM</bdi>» ← غلط، الرام بتفضى مع الكهرباء.</div>
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">bootstrap</bdi> في الـ <bdi dir="ltr" class="nw">RAM</bdi>»</span> ← غلط، الرام بتفضى مع الكهرباء.</div>
     </div>
   </details>
 </article>
@@ -374,7 +374,7 @@
       <p dir="rtl"><b></p><p class="qline-ltr" dir="ltr"><span class="qen">«Kernel mode of operating system mode bit is …»</span></p><p dir="rtl"></b> — الإجابة <bdi dir="ltr" class="nw">0</b>. وظهر سؤال مشابه في 2026 عن <bdi dir="ltr" class="nw">context switch</bdi> وحفظ/استرجاع حالة العملية.</p>
     </div>
   <div class="rf rf-doc"><span class="rf-b">الدكتور شدد عليه</span><div class="rf-h">🔴 الدكتور شدد عليه</div>
-      <p>الـ <bdi dir="ltr" class="nw">dual-mode</bdi> والـ <bdi dir="ltr" class="nw">timer</bdi> هما جواب سؤال «إزاي الـ <bdi dir="ltr" class="nw">OS</bdi> بيحمي نفسه؟» — والدكتور بيقولها في المحاضرة بصيغة: من غير الـ <bdi dir="ltr" class="nw">mode bit</bdi> مفيش <bdi dir="ltr" class="nw">protection</bdi> خالص.</p>
+      <p>الـ <bdi dir="ltr" class="nw">dual-mode</bdi> والـ <bdi dir="ltr" class="nw">timer</bdi> هما جواب سؤال <span class="qline-ltr" dir="ltr">«إزاي الـ <bdi dir="ltr" class="nw">OS</bdi> بيحمي نفسه؟»</span> — والدكتور بيقولها في المحاضرة بصيغة: من غير الـ <bdi dir="ltr" class="nw">mode bit</bdi> مفيش <bdi dir="ltr" class="nw">protection</bdi> خالص.</p>
     </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>mode bit = 0 kernel · 1 user</small></span><span class="ar-plus"></span></summary>
@@ -434,7 +434,7 @@
     <ul>
       <li><b>Protection</b> جوه الجهاز: عملية ماتقدرش تقرا ميموري عملية تانية.</li>
       <li><b>Security</b> من بره: حد غريب يحاول يدخل النظام. بتبدأ بـ <bdi dir="ltr" class="nw">user identification</bdi> (اسم/باسورد).</li>
-      <li><span class="exref">الفرق ده بيتسأل كتير في MCQ بصيغة </span><span class="qen">«protection is …»</span>.</li>
+      <li><span class="exref">الفرق ده بيتسأل كتير في MCQ بصيغة </span><span class="qen"><span class="qline-ltr" dir="ltr">«protection is …»</span></span>.</li>
     </ul>
     <div class="trap"><b>فخ:</b> تستخدم الكلمتين بالتبادل. الاتنين مش حاجة واحدة.</div>
     </div>
@@ -533,7 +533,7 @@
       <li><b>Real-time</b>: <bdi dir="ltr" class="wrap nw">interrupt latency should be minimal</bdi> — سؤال <bdi dir="ltr" class="nw">MCQ</bdi> في 2024.</li>
       <li><b>P2P</b>: كل جهاز ممكن يكون عميل وسيرفر في نفس الوقت.</li>
     </ul>
-    <div class="trap"><b>فخ:</b> «<bdi dir="ltr" class="nw">PaaS</bdi> = برنامج جاهز» ← ده <bdi dir="ltr" class="nw">SaaS</bdi> مش <bdi dir="ltr" class="nw">PaaS</bdi>، خد بالك من الفرق. الـ <bdi dir="ltr" class="nw">PaaS</bdi> منصة.</div>
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«<bdi dir="ltr" class="nw">PaaS</bdi> = برنامج جاهز»</span> ← ده <bdi dir="ltr" class="nw">SaaS</bdi> مش <bdi dir="ltr" class="nw">PaaS</bdi>، خد بالك من الفرق. الـ <bdi dir="ltr" class="nw">PaaS</bdi> منصة.</div>
     </div>
   </details>
 </article>
