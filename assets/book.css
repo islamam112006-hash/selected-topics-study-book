@@ -718,3 +718,7 @@ li.term-li>span.ar-line{display:block;direction:rtl;text-align:right;overflow-wr
 .term-list>li{unicode-bidi:plaintext;direction:ltr;text-align:start;word-break:normal;overflow-wrap:break-word;letter-spacing:normal;word-spacing:normal}
 .term-list>li .gloss{text-align:right;text-align-last:right;word-break:normal;overflow-wrap:break-word;letter-spacing:normal;word-spacing:normal;white-space:normal}
 li.term-li>span.ar-line{text-align:right;text-align-last:right;word-break:normal;overflow-wrap:break-word;letter-spacing:normal;word-spacing:normal}
+
+/* Arabic inside term rows must not use the monospace stack (it breaks letter joins and looks stretched) */
+.term-list>li{font-family:var(--ar),system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:normal!important;word-spacing:normal!important}
+.term-list>li .gloss{font-family:var(--ar),system-ui,-apple-system,"Segoe UI",sans-serif!important;letter-spacing:normal!important}
