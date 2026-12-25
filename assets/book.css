@@ -659,4 +659,4 @@ body.dark .vac,body.dark .envgame,body.dark .puz,body.dark .slab,body.dark .roml
 body.dark .exam{border-color:#9A7614;background:color-mix(in oklch,#D9A514 10%,#1F1D27)}
 .exam-tag{background:#FFE7A6;color:#3A2C00;border-radius:7px;padding:1px 7px;font-weight:800;font-size:.9em;white-space:nowrap}
 body.dark .exam-tag{background:#6B5406;color:#FFE7A6}
-#top{bottom:96px!important;right:12px!important;left:auto!important;width:42px!important;height:42px!important}
+@media(max-width:700px){#top{display:none!important}}
