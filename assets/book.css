@@ -745,3 +745,9 @@ li.term-li>span.ar-line{text-align:right;text-align-last:right;word-break:normal
 .q-opts{display:flex;flex-direction:column;gap:6px}
 .q-opt{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:start;unicode-bidi:plaintext;padding:9px 12px;border-radius:10px;border:1px solid rgba(0,0,0,.12);background:rgba(0,0,0,.02);font:inherit;cursor:pointer}
 .q-opt>span:first-child{font-weight:800;opacity:.55;flex:0 0 auto}
+
+/* quiz rows run left-to-right so the number and the letter lead the line; the text itself keeps its own direction */
+.q-q{direction:ltr}
+.q-q>span{unicode-bidi:plaintext}
+.q-opt{direction:ltr}
+.q-opt>span.ot{unicode-bidi:plaintext;flex:1 1 auto}
