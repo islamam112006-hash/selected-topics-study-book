@@ -19,28 +19,6 @@ window.STUDY = {
    "data2": "content/selected-topics/data-extra.js",
    "chapters": [
     {
-     "id": "p1",
-     "num": "01",
-     "ar": "الورقة والخطوات",
-     "en": "The sheet & its steps",
-     "file": "content/selected-topics/ch-01.html",
-     "accent": "teal",
-     "topics": [
-      "t11",
-      "t12",
-      "t13",
-      "t1c",
-      "t14",
-      "t15",
-      "t16",
-      "t17",
-      "t18",
-      "t19",
-      "t1a",
-      "t1b"
-     ]
-    },
-    {
      "id": "p2",
      "num": "02",
      "ar": "المرحلة 0 · التأسيس",
