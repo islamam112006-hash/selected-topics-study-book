@@ -220,7 +220,81 @@
     return h3 ? h3.textContent.trim() : '';
   }
 
+
+  /* short Arabic name for a part, keyed by its English heading */
+  var PART_AR = {
+    'The exam, and the two red frames': '\u0627\u0644\u0627\u0645\u062a\u062d\u0627\u0646',
+    'What an operating system is': '\u0625\u064a\u0647 \u0627\u0644\u0640 OS',
+    'Computer-system organization': '\u062a\u0646\u0638\u064a\u0645 \u0627\u0644\u0643\u0645\u0628\u064a\u0648\u062a\u0631',
+    'Storage hierarchy': '\u0627\u0644\u062a\u062e\u0632\u064a\u0646',
+    'Computer-system architecture': '\u0627\u0644\u0645\u0639\u0645\u0627\u0631\u064a\u0629',
+    'OS operations': '\u0639\u0645\u0644\u064a\u0627\u062a \u0627\u0644\u0640 OS',
+    'Resource management': '\u0627\u0644\u0645\u0648\u0627\u0631\u062f \u0648\u0627\u0644\u0623\u0645\u0627\u0646',
+    'Data structures and environments': '\u0627\u0644\u0628\u064a\u0626\u0627\u062a',
+    'What these two chapters cover': '\u0627\u0644\u0644\u064a \u0628\u064a\u063a\u0637\u064a\u0647 \u0627\u0644\u0634\u0627\u0628\u062a\u0631\u064a\u0646',
+    'The services an OS sells': '\u0627\u0644\u062e\u062f\u0645\u0627\u062a',
+    'The door into the kernel': '\u0628\u0627\u0628 \u0627\u0644\u062f\u062e\u0648\u0644 \u0644\u0644\u0646\u0648\u0627\u0629',
+    'A program that came alive': '\u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c \u0627\u0644\u0644\u064a \u0628\u0642\u0649 \u0639\u0645\u0644\u064a\u0629',
+    'Who gets the CPU, and what it costs to change your mind': '\u0645\u064a\u0646 \u064a\u0627\u062e\u062f \u0627\u0644\u0645\u0639\u0627\u0644\u062c',
+    'Making a process, and killing one': '\u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u0639\u0645\u0644\u064a\u0629 \u0648\u0642\u062a\u0644\u0647\u0627',
+    'Two processes, one conversation': '\u0639\u0645\u0644\u064a\u062a\u064a\u0646 \u0628\u064a\u062a\u0643\u0644\u0645\u0648\u0627'
+  };
+
+  /* ---------------- sticky section bar ----------------
+     Every chapter gets a bar of its own sections, built from the page:
+     a chapter with 3+ parts lists the parts; a shorter one lists its topics. */
+  function sectionItems() {
+    var parts = $$('section.part', view), items = [];
+    function ar(s) { return /[\u0600-\u06FF]/.test(s); }
+    if (parts.length >= 3) {
+      parts.forEach(function (p) {
+        if (!p.id) return;
+        var num = $('.part-num', p), k = $('.part-k', p), h2 = $('h2', p);
+        var segs = (k ? k.textContent : '').split('\u00b7').map(function (x) { return x.trim(); }).filter(Boolean);
+        var arabic = segs.filter(ar).pop() || '';
+        var en = h2 ? h2.textContent.replace(/\s+/g, ' ').trim() : '';
+        items.push({ id: p.id, num: num ? num.textContent.trim() : '', label: PART_AR[en] || arabic || en });
+      });
+    } else {
+      $$('article.topic', view).forEach(function (a) {
+        if (!a.id) return;
+        var num = $('.t-num', a), ta = $('.t-ar', a), h3 = $('h3', a);
+        var label = ta ? ta.textContent.trim() : (h3 ? h3.textContent.trim() : '');
+        if (!label) return;
+        items.push({ id: a.id, num: num ? num.textContent.trim() : '', label: label });
+      });
+    }
+    return items;
+  }
+
+  function buildSectionBar(s, c) {
+    var old = $('.sb-secs', view); if (old) old.parentNode.removeChild(old);
+    var items = sectionItems();
+    var extra = [];
+    if ($('#map', view)) extra.push({ id: 'map', label: 'Map' });
+    if ($('#cheat', view)) extra.push({ id: 'cheat', label: '\u{1F4DA} \u062e\u0644\u0627\u0635\u0629 \u0627\u0644\u062e\u0644\u0627\u0635\u064a\u0635' });
+    if (!items.length && !extra.length) return;
+    var nav = document.createElement('nav');
+    nav.className = 'sb-secs';
+    nav.setAttribute('aria-label', '\u0623\u0642\u0633\u0627\u0645 \u0627\u0644\u062c\u0632\u0621');
+    var html = '<div class="sb-secs-in">';
+    items.concat(extra).forEach(function (it) {
+      html += '<a href="#' + esc(it.id) + '" data-go="' + esc(it.id) + '">' +
+        (it.num ? '<b>' + esc(it.num) + '</b>' : '') + '<span>' + esc(it.label) + '</span></a>';
+    });
+    html += '</div>';
+    nav.innerHTML = html;
+    view.insertBefore(nav, view.firstChild);
+    nav.addEventListener('click', function (ev) {
+      var a = ev.target.closest('a[data-go]'); if (!a) return;
+      ev.preventDefault();
+      var el = document.getElementById(a.getAttribute('data-go'));
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
+
   function decorate(s, c) {
+    buildSectionBar(s, c);
     var part = $('.part', view);
     var topics = $$('article.topic', view);
     if (part && topics.length) {
@@ -235,6 +309,8 @@
       part.parentNode.insertBefore(chips, part.nextSibling);
     }
     buildQuizzes(view);
+    /* the reason line under a question stays hidden until the reader answers it */
+    $$('section.quiz .q:not([data-done]) .why', view).forEach(function (w) { w.hidden = true; });
     if (c.id === 'contents' && s.footer) {
       var f = document.createElement('div');
       f.className = 'sb-foot';
