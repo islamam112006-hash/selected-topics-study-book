@@ -654,6 +654,9 @@ body.dark .vac,body.dark .envgame,body.dark .puz,body.dark .slab,body.dark .roml
 }
 .exam{position:relative;border:1.5px solid #D9A514;background:color-mix(in oklch,#D9A514 13%,var(--card));border-radius:16px;padding:14px 16px 12px;margin:16px 0}
 .exam-h{display:inline-block;font:800 12px var(--ar);background:#D9A514;color:#1A1508;border-radius:9px;padding:2px 10px;margin-bottom:9px}
+.exam p{margin:6px 0 0}
+.exam .exam-q{margin:2px 0 0;font:800 15px/1.7 var(--en,var(--ar));color:#2B2200}
+body.dark .exam .exam-q{color:#FFE7A6}
 .exam ul{margin:0;padding-inline-start:18px}
 .exam li{margin:5px 0;font-size:14.5px;line-height:1.75}
 body.dark .exam{border-color:#9A7614;background:color-mix(in oklch,#D9A514 10%,#1F1D27)}
