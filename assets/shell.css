@@ -470,3 +470,22 @@ body.sb-full .sb-secs-in{padding-left:66px}
 }
 body.sb-full.show-x #sb-fs-x{display:flex;opacity:1;transform:scale(1)}
 #sb-fs-x:active{transform:scale(.94)}
+
+
+/* ---- quiz option legibility, both themes (appended) ---- */
+.q-opt{color:var(--ink);background:var(--card);border:1px solid var(--line)}
+.q-opt>span:first-child{color:var(--ink);opacity:.6}
+.q-opt:disabled{opacity:1;cursor:default}
+.q-opt:not(:disabled):hover{border-color:var(--c);background:var(--paper2)}
+.q-opt.ok{background:var(--ok-soft);border-color:var(--ok);color:var(--ink)}
+.q-opt.no{background:var(--bad-soft);border-color:var(--bad);color:var(--ink)}
+.q-opt.ok>span:first-child,.q-opt.no>span:first-child{opacity:1}
+.q-opt.ok>span:first-child{color:var(--ok)}
+.q-opt.no>span:first-child{color:var(--bad)}
+.q-fb{color:var(--ink)}
+.q-fb b,.q-fb strong{color:var(--ink)}
+section.quiz .opt{color:var(--ink)}
+section.quiz .opt .L{color:var(--ink)}
+section.quiz .why{color:var(--ink)}
+body.dark .q-opt,html.dark .q-opt{color:var(--ink);background:var(--card)}
+body.dark .q-fb,html.dark .q-fb{color:var(--ink)}
