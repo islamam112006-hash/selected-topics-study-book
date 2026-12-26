@@ -1827,7 +1827,32 @@ bdi.nw,.nw{white-space:normal}
 table.rb-cmp th{word-break:normal;overflow-wrap:normal}
 table.rb-cmp td:first-child{word-break:normal;overflow-wrap:break-word}
 </style>
-<style>.qen{display:block;direction:ltr;text-align:left;margin:7px 0;padding:7px 11px;border-radius:9px;background:rgba(15,23,42,.05);font-size:.95em;line-height:1.55;font-family:"DejaVu Sans",system-ui,sans-serif;overflow-wrap:anywhere}.trap .qen,.rf .qen{color:#b42318;background:rgba(180,35,24,.08);border-inline-start:3px solid #b42318}html[data-theme="dark"] .qen,.night .qen{background:rgba(255,255,255,.07)}html[data-theme="dark"] .trap .qen,.night .trap .qen{color:#ff8b7d;background:rgba(255,80,60,.13);border-inline-start-color:#ff8b7d}</style><style>.dark .qen{background:rgba(255,255,255,.07);color:#e7ecf3}.dark .trap .qen,.dark .rf .qen{color:#ff8b7d;background:rgba(255,80,60,.14);border-inline-start-color:#ff8b7d}</style><style>.exref{background:linear-gradient(transparent 58%,oklch(0.93 0.13 95) 58%);border-radius:3px;padding:0 1px}body.dark .exref,.dark .exref{background:linear-gradient(transparent 58%,oklch(0.55 0.11 85) 58%)}.exref b{background:none}</style><style>.quiz .q summary,.quiz .q summary span,.quiz .q-title h4,.quiz .q-ring b,.quiz .q-ring small,.quiz .why,.quiz .opt{color:var(--ink)}body.dark .quiz .q,.dark .quiz .q{background:var(--card)}body.dark .quiz .opt,.dark .quiz .opt{background:var(--paper2);border-color:var(--line)}body.dark .quiz .q-ring,.dark .quiz .q-ring{background:var(--paper2)}</style></head>
+<style>.qen{display:block;direction:ltr;text-align:left;margin:7px 0;padding:7px 11px;border-radius:9px;background:rgba(15,23,42,.05);font-size:.95em;line-height:1.55;font-family:"DejaVu Sans",system-ui,sans-serif;overflow-wrap:anywhere}.trap .qen,.rf .qen{color:#b42318;background:rgba(180,35,24,.08);border-inline-start:3px solid #b42318}html[data-theme="dark"] .qen,.night .qen{background:rgba(255,255,255,.07)}html[data-theme="dark"] .trap .qen,.night .trap .qen{color:#ff8b7d;background:rgba(255,80,60,.13);border-inline-start-color:#ff8b7d}</style><style>.dark .qen{background:rgba(255,255,255,.07);color:#e7ecf3}.dark .trap .qen,.dark .rf .qen{color:#ff8b7d;background:rgba(255,80,60,.14);border-inline-start-color:#ff8b7d}</style><style>.exref{background:linear-gradient(transparent 58%,oklch(0.93 0.13 95) 58%);border-radius:3px;padding:0 1px}body.dark .exref,.dark .exref{background:linear-gradient(transparent 58%,oklch(0.55 0.11 85) 58%)}.exref b{background:none}</style><style>.quiz .q summary,.quiz .q summary span,.quiz .q-title h4,.quiz .q-ring b,.quiz .q-ring small,.quiz .why,.quiz .opt{color:var(--ink)}body.dark .quiz .q,.dark .quiz .q{background:var(--card)}body.dark .quiz .opt,.dark .quiz .opt{background:var(--paper2);border-color:var(--line)}body.dark .quiz .q-ring,.dark .quiz .q-ring{background:var(--paper2)}</style><style>
+/* exam frames */
+.ef-wrap{max-width:1000px;margin:0 auto;padding:26px 16px 6px}
+.ef-head{display:flex;align-items:center;gap:10px;margin:0 0 14px}
+.ef-head .dot{width:12px;height:12px;border-radius:50%;background:#b42318;box-shadow:0 0 0 5px rgba(180,35,24,.18)}
+.ef-head h2{margin:0;font-family:var(--ard,'Alexandria',sans-serif);font-size:1.35rem}
+.ef-head p{margin:2px 0 0;font-size:.82rem;opacity:.75}
+.ef{border-radius:20px;padding:20px 22px;margin:0 0 18px;position:relative}
+.ef-1{background:linear-gradient(180deg,rgba(180,35,24,.10),rgba(180,35,24,.03));border:3px solid #b42318;box-shadow:0 0 0 7px rgba(180,35,24,.07)}
+.ef-2{background:linear-gradient(180deg,rgba(11,93,138,.10),rgba(11,93,138,.03));border:3px dashed #0b5d8a;box-shadow:0 0 0 7px rgba(11,93,138,.07)}
+.ef-tag{position:absolute;top:-16px;inset-inline-start:22px;display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;font:800 .92rem var(--ard,'Alexandria',sans-serif);color:#fff}
+.ef-1 .ef-tag{background:#b42318}
+.ef-2 .ef-tag{background:#0b5d8a}
+.ef-tag .ic{font-size:1.05rem}
+.ef-sub{margin:14px 0 10px;font-size:.85rem;font-weight:700;opacity:.8}
+.ef ul{margin:0;padding-inline-start:20px;font-size:.95rem;line-height:1.9}
+.ef ul li{margin:7px 0}
+.ef .src{font-size:.78rem;opacity:.7;white-space:nowrap}
+body.dark .ef,body.dark .ef ul,body.dark .ef li,body.dark .ef p,body.dark .ef b{color:#F1ECE4}
+body.dark .ef .src{color:#BDB6C8}
+body.dark .ef-sub{color:#F1ECE4;opacity:.9}
+body.dark .ef-head h2,body.dark .ef-head p{color:#F1ECE4}
+body.dark .ef-1{background:linear-gradient(180deg,rgba(255,90,70,.16),rgba(255,90,70,.05));box-shadow:0 0 0 7px rgba(255,90,70,.10)}
+body.dark .ef-2{background:linear-gradient(180deg,rgba(90,170,230,.16),rgba(90,170,230,.05));box-shadow:0 0 0 7px rgba(90,170,230,.10)}
+</style>
+</head>
 <body>
 <nav id="bar">
   <a class="brand" href="#home"><i>DB</i>Algebra + Normal Forms · يوم ٢</a>
@@ -1854,6 +1879,34 @@ table.rb-cmp td:first-child{word-break:normal;overflow-wrap:break-word}
   <div class="cover-bits">Databases I · Day 2 · relational algebra · select σ · project π · rename ρ · union ∪ · intersection ∩ · difference − · cartesian product × · theta join · equi-join · natural join · outer join · aggregate · functional dependency X → Y · trivial FD · transitivity · decomposition · union · accumulation · augmentation · equivalent FD sets · closure X⁺ · superkey · candidate key · prime attribute · full and partial dependency · transitive dependency · insertion anomaly · deletion anomaly · modification anomaly · spurious tuples · lossless decomposition · 1NF · 2NF · 3NF · BCNF · entity · relationship · cardinality · weak entity · primary key · foreign key</div>
   <div class="cover-in"><h1><span>Algebra +</span><br><span style="animation-delay:.12s"><em>Normal Forms · يوم ٢</em></span></h1></div>
 </header>
+<section class="block" id="exam-frames"><div class="ef-wrap">
+<div class="ef-head"><span class="dot"></span><div><h2>الفريمين اللي لازم تشوفهم الأول</h2><p>اتنين مختلفين في المصدر، فمختلفين في الشكل: واحد من الورق، وواحد من كلام الدكتور.</p></div></div>
+
+<div class="ef ef-1">
+  <span class="ef-tag"><span class="ic">📄</span> من الورق · اللي بيتكرر في الامتحانات السابقة</span>
+  <p class="ef-sub">من ثلاث ورقات عنده بالنص: كويز ١، وكويز ٣، وورقة الـ MCQ بالإجابات. مفيش بند هنا من غير ورقة وراه.</p>
+  <ul>
+    <li><b>الـ SQL بيتحوّل لـ relational algebra.</b> سؤال «SQL commands are compiled into …» وجوابه relational algebra expressions، ونفس الفكرة تاني في نفس الورقة بسؤال «Each SQL-DML command is translated by RDBMS into …». <span class="src">(كويز ٣ · س ١ وس ٤)</span></li>
+    <li><b>خصائص العمليات.</b> «Selection is a commutative relational operation» صح، و«Projection does not remove duplicate tuples» غلط، و«R − S» بترجّع اللي في R ومش في S. <span class="src">(كويز ٣ · س ٢ · ورقة الـ MCQ · س ٢ وس ٣)</span></li>
+    <li><b>الـ superkey والـ FD.</b> «K is a superkey for R if K functionally determines all other attributes». <span class="src">(كويز ٣ · س ٣)</span></li>
+    <li><b>قواعد الـ FD.</b> «Which rule allows adding attributes to both sides of a dependency?» والجواب augmentation. <span class="src">(ورقة الـ MCQ · س ١)</span></li>
+    <li><b>الـ normalization بيعمل إيه.</b> «Normalization mainly improves …» والجواب data integrity and consistency، مش سرعة الاستعلام. <span class="src">(ورقة الـ MCQ · س ٤)</span></li>
+    <li><b>الـ view والـ materialized view.</b> نفس الجملة مرتين في نفس الورقة: «View in RDBMS is a relation composed from base relations but is not stored on disk». <span class="src">(كويز ١ · س ١ وس ٧)</span></li>
+    <li><b>الـ null والمفاتيح.</b> «Null value is not possible for foreign key attributes» و«… for primary key attributes» — الصح إن الـ primary key بس هي اللي مينفعش تكون null. <span class="src">(كويز ١ · س ٣ وس ٦)</span></li>
+    <li><b>مستويات الـ schema ومين بيصمّمها.</b> أربع أسئلة على نفس المحور: external لكل مستخدم، والـ application programmers بيصمّموا الـ external، والـ conceptual مش عن التخزين، والـ physical هي اللي عن التخزين والـ indexes. <span class="src">(كويز ١ · س ٤ وس ٨ وس ٩ وس ١٠)</span></li>
+    <li><b>الـ integrity constraints بتتنفّذ إمتى.</b> بين إنشاء الداتابيز وتشغيل التطبيق، والـ DEFERRED بتتفحص عند الـ commit. <span class="src">(كويز ١ · س ٥ · كويز ٣ · س ٥)</span></li>
+  </ul>
+</div>
+
+<div class="ef ef-2">
+  <span class="ef-tag"><span class="ic">🎤</span> من كلام الدكتور · قال إنه جاي</span>
+  <p class="ef-sub">ده مصدره كلامه هو، مش نمط من الورق، وبيتعامل كأولوية أعلى من أي حاجة فوق.</p>
+  <p><b>في الداتابيز مفيش جملة صريحة من الدكتور بتسمّي سؤال للامتحان في اللي عنده.</b> اللي موجود أسئلة نهاية كل شابتر في كتابه، مكتوبة بيه، فبتتذاكر كأنها جاية: مكونات الـ DBMS الرئيسية، والأقفال والـ write-ahead logging والـ checkpointing، وتعريف schema و transaction و index، ومجموعة الـ true/false في آخر الشابتر الأول.</p>
+  <p>وفي الورق علامة واحدة على النطاق: سؤال الـ SQL متعلّم عليه إنه «بره الأربع فصول»، فمحدش يبني عليه. أول ما يوصلني كلام صريح منه عن سؤال جاي، بيتحط هنا بالحرف.</p>
+</div>
+</div></section>
+
+
 <section class="block" id="frames-sec"><div class="wrap">
 <div class="sec-h"><h2>الفريمين <em>الأحمرين</em></h2><p><span class="exref">اللي الدكتور شدد عليه، واللي بيتكرر في الورق بعددها.</span></p></div>
 
@@ -2526,33 +2579,6 @@ table.rb-cmp td:first-child{word-break:normal;overflow-wrap:break-word}
 
 
 </div>
-
-<section class="block" id="exam-frames"><div class="wrap">
-<div class="sec-h"><h2>الفريمين <em>بتاعين الامتحان</em></h2><p><span class="exref">اتنين منفصلين ومختلفين: اللي بيتكرر فعلاً في الورق اللي عنده، واللي الدكتور قال إنه جاي. كل بند مكتوب جنبه مصدره.</span></p></div>
-
-<div class="rf rf-doc" style="border-color:#b42318">
-  <span class="rf-b" style="background:#b42318">١ · اللي بيتكرر في الامتحانات السابقة</span>
-  <div class="rf-h"><span class="exref">من ثلاث ورقات عنده بالنص: كويز ١، وكويز ٣، وورقة الـ MCQ بالإجابات. مفيش بند هنا من غير ورقة وراه.</span></div>
-  <ul>
-    <li><b>الـ SQL بيتحوّل لـ relational algebra.</b> سؤال «SQL commands are compiled into …» وجوابه relational algebra expressions، ونفس الفكرة جاية تاني في نفس الورقة بسؤال «Each SQL-DML command is translated by RDBMS into …». <span class="exref">(كويز ٣ · س ١ وس ٤)</span></li>
-    <li><b>خصائص العمليات على العلاقات.</b> «Selection is a commutative relational operation» صح، و«Projection does not remove duplicate tuples» غلط، و«R − S» بترجّع اللي في R ومش في S. <span class="exref">(كويز ٣ · س ٢ · ورقة الـ MCQ · س ٢ وس ٣)</span></li>
-    <li><b>الـ superkey والـ FD.</b> «K is a superkey for R if K functionally determines all other attributes» — تعريف بيتسأل زي ما هو. <span class="exref">(كويز ٣ · س ٣)</span></li>
-    <li><b>قواعد الـ FD.</b> «Which rule allows adding attributes to both sides of a dependency?» والجواب augmentation. <span class="exref">(ورقة الـ MCQ · س ١)</span></li>
-    <li><b>الـ normalization بيعمل إيه.</b> «Normalization mainly improves …» والجواب data integrity and consistency، مش سرعة الاستعلام. <span class="exref">(ورقة الـ MCQ · س ٤)</span></li>
-    <li><b>الـ view والـ materialized view.</b> نفس الجملة بتتسأل مرتين في نفس الورقة: «View in RDBMS is a relation composed from base relations but is not stored on disk» — والعكس للـ materialized. <span class="exref">(كويز ١ · س ١ وس ٧)</span></li>
-    <li><b>الـ null والمفاتيح.</b> «Null value is not possible for foreign key attributes» و«Null value is not possible for primary key attributes» — نفس الفكرة مرتين، والصح إن الـ primary key بس هي اللي مينفعش تكون null. <span class="exref">(كويز ١ · س ٣ وس ٦)</span></li>
-    <li><b>مستويات الـ schema ومين بيصمّمها.</b> الـ external schema بيتظبط لكل مستخدم، وتصميم الـ external schema شغل الـ application programmers، والـ conceptual مش بتشرح التخزين، والـ physical هي اللي بتشرح التخزين والـ indexes. أربع أسئلة على نفس المحور. <span class="exref">(كويز ١ · س ٤ وس ٨ وس ٩ وس ١٠)</span></li>
-    <li><b>الـ integrity constraints بتتنفّذ إمتى.</b> «Integrity constraints are enforced when …» بين إنشاء الداتابيز وتشغيل التطبيق، والـ constraints في وضع DEFERRED بتتفحص عند الـ commit. <span class="exref">(كويز ١ · س ٥ · كويز ٣ · س ٥)</span></li>
-  </ul>
-</div>
-
-<div class="rf rf-doc" style="border-color:#0b5d8a">
-  <span class="rf-b" style="background:#0b5d8a">٢ · الدكتور قال إنه جاي</span>
-  <div class="rf-h"><span class="exref">الأولوية هنا أعلى من أي نمط متكرر فوق.</span></div>
-  <p><b>في الداتابيز مفيش جملة صريحة من الدكتور بتسمّي سؤال للامتحان في اللي عنده.</b> اللي موجود هو أسئلة نهاية كل شابتر في كتابه، وهي أسئلة الدكتور نفسه ومكتوبة بيه، فدي اللي بتتذاكر كأنها جاية: سؤال المكونات الرئيسية في الـ DBMS، والأقفال والـ write-ahead logging والـ checkpointing، وتعريف schema و transaction و index، ومجموعة الـ true/false في آخر الشابتر الأول.</p>
-  <p>وفي الورق نفسه علامة واحدة تخص النطاق: سؤال الـ SQL اللي في الورقة اتعلّم عليه إنه «بره الأربع فصول»، فمحدش يبني عليه. لو الدكتور قال جملة صريحة عن سؤال جاي، تتبعتلي وأنا أحطها هنا بالحرف.</p>
-</div>
-</div></section>
 
 <section class="block" id="map-sec">
   <div class="wrap">
