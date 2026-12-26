@@ -348,6 +348,93 @@ window.STUDY = {
      ]
     }
    ]
+  },
+  {
+   "id": "db",
+   "title": "Databases I",
+   "short": "Databases",
+   "ar": "قواعد البيانات",
+   "meta": "بنها · FCAI · الفرقة التالتة",
+   "accent": "indigo",
+   "data": "content/db/data.js",
+   "chapters": [
+    {
+     "id": "ch-01",
+     "num": "01",
+     "ar": "الشابتر الأول · التعريفات والخصائص والمستخدمون",
+     "en": "Chapter 1: definitions, characteristics, users",
+     "file": "content/db/ch-01.html",
+     "accent": "indigo",
+     "topics": [
+      "b101",
+      "b102",
+      "b103",
+      "b104",
+      "b105",
+      "b106",
+      "b107"
+     ]
+    },
+    {
+     "id": "ch-02",
+     "num": "02",
+     "ar": "الشابتر التاني · النماذج والمعمارية والموديل العلائقي",
+     "en": "Chapter 2: models, architecture, relational model",
+     "file": "content/db/ch-02.html",
+     "accent": "teal",
+     "topics": [
+      "b201",
+      "b202",
+      "b203",
+      "b204",
+      "b205",
+      "b206",
+      "b207",
+      "b208",
+      "b209",
+      "b210",
+      "b211"
+     ]
+    },
+    {
+     "id": "ch-03",
+     "num": "03",
+     "ar": "الجبر العلائقي والـ joins والاعتماد الوظيفي",
+     "en": "Relational algebra, joins, functional dependencies",
+     "file": "content/db/ch-03.html",
+     "accent": "indigo",
+     "topics": [
+      "b301",
+      "b302",
+      "b303",
+      "b304",
+      "b305",
+      "b306",
+      "b307",
+      "b308",
+      "b309"
+     ]
+    },
+    {
+     "id": "ch-04",
+     "num": "04",
+     "ar": "التكرار والصور الطبيعية والـ ER",
+     "en": "Redundancy, normal forms, ER",
+     "file": "content/db/ch-04.html",
+     "accent": "teal",
+     "topics": [
+      "b401",
+      "b402",
+      "b403",
+      "b404",
+      "b405",
+      "b406",
+      "b407",
+      "b408",
+      "b409"
+     ]
+    }
+   ]
   }
  ]
 };
