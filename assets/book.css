@@ -751,3 +751,6 @@ li.term-li>span.ar-line{text-align:right;text-align-last:right;word-break:normal
 .q-q>span{unicode-bidi:plaintext}
 .q-opt{direction:ltr}
 .q-opt>span.ot{unicode-bidi:plaintext;flex:1 1 auto}
+
+/* an arrow answer sits on its own left-to-right line, arrow first */
+.arw{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;margin-top:5px}
