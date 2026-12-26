@@ -16,6 +16,7 @@ window.STUDY = {
    "meta": "بنها · FCAI · الفرقة التالتة · د. تامر عباسي",
    "accent": "teal",
    "data": "content/selected-topics/data.js",
+   "data2": "content/selected-topics/data-extra.js",
    "chapters": [
     {
      "id": "p1",
