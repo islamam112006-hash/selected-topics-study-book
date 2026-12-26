@@ -492,3 +492,15 @@ body.dark .q-fb,html.dark .q-fb{color:var(--ink)}
 
 details.q .q-fb,details.q .why{direction:ltr;text-align:start;unicode-bidi:plaintext}
 details.q>summary .q-q{unicode-bidi:plaintext}
+
+/* ---- next/previous cards: keep the label and title inside the card at any width ---- */
+.sb-nav .sb-row{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.sb-nav a{box-sizing:border-box;overflow:hidden;padding:16px 20px;min-height:0;text-decoration:none}
+.sb-nav a small{display:block;margin:0 0 6px;line-height:1.4;white-space:normal;overflow-wrap:anywhere}
+.sb-nav a b{display:block;margin:0;line-height:1.5;white-space:normal;overflow-wrap:anywhere;font-size:14px}
+.sb-nav a.next{text-align:end}
+@media(max-width:640px){
+  .sb-nav{padding:0 14px}
+  .sb-nav .sb-row{grid-template-columns:1fr}
+  .sb-nav a{padding:14px 16px}
+}
