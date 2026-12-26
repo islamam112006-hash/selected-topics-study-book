@@ -47,14 +47,14 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> The six in one line: <b>user interface</b> (CLI, GUI, touch, or batch); <b>program execution</b> (load into memory, run, end normally or with an error); <b>I/O operations</b> (the program never touches the device itself); <b>file-system manipulation</b> (read, write, create, delete, search, permissions); <b>communications</b> (between processes, locally or over a network, by shared memory or message passing); <b>error detection</b> (in the CPU, memory, devices and user programs).</p>
     <p><span class="hy">Almost every operating system provides the same first set of services.</span><span class="exref"> What matters is naming them and matching an example to each one.</span></p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Service</th><th>What it does</th></tr>
-        <tr><td><b>User interface</b></td><td>CLI, GUI, touch screen or batch — every OS has some form of it<span class="tr-ar">يعني الطريقة اللي بتكلم بيها الجهاز، أوامر مكتوبة أو أيقونات أو لمس، وأي نظام لازم يكون فيه واحدة منهم.</span></td></tr>
-        <tr><td><b>Program execution</b></td><td>Load a program into memory, run it, end it normally or with an error<span class="tr-ar">يعني يشيل البرنامج في الذاكرة ويشغله، ويقفله في الآخر سواء خلص كويس أو وقع بغلطة.</span></td></tr>
-        <tr><td><b>I/O operations</b></td><td>A running program reads or writes a file or a device; the OS cannot let it touch the hardware directly<span class="tr-ar">يعني البرنامج يقرا ويكتب من غير ما يلمس الجهاز بإيده، النظام هو اللي يعملها عنه.</span></td></tr>
-        <tr><td><b>File-system manipulation</b></td><td>Read, write, create, delete, search files and directories, list information, manage permissions<span class="tr-ar">يعني تعمل ملف وتحذفه وتدور فيه، وتشوف محتويات الفولدرات، وتحدد مين مسموح له.</span></td></tr>
-        <tr><td><b>Communications</b></td><td>Processes exchange information, on one machine or across a network — by <b>shared memory</b> or <b>message passing</b><span class="tr-ar">يعني البرامج تتبادل بيانات بينها، في نفس الجهاز أو على الشبكة، يا بذاكرة مشتركة يا برسايل.</span></td></tr>
-        <tr><td><b>Error detection</b></td><td>The OS stays aware of errors in the CPU, memory, I/O devices and user programs, and takes the right action; debugging tools help here<span class="tr-ar">يعني النظام حاطط عينه على أي غلط في المعالج أو الذاكرة أو الأجهزة أو البرامج، ويتصرف على طول، وفيه أدوات بتساعد في تتبع الأخطاء.</span></td></tr>
+        <tr><td data-h="Service"><b>User interface</b></td><td data-h="What it does">CLI, GUI, touch screen or batch — every OS has some form of it<span class="tr-ar">يعني الطريقة اللي بتكلم بيها الجهاز، أوامر مكتوبة أو أيقونات أو لمس، وأي نظام لازم يكون فيه واحدة منهم.</span></td></tr>
+        <tr><td data-h="Service"><b>Program execution</b></td><td data-h="What it does">Load a program into memory, run it, end it normally or with an error<span class="tr-ar">يعني يشيل البرنامج في الذاكرة ويشغله، ويقفله في الآخر سواء خلص كويس أو وقع بغلطة.</span></td></tr>
+        <tr><td data-h="Service"><b>I/O operations</b></td><td data-h="What it does">A running program reads or writes a file or a device; the OS cannot let it touch the hardware directly<span class="tr-ar">يعني البرنامج يقرا ويكتب من غير ما يلمس الجهاز بإيده، النظام هو اللي يعملها عنه.</span></td></tr>
+        <tr><td data-h="Service"><b>File-system manipulation</b></td><td data-h="What it does">Read, write, create, delete, search files and directories, list information, manage permissions<span class="tr-ar">يعني تعمل ملف وتحذفه وتدور فيه، وتشوف محتويات الفولدرات، وتحدد مين مسموح له.</span></td></tr>
+        <tr><td data-h="Service"><b>Communications</b></td><td data-h="What it does">Processes exchange information, on one machine or across a network — by <b>shared memory</b> or <b>message passing</b><span class="tr-ar">يعني البرامج تتبادل بيانات بينها، في نفس الجهاز أو على الشبكة، يا بذاكرة مشتركة يا برسايل.</span></td></tr>
+        <tr><td data-h="Service"><b>Error detection</b></td><td data-h="What it does">The OS stays aware of errors in the CPU, memory, I/O devices and user programs, and takes the right action; debugging tools help here<span class="tr-ar">يعني النظام حاطط عينه على أي غلط في المعالج أو الذاكرة أو الأجهزة أو البرامج، ويتصرف على طول، وفيه أدوات بتساعد في تتبع الأخطاء.</span></td></tr>
       </table></div>
     <div class="trap"><b>Trap:</b> treating <b>error detection</b> as protection. Error detection finds a fault and acts on it; protection stops a process touching another process's resources.</div>
   </div>
@@ -84,11 +84,11 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> <b>Resource allocation</b> decides who gets the CPU, memory and I/O when more than one job wants them. <b>Logging</b> records who used what and for how long, and accounting comes out of it. <b>Protection</b> controls access to resources from inside, keeping processes out of each other. <b>Security</b> is the defence from outside: authentication and external devices.</p>
     <p><span class="hy">A second set of services exists for the system, not for the user.</span> They matter because they explain why the OS must sit between programs and hardware at all.</p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Service</th><th>What it does</th><th>Example</th></tr>
-        <tr><td><b>Resource allocation</b></td><td>When several users or jobs run at once, resources are handed out to each of them<span class="tr-ar">يعني لما كذا مستخدم أو شغل يشتغلوا في نفس الوقت، كل واحد ياخد نصيبه من الموارد.</span></td><td>CPU cycles, main memory, file storage, I/O devices</td></tr>
-        <tr><td><b>Logging</b></td><td>Keeps track of who used how much of which resource<span class="tr-ar">يعني يسجل مين استخدم إيه وقد إيه، عشان المحاسبة والإحصائيات.</span></td><td>Accounting and billing, usage statistics</td></tr>
-        <tr><td><b>Protection and security</b></td><td>Protection: all access to resources is controlled. Security: the system defends itself from outsiders<span class="tr-ar">يعني الحماية إن كل وصول للموارد تحت السيطرة، والأمان إن النظام يدافع عن نفسه ضد اللي بره.</span></td><td>Concurrent processes must not interfere; user authentication; external I/O devices guarded against invalid access</td></tr>
+        <tr><td data-h="Service"><b>Resource allocation</b></td><td data-h="What it does">When several users or jobs run at once, resources are handed out to each of them<span class="tr-ar">يعني لما كذا مستخدم أو شغل يشتغلوا في نفس الوقت، كل واحد ياخد نصيبه من الموارد.</span></td><td data-h="Example">CPU cycles, main memory, file storage, I/O devices</td></tr>
+        <tr><td data-h="Service"><b>Logging</b></td><td data-h="What it does">Keeps track of who used how much of which resource<span class="tr-ar">يعني يسجل مين استخدم إيه وقد إيه، عشان المحاسبة والإحصائيات.</span></td><td data-h="Example">Accounting and billing, usage statistics</td></tr>
+        <tr><td data-h="Service"><b>Protection and security</b></td><td data-h="What it does">Protection: all access to resources is controlled. Security: the system defends itself from outsiders<span class="tr-ar">يعني الحماية إن كل وصول للموارد تحت السيطرة، والأمان إن النظام يدافع عن نفسه ضد اللي بره.</span></td><td data-h="Example">Concurrent processes must not interfere; user authentication; external I/O devices guarded against invalid access</td></tr>
       </table></div>
       <p>Protection is about the inside, security is about the outside. The slides define them that way in one sentence each, and the MCQ uses exactly that split.</p>
     <div class="trap"><b>Trap:</b> if the wording is <b>control access to resources</b> the answer is protection; if it is <b>user authentication</b> the answer is security, and nothing else.</div>
@@ -114,12 +114,12 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> The CLI may sit inside the kernel or be a system program, and there is more than one shell. If a command is simply the name of a program, adding a new feature needs no change to the shell — that point is worth holding. GUI is icons, a mouse and a desktop; touch is gestures and a virtual keyboard; voice is spoken commands. Many systems carry the CLI and the GUI side by side.</p>
     <p><span class="hy">The user interface is one of the six services, but the deck gives each kind its own slide.</span></p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Interface</th><th>What defines it</th></tr>
-        <tr><td><b>CLI</b> (command line)</td><td>Direct command entry. Sometimes implemented in the kernel, sometimes as a system program. Multiple flavours exist (the shells). It fetches a command and executes it; commands are either built in or just the names of programs — which is why adding a feature needs no change to the shell<span class="tr-ar">يعني تكتب الأوامر بإيدك سطر ورا سطر، وأي أمر جديد بيتضاف كبرنامج لوحده من غير ما تعدل القشرة نفسها.</span></td></tr>
-        <tr><td><b>GUI</b></td><td>Desktop metaphor: mouse, keyboard, monitor; icons for files, programs and actions; mouse buttons on an object give information, options, execution, or open a folder<span class="tr-ar">يعني تشتغل بالماوس والأيقونات زي مكتب قدامك، وتكليك يمين على حاجة تلاقي معلوماتها وخياراتها وأوامرها.</span></td></tr>
-        <tr><td><b>Touch screen</b></td><td>No mouse: gestures for action and selection, a virtual keyboard for text<span class="tr-ar">يعني مفيش ماوس، بتلمس وتعمل حركات بإصبعك، والكتابة على كيبورد على الشاشة.</span></td></tr>
-        <tr><td><b>Voice</b></td><td>Commands spoken instead of typed<span class="tr-ar">يعني تقول الأمر بصوتك بدل ما تكتبه.</span></td></tr>
+        <tr><td data-h="Interface"><b>CLI</b> (command line)</td><td data-h="What defines it">Direct command entry. Sometimes implemented in the kernel, sometimes as a system program. Multiple flavours exist (the shells). It fetches a command and executes it; commands are either built in or just the names of programs — which is why adding a feature needs no change to the shell<span class="tr-ar">يعني تكتب الأوامر بإيدك سطر ورا سطر، وأي أمر جديد بيتضاف كبرنامج لوحده من غير ما تعدل القشرة نفسها.</span></td></tr>
+        <tr><td data-h="Interface"><b>GUI</b></td><td data-h="What defines it">Desktop metaphor: mouse, keyboard, monitor; icons for files, programs and actions; mouse buttons on an object give information, options, execution, or open a folder<span class="tr-ar">يعني تشتغل بالماوس والأيقونات زي مكتب قدامك، وتكليك يمين على حاجة تلاقي معلوماتها وخياراتها وأوامرها.</span></td></tr>
+        <tr><td data-h="Interface"><b>Touch screen</b></td><td data-h="What defines it">No mouse: gestures for action and selection, a virtual keyboard for text<span class="tr-ar">يعني مفيش ماوس، بتلمس وتعمل حركات بإصبعك، والكتابة على كيبورد على الشاشة.</span></td></tr>
+        <tr><td data-h="Interface"><b>Voice</b></td><td data-h="What defines it">Commands spoken instead of typed<span class="tr-ar">يعني تقول الأمر بصوتك بدل ما تكتبه.</span></td></tr>
       </table></div>
       <p>Most modern systems ship both a CLI and a GUI at once — the deck says so explicitly.</p>
     <div class="trap"><b>Trap:</b> assuming the <b>shell</b> must be part of the <b>kernel</b>. It does not have to be.</div>
@@ -171,13 +171,13 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> Programs reach it through an <b>API</b>: Win32 on Windows, the Java API for Java. Every system call has a <b>number</b>, and the interface holds a table indexed by those numbers. The caller need not know the implementation — the API and the run-time support library hide it.</p>
     <p><span class="hy">A system call is the programming interface to the services provided by the OS.</span> Programs almost never call it directly: they go through a high-level API.</p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Point</th><th>Detail</th></tr>
-        <tr><td>Written in</td><td>Usually C or C++<span class="tr-ar">يعني مكتوب بلغة قريبة من الهاردوير عشان يبقى سريع، والغالب سي أو سي بلس بلس.</span></td></tr>
-        <tr><td>Accessed through</td><td>An API, not the raw call: <b>Win32 API</b> on Windows, the <b>Java API</b> for the JVM<span class="tr-ar">يعني البرامج بتكلمه من خلال واجهة جاهزة مش بالنداء الخام، وكل نظام عنده واجهته.</span></td></tr>
-        <tr><td>How it is found</td><td>Each system call has a <b>number</b>; the system-call interface keeps a <b>table indexed by those numbers</b><span class="tr-ar">يعني كل نداء له رقم، والواجهة عندها جدول بالأرقام دي بتوصل بيه للنداء اللي عايزه.</span></td></tr>
-        <tr><td>What it returns</td><td>The status of the call and any return values<span class="tr-ar">يعني بيرجعلك حالة النداء نجح ولا فشل، وأي قيمة راجعة معاه.</span></td></tr>
-        <tr><td>What the caller must know</td><td>Only what the OS will do — not how it is implemented. The details are hidden by the API, managed by a run-time support library linked in by the compiler<span class="tr-ar">يعني انت محتاج تعرف هو هيعمل إيه بس، مش إزاي اتعمل من جوه، والتفاصيل مخبية عنك في مكتبة بتتربط وقت الترجمة.</span></td></tr>
+        <tr><td data-h="Point">Written in</td><td data-h="Detail">Usually C or C++<span class="tr-ar">يعني مكتوب بلغة قريبة من الهاردوير عشان يبقى سريع، والغالب سي أو سي بلس بلس.</span></td></tr>
+        <tr><td data-h="Point">Accessed through</td><td data-h="Detail">An API, not the raw call: <b>Win32 API</b> on Windows, the <b>Java API</b> for the JVM<span class="tr-ar">يعني البرامج بتكلمه من خلال واجهة جاهزة مش بالنداء الخام، وكل نظام عنده واجهته.</span></td></tr>
+        <tr><td data-h="Point">How it is found</td><td data-h="Detail">Each system call has a <b>number</b>; the system-call interface keeps a <b>table indexed by those numbers</b><span class="tr-ar">يعني كل نداء له رقم، والواجهة عندها جدول بالأرقام دي بتوصل بيه للنداء اللي عايزه.</span></td></tr>
+        <tr><td data-h="Point">What it returns</td><td data-h="Detail">The status of the call and any return values<span class="tr-ar">يعني بيرجعلك حالة النداء نجح ولا فشل، وأي قيمة راجعة معاه.</span></td></tr>
+        <tr><td data-h="Point">What the caller must know</td><td data-h="Detail">Only what the OS will do — not how it is implemented. The details are hidden by the API, managed by a run-time support library linked in by the compiler<span class="tr-ar">يعني انت محتاج تعرف هو هيعمل إيه بس، مش إزاي اتعمل من جوه، والتفاصيل مخبية عنك في مكتبة بتتربط وقت الترجمة.</span></td></tr>
       </table></div>
       <p><span class="exref">That last row is the exam sentence: the programmer is shielded from the implementation by the API and its library.</span></p>
     <div class="trap"><b>Trap:</b> answering <b>API</b> or <b>library</b> to “the interface to the services of the OS is provided by …”. The answer is <b>system calls</b>. The API is what the program is written against; the interface itself is the system call.</div>
@@ -206,11 +206,11 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> Three ways to pass the parameters. <b>Registers</b>: fastest and simplest, but limited by how many registers there are. <b>Block or table</b>: the parameters sit in a block in memory and a register holds the block's address — the way Linux and Solaris do it. <b>Stack</b>: the program pushes and the OS pops. Block and stack put no limit on the number or length of the parameters.</p>
     <p><span class="hy">Three methods are used to pass parameters to the OS.</span><span class="exref"> The exam asks which one Linux and Solaris use.</span></p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Method</th><th>How</th><th>Limit</th></tr>
-        <tr><td><b>Registers</b></td><td>The simplest: parameters are placed in registers</td><td>Sometimes there are more parameters than registers</td></tr>
-        <tr><td><b>Block or table</b></td><td>Parameters are stored in a block in memory, and the <b>address</b> of that block is passed in a register</td><td>No limit — used by <b>Linux and Solaris</b></td></tr>
-        <tr><td><b>Stack</b></td><td>The program pushes the parameters; the OS pops them</td><td>No limit</td></tr>
+        <tr><td data-h="Method"><b>Registers</b></td><td data-h="How">The simplest: parameters are placed in registers</td><td data-h="Limit">Sometimes there are more parameters than registers</td></tr>
+        <tr><td data-h="Method"><b>Block or table</b></td><td data-h="How">Parameters are stored in a block in memory, and the <b>address</b> of that block is passed in a register</td><td data-h="Limit">No limit — used by <b>Linux and Solaris</b></td></tr>
+        <tr><td data-h="Method"><b>Stack</b></td><td data-h="How">The program pushes the parameters; the OS pops them</td><td data-h="Limit">No limit</td></tr>
       </table></div>
       <p>Block and stack do not limit the number or the length of the parameters; registers do.</p>
     <div class="trap"><b>Trap:</b> answering <b>stack</b> to “which approach is taken by Linux and Solaris”. It is the <b>block/table</b>.</div>
@@ -236,14 +236,14 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> Telling them apart: anything about a process being created, ending, or calling another process is <b>process control</b>. Files are <b>file management</b>; devices are <b>device management</b>. Messages or shared memory are <b>communications</b>. Time, date and attributes are <b>information maintenance</b>. Permissions, denying and allowing are <b>protection</b>.</p>
     <p><span class="hy">The deck groups system calls into six families.</span> An MCQ gives you a call and asks which family it belongs to.</p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Type</th><th>Calls in it</th></tr>
-        <tr><td><b>Process control</b></td><td>create / terminate a process, end, abort, load, execute, get and set process attributes, wait for time, wait for an event, signal an event, allocate and free memory, dump memory on error, debuggers and single stepping, locks for shared data</td></tr>
-        <tr><td><b>File management</b></td><td>create, delete, open, close, read, write, reposition, get and set file attributes</td></tr>
-        <tr><td><b>Device management</b></td><td>request and release a device, read, write, reposition, get and set device attributes, logically attach or detach devices</td></tr>
-        <tr><td><b>Communications</b></td><td>create and delete a connection, send and receive messages (message-passing model), shared-memory model: create and gain access to memory regions, transfer status, attach and detach remote devices</td></tr>
-        <tr><td><b>Information maintenance</b></td><td>get or set the time and date, get or set system data, get and set process, file or device attributes</td></tr>
-        <tr><td><b>Protection</b></td><td>control access to resources, get and set permissions, allow and deny user access</td></tr>
+        <tr><td data-h="Type"><b>Process control</b></td><td data-h="Calls in it">create / terminate a process, end, abort, load, execute, get and set process attributes, wait for time, wait for an event, signal an event, allocate and free memory, dump memory on error, debuggers and single stepping, locks for shared data</td></tr>
+        <tr><td data-h="Type"><b>File management</b></td><td data-h="Calls in it">create, delete, open, close, read, write, reposition, get and set file attributes</td></tr>
+        <tr><td data-h="Type"><b>Device management</b></td><td data-h="Calls in it">request and release a device, read, write, reposition, get and set device attributes, logically attach or detach devices</td></tr>
+        <tr><td data-h="Type"><b>Communications</b></td><td data-h="Calls in it">create and delete a connection, send and receive messages (message-passing model), shared-memory model: create and gain access to memory regions, transfer status, attach and detach remote devices</td></tr>
+        <tr><td data-h="Type"><b>Information maintenance</b></td><td data-h="Calls in it">get or set the time and date, get or set system data, get and set process, file or device attributes</td></tr>
+        <tr><td data-h="Type"><b>Protection</b></td><td data-h="Calls in it">control access to resources, get and set permissions, allow and deny user access</td></tr>
       </table></div>
     <div class="trap"><b>Trap:</b> <b>get time</b> is information maintenance, not process control, even though a process is the one calling it.</div>
   </div>
@@ -290,13 +290,13 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> The four parts in memory: <b>text</b> is the code, <b>data</b> is the global variables, <b>heap</b> is memory taken at run time, <b>stack</b> holds function parameters, return addresses and local variables. The PC and the registers are the current activity. One program can be several processes — the same program running for several users.</p>
     <p><span class="hy">A program is a passive entity stored on disk; a process is active.</span> The program becomes a process when its executable file is loaded into memory.</p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Part</th><th>What sits there</th></tr>
-        <tr><td><b>Text</b> (the program code)</td><td>The instructions themselves</td></tr>
-        <tr><td><b>Program counter and registers</b></td><td>The current activity: which instruction is next, and the register contents</td></tr>
-        <tr><td><b>Stack</b></td><td>Temporary data: function parameters, return addresses, local variables</td></tr>
-        <tr><td><b>Data</b></td><td>Global variables</td></tr>
-        <tr><td><b>Heap</b></td><td>Memory allocated dynamically while the program runs</td></tr>
+        <tr><td data-h="Part"><b>Text</b> (the program code)</td><td data-h="What sits there">The instructions themselves</td></tr>
+        <tr><td data-h="Part"><b>Program counter and registers</b></td><td data-h="What sits there">The current activity: which instruction is next, and the register contents</td></tr>
+        <tr><td data-h="Part"><b>Stack</b></td><td data-h="What sits there">Temporary data: function parameters, return addresses, local variables</td></tr>
+        <tr><td data-h="Part"><b>Data</b></td><td data-h="What sits there">Global variables</td></tr>
+        <tr><td data-h="Part"><b>Heap</b></td><td data-h="What sits there">Memory allocated dynamically while the program runs</td></tr>
       </table></div>
       <p>Two more facts the deck states: execution of a single process progresses sequentially — no two instructions of one process run in parallel — and one program can be several processes, for example several users running the same program.</p>
     <div class="trap"><b>Trap:</b> forgetting that the instructions of <b>one</b> process run in order. Parallel execution is between processes or threads, not inside a single process.</div>
@@ -329,13 +329,13 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> Five circles: <b>new, ready, running, waiting, terminated</b>. The arrows: new → ready; ready → running (the scheduler); running → waiting (an I/O request); waiting → ready (the event happened); running → ready (the quantum ran out); running → terminated. There is no arrow from waiting to running: it passes through ready. One line under each circle in your own words is what makes the drawing yours.</p>
     <p><span class="hy">As a process executes it changes state, and the diagram of those states is the long question that repeats.</span></p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>State</th><th>Meaning</th></tr>
-        <tr><td><b>New</b></td><td>The process is being created<span class="tr-ar">يعني البرنامج لسه بيتولد، النظام بيجهز له اللي محتاجه قبل ما يبقى جاهز يشتغل.</span></td></tr>
-        <tr><td><b>Ready</b></td><td>Waiting to be assigned to a processor<span class="tr-ar">يعني خلص تجهيزه ومستني دوره، واقف في الطابور لحد ما المعالج يفضى له.</span></td></tr>
-        <tr><td><b>Running</b></td><td>Instructions are being executed<span class="tr-ar">يعني هو اللي شغال على المعالج دلوقتي، بينفذ أمر ورا أمر.</span></td></tr>
-        <tr><td><b>Waiting</b></td><td>Waiting for some event to occur (an I/O completion, a signal)<span class="tr-ar">يعني واقف مستني حاجة تحصل من بره، زي إن القرص يخلص القراية، وبعدها يرجع يستنى دوره تاني.</span></td></tr>
-        <tr><td><b>Terminated</b></td><td>The process has finished execution<span class="tr-ar">يعني خلص خالص، مبقى له لازمة، والنظام بيرجع الموارد اللي كان ماسكها.</span></td></tr>
+        <tr><td data-h="State"><b>New</b></td><td data-h="Meaning">The process is being created<span class="tr-ar">يعني البرنامج لسه بيتولد، النظام بيجهز له اللي محتاجه قبل ما يبقى جاهز يشتغل.</span></td></tr>
+        <tr><td data-h="State"><b>Ready</b></td><td data-h="Meaning">Waiting to be assigned to a processor<span class="tr-ar">يعني خلص تجهيزه ومستني دوره، واقف في الطابور لحد ما المعالج يفضى له.</span></td></tr>
+        <tr><td data-h="State"><b>Running</b></td><td data-h="Meaning">Instructions are being executed<span class="tr-ar">يعني هو اللي شغال على المعالج دلوقتي، بينفذ أمر ورا أمر.</span></td></tr>
+        <tr><td data-h="State"><b>Waiting</b></td><td data-h="Meaning">Waiting for some event to occur (an I/O completion, a signal)<span class="tr-ar">يعني واقف مستني حاجة تحصل من بره، زي إن القرص يخلص القراية، وبعدها يرجع يستنى دوره تاني.</span></td></tr>
+        <tr><td data-h="State"><b>Terminated</b></td><td data-h="Meaning">The process has finished execution<span class="tr-ar">يعني خلص خالص، مبقى له لازمة، والنظام بيرجع الموارد اللي كان ماسكها.</span></td></tr>
       </table></div>
       <p>The transitions are what earn the points: new → ready → running → terminated, running → waiting when it asks for I/O, waiting → ready when the event happens, and running → ready when the scheduler takes the CPU away. <b>Waiting never goes straight to running.</b></p>
       <p>one set asks it as an MCQ: a blocked process whose I/O completes goes to <b>ready</b>, not to running or terminated. one set asks you to draw the diagram and describe each state.</p>
@@ -365,15 +365,15 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> The seven fields: <b>state</b>, the <b>PC</b> and the <b>registers</b> — those three are what put the process back where it stopped. <b>Scheduling information</b>: priority and queue pointers. <b>Memory information</b>: the memory reserved for the process. <b>Accounting information</b>: CPU time used, elapsed time, limits. <b>I/O status</b>: devices and open files.</p>
     <p><span class="hy">Each process has one process control block (also called a task control block).</span> It is the record the OS saves and reloads on every switch.</p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Field</th><th>Content</th></tr>
-        <tr><td><b>Process state</b></td><td>running, waiting, ready, …<span class="tr-ar">يعني هو دلوقتي في أنهي حالة، شغال ولا مستني ولا واقف.</span></td></tr>
-        <tr><td><b>Program counter</b></td><td>Location of the next instruction to execute<span class="tr-ar">يعني مؤشر على الأمر الجاي اللي المفروض يتنفذ، عشان لو قاطعته يرجع يكمل من نفس المكان.</span></td></tr>
-        <tr><td><b>CPU registers</b></td><td>Contents of all process-centric registers<span class="tr-ar">يعني القيم اللي كانت في رجسترات المعالج وقت ما وقف، لازم تتحفظ له عشان يرجع زي ما كان.</span></td></tr>
-        <tr><td><b>CPU scheduling information</b></td><td>Priority, pointers to scheduling queues<span class="tr-ar">يعني أهميته قد إيه وله أولوية، وواقف في أنهي طابور.</span></td></tr>
-        <tr><td><b>Memory-management information</b></td><td>Memory allocated to the process<span class="tr-ar">يعني الذاكرة اللي متخصصة له، وفين في الرام بالظبط.</span></td></tr>
-        <tr><td><b>Accounting information</b></td><td>CPU used, clock time elapsed since start, time limits<span class="tr-ar">يعني حسابات عنه: استهلك قد إيه معالج، وقعد قد إيه من ساعة ما بدأ، وله حد أقصى ولا لأ.</span></td></tr>
-        <tr><td><b>I/O status information</b></td><td>Devices allocated to the process, list of open files<span class="tr-ar">يعني هو ماسك أنهي أجهزة، وفاتح أنهي ملفات، عشان محدش ياخدها منه.</span></td></tr>
+        <tr><td data-h="Field"><b>Process state</b></td><td data-h="Content">running, waiting, ready, …<span class="tr-ar">يعني هو دلوقتي في أنهي حالة، شغال ولا مستني ولا واقف.</span></td></tr>
+        <tr><td data-h="Field"><b>Program counter</b></td><td data-h="Content">Location of the next instruction to execute<span class="tr-ar">يعني مؤشر على الأمر الجاي اللي المفروض يتنفذ، عشان لو قاطعته يرجع يكمل من نفس المكان.</span></td></tr>
+        <tr><td data-h="Field"><b>CPU registers</b></td><td data-h="Content">Contents of all process-centric registers<span class="tr-ar">يعني القيم اللي كانت في رجسترات المعالج وقت ما وقف، لازم تتحفظ له عشان يرجع زي ما كان.</span></td></tr>
+        <tr><td data-h="Field"><b>CPU scheduling information</b></td><td data-h="Content">Priority, pointers to scheduling queues<span class="tr-ar">يعني أهميته قد إيه وله أولوية، وواقف في أنهي طابور.</span></td></tr>
+        <tr><td data-h="Field"><b>Memory-management information</b></td><td data-h="Content">Memory allocated to the process<span class="tr-ar">يعني الذاكرة اللي متخصصة له، وفين في الرام بالظبط.</span></td></tr>
+        <tr><td data-h="Field"><b>Accounting information</b></td><td data-h="Content">CPU used, clock time elapsed since start, time limits<span class="tr-ar">يعني حسابات عنه: استهلك قد إيه معالج، وقعد قد إيه من ساعة ما بدأ، وله حد أقصى ولا لأ.</span></td></tr>
+        <tr><td data-h="Field"><b>I/O status information</b></td><td data-h="Content">Devices allocated to the process, list of open files<span class="tr-ar">يعني هو ماسك أنهي أجهزة، وفاتح أنهي ملفات، عشان محدش ياخدها منه.</span></td></tr>
       </table></div>
       <p>In Linux the PCB is the C structure <b>task_struct</b>: it holds <code>pid</code>, <code>state</code>, <code>time_slice</code>, <code>parent</code>, <code>children</code>, <code>files</code> and <code>mm</code>.</p>
     <div class="trap"><b>Trap:</b> “a PCB does not contain …” — it holds no code and no file contents. It is management data, not the data itself.</div>
@@ -426,10 +426,10 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> Two queues. The <b>ready queue</b> holds everything in memory waiting for the CPU; the <b>wait queues</b> hold everything waiting for an event, usually I/O. Processes move between them as their state changes, and the queues are made of the PCBs. The scheduler's goal: high CPU utilisation and fast switching.</p>
     <p><span class="hy">The process scheduler selects among available processes for the next execution on a CPU core.</span> Its goal: maximise CPU use and switch processes onto the core quickly.</p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Queue</th><th>Holds</th></tr>
-        <tr><td><b>Ready queue</b></td><td>All processes in main memory, ready and waiting to execute</td></tr>
-        <tr><td><b>Wait queue</b></td><td>Processes waiting for an event, such as I/O completion</td></tr>
+        <tr><td data-h="Queue"><b>Ready queue</b></td><td data-h="Holds">All processes in main memory, ready and waiting to execute</td></tr>
+        <tr><td data-h="Queue"><b>Wait queue</b></td><td data-h="Holds">Processes waiting for an event, such as I/O completion</td></tr>
       </table></div>
       <p>Processes migrate between the queues as their state changes, and the OS keeps the queues as linked lists of PCBs. one set asks exactly that: the PCBs of the current processes are in the <b>ready queue</b>.</p>
     <div class="trap"><b>Trap:</b> the PCBs of the running processes are in the <b>ready queue</b>, not in the job queue.</div>
@@ -509,11 +509,11 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> <b>fork</b> creates a new process; <b>exec</b> replaces the process's memory with another program; <b>wait</b> lets the parent wait for the child and collect its status. The tree is parent, children, grandchildren, each with its own <b>pid</b>. Resources: everything shared, some shared, or nothing shared. Execution: the two run concurrently, or the parent waits.</p>
     <p><span class="hy">A parent creates children, which create more processes, forming a tree.</span> Each process is identified and managed by a process identifier, the pid.</p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Call</th><th>What it does</th></tr>
-        <tr><td><b>fork</b></td><td>Creates a new process</td></tr>
-        <tr><td><b>exec</b></td><td>Used after a fork to replace the process's memory space with a new program</td></tr>
-        <tr><td><b>wait</b></td><td>The parent waits for the child to terminate, and collects its status</td></tr>
+        <tr><td data-h="Call"><b>fork</b></td><td data-h="What it does">Creates a new process</td></tr>
+        <tr><td data-h="Call"><b>exec</b></td><td data-h="What it does">Used after a fork to replace the process's memory space with a new program</td></tr>
+        <tr><td data-h="Call"><b>wait</b></td><td data-h="What it does">The parent waits for the child to terminate, and collects its status</td></tr>
       </table></div>
       <p>Two sets of options the deck lists: resource sharing (parent and child share everything, share a subset, or share nothing) and execution (they run concurrently, or the parent waits for the children).</p>
     <div class="trap"><b>Trap:</b> swapping the two answers. “Which system call creates the new process?” is <b>fork</b>; “used by a parent to determine the termination of a child” is <b>wait</b>.</div>
@@ -589,10 +589,10 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> <b>Shared memory</b> is faster because there is no system call per message, but the processes themselves must not write the same place at the same moment. <b>Message passing</b> is easier in distributed systems and better for small data. Processes cooperate to share information, speed up computation, and for modularity and convenience. <b>Unbounded</b> buffer: the producer never waits. <b>Bounded</b>: it waits when the buffer is full.</p>
     <p><span class="hy">A process is independent if it shares no data; it is cooperating if it can affect, or be affected by, other processes.</span> Three reasons to cooperate: information sharing, computation speedup, and modularity.</p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Model</th><th>How it works</th><th>Trade-off</th></tr>
-        <tr><td><b>Shared memory</b></td><td>A region of memory shared by the cooperating processes; they read and write it directly</td><td><b>Faster</b>: no kernel intervention per message. But the processes themselves must agree not to write to the same place at the same time</td></tr>
-        <tr><td><b>Message passing</b></td><td>Messages exchanged between the processes</td><td>Better for <b>smaller amounts of data</b> (no conflicts to avoid) and <b>easier in a distributed system</b>; slower, because every message is a system call</td></tr>
+        <tr><td data-h="Model"><b>Shared memory</b></td><td data-h="How it works">A region of memory shared by the cooperating processes; they read and write it directly</td><td data-h="Trade-off"><b>Faster</b>: no kernel intervention per message. But the processes themselves must agree not to write to the same place at the same time</td></tr>
+        <tr><td data-h="Model"><b>Message passing</b></td><td data-h="How it works">Messages exchanged between the processes</td><td data-h="Trade-off">Better for <b>smaller amounts of data</b> (no conflicts to avoid) and <b>easier in a distributed system</b>; slower, because every message is a system call</td></tr>
       </table></div>
       <p>The producer-consumer problem is the paradigm: a producer makes items, a consumer takes them, and they share a buffer. <b>Unbounded buffer</b>: the producer never waits, the consumer waits when the buffer is empty. <b>Bounded buffer</b>: the producer also waits when the buffer is full.</p>
     <div class="trap"><b>Trap:</b> with shared memory the OS does not place the data or organise it — the processes are responsible. The OS only lifts the protection from the region.</div>
@@ -621,10 +621,10 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> Two operations only: <b>send</b> and <b>receive</b>, with a fixed or a variable message size. <b>Direct</b> names the other party; <b>indirect</b> goes through a mailbox or port with its own id. A direct link belongs to one pair; an indirect one can serve more than two processes. The design choices: direct or indirect, synchronous or asynchronous, automatic or explicit buffering.</p>
     <p><span class="hy">Message passing lets processes communicate and synchronise without sharing an address space.</span> It provides two operations: send(message) and receive(message), with messages of fixed or variable size.</p>
-      <div class="tw-scroll"><table class="rb-cmp">
+      <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th></th><th>Direct</th><th>Indirect</th></tr>
-        <tr><td>Naming</td><td>The processes name each other: send(P, message), receive(Q, message)</td><td>Messages go to a <b>mailbox</b> (port) with a unique id; processes must share the mailbox</td></tr>
-        <tr><td>Link</td><td>Established automatically, exactly one link per pair, usually bi-directional</td><td>A link exists only if both share the mailbox; one link can serve more than two processes; a pair may share several links</td></tr>
+        <tr><td>Naming</td><td data-h="Direct">The processes name each other: send(P, message), receive(Q, message)</td><td data-h="Indirect">Messages go to a <b>mailbox</b> (port) with a unique id; processes must share the mailbox</td></tr>
+        <tr><td>Link</td><td data-h="Direct">Established automatically, exactly one link per pair, usually bi-directional</td><td data-h="Indirect">A link exists only if both share the mailbox; one link can serve more than two processes; a pair may share several links</td></tr>
       </table></div>
       <p>Implementation issues the deck lists for a link: how links are established, whether a link can serve more than two processes, how many links per pair, the capacity, whether message size is fixed or variable, and whether the link is unidirectional or bi-directional. Links are physical (bus, network) or logical — direct or indirect, synchronous or asynchronous, automatic or explicit buffering.</p>
     <div class="trap"><b>Trap:</b> <b>rendezvous</b> means both sides wait for each other, full synchronisation. It does not mean an empty message.</div>
