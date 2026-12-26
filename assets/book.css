@@ -762,3 +762,32 @@ li.term-li>span.ar-line{text-align:right;text-align-last:right;word-break:normal
 .kx-t td{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 }
 @media(max-width:640px){.kx-t.rbc-h tr:first-child{display:none!important}}
+
+/* ---------- the Arabic frame always reads, in both themes ----------
+   The frame card keeps its tinted background; the body gets its own dark
+   panel so the text never lands pale-on-pale. Header and subtitle take the
+   ink tokens explicitly instead of inheriting whatever the part colour set. */
+.ar-lesson{color:var(--ink)}
+.ar-lesson .ar-t b{color:var(--ink)}
+.ar-lesson .ar-t small{color:var(--ink2);opacity:.92}
+.ar-lesson .ar-deep{
+  background:#1B1A20;color:#F6F1E8;
+  border-radius:16px;padding:14px 16px;margin-top:10px;
+}
+.ar-lesson .ar-deep h5,.ar-lesson .ar-deep b,.ar-lesson .ar-deep li,.ar-lesson .ar-deep p,.ar-lesson .ar-deep span{color:#F6F1E8}
+.ar-lesson .ar-deep .term-list>li{background:rgba(255,255,255,.12);color:#F6F1E8}
+.ar-lesson .ar-deep .gloss{color:#F6F1E8;opacity:.8}
+.ar-lesson .ar-deep a{color:#F6F1E8}
+
+/* dark theme: the soft tints are light-theme tokens, so a tinted card would
+   keep a light background under light text. Give every tinted card a dark mix
+   of its own accent instead. */
+body.dark .ar-lesson{background:color-mix(in oklch,var(--c) 16%,var(--paper2))}
+body.dark .trap,body.dark .traps{background:color-mix(in oklch,var(--bad) 18%,var(--paper2))}
+body.dark .tip,body.dark .note{background:color-mix(in oklch,var(--c) 14%,var(--paper2))}
+body.dark .rf{background:color-mix(in oklch,var(--bad) 13%,var(--paper2));border-color:color-mix(in oklch,var(--bad) 65%,var(--line))}
+body.dark .rf-doc{background:color-mix(in oklch,var(--bad) 10%,var(--card))}
+body.dark .rf-rep{background:color-mix(in oklch,var(--bad) 14%,var(--card))}
+body.dark .ar-lesson .ar-deep{background:color-mix(in oklch,var(--ink) 55%,#000);color:#F6F1E8}
+body.dark .ar-lesson .ar-t b{color:var(--ink)}
+body.dark .ar-lesson .ar-t small{color:var(--ink2)}
