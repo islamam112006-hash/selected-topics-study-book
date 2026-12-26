@@ -17,6 +17,9 @@
 <aside id="sb-side" aria-label="المواد">
   <div class="sb-side-h">
     <a class="sb-brand" href="./"><b>Study Book</b><small>كل المواد في مكان واحد</small></a>
+    <button id="sb-rail" aria-label="تصغير البار" title="تصغير البار" aria-pressed="false" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
     <button id="sb-side-x" aria-label="إغلاق" type="button">✕</button>
   </div>
   <nav id="sb-subj-list" aria-label="المواد والشباتر"></nav>
@@ -30,7 +33,12 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
     <div id="sb-crumb"></div>
-    <div class="sb-tools"><button id="t-dark" class="tbtn" title="الوضع الليلي" aria-label="الوضع الليلي" type="button">☾</button></div>
+    <div class="sb-tools">
+      <button id="sb-fs" class="tbtn" title="ملء الشاشة" aria-label="ملء الشاشة" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M16 3h3a2 2 0 0 1 2 2v3M8 21H5a2 2 0 0 1-2-2v-3M16 21h3a2 2 0 0 0 2-2v-3"/></svg>
+      </button>
+      <button id="t-dark" class="tbtn" title="الوضع الليلي" aria-label="الوضع الليلي" type="button">☾</button>
+    </div>
   </header>
   <main id="sb-view" tabindex="-1">
     <div class="sb-loading">لحظة…</div>
@@ -38,6 +46,7 @@
   </main>
 </div>
 <button id="top" aria-label="فوق" type="button">↑</button>
+<button id="sb-fs-x" aria-label="خروج من ملء الشاشة" title="خروج (Esc)" type="button">✕</button>
 <script src="content/subjects.js"></script>
 <script src="assets/app.js"></script>
 </body></html>
