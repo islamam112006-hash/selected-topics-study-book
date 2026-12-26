@@ -489,3 +489,16 @@ section.quiz .opt .L{color:var(--ink)}
 section.quiz .why{color:var(--ink)}
 body.dark .q-opt,html.dark .q-opt{color:var(--ink);background:var(--card)}
 body.dark .q-fb,html.dark .q-fb{color:var(--ink)}
+
+
+/* ---- questions as collapsed rows ---- */
+details.q{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:9px 0;overflow:hidden}
+details.q>summary{list-style:none;cursor:pointer;padding:11px 13px;display:flex;gap:9px;align-items:baseline;color:var(--ink);font-weight:700;line-height:1.5}
+details.q>summary::-webkit-details-marker{display:none}
+details.q>summary::after{content:'+';margin-inline-start:auto;opacity:.5;font-weight:800;flex:0 0 auto}
+details.q[open]>summary::after{content:'\2013'}
+details.q[open]>summary{border-bottom:1px solid var(--line);background:var(--paper2)}
+details.q .q-opts,details.q .opts{padding:9px 12px 5px}
+details.q .q-fb,details.q .why{padding:9px 13px 13px;color:var(--ink);background:var(--paper2);border-top:1px solid var(--line);margin:0}
+details.q .q-fb[hidden],details.q .why[hidden]{display:none}
+details.q .q-opt{color:var(--ink)}
