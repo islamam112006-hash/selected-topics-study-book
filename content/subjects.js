@@ -180,7 +180,7 @@ window.STUDY = {
   "ar": "نظم التشغيل",
   "meta": "بنها · FCAI · الفرقة التالتة",
   "accent": "indigo",
-  "data": "content/os/content/os/data.js",
+  "data": "content/os/content/data.js",
   "chapters": [
     {
       "id": "ch-01",
@@ -190,20 +190,20 @@ window.STUDY = {
       "file": "content/os/content/os/ch-01.html",
       "accent": "indigo",
       "topics": [
-        "topic-11",
-        "topic-12",
-        "topic-21",
-        "topic-22",
-        "topic-31",
-        "topic-32",
-        "topic-41",
-        "topic-51",
-        "topic-61",
-        "topic-62",
-        "topic-71",
-        "topic-72",
-        "topic-81",
-        "topic-82"
+        "11",
+        "12",
+        "21",
+        "22",
+        "31",
+        "32",
+        "41",
+        "51",
+        "61",
+        "62",
+        "71",
+        "72",
+        "81",
+        "82"
       ]
     },
     {
@@ -214,22 +214,22 @@ window.STUDY = {
       "file": "content/os/content/os/content/os/content/os/ch-02.html",
       "accent": "teal",
       "topics": [
-        "topic-t11",
-        "topic-t21",
-        "topic-t22",
-        "topic-t23",
-        "topic-t31",
-        "topic-t32",
-        "topic-t33",
-        "topic-t41",
-        "topic-t42",
-        "topic-t43",
-        "topic-t51",
-        "topic-t52",
-        "topic-t61",
-        "topic-t62",
-        "topic-t71",
-        "topic-t72"
+        "t11",
+        "t21",
+        "t22",
+        "t23",
+        "t31",
+        "t32",
+        "t33",
+        "t41",
+        "t42",
+        "t43",
+        "t51",
+        "t52",
+        "t61",
+        "t62",
+        "t71",
+        "t72"
       ]
     },
     {
@@ -240,17 +240,17 @@ window.STUDY = {
       "file": "content/os/content/os/ch-03.html",
       "accent": "amber",
       "topics": [
-        "topic-t41",
-        "topic-t42",
-        "topic-t43",
-        "topic-t44",
-        "topic-t51",
-        "topic-t52",
-        "topic-t53",
-        "topic-t54",
-        "topic-t61",
-        "topic-t62",
-        "topic-t63"
+        "t41",
+        "t42",
+        "t43",
+        "t44",
+        "t51",
+        "t52",
+        "t53",
+        "t54",
+        "t61",
+        "t62",
+        "t63"
       ]
     },
     {
@@ -261,15 +261,15 @@ window.STUDY = {
       "file": "content/os/content/os/ch-04.html",
       "accent": "rose",
       "topics": [
-        "topic-t71",
-        "topic-t72",
-        "topic-t73",
-        "topic-t81",
-        "topic-t82",
-        "topic-t83",
-        "topic-t91",
-        "topic-t92",
-        "topic-t93"
+        "t71",
+        "t72",
+        "t73",
+        "t81",
+        "t82",
+        "t83",
+        "t91",
+        "t92",
+        "t93"
       ]
     }
   ]
