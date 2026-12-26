@@ -737,3 +737,11 @@ li.term-li>span.ar-line{text-align:right;text-align-last:right;word-break:normal
 /* no bullet dot on the individual term rows; the outer bullet keeps it */
 .term-list>li:before{display:none!important;content:none!important}
 .term-list>li{padding-right:12px}
+
+/* quiz: score reads left-to-right, question number and option letter never glue to the text */
+.q-score{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700;opacity:.7}
+.q-q{display:flex;gap:8px;align-items:baseline;unicode-bidi:plaintext;text-align:start;margin:10px 0 8px}
+.q-q i{font-style:normal;font-weight:800;opacity:.55;flex:0 0 auto}
+.q-opts{display:flex;flex-direction:column;gap:6px}
+.q-opt{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:start;unicode-bidi:plaintext;padding:9px 12px;border-radius:10px;border:1px solid rgba(0,0,0,.12);background:rgba(0,0,0,.02);font:inherit;cursor:pointer}
+.q-opt>span:first-child{font-weight:800;opacity:.55;flex:0 0 auto}
