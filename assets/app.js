@@ -45,7 +45,7 @@
       var open = (s.id === cur.s) || SITE.subjects.length === 1;
       h += '<section class="sb-subj' + (open ? ' open' : '') + '" data-c="' + (s.accent || 'teal') + '" data-id="' + esc(s.id) + '">' +
         '<button class="sb-subj-h" data-subj="' + esc(s.id) + '" aria-expanded="' + open + '">' +
-          '<span class="sb-subj-t">' + esc(s.title) + '</span>' +
+          '<span class="sb-subj-t" data-ini="' + esc((s.title || '').split(/\s+/).map(function (w) { return w.charAt(0); }).join('').slice(0, 2).toUpperCase()) + '">' + esc(s.title) + '</span>' +
           (s.ar ? '<span class="sb-subj-a">' + esc(s.ar) + '</span>' : '') +
           (s.meta ? '<span class="sb-subj-m">' + esc(s.meta) + '</span>' : '') +
         '</button><ol class="sb-chaps">';
@@ -521,6 +521,56 @@
   if (veil) veil.addEventListener('click', closeSide);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSide(); });
   side.addEventListener('click', function (e) { if (e.target.closest('.sb-chap')) closeSide(); });
+
+  /* ---------------- collapsed sidebar rail ---------------- */
+  var railBtn = document.getElementById('sb-rail');
+  function setRail(on) {
+    document.body.classList.toggle('sb-rail', on);
+    try { localStorage.setItem('sb:rail', on ? '1' : '0'); } catch (e) {}
+    if (railBtn) railBtn.setAttribute('aria-pressed', String(!!on));
+  }
+  if (railBtn) railBtn.addEventListener('click', function () {
+    setRail(!document.body.classList.contains('sb-rail'));
+  });
+  try { if (localStorage.getItem('sb:rail') === '1') setRail(true); } catch (e) {}
+  /* in the rail, tapping a subject opens the bar back up on that subject */
+  side.addEventListener('click', function (e) {
+    var h = e.target.closest('.sb-subj-h');
+    if (h && document.body.classList.contains('sb-rail')) setRail(false);
+  });
+
+  /* ---------------- fullscreen reading ---------------- */
+  var fsBtn = document.getElementById('sb-fs');
+  var fsX = document.getElementById('sb-fs-x');
+  var fsTimer = null;
+  function fsOn() { return document.body.classList.contains('sb-full'); }
+  function enterFs() {
+    document.body.classList.add('sb-full');
+    closeSide();
+    try { if (document.documentElement.requestFullscreen) document.documentElement.requestFullscreen(); } catch (e) {}
+    peekX();
+  }
+  function exitFs() {
+    document.body.classList.remove('sb-full');
+    document.body.classList.remove('show-x');
+    try { if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen(); } catch (e) {}
+  }
+  function peekX() {
+    if (!fsOn()) return;
+    document.body.classList.add('show-x');
+    clearTimeout(fsTimer);
+    fsTimer = setTimeout(function () { document.body.classList.remove('show-x'); }, 2600);
+  }
+  if (fsBtn) fsBtn.addEventListener('click', enterFs);
+  if (fsX) fsX.addEventListener('click', exitFs);
+  document.addEventListener('mousemove', function (e) { if (fsOn() && e.clientY < 90) peekX(); });
+  document.addEventListener('touchstart', function (e) {
+    if (fsOn() && e.touches[0] && e.touches[0].clientY < 90) peekX();
+  }, { passive: true });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && fsOn()) exitFs(); });
+  document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement && fsOn()) { document.body.classList.remove('sb-full'); document.body.classList.remove('show-x'); }
+  });
 
   var dark = document.getElementById('t-dark');
   try { if (localStorage.getItem('stsc-dark') === '1') { document.body.classList.add('dark'); if (dark) dark.textContent = '☀'; } } catch (e) {}
