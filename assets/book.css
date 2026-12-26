@@ -733,3 +733,7 @@ li.term-li>span.ar-line{text-align:right;text-align-last:right;word-break:normal
 
 /* long code tokens inside essay/model answers must break instead of widening the page */
 .essay-in p,.essay-in li,.essay-in td,.essay-in code{overflow-wrap:break-word;word-break:normal;white-space:normal}
+
+/* no bullet dot on the individual term rows; the outer bullet keeps it */
+.term-list>li:before{display:none!important;content:none!important}
+.term-list>li{padding-right:12px}
