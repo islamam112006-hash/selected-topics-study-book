@@ -210,7 +210,7 @@ window.STUDY = {
       "num": "02",
       "ar": "خدمات النظام والـ system calls والعمليات",
       "en": "Services, system calls, processes",
-      "file": "content/os/content/os/ch-02.html",
+      "file": "content/os/content/os/content/os/content/os/ch-02.html",
       "accent": "teal",
       "topics": [
         "topic-t11",
