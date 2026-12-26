@@ -1,0 +1,406 @@
+<section class="part" id="p1" data-c="indigo">
+  <div class="part-num">01</div>
+  <div class="part-k">PART 01 · USE CASE DIAGRAMS</div>
+  <h2>Use case: <em>who</em> uses the system</h2>
+  <p class="part-en">The diagram that starts every project: actors, use cases, include and extend, and one use case written out in its seven fields.</p>
+  <p class="part-ar" dir="rtl">أول رسمة في أي مشروع: مين بيستخدم النظام، وإيه اللي بيطلبه منه.</p>
+</section>
+<article class="topic" id="topic-s311" data-topic="s311">
+  <header class="t-head"><span class="t-num">1.1</span><div><h3>What UML is, and what a use case diagram shows</h3><p class="t-ar" dir="rtl"><bdi dir="ltr" class="nw">UML</bdi> والـ <bdi dir="ltr" class="nw">use case</bdi>: مين بيستخدم النظام</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> UML is a graphical language for visualizing, specifying, building and documenting software systems, a set of standard drawings everybody reads the same way. A <b>use case diagram</b> shows how users, the <b>actors</b>, interact with the system: an actor is a person, an organization or an outside system, and a use case is a sequence of actions that gives the actor something useful. Actors are found by four questions, who uses the main features, who maintains the system, which hardware and outside systems are needed, and who cares about the results; use cases are found by four more, what functions the actor needs, what data it reads, creates, changes or stores, and what notifications it gets.</p>
+    <h5 class="ip-h5">The diagram types, and what each one shows</h5>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Diagram</th><th>What it shows</th></tr>
+      <tr><td><b>Use case</b></td><td>How users (actors) interact with the system</td></tr>
+      <tr><td><b>Activity</b></td><td>The steps of a process or workflow</td></tr>
+      <tr><td><b>Class</b></td><td>Classes, their attributes, methods and relationships</td></tr>
+      <tr><td><b>Communication</b></td><td>How objects work together by sending messages</td></tr>
+      <tr><td><b>Component</b></td><td>The system's parts (modules) and how they depend on each other</td></tr>
+      <tr><td><b>Deployment</b></td><td>Which hardware runs which software</td></tr>
+      <tr><td><b>Object</b></td><td>Objects and their states at one moment in time</td></tr>
+      <tr><td><b>Package</b></td><td>Related classes grouped into packages</td></tr>
+      <tr><td><b>Sequence</b></td><td>The order of messages between objects over time</td></tr>
+      <tr><td><b>State</b></td><td>The states of an object and how it moves between them</td></tr>
+    </table></div>
+    <h5 class="ip-h5">Finding the actors, on the ATM</h5>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Question</th><th>ATM example</th></tr>
+      <tr><td>Who uses the main features? (primary)</td><td>Customer: withdraws, deposits, checks balance</td></tr>
+      <tr><td>Who maintains the system? (secondary)</td><td>ATM operator or bank admin: loads cash, updates records</td></tr>
+      <tr><td>What hardware and outside systems are needed?</td><td>Card reader, cash dispenser, printer, bank server</td></tr>
+      <tr><td>Who cares about the results?</td><td>Bank management, auditing, customer service</td></tr>
+    </table></div>
+    <div class="trap"><b>Trap:</b> turning a step into an actor. The card reader is a device the system depends on, not somebody who uses it; in the ATM model it is drawn as a supporting actor, never as the customer.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small><bdi dir="ltr" class="nw">UML</bdi> والـ <bdi dir="ltr" class="nw">use case</bdi>: مين بيستخدم النظام</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+      <ol>
+        <li><b>UML</b> لغة رسومات موحّدة لتوصيف وبناء وتوثيق الأنظمة، «مجموعة رسمات قياسية كل الناس بتقراها بنفس الطريقة».</li>
+        <li><b>Use case diagram</b> بيوريك <b>مين بيستخدم النظام</b>: الـ <b>actor</b> (شخص أو جهة أو نظام خارجي) والـ <b>use case</b> (سلسلة خطوات بتدّي فايدة للـ actor).</li>
+        <li>الـ actors بتتلاقى بأربع أسئلة: مين بيستخدم الوظايف الأساسية، مين بيصون النظام، إيه الهاردوير والأنظمة الخارجية المطلوبة، ومين بيهمّه الناتج.</li>
+        <li>الـ use cases بتتلاقى بأسئلة تانية: إيه الوظايف اللي الـ actor محتاجها، وإيه الداتا اللي بيقراها أو ينشئها أو يغيّرها أو يخزّنها، وإيه الإشعارات اللي بياخدها.</li>
+        <li>في الـ ATM: العميل actor أساسي، وموظف البنك actor ثانوي، والكارد ريدر والماكينة والسيرفر عناصر النظام بيعتمد عليها.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تخلط بين خطوة في العملية و<b>actor</b>. الكارد ريدر مش مستخدم، هو جهاز النظام بيعتمد عليه.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s312" data-topic="s312">
+  <header class="t-head"><span class="t-num">1.2</span><div><h3>«include» and «extend», and the two worked models</h3><p class="t-ar" dir="rtl">الـ <bdi dir="ltr" class="nw">include</bdi> والـ <bdi dir="ltr" class="nw">extend</bdi>، والفرق اللي بيتسأل</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Two dashed arrows carry the whole question. <b>«include»</b> is always performed: the main use case cannot complete without it, and the included use case cannot stand alone. <b>«extend»</b> happens only sometimes, under a condition. Every customer action at the ATM first validates the PIN, so <b>Validate PIN</b> is included by Withdraw, Query and Transfer; a late return calculates a fine, so <b>Calculate Fine</b> extends <b>Return Book</b>.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th></th><th>«include»</th><th>«extend»</th></tr>
+      <tr><td><b>When it runs</b></td><td>Always. The main use case must perform it</td><td>Only sometimes, under a condition</td></tr>
+      <tr><td><b>Can it stand alone?</b></td><td>No, it is always part of the main one</td><td>It is an optional variation of the main one</td></tr>
+      <tr><td><b>Example</b></td><td>Borrow Book → includes → Check Availability; every ATM action → includes → Validate PIN</td><td>Return Book → extends → Calculate Fine, only when the book is late; Pay by Installment extends Pay Bill</td></tr>
+      <tr><td><b>Arrow</b></td><td>Dashed, pointing at the included use case</td><td>Dashed, pointing at the use case being extended</td></tr>
+    </table></div>
+    <p><b>The ATM model, as the deck draws it:</b> ATM Customer touches Withdraw Funds, Query Account and Transfer Funds; Operator touches Add Cash, Startup and Shutdown; the three customer use cases all «include» Validate PIN.</p>
+    <p><b>The library model:</b> staff side has Login, Add/Edit Book Record, Search Book, Search Member Record, Issue Book, Update Book Record, Update Member Record, Delete Records, Maintain Database and Logout; the member side has Login, Search Book, Download E-books, Reserve Book and Logout.</p>
+    <div class="trap"><b>Trap:</b> reading the arrow the wrong way. It points at the use case being included or extended, so it is always drawn from the main one.</div>
+    <div class="trap"><b>Trap:</b> using «extend» for something that always happens. If the login always validates, that is «include».</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ <bdi dir="ltr" class="nw">include</bdi> والـ <bdi dir="ltr" class="nw">extend</bdi>، والفرق اللي بيتسأل</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 الفرق في سطرين</h5>
+      <ol>
+        <li><b>«include»</b>: بيحصل <b>دايمًا</b>. الـ use case الأساسي <b>لازم</b> ينفّذه، والمضموم مش بيقف لوحده.</li>
+        <li><b>«extend»</b>: بيحصل <b>ساعات</b>، بشرط. زي «Calculate Fine» لما الكتاب يتأخر في الرجوع.</li>
+        <li>في الـ ATM كل العمليات بتـ «include» الـ <b>Validate PIN</b>، لأن التحقق من الـ PIN بيحصل في كل مرة.</li>
+        <li>السهم متقطّع، وبيتوجّه للـ use case اللي بيتضمّ أو بيتمدد، يعني من الـ main للـ include أو للـ extend.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تستخدم <b>extend</b> لحاجة بتحصل دايمًا. لو بتحصل في كل مرة، دي <b>include</b>.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s313" data-topic="s313">
+  <header class="t-head"><span class="t-num">1.3</span><div><h3>Writing a use case in words: the seven fields</h3><p class="t-ar" dir="rtl">كتابة الـ <bdi dir="ltr" class="nw">use case</bdi> في جدول، والسؤال اللي بياخد درجات</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The diagram is half the answer; the other half is one use case written out in a table: <b>ID</b>, <b>name</b>, <b>actors</b>, <b>precondition</b>, <b>postcondition</b>, <b>normal flow</b>, and <b>alternative flows</b>. The Login of the library system: actors are admin, student, librarian and staff; precondition, the user must already be registered; postcondition, the user is logged in; normal flow, enter username, enter password, log in; alternatives, wrong username or wrong password.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Field</th><th>Login</th><th>Search</th></tr>
+      <tr><td><b>ID</b></td><td>1</td><td>3</td></tr>
+      <tr><td><b>Name</b></td><td>Login</td><td>Search</td></tr>
+      <tr><td><b>Actors</b></td><td>Admin, student, librarian, staff</td><td>Administrator, librarian, faculty member, students</td></tr>
+      <tr><td><b>Precondition</b></td><td>The user must already be registered</td><td>The book or student must be registered in the library database</td></tr>
+      <tr><td><b>Postcondition</b></td><td>The user is logged in</td><td>The record is shown</td></tr>
+      <tr><td><b>Normal flow</b></td><td>1 enter username → 2 enter password → 3 log in</td><td>1 user logs in · 2 enters book name, ISBN or author and presses Search · 3 the book is shown · 4 admin or staff searches a student by ID · 5 admin searches a staff member by login ID</td></tr>
+      <tr><td><b>Alternative flows</b></td><td>Step 1 wrong username · step 2 wrong password</td><td>Login fails, register again · student not found, admin adds the member · book not found, the book should be added</td></tr>
+    </table></div>
+    <div class="trap"><b>Trap:</b> filling the normal flow with a story. It is numbered steps, one action each, and the alternative flow names the step it departs from.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>كتابة الـ <bdi dir="ltr" class="nw">use case</bdi> في جدول، والسؤال اللي بياخد درجات</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 السبع خانات</h5>
+      <ol>
+        <li><b>ID</b> و<b>Name</b>: رقم واسم الحالة.</li>
+        <li><b>Actors</b>: كل اللي بيشاركوا فيها.</li>
+        <li><b>Precondition</b>: إيه اللي لازم يكون حصل قبلها.</li>
+        <li><b>Postcondition</b>: إيه اللي بقى صح بعدها.</li>
+        <li><b>Normal flow</b>: الخطوات المرقّمة في الحالة الطبيعية.</li>
+        <li><b>Alternative flows</b>: اللي بيحصل لو حاجة غلطت، ومربوط بأي خطوة.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تكتب الـ normal flow كحكاية. المطلوب خطوات مرقّمة، كل خطوة فعل واحد.</div>
+    </div>
+  </details>
+</article>
+<section class="part" id="p2" data-c="indigo">
+  <div class="part-num">02</div>
+  <div class="part-k">PART 02 · ACTIVITY DIAGRAMS</div>
+  <h2>Activity: the <em>steps</em> of a process</h2>
+  <p class="part-en">The flowchart of a process, with the six symbols and three worked drawings, including the fork and join of issuing a book.</p>
+  <p class="part-ar" dir="rtl">خطوات العملية من البداية للنهاية، بالمعيّنات والـ fork.</p>
+</section>
+<article class="topic" id="topic-s321" data-topic="s321">
+  <header class="t-head"><span class="t-num">2.1</span><div><h3>Activity diagrams: the six symbols</h3><p class="t-ar" dir="rtl">رموز الـ <bdi dir="ltr" class="nw">activity diagram</bdi> وشرحها</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> An activity diagram shows the dynamic side of a system, the flow of control from one operation to the next, and that flow can be sequential, branched or concurrent. Six symbols cover every drawing: the <b>start node</b>, a solid black circle; the <b>end node</b>, a circle with a dot inside; an <b>action</b>, a rounded rectangle with a short description inside; a <b>control flow</b>, the arrow to the next step; a <b>decision</b>, a diamond with one input and two or more outputs, each labelled with a condition in brackets; and <b>fork and join</b>, a thick bar that splits one flow into parallel flows or combines them back.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Symbol</th><th>Shape</th><th>Meaning</th></tr>
+      <tr><td>Start node</td><td>Solid black circle</td><td>Where the activity begins</td></tr>
+      <tr><td>End node</td><td>Circle with a dot inside</td><td>The final step of the activity</td></tr>
+      <tr><td>Action</td><td>Rounded rectangle</td><td>One step done by a user or by the software</td></tr>
+      <tr><td>Control flow</td><td>Arrow</td><td>The direction of the flow between steps</td></tr>
+      <tr><td>Decision</td><td>Diamond</td><td>A condition that splits the flow, one input and two or more outputs, each labelled [Yes] / [No]</td></tr>
+      <tr><td>Fork / join</td><td>Thick bar</td><td>Splits one flow into parallel flows, or combines them back into one</td></tr>
+    </table></div>
+    <div class="trap"><b>Trap:</b> using a diamond for parallel work. A diamond is a condition; running two things at once is a fork, the thick bar.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>رموز الـ <bdi dir="ltr" class="nw">activity diagram</bdi> وشرحها</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 الرموز الستة</h5>
+      <ol>
+        <li><b>Start</b>: دايرة سودا، البداية.</li>
+        <li><b>End</b>: دايرة جواها نقطة، النهاية.</li>
+        <li><b>Action</b>: مستطيل بحواف مدوّرة، وجواه وصف الخطوة.</li>
+        <li><b>Control flow</b>: السهم بين الخطوات.</li>
+        <li><b>Decision</b>: معيّن، دخول واحد وخرجين أو أكتر، وكل خرج عليه شرط بين أقواس [Yes] / [No].</li>
+        <li><b>Fork / Join</b>: شريط تخين، بيقسّم لمسارات متوازية أو بيجمعهم تاني.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تستخدم المعيّن لحاجة بتشتغل بالتوازي. المعيّن شرط، والتوازي <b>fork</b>.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s322" data-topic="s322">
+  <header class="t-head"><span class="t-num">2.2</span><div><h3>The three worked activity diagrams</h3><p class="t-ar" dir="rtl">تلات رسمات: <bdi dir="ltr" class="nw">login</bdi> و<bdi dir="ltr" class="nw">bank</bdi> و<bdi dir="ltr" class="nw">issue book</bdi> وشرح كل واحدة</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Three drawings cover the exam. The <b>login page</b>: start with the client already registered, enter login name and password, a decision on whether the login is correct, [No] shows invalid login and tries again, [Yes] logs in and displays the settings. The <b>banking</b> diagram puts a withdrawal and a deposit on one chart: choose Withdrawal or Deposit, a decision on enough balance, [No] says withdraw not allowed, [Yes] withdraws the amount, then both paths meet at update account balance. <b>Issue book</b> is the one with a fork: member ID and book ID are entered together, then each check is a diamond with its own error path, and every failure ends the activity.</p>
+    <h5 class="ip-h5">Issue book, step by step</h5>
+    <ol>
+      <li>Enter Member ID and Book ID (both fields together, after a fork)</li>
+      <li>Check both fields are filled; if not, "Enter all fields", end</li>
+      <li>Validate Member ID and Book ID; if invalid, "Invalid Member or Book ID", end</li>
+      <li>Check the book is available; if not, "Book not available", end</li>
+      <li>Count the member's issued books; if 3 or more, "Limit exceeded", end</li>
+      <li>Issue the book, confirm the issue, update the database</li>
+      <li>Record the transaction, give the book to the member, show a success message, end</li>
+    </ol>
+    <div class="trap"><b>Trap:</b> forgetting the end node on a failure path. Every [No] branch in these decks runs to an error message and then to the end.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>تلات رسمات: <bdi dir="ltr" class="nw">login</bdi> و<bdi dir="ltr" class="nw">bank</bdi> و<bdi dir="ltr" class="nw">issue book</bdi> وشرح كل واحدة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 التلات رسمات</h5>
+      <ol>
+        <li><b>Login</b>: بداية (العميل مسجّل) ← يدخل الاسم والباسورد ← معيّن: صح؟ [No] رسالة خطأ ويرجع، [Yes] يدخل ويعرض الإعدادات.</li>
+        <li><b>Banking</b>: اختيار سحب أو إيداع ← معيّن: الرصيد كفاية؟ [No] السحب مش مسموح، [Yes] يتم السحب ← الاتنين بيتقابلوا عند تحديث الرصيد.</li>
+        <li><b>Issue book</b>: فيها <b>fork</b> لأن Member ID و Book ID بيتاخدوا مع بعض، وبعدها كل فحص معيّن وليه مسار خطأ بينتهي.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تنسى الـ end node في مسار الخطأ. كل [No] في الشرح بيروح لرسالة خطأ وبعدها النهاية.</div>
+    </div>
+  </details>
+</article>
+<section class="part" id="p3" data-c="indigo">
+  <div class="part-num">03</div>
+  <div class="part-k">PART 03 · STATE DIAGRAMS</div>
+  <h2>State: the life of <em>one</em> object</h2>
+  <p class="part-en">One object, its states, and the events, guards and actions that move it, drawn four times: car agency, hotel, microwave, ATM.</p>
+  <p class="part-ar" dir="rtl">كائن واحد وحالاته، واللي بينقله من حالة لحالة.</p>
+</section>
+<article class="topic" id="topic-s331" data-topic="s331">
+  <header class="t-head"><span class="t-num">3.1</span><div><h3>State diagrams: states, events, guards and actions</h3><p class="t-ar" dir="rtl">الـ <bdi dir="ltr" class="nw">state diagram</bdi>: حالة كائن واحد</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> A state diagram shows the states <b>one</b> object can be in, the transitions between them, and where the changes start and end. That is what separates it from every other diagram: the others model a group of classes, objects or use cases, this one models a single object. The start is the filled circle, the end is the circle with a dot, arrows are transitions, the <b>event</b> on the arrow causes the change, <b>[guard]</b> is a condition that must be true, <b>/ action</b> is what we do during the change, and <b>do / activity</b> is what the object does while it sits in the state.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Part</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td>Initial state</td><td>Where the object starts</td><td>the light is Off</td></tr>
+      <tr><td>State</td><td>A situation the object is in</td><td>Off, On</td></tr>
+      <tr><td>Transition</td><td>Arrow from one state to the next</td><td>switch on</td></tr>
+      <tr><td>event [guard] / action</td><td>What happens, when it may happen, and what we do</td><td>[days &gt; 1] / store in garage</td></tr>
+      <tr><td>do / activity</td><td>What the object does while in the state</td><td>do / display time</td></tr>
+      <tr><td>Final state</td><td>Where the changes end</td><td>Released</td></tr>
+    </table></div>
+    <p>Two small ones to hold the notation: the <b>light switch</b>, Off and On with the events switch on and switch off; the <b>taxi</b>, Waiting → Riding on Get_Taxi → final on Reach_Destination.</p>
+    <div class="trap"><b>Trap:</b> drawing a state diagram for a whole system. It is one object; a group of objects belongs in a class or use case diagram.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ <bdi dir="ltr" class="nw">state diagram</bdi>: حالة كائن واحد</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+      <ol>
+        <li>الـ state diagram بيوصف <b>حالات كائن واحد</b> بس، والانتقالات بينها، وفين بتبدأ وفين بتنتهي.</li>
+        <li><b>Initial</b> دايرة مليانة، و<b>Final</b> دايرة جواها نقطة.</li>
+        <li>السهم = <b>transition</b>، واللي على السهم: <b>event</b> (اللي بيسبب التغيير) و<b>[guard]</b> (شرط لازم يتحقق) و<b>/ action</b> (اللي بنعمله وقت التغيير).</li>
+        <li><b>do / activity</b> = اللي الكائن بيعمله وهو قاعد في الحالة.</li>
+        <li>الفرق عن باقي الرسمات: الباقي بيوصف مجموعة كلاسات أو use cases، وده بيوصف <b>كائن واحد</b>.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> ترسم state diagram للنظام كله. لأ، كائن واحد بس.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s332" data-topic="s332">
+  <header class="t-head"><span class="t-num">3.2</span><div><h3>The four worked state diagrams</h3><p class="t-ar" dir="rtl">الأربع رسمات: <bdi dir="ltr" class="nw">car agency</bdi> و<bdi dir="ltr" class="nw">hotel</bdi> و<bdi dir="ltr" class="nw">microwave</bdi> و<bdi dir="ltr" class="nw">ATM</bdi> ومتى تتحل</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Four drawings, each adding one idea. The <b>car agency</b> adds guards: Entered → Reviewed → Car investigated, then a decision on the repair time, [days &gt; 1] stores the car in the garage, [days = 1] puts it in the queue, [repair day is today] moves it from the garage to the queue, Repair → Repaired → Customer review, not satisfied goes back to the queue, Satisfied releases it. The <b>hotel reservation</b> adds the event / action pair on every arrow: room request / none, room available / decrement room count, customer cancels / increment room count. The <b>microwave</b> adds do / activities inside the states: Waiting does display time, Set time does get time, Enabled does display Ready, Operation does operate oven. The <b>ATM</b> chains them: Reading card → Reading PIN → Choosing transaction → Performing transaction → Ejecting card, with card not readable and too many invalid PINs both ending in the card being kept.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Drawing</th><th>The idea it adds</th></tr>
+      <tr><td>Car agency</td><td>Guards in brackets decide which arrow is taken, [days &gt; 1] against [days = 1]</td></tr>
+      <tr><td>Hotel reservation</td><td>event / action on every transition, and a state per real situation: Requested, On waiting list, Confirmed, Used, Canceled, Archived</td></tr>
+      <tr><td>Microwave oven</td><td>do / activity inside the state, so Waiting, Set time, Enabled, Operation and Disabled each say what they do</td></tr>
+      <tr><td>ATM</td><td>A chain of states with failure transitions that end the object's life in that state, card retained</td></tr>
+    </table></div>
+    <div class="trap"><b>Trap:</b> writing the guard as an action. [days &gt; 1] decides the path, / store in garage is what happens once the path is chosen.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الأربع رسمات: <bdi dir="ltr" class="nw">car agency</bdi> و<bdi dir="ltr" class="nw">hotel</bdi> و<bdi dir="ltr" class="nw">microwave</bdi> و<bdi dir="ltr" class="nw">ATM</bdi> ومتى تتحل</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 كل رسمة بتضيف حاجة</h5>
+      <ol>
+        <li><b>Car agency</b>: بتضيف الـ <b>guards</b>، [days &gt; 1] تخزين في الجراج، [days = 1] طابور، و[repair day is today] من الجراج للطابور، ولو العميل مش راضي يرجع الطابور.</li>
+        <li><b>Hotel</b>: بتضيف <b>event / action</b> على كل سهم، زي room available / decrement room count.</li>
+        <li><b>Microwave</b>: بتضيف <b>do / activity</b> جوه الحالة، زي do / display time.</li>
+        <li><b>ATM</b>: سلسلة حالات مع مسارات فشل، والكارت بيتحفظ لو الـ PIN غلط كتير.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تكتب الشرط كأنه action. الـ guard بيقرر المسار، والـ action اللي بيحصل بعد ما المسار يتقرر.</div>
+    </div>
+  </details>
+</article>
+<section class="part" id="p4" data-c="indigo">
+  <div class="part-num">04</div>
+  <div class="part-k">PART 04 · SEQUENCE DIAGRAMS</div>
+  <h2>Sequence: who talks to <em>whom</em>, in order</h2>
+  <p class="part-en">Objects, lifelines, activations and the three message kinds, then the ATM and online shopping drawn from a use case text.</p>
+  <p class="part-ar" dir="rtl">مين بيكلم مين وبأي ترتيب، والرسايل وأنواعها.</p>
+</section>
+<article class="topic" id="topic-s341" data-topic="s341">
+  <header class="t-head"><span class="t-num">4.1</span><div><h3>Sequence diagrams: objects, lifelines and messages</h3><p class="t-ar" dir="rtl">الـ <bdi dir="ltr" class="nw">sequence</bdi>: مين بيكلم مين وبأي ترتيب</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> A sequence diagram shows who talks to whom, and in what order, reading from top to bottom. An <b>object</b> is a box with its name underlined, like :ATM; the <b>lifeline</b> is the dashed line under it, the object over time; the <b>activation</b> is the thin rectangle on the lifeline, the time the object is busy; a <b>message</b> is an arrow from one lifeline to another. Three message kinds: a <b>call</b>, synchronous, solid with a filled arrowhead, where the sender waits; an <b>asynchronous</b> message, solid with an open arrowhead, where the sender does not wait; and a <b>return</b>, a dashed line back to the sender. The <b>alt</b> fragment holds two alternatives, and only one of them happens, depending on the condition in brackets.</p>
+    <p><b>Login, the smallest one:</b> student → login page: enter username and password; login page → database: checkUser(); database → login page: user found; login page → student: show home page.</p>
+    <div class="trap"><b>Trap:</b> drawing a return as a solid arrow. The reply is dashed, and the call is solid with a filled head.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ <bdi dir="ltr" class="nw">sequence</bdi>: مين بيكلم مين وبأي ترتيب</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 العناصر</h5>
+      <ol>
+        <li><b>Object</b>: مستطيل والاسم تحته خط، زي :ATM.</li>
+        <li><b>Lifeline</b>: الخط المتقطّع تحته، الكائن عبر الزمن.</li>
+        <li><b>Activation</b>: المستطيل الرفيع على الـ lifeline، وقت ما الكائن مشغول.</li>
+        <li><b>Message</b>: سهم من lifeline لـ lifeline. <b>Call</b> متصل وراسه مليان والمُرسل بيستنى، و<b>async</b> راسه مفتوح ومبيستناش، و<b>return</b> متقطّع راجع للمُرسل.</li>
+        <li><b>alt</b>: بديلين وواحد بس بيحصل حسب الشرط بين الأقواس.</li>
+        <li>القراءة من فوق لتحت: مين بيكلم مين وبأي ترتيب.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> ترسم الـ return سهم متصل. الرد <b>متقطّع</b> دايمًا.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s342" data-topic="s342">
+  <header class="t-head"><span class="t-num">4.2</span><div><h3>From a use case text to a sequence diagram</h3><p class="t-ar" dir="rtl">من نص الـ <bdi dir="ltr" class="nw">use case</bdi> للرسمة</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The deck's rule: to draw a sequence diagram you need two things, the <b>use case text</b> and the <b>class diagram</b>. The ATM is drawn in three pieces, checking the card, checking the PIN, and withdrawing the cash, each with its own alt fragment: [if card is valid] Card OK and Request PIN, [else] Card Invalid and Eject Card; the same shape for the PIN; and [if funds are sufficient] Funds OK, Withdraw Amount, Withdraw Successful, [else] Insufficient Funds, Transaction Unsuccessful. Online shopping starts from eight numbered steps of the use case text, from browsing the catalog to sending a confirmation email, and the objects come from the class diagram: Browse Interface, Item DB, Purchase Interface, Checkout, Credit Card Authorization, with messages numbered 1 to 11.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Fragment</th><th>What it does</th><th>ATM use</th></tr>
+      <tr><td>alt</td><td>Only one of the alternatives runs, decided by the condition in brackets</td><td>[if card is valid] against [else] card invalid</td></tr>
+      <tr><td>loop</td><td>A part repeats</td><td>Re-entering a wrong PIN</td></tr>
+      <tr><td>Activation</td><td>The object is busy from the start occurrence to the finish occurrence</td><td>The bank server while it verifies</td></tr>
+    </table></div>
+    <div class="trap"><b>Trap:</b> inventing objects. They come from the class diagram, and the messages come from the numbered steps of the use case text.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>من نص الـ <bdi dir="ltr" class="nw">use case</bdi> للرسمة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 القاعدة</h5>
+      <ol>
+        <li>عشان ترسم sequence محتاج حاجتين: <b>نص الـ use case</b> و<b>الـ class diagram</b>.</li>
+        <li>الـ ATM اتقسمت تلات رسمات: فحص الكارت، فحص الـ PIN، والسحب، وكل واحدة فيها <b>alt</b> بشرط.</li>
+        <li>الأونلاين شوبنج بدأت من ٨ خطوات مرقّمة في نص الـ use case، والكائنات جت من الـ class diagram، والرسايل اترقّمت ١ لحد ١١.</li>
+        <li>الـ <b>alt</b> بديلين وواحد بس بيحصل، والـ <b>loop</b> جزء بيتكرر.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تختار الكائنات من دماغك. الكائنات من الـ class diagram والرسايل من خطوات الـ use case.</div>
+    </div>
+  </details>
+</article>
+<section class="part" id="p5" data-c="indigo">
+  <div class="part-num">05</div>
+  <div class="part-k">PART 05 · CLASS DIAGRAMS</div>
+  <h2>Class: the <em>structure</em> behind it all</h2>
+  <p class="part-en">The class box with visibility, the six relationships and multiplicity, then a paragraph turned into a diagram, and the paper's own class question.</p>
+  <p class="part-ar" dir="rtl">الكلاسات والعلاقات، والرسمة اللي عليها درجات.</p>
+</section>
+<article class="topic" id="topic-s351" data-topic="s351">
+  <header class="t-head"><span class="t-num">5.1</span><div><h3>The class box: name, attributes, operations, visibility</h3><p class="t-ar" dir="rtl">صندوق الكلاس والـ <bdi dir="ltr" class="nw">visibility</bdi> بتاعه</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> A class describes a group of objects that share the same attributes, operations, relationships and behaviour, a template. The box has three parts: the <b>name</b>, the <b>attributes</b> with their visibility, type and optional initial value, and the <b>operations</b> with their visibility, parameters and return type. Visibility is one character: <b>+</b> public, anyone; <b>#</b> protected, the class and its children; <b>-</b> private, the class itself only. Attribute and operation names start with a lower-case letter.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Written as</th><th>Read as</th></tr>
+      <tr><td><code>-height : int = 10</code></td><td>private attribute named height, type int, initial value 10</td></tr>
+      <tr><td><code>+move()</code></td><td>public operation with no parameters and no return type</td></tr>
+      <tr><td><code>#resize(): boolean</code></td><td>protected operation returning a boolean</td></tr>
+      <tr><td><code>-display(x1: boolean = true): boolean</code></td><td>private operation, one parameter with a default value, returns a boolean</td></tr>
+    </table></div>
+    <p>The full shape of an operation is <code>+opName(param : type = initial_value) : return-type</code>, and the Shape example in the deck carries all four lines at once.</p>
+    <div class="trap"><b>Trap:</b> putting the type before the name. It is <b>name : type</b>, and the initial value comes after an equals sign.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>صندوق الكلاس والـ <bdi dir="ltr" class="nw">visibility</bdi> بتاعه</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 الصندوق تلات أجزاء</h5>
+      <ol>
+        <li><b>الاسم</b> فوق.</li>
+        <li><b>الـ attributes</b>: الداتا، visibility والنوع وقيمة ابتدائية اختيارية.</li>
+        <li><b>الـ operations</b>: الميثودز، visibility والباراميترز ونوع الرجوع.</li>
+        <li><b>+</b> public · <b>#</b> protected (الكلاس وأولاده) · <b>-</b> private (الكلاس نفسه بس).</li>
+        <li>الكتابة: <code>-height : int = 10</code>، الأولوية، وبعدين الاسم، وبعدين النوع، وبعدين القيمة.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تكتب النوع قبل الاسم. الترتيب <b>name : type</b>، والقيمة الابتدائية بعد علامة يساوي.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s352" data-topic="s352">
+  <header class="t-head"><span class="t-num">5.2</span><div><h3>The six relationships, and multiplicity</h3><p class="t-ar" dir="rtl">العلاقات الستة والـ <bdi dir="ltr" class="nw">multiplicity</bdi> كل واحدة بإشارتها</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Six relationships, and each has one distinguishing mark. <b>Association</b> is a plain line between two classes, with an arrow for direction. <b>Aggregation</b> is "has a" where the part can live alone, an empty diamond on the whole's side: a car and its engine, the engine exists without the car. <b>Composition</b> is "owns", the part cannot live without the whole, a filled diamond: house and rooms, a person and a head. <b>Generalization</b> is "is a", inheritance, a hollow triangle pointing at the parent. <b>Dependency</b> is "uses", a dashed arrow. <b>Realization</b> is a class implementing an interface.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Relationship</th><th>Mark</th><th>Example</th></tr>
+      <tr><td>Association</td><td>Line, arrows for direction, both ends means bidirectional</td><td>Student ↔ Instructor</td></tr>
+      <tr><td>Aggregation</td><td>Empty diamond ◇ on the whole's side</td><td>Car and Engine; Class and Student, delete the class and the students still exist</td></tr>
+      <tr><td>Composition</td><td>Filled diamond ◆ on the whole's side</td><td>House and Room; Person and Head, Hand, Leg; Coffee table and TableTop with 4 Leg</td></tr>
+      <tr><td>Generalization</td><td>Hollow triangle at the parent</td><td>Person is the root, Student and Employee are leaves, Manager under Employee</td></tr>
+      <tr><td>Dependency</td><td>Dashed arrow</td><td>Accounting System uses Receipt</td></tr>
+      <tr><td>Realization</td><td>Dashed line with a hollow triangle</td><td>A class implements an interface</td></tr>
+    </table></div>
+    <h5 class="ip-h5">Multiplicity, read at the ends</h5>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Value</th><th>Meaning</th></tr>
+      <tr><td>1</td><td>Exactly one</td></tr>
+      <tr><td>0..1</td><td>Zero or one</td></tr>
+      <tr><td>*</td><td>Many</td></tr>
+      <tr><td>1..*</td><td>One or more</td></tr>
+      <tr><td>1..5</td><td>From one to five</td></tr>
+    </table></div>
+    <div class="trap"><b>Trap:</b> swapping the diamonds. Empty ◇ means the part survives the whole, filled ◆ means it does not.</div>
+    <div class="trap"><b>Trap:</b> reading multiplicity at the wrong end. The number sits beside the class it counts, so one institution has one or more researchers is written 1 at the institution and 1..* at the researcher.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>العلاقات الستة والـ <bdi dir="ltr" class="nw">multiplicity</bdi> كل واحدة بإشارتها</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 العلاقات الستة</h5>
+      <ol>
+        <li><b>Association</b>: خط بين كلاسين، والسهم للاتجاه، وسهمين يعني الاتجاهين.</li>
+        <li><b>Aggregation</b> ◇ فاضية: «has a» والجزء بيعيش لوحده، عربية ومتور، الكتور بيفضل موجود.</li>
+        <li><b>Composition</b> ◆ مليانة: «owns» والجزء مابيعيشش لوحده، بيت وأوض، وشخص وراس.</li>
+        <li><b>Generalization</b> مثلث فاضي: «is a»، وراثة.</li>
+        <li><b>Dependency</b> سهم متقطّع: «uses».</li>
+        <li><b>Realization</b>: كلاس بينفّذ interface.</li>
+      </ol></div>
+    <div class="ar-deep"><h5>📌 الـ multiplicity</h5>
+      <ul>
+        <li><b>1</b> واحد بالظبط · <b>0..1</b> ولا واحد · <b>*</b> كتير · <b>1..*</b> واحد أو أكتر · <b>1..5</b> من واحد لخمسة.</li>
+        <li>الرقم بيتكتب جنب الكلاس اللي بيعدّه: مؤسسة واحدة عندها باحثين كتير = 1 عند المؤسسة و 1..* عند الباحث.</li>
+      </ul></div>
+    <div class="trap"><b>فخ:</b> تقلب المعيّنات. الفاضية ◇ يعني الجزء بيفضل، والمليانة ◆ يعني مابيفضلش.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s353" data-topic="s353">
+  <header class="t-head"><span class="t-num">5.3</span><div><h3>From a paragraph to a class diagram: the researcher case</h3><p class="t-ar" dir="rtl">من الفقرة للرسمة، حالة الباحثين</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The deck's worked case: researchers kept in a database maintained by the state of Georgia. What we store is Researcher (name, title, position, date started current position, years at current position), University (name, location, enrollment) and Research interests. The rules: each researcher is associated with one institution, each researcher has up to five research interests, many researchers can share an interest, and the system tracks the top researcher for each. The solution draws <b>Institution</b> with 1 against <b>Researcher</b> at 1..*, and Researcher against Research Interests at 1..5, with the operations Find no assoc. researcher(), Change researcher ranking(), Produce contact info() and Number of researchers().</p>
+    <p><b>Read it aloud the way the marker wants:</b> one institution has one or more researchers; each researcher has one to five research interests.</p>
+    <h5 class="ip-h5">The same drill on the 3 January 2026 paper</h5>
+    <p>The paper asked for a class diagram of a learning system in eight marks: <b>User</b> with userId, name, email, login(), logout(); <b>Student</b> (level, registerCourse()) and <b>Instructor</b> (office, teachCourse()) both inheriting from User; <b>Department</b> (deptName, location) with 1 to * <b>Course</b> (courseCode, title, creditHours); Course 1 to 1 Instructor; and Course 1 to * <b>Module</b> (moduleId, title, content) held by composition.</p>
+    <div class="trap"><b>Trap:</b> leaving out the operations. The marks are in attributes, operations, multiplicity and the one composition arrow, and the arrow is what separates an eight from a five.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>من الفقرة للرسمة، حالة الباحثين</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 الخطوات</h5>
+      <ol>
+        <li>اقرا الفقرة وطلّع منها <b>الأسماء</b>: Researcher · University/Institution · Research Interests.</li>
+        <li>طلّع <b>الـ attributes</b> لكل واحد زي ما مكتوبة في النص.</li>
+        <li>طلّع <b>القواعد</b> وترجمها لـ multiplicity: كل باحث مرتبط بمؤسسة واحدة (1 عند المؤسسة و 1..* عند الباحث)، وكل باحث ليه من 1 لـ 5 اهتمامات (1..5).</li>
+        <li>ضيف <b>الـ operations</b> اللي الفقرة بتطلبها، زي Find no assoc. researcher() و Change researcher ranking().</li>
+        <li>اقرا الرسمة بصوت عالي: «مؤسسة واحدة عندها باحث أو أكتر، وكل باحث ليه من 1 لـ 5 اهتمامات».</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تنسى الـ operations. الدرجات في الـ attributes والـ operations والـ multiplicity وسهم الـ composition.</div>
+    </div>
+  </details>
+</article>

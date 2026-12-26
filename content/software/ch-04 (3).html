@@ -1,0 +1,276 @@
+<section class="part" id="p1" data-c="teal">
+  <div class="part-num">01</div>
+  <div class="part-k">PART 01 · WHAT TESTING IS</div>
+  <h2>Testing: <em>what</em> it asks</h2>
+  <p class="part-en">Executing the program to find defects, V&amp;V, static against dynamic, and the two boxes with the two design techniques.</p>
+  <p class="part-ar" dir="rtl">يعني إيه تستنج، وإيه الفرق بين الأنواع.</p>
+</section>
+<article class="topic" id="topic-s411" data-topic="s411">
+  <header class="t-head"><span class="t-num">1.1</span><div><h3>What testing is, and what V&amp;V asks</h3><p class="t-ar" dir="rtl">يعني إيه testing، و V&V</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Testing is executing the program to find its defects and to show that it does what it is supposed to do, and the deck's line is that it is best done by an <b>independent third party</b>, somebody who did not write the code. The frame over all of it is <b>V&amp;V</b>, <b>verification</b> and <b>validation</b>: verification asks whether we built the product right, against the specification, and validation asks whether we built the right product, the one the user actually needed.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Term</th><th>The question it asks</th><th>Against what</th></tr>
+      <tr><td><b>Verification</b></td><td>Did we build the product right?</td><td>The specification and the design</td></tr>
+      <tr><td><b>Validation</b></td><td>Did we build the right product?</td><td>What the user actually needs</td></tr>
+      <tr><td><b>V&amp;V</b></td><td>Both together</td><td>Specification and user needs</td></tr>
+    </table></div>
+    <p><b>Static against dynamic:</b> a <b>static</b> technique examines the program without running it, code review and inspection; a <b>dynamic</b> technique runs it and watches what happens, which is testing proper.</p>
+    <div class="trap"><b>Trap:</b> reading V&amp;V as one word. The exam asks them apart, and verification is the specification, validation is the user.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>يعني إيه testing، و V&V</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+      <ol>
+        <li><b>Testing</b> = تنفيذ البرنامج عشان نلاقي أخطاءه، ونثبت إنه بيعمل اللي المفروض. والأفضل إنه يتعمل بواسطة <b>طرف تالت مستقل</b>، مش اللي كتب الكود.</li>
+        <li><b>Verification</b>: بنينا المنتج <b>صح</b>؟، بالنسبة للـ specification.</li>
+        <li><b>Validation</b>: بنينا <b>المنتج الصح</b>؟، بالنسبة للي المستخدم محتاجه فعلًا.</li>
+        <li><b>Static</b> = من غير تشغيل (مراجعة وفحص الكود)، و<b>dynamic</b> = تشغيل ومراقبة النتيجة.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تخلط verification و validation. الأول للـ spec والتاني للمستخدم.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s412" data-topic="s412">
+  <header class="t-head"><span class="t-num">1.2</span><div><h3>White box and black box, and how a test case is designed</h3><p class="t-ar" dir="rtl">الـ <bdi dir="ltr" class="nw">white box</bdi> والـ <bdi dir="ltr" class="nw">black box</bdi> وإزاي بنصمّم الحالة</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> <b>White box</b> testing works with knowledge of the code: you see the structure, the branches and the loops, and you design tests to cover them. <b>Black box</b> testing works from the outside, from the specification and the user's point of view, with no look at the code. Two design techniques come up in the paper: <b>equivalence partitioning</b>, where the inputs are split into classes that should behave the same and one value is taken from each class, and <b>boundary value testing</b>, where each input is tested at both ends of its valid range and just outside it, because that is where the failures sit.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th></th><th>White box</th><th>Black box</th></tr>
+      <tr><td><b>What you see</b></td><td>The code: statements, branches, paths</td><td>The specification only</td></tr>
+      <tr><td><b>Who it suits</b></td><td>The developer, at unit level</td><td>The tester and the user, at any level above the unit</td></tr>
+      <tr><td><b>Techniques</b></td><td>Basis path testing, control flow graph, cyclomatic complexity</td><td>Equivalence partitioning, boundary value testing</td></tr>
+    </table></div>
+    <p><b>Boundary value:</b> if the field accepts 1 to 100, you test 0, 1, 100 and 101, not 42. <b>Equivalence class:</b> you test one value from each class, valid and invalid.</p>
+    <div class="trap"><b>Trap:</b> calling boundary value testing white box. It needs the range from the specification, not the code.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ <bdi dir="ltr" class="nw">white box</bdi> والـ <bdi dir="ltr" class="nw">black box</bdi> وإزاي بنصمّم الحالة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 الاتنين</h5>
+      <ol>
+        <li><b>White box</b>: إنت شايف الكود، الفروع والـ loops، وبتصمّم تستات تغطيهم. أدواته: CFG و cyclomatic و basis paths.</li>
+        <li><b>Black box</b>: من بره، من الـ specification ووجهة نظر المستخدم، من غير ما تبص على الكود. أدواته: equivalence partitioning و boundary value.</li>
+        <li><b>Equivalence partitioning</b>: قسّم المدخلات لمجموعات بتتصرف نفس التصرف، وخد قيمة واحدة من كل مجموعة.</li>
+        <li><b>Boundary value</b>: اختبر <b>طرفي المدى</b> واللي براه، لو المدى 1 لـ 100: اختبر 0 و 1 و 100 و 101، مش 42.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تفتكر boundary value من الـ white box. المدى جاي من الـ specification، مش من الكود.</div>
+    </div>
+  </details>
+</article>
+<section class="part" id="p2" data-c="indigo">
+  <div class="part-num">02</div>
+  <div class="part-k">PART 02 · BASIS PATH TESTING</div>
+  <h2>Basis path: <em>graph → number → paths</em></h2>
+  <p class="part-en">The control flow graph, cyclomatic complexity by all three ways, and independent paths with a test case each.</p>
+  <p class="part-ar" dir="rtl">الرسمة والرقم والمسارات، بالترتيب ده.</p>
+</section>
+<article class="topic" id="topic-s421" data-topic="s421">
+  <header class="t-head"><span class="t-num">2.1</span><div><h3>The control flow graph</h3><p class="t-ar" dir="rtl">الـ <bdi dir="ltr" class="nw">control flow graph</bdi> بنقاطه وأسهمه</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> A control flow graph is the program drawn as nodes and edges: each node is a block of statements that runs straight through, and each edge is a possible jump from one block to the next. An <b>if</b> produces a node with two outgoing edges, one for the condition true and one for false; a <b>while</b> produces a node whose false edge leaves the loop and whose true edge goes back into the body; a sequence is one edge after another; and every graph has an entry node and an exit node. From that drawing the rest of the question follows: regions, edges, nodes, predicates, then the paths.</p>
+    <p><b>The shape to recognise:</b> <code>if (status &lt; 0) { count = 0; } else { count = count + 10; } while (count &gt; 50) { count -= 5; status += 1; } return status;</code> becomes n1 for the if, n2 for the then branch, n3 for the else branch, n4 for the while test, n5 for the body, n6 for the return.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Program part</th><th>In the graph</th></tr>
+      <tr><td>A straight block of statements</td><td>One node</td></tr>
+      <tr><td><b>if</b></td><td>One node, two outgoing edges, true and false</td></tr>
+      <tr><td><b>while</b></td><td>One test node; the true edge enters the body and the body loops back to the test; the false edge leaves</td></tr>
+      <tr><td>Every program</td><td>An entry node and an exit node</td></tr>
+    </table></div>
+    <div class="trap"><b>Trap:</b> counting the condition as an edge. The condition is a <b>node</b>; the arrows leaving it are the edges.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ <bdi dir="ltr" class="nw">control flow graph</bdi> بنقاطه وأسهمه</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 الرسمة</h5>
+      <ol>
+        <li>الـ <b>node</b> = مجموعة أوامر بتتنفذ على التوالي من غير ما تقف.</li>
+        <li>الـ <b>edge</b> = سهم من node للي بعدها.</li>
+        <li><b>if</b> = node بخروجين: true و false. <b>while</b> = node اختبار، والـ true بيروح للجسم والجسم بيرجع للاختبار، والـ false بيخرج.</li>
+        <li>كل رسمة ليها <b>entry</b> و<b>exit</b>.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تعدّ الشرط كأنه edge. الشرط <b>node</b>، والأسهم اللي خارجة منه هي الـ edges.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s422" data-topic="s422">
+  <header class="t-head"><span class="t-num">2.2</span><div><h3>Cyclomatic complexity: three ways to the same number</h3><p class="t-ar" dir="rtl">الـ <bdi dir="ltr" class="nw">cyclomatic complexity</bdi> بالثلاث طرق</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Cyclomatic complexity V(G) is the number of independent paths through the graph, and the exam asks for all three ways of computing it, so the answer is the same number three times: <b>V(G) = R</b>, the number of regions, counting the outside region; <b>V(G) = E − N + 2</b>, edges minus nodes plus two; and <b>V(G) = P + 1</b>, the number of predicate nodes plus one. On the 2026 function all three give 3.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Method</th><th>Formula</th><th>On the 2026 function</th></tr>
+      <tr><td>Regions</td><td>V(G) = R, the closed regions plus the outside</td><td>R = 3</td></tr>
+      <tr><td>Graph</td><td>V(G) = E − N + 2</td><td>7 − 6 + 2 = 3</td></tr>
+      <tr><td>Predicates</td><td>V(G) = P + 1</td><td>2 + 1 = 3</td></tr>
+    </table></div>
+    <p><b>What counts as a predicate:</b> a node whose condition is tested, so the <b>if</b> and the <b>while</b> here, two of them.</p>
+    <div class="trap"><b>Trap:</b> counting only the closed regions. The outside of the graph is a region too.</div>
+    <div class="trap"><b>Trap:</b> forgetting the +2 in E − N + 2. Without it every answer is wrong by two.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ <bdi dir="ltr" class="nw">cyclomatic complexity</bdi> بالثلاث طرق</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 تلات طرق لنفس الرقم</h5>
+      <ol>
+        <li><b>V(G) = R</b>: عدد المناطق، والمنطقة الخارجية محسوبة.</li>
+        <li><b>V(G) = E − N + 2</b>: عدد الأسهم ناقص عدد الـ nodes زائد ٢.</li>
+        <li><b>V(G) = P + 1</b>: عدد الـ predicate nodes (اللي بيتفحص فيها شرط) زائد ١.</li>
+        <li>في مسألة ٢٠٢٦ التلاتة طلعوا <b>3</b>: المناطق 3، والـ 7 − 6 + 2 = 3، والـ 2 + 1 = 3.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تنسى المنطقة الخارجية في طريقة المناطق، أو تنسى <b>+2</b> في طريقة الـ E − N.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s423" data-topic="s423">
+  <header class="t-head"><span class="t-num">2.3</span><div><h3>Independent paths, and a test case for each one</h3><p class="t-ar" dir="rtl">الـ <bdi dir="ltr" class="nw">basis paths</bdi> والـ <bdi dir="ltr" class="nw">test cases</bdi> بتاعتهم</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> An <b>independent path</b> is a path that introduces at least one new edge, an edge no earlier path used, and the number of independent paths equals the cyclomatic complexity, so V(G) = 3 means three paths. A path that walks over edges already used is not independent, which is the sentence that decides the question. Then each path becomes a <b>test case</b>: one input that walks it, and the expected output.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Path</th><th>Input</th><th>What happens</th><th>Expected</th></tr>
+      <tr><td>1-2-4-6</td><td>status = −1, count = 100</td><td>count = 0, the while does not run</td><td>returns −1</td></tr>
+      <tr><td>1-3-4-6</td><td>status = 1, count = 10</td><td>count = 20, the while is false</td><td>returns 1</td></tr>
+      <tr><td>1-3-4-5-4-6</td><td>status = 1, count = 45</td><td>count = 55, one pass: count = 50, status = 2</td><td>returns 2</td></tr>
+    </table></div>
+    <p><b>The order of the answer:</b> draw the graph, compute V(G) three ways, list the basis set of paths, then one test case per path with input and expected output. Four steps, four sets of marks.</p>
+    <div class="trap"><b>Trap:</b> listing more paths than V(G). The basis set has exactly V(G) paths; a fourth path reuses edges and is not independent.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ <bdi dir="ltr" class="nw">basis paths</bdi> والـ <bdi dir="ltr" class="nw">test cases</bdi> بتاعتهم</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 الـ independent path</h5>
+      <ol>
+        <li><b>Independent path</b> = أي مسار بيدخل <b>edge جديد</b> على الأقل، ما استخدمتوش في مسار قبله.</li>
+        <li>عددهم = الـ <b>cyclomatic complexity</b>. لو V(G) = 3 يبقى عندك 3 مسارات بالظبط.</li>
+        <li>أي مسار بيمشي على نفس الـ edges مش independent، ودي الجملة اللي بتحسم السؤال.</li>
+        <li>كل مسار بيتحول لـ <b>test case</b>: مدخل بيمشي فيه، ومخرج متوقع.</li>
+        <li>ترتيب الإجابة: ارسم ← احسب V(G) بالتلات طرق ← اكتب الـ basis paths ← test case لكل مسار.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تكتب مسارات أكتر من V(G). العدد بالظبط V(G)، والزيادة بتبقى مش independent.</div>
+    </div>
+  </details>
+</article>
+<section class="part" id="p3" data-c="amber">
+  <div class="part-num">03</div>
+  <div class="part-k">PART 03 · THE PAPER'S QUESTION</div>
+  <h2>The 2026 question, <em>solved</em></h2>
+  <p class="part-en">The ten-mark question from 3 January 2026, answered in the four parts the marker expects.</p>
+  <p class="part-ar" dir="rtl">السؤال بالحل الكامل، نفس ترتيب الدرجات.</p>
+</section>
+<article class="topic" id="topic-s431" data-topic="s431">
+  <header class="t-head"><span class="t-num">3.1</span><div><h3>The 2026 question, solved end to end</h3><p class="t-ar" dir="rtl">سؤال ٣/١/٢٠٢٦ بالحل الكامل</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> This is the ten-mark question as the paper gave it, and the whole answer is four numbered parts. The function is <code>int fun(int status, int count){ if(status &lt; 0){ count = 0; } else { count = count + 10; } while(count &gt; 50){ count -= 5; status += 1; } return status; }</code>.</p>
+    <h5 class="ip-h5">1 · The control flow graph</h5>
+    <p>n1 is the if, n2 is the then branch, n3 is the else branch, n4 is the while test, n5 is the body, n6 is the return. Edges: n1→n2, n1→n3, n2→n4, n3→n4, n4→n5, n5→n4, n4→n6.</p>
+    <h5 class="ip-h5">2 · Cyclomatic complexity, three ways</h5>
+    <p>Regions R = 3 · V(G) = E − N + 2 = 7 − 6 + 2 = 3 · V(G) = P + 1 = 2 + 1 = 3.</p>
+    <h5 class="ip-h5">3 · The basis set of independent paths</h5>
+    <p>Path 1: 1-2-4-6 · Path 2: 1-3-4-6 · Path 3: 1-3-4-5-4-6.</p>
+    <h5 class="ip-h5">4 · The test cases</h5>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>#</th><th>Path</th><th>Input</th><th>Expected</th></tr>
+      <tr><td>1</td><td>1-2-4-6</td><td>status = −1, count = 100</td><td>count = 0, the while does not run, returns −1</td></tr>
+      <tr><td>2</td><td>1-3-4-6</td><td>status = 1, count = 10</td><td>count = 20, the while is false, returns 1</td></tr>
+      <tr><td>3</td><td>1-3-4-5-4-6</td><td>status = 1, count = 45</td><td>count = 55, one pass gives count = 50 and status = 2, returns 2</td></tr>
+    </table></div>
+    <div class="trap"><b>Trap:</b> picking a count that walks the loop twice. Path 3 has one pass through the body, so the input must make the loop true once and then false.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>سؤال ٣/١/٢٠٢٦ بالحل الكامل</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 الحل في أربع خطوات</h5>
+      <ol>
+        <li><b>CFG</b>: n1 الـ if · n2 الـ then · n3 الـ else · n4 اختبار الـ while · n5 الجسم · n6 الـ return. الأسهم: n1→n2 · n1→n3 · n2→n4 · n3→n4 · n4→n5 · n5→n4 · n4→n6.</li>
+        <li><b>V(G)</b>: المناطق 3 · 7 − 6 + 2 = 3 · 2 + 1 = 3.</li>
+        <li><b>Basis paths</b>: 1-2-4-6 · 1-3-4-6 · 1-3-4-5-4-6.</li>
+        <li><b>Test cases</b>: (status=−1, count=100) → −1 · (status=1, count=10) → 1 · (status=1, count=45) → 2.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تختار count يخلّي الـ loop تلف مرتين. المسار التالت فيه لفة واحدة بس، فالشرط يتحقق مرة وبعدين يبقى false.</div>
+    </div>
+  </details>
+</article>
+<section class="part" id="p4" data-c="rose">
+  <div class="part-num">04</div>
+  <div class="part-k">PART 04 · THE LEVELS</div>
+  <h2>Development, release, <em>user</em></h2>
+  <p class="part-en">Unit, integration and system; release testing by a separate team with its three kinds; alpha, beta and regression.</p>
+  <p class="part-ar" dir="rtl">مين بيختبر إيه، وإمتى.</p>
+</section>
+<article class="topic" id="topic-s441" data-topic="s441">
+  <header class="t-head"><span class="t-num">4.1</span><div><h3>Development testing: unit, integration, system</h3><p class="t-ar" dir="rtl">التلات مستويات: <bdi dir="ltr" class="nw">unit</bdi> و<bdi dir="ltr" class="nw">integration</bdi> و<bdi dir="ltr" class="nw">system</bdi> بالترتيب</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Development testing happens while the system is being built, and it has three levels. <b>Unit testing</b> tests one component on its own, the method or the class, and it is the developer's job. <b>Integration testing</b> tests how components work together, the behaviour of module cooperation, and it can combine code-based and functional techniques because what is being tested is the interaction. <b>System testing</b> tests the whole system against its requirements, once everything is integrated.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Level</th><th>What is under test</th><th>Who</th></tr>
+      <tr><td><b>Unit</b></td><td>One component, method or class</td><td>The developer</td></tr>
+      <tr><td><b>Integration</b></td><td>How modules work together, module cooperation</td><td>The team</td></tr>
+      <tr><td><b>System</b></td><td>The whole system against its requirements</td><td>The team, before release</td></tr>
+    </table></div>
+    <div class="trap"><b>Trap:</b> answering "unit" for a question about module cooperation. Cooperation is integration.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التلات مستويات: <bdi dir="ltr" class="nw">unit</bdi> و<bdi dir="ltr" class="nw">integration</bdi> و<bdi dir="ltr" class="nw">system</bdi> بالترتيب</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 التلات مستويات</h5>
+      <ol>
+        <li><b>Unit</b>: مكوّن واحد لوحده، ميثود أو كلاس، وشغل المطوّر.</li>
+        <li><b>Integration</b>: المكوّنات وهي شغالة مع بعض؛ وده اللي بيتسأل عنه بـ «module cooperation».</li>
+        <li><b>System</b>: النظام كله ضد المتطلبات بعد ما كل حاجة تتجمّع.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تجاوب <b>unit</b> على سؤال فيه تعاون بين موديولات. التعاون = <b>integration</b>.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s442" data-topic="s442">
+  <header class="t-head"><span class="t-num">4.2</span><div><h3>Release testing, and the three kinds of it</h3><p class="t-ar" dir="rtl">الـ <bdi dir="ltr" class="nw">release testing</bdi> وأنواعه التلاتة</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Release testing is done by a <b>separate team</b>, not the developers, and its purpose is to confirm that the software is good enough to be released to users. The deck gives three kinds: <b>scenario</b> testing, where realistic user tasks are walked through end to end; <b>recovery</b> testing, where the system is broken on purpose and must come back correctly; and <b>security</b> testing, where it is attacked or probed for the ways it can be misused.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th>Kind</th><th>What it does</th></tr>
+      <tr><td><b>Scenario</b></td><td>Walks realistic user tasks from start to finish</td></tr>
+      <tr><td><b>Recovery</b></td><td>Forces a failure and checks the system comes back correctly</td></tr>
+      <tr><td><b>Security</b></td><td>Probes the ways the system can be attacked or misused</td></tr>
+    </table></div>
+    <div class="trap"><b>Trap:</b> putting release testing on the developers. The point of it is the separate team, and that is what the question is testing.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ <bdi dir="ltr" class="nw">release testing</bdi> وأنواعه التلاتة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 release testing</h5>
+      <ol>
+        <li>بيعمله <b>فريق منفصل</b>، مش المطوّرين، وهدفه التأكد إن البرنامج <b>جاهز للنشر</b> للمستخدمين.</li>
+        <li>أنواعه: <b>scenario</b> (سيناريوهات استخدام واقعية من أولها لآخرها)، و<b>recovery</b> (بنكسّر النظام ونتأكد إنه بيرجع صح)، و<b>security</b> (بنحاول نستخدمه بشكل خاطئ أو نهاجمه).</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تنسب release testing للمطوّرين. جوهر السؤال إنه <b>فريق منفصل</b>.</div>
+    </div>
+  </details>
+</article>
+<article class="topic" id="topic-s443" data-topic="s443">
+  <header class="t-head"><span class="t-num">4.3</span><div><h3>User testing: alpha and beta, and regression</h3><p class="t-ar" dir="rtl">الـ <bdi dir="ltr" class="nw">alpha</bdi> والـ <bdi dir="ltr" class="nw">beta</bdi> والـ <bdi dir="ltr" class="nw">regression</bdi> بعدهم</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> User testing puts the software in front of the people who will use it. In <b>alpha</b> testing the users come to the <b>developer's site</b> and test under the developer's supervision, so the team watches and records what goes wrong. In <b>beta</b> testing the software is released to users who run it in their <b>own environment</b>, which the developer does not control, and the feedback comes back afterwards. <b>Regression</b> testing is the other term that gets asked: it is the retesting of the unit, the integration and the system after a change, to be sure nothing that worked before has broken.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+      <tr><th></th><th>Alpha</th><th>Beta</th></tr>
+      <tr><td><b>Where</b></td><td>At the developer's site</td><td>In the user's own environment</td></tr>
+      <tr><td><b>Who watches</b></td><td>The development team, supervising</td><td>Nobody; the developer does not control it</td></tr>
+      <tr><td><b>Feedback</b></td><td>Collected while it happens</td><td>Comes back after use</td></tr>
+    </table></div>
+    <p><b>And two words around them:</b> <b>acceptance testing</b> is the customer's judgement that the system meets their needs, and a <b>smoke test</b> is the quick check that the basic build works at all.</p>
+    <div class="trap"><b>Trap:</b> swapping alpha and beta. Alpha is at the developer's site under supervision, beta is in the user's environment.</div>
+    <div class="trap"><b>Trap:</b> calling regression a level of testing. It is a <b>retest</b> after a change, and it runs at every level.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ <bdi dir="ltr" class="nw">alpha</bdi> والـ <bdi dir="ltr" class="nw">beta</bdi> والـ <bdi dir="ltr" class="nw">regression</bdi> بعدهم</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+      <div class="ar-deep"><h5>📌 alpha و beta</h5>
+      <ol>
+        <li><b>Alpha</b>: المستخدمين بييجوا <b>عند المطوّر</b> ويختبروا تحت إشرافه، والفريق بيشوف ويسجّل.</li>
+        <li><b>Beta</b>: البرنامج بيتنزّل لمستخدمين بيشغلوه في <b>بيئتهم</b>، والمطوّر مش متحكّم، والملاحظات بترجع بعد الاستخدام.</li>
+        <li><b>Regression</b>: إعادة اختبار الوحدة والتكامل والنظام <b>بعد أي تغيير</b>، عشان نتأكد إن اللي كان شغال ما اتكسرش.</li>
+        <li><b>Acceptance</b>: حكم العميل إن النظام بيغطي احتياجاته، و<b>smoke</b> فحص سريع إن البيلد الأساسي شغال أصلًا.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> تقلب alpha و beta. الأول عند المطوّر، والتاني في بيئة المستخدم.</div>
+    </div>
+  </details>
+</article>
