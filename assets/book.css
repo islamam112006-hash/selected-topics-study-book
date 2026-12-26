@@ -730,3 +730,6 @@ li.term-li>span.ar-line{text-align:right;text-align-last:right;word-break:normal
 
 /* long code snippets wrap instead of widening the page on phones */
 #sb-view .ar-body code,#sb-view .ar-deep code,#sb-view .trap code{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;display:inline}
+
+/* long code tokens inside essay/model answers must break instead of widening the page */
+.essay-in p,.essay-in li,.essay-in td,.essay-in code{overflow-wrap:break-word;word-break:normal;white-space:normal}
