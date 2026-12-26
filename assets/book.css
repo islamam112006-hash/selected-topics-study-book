@@ -761,3 +761,4 @@ li.term-li>span.ar-line{text-align:right;text-align-last:right;word-break:normal
 .kx-t tbody,.kx-t tr{display:block!important;width:100%!important;max-width:100%!important}
 .kx-t td{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 }
+@media(max-width:640px){.kx-t.rbc-h tr:first-child{display:none!important}}
