@@ -754,3 +754,10 @@ li.term-li>span.ar-line{text-align:right;text-align-last:right;word-break:normal
 
 /* an arrow answer sits on its own left-to-right line, arrow first */
 .arw{display:block;direction:ltr;text-align:left;unicode-bidi:isolate;margin-top:5px}
+
+/* cheat-sheet tables: rows must fill the content width on phones, not shrink to their text */
+@media(max-width:640px){
+.kx-t{display:block!important;width:100%!important;max-width:100%!important;table-layout:auto!important}
+.kx-t tbody,.kx-t tr{display:block!important;width:100%!important;max-width:100%!important}
+.kx-t td{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+}
