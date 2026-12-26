@@ -182,97 +182,12 @@ window.STUDY = {
   "accent": "indigo",
   "data": "content/os/content/data.js",
   "chapters": [
-    {
-      "id": "ch-01",
-      "num": "01",
-      "ar": "الـ OS إيه أصلاً · المحاضرة الأولى",
-      "en": "What an operating system is",
-      "file": "content/os/content/os/ch-01.html",
-      "accent": "indigo",
-      "topics": [
-        "11",
-        "12",
-        "21",
-        "22",
-        "31",
-        "32",
-        "41",
-        "51",
-        "61",
-        "62",
-        "71",
-        "72",
-        "81",
-        "82"
-      ]
-    },
-    {
-      "id": "ch-02",
-      "num": "02",
-      "ar": "خدمات النظام والـ system calls والعمليات",
-      "en": "Services, system calls, processes",
-      "file": "content/os/content/os/content/os/content/os/ch-02.html",
-      "accent": "teal",
-      "topics": [
-        "t11",
-        "t21",
-        "t22",
-        "t23",
-        "t31",
-        "t32",
-        "t33",
-        "t41",
-        "t42",
-        "t43",
-        "t51",
-        "t52",
-        "t61",
-        "t62",
-        "t71",
-        "t72"
-      ]
-    },
-    {
-      "id": "ch-03",
-      "num": "03",
-      "ar": "الـ threads وجدولة المعالج",
-      "en": "Threads and CPU scheduling",
-      "file": "content/os/content/os/ch-03.html",
-      "accent": "amber",
-      "topics": [
-        "t41",
-        "t42",
-        "t43",
-        "t44",
-        "t51",
-        "t52",
-        "t53",
-        "t54",
-        "t61",
-        "t62",
-        "t63"
-      ]
-    },
-    {
-      "id": "ch-04",
-      "num": "04",
-      "ar": "الأولوية والدوران والمسائل",
-      "en": "Priority, Round Robin, the problems",
-      "file": "content/os/content/os/ch-04.html",
-      "accent": "rose",
-      "topics": [
-        "t71",
-        "t72",
-        "t73",
-        "t81",
-        "t82",
-        "t83",
-        "t91",
-        "t92",
-        "t93"
-      ]
-    }
-  ]
+    {"id":"ch-01","num":"01","ar":"الـ OS إيه أصلاً · المحاضرة الأولى","en":"What an operating system is","file":"content/os/ch-01.html","accent":"indigo","topics":["o101","o102","o103","o104","o105","o106","o107","o108","o109","o110","o111","o112","o113","o114"]},
+    {"id":"ch-02","num":"02","ar":"خدمات النظام والـ system calls","en":"System services and system calls","file":"content/os/ch-02.html","accent":"indigo","topics":["o201","o202","o203","o204","o205","o206","o207"]},
+    {"id":"ch-03","num":"03","ar":"العملية والجدولة وإنشاؤها","en":"The process, scheduling, creation","file":"content/os/ch-03.html","accent":"indigo","topics":["o301","o302","o303","o304","o305","o306","o307","o308","o309"]},
+    {"id":"ch-04","num":"04","ar":"الـ threads وجدولة المعالج","en":"Threads and CPU scheduling","file":"content/os/ch-04.html","accent":"indigo","topics":["o401","o402","o403","o404","o405","o406","o407","o408","o409","o410","o411"]},
+    {"id":"ch-05","num":"05","ar":"الأولوية والدوران والمسائل","en":"Priority, round robin, problems","file":"content/os/ch-05.html","accent":"indigo","topics":["o501","o502","o503","o504","o505","o506","o507","o508","o509"]}
+   ]
 }
  ,
  {
