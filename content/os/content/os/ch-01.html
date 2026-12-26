@@ -65,10 +65,10 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> An operating system is a program, but a special kind: it controls the hardware and shares the resources among the programs. One program is always running — the kernel — and it stays in memory while everything else comes and goes. The user view is convenience and performance; the system view is allocating resources and controlling them so no program damages another. The four components, bottom to top: hardware, the operating system, application programs, users.</p>
     <p><span class="hy">An operating system is a program that manages the computer hardware</span>. It acts as an intermediary between the user and the hardware, and it is the program that is always running — the <b>kernel</b>.</p>
-    <div class="tw-scroll"><table class="rb-cmp">
+    <div class="tw-scroll"><table class="rb-cmp rbc-h">
       <tr><th>View</th><th>What it means</th><th>Example</th></tr>
-      <tr><td><b>User view</b></td><td>Convenience: make the machine easy to use; on a phone or a laptop, performance and battery matter more than resource sharing<span class="tr-ar">يعني الجهاز يبقى سهل ومريح لك، مش لازم تعرف هو شغال إزاي من جوه، واللي يهمك السرعة والبطارية أكتر من إنه يتقسم بين كذا حد.</span></td><td>You open an app, you don't think about the CPU</td></tr>
-      <tr><td><b>System view</b></td><td>A <b>resource allocator</b> that decides who gets CPU time, memory, and I/O — and a <b>control program</b> that stops programs from making errors<span class="tr-ar">يعني هو اللي بيقسم الموارد ويقرر مين ياخد وقت المعالج والذاكرة، وفي نفس الوقت حارس بيمنع أي برنامج يبوّظ غيره.</span></td><td>The scheduler giving each process a slice</td></tr>
+      <tr><td data-h="View"><b>User view</b></td><td data-h="What it means">Convenience: make the machine easy to use; on a phone or a laptop, performance and battery matter more than resource sharing<span class="tr-ar">يعني الجهاز يبقى سهل ومريح لك، مش لازم تعرف هو شغال إزاي من جوه، واللي يهمك السرعة والبطارية أكتر من إنه يتقسم بين كذا حد.</span></td><td data-h="Example">You open an app, you don't think about the CPU</td></tr>
+      <tr><td data-h="View"><b>System view</b></td><td data-h="What it means">A <b>resource allocator</b> that decides who gets CPU time, memory, and I/O — and a <b>control program</b> that stops programs from making errors<span class="tr-ar">يعني هو اللي بيقسم الموارد ويقرر مين ياخد وقت المعالج والذاكرة، وفي نفس الوقت حارس بيمنع أي برنامج يبوّظ غيره.</span></td><td data-h="Example">The scheduler giving each process a slice</td></tr>
     </table></div>
     <p><b>The four components of a computer system:</b> hardware · operating system · application programs · users. The OS controls the hardware and coordinates its use among the applications.</p>
     <div class="trap"><b>Trap:</b> calling the operating system <b>the hardware</b>, or <b>the applications</b>. It is a layer in between the two.</div>
@@ -146,12 +146,12 @@
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> The CPU does not know that I/O has finished unless something tells it, and the thing that tells it is the <b>interrupt</b>. The device controller raises an interrupt on the bus; the CPU stops, saves where it was, and reads the <b>interrupt vector</b> to know where to go. A <b>trap</b> is the same mechanism from software: a system call, or a fault such as dividing by zero. That is what gets a program into kernel mode, the dangerous mode. <b>DMA</b> exists for speed: instead of the CPU moving byte by byte and interrupting on every byte, the controller moves a whole block and interrupts once.</p>
     <p><span class="hy">An operating system is interrupt driven</span>: the CPU sits in a loop until something interrupts it. A device controller raises an interrupt on the bus; the CPU stops, saves the address of the interrupted instruction, and jumps to the <b>interrupt service routine</b> found through the <b>interrupt vector</b>.</p>
-    <div class="tw-scroll"><table class="rb-cmp">
+    <div class="tw-scroll"><table class="rb-cmp rbc-h">
       <tr><th>Term</th><th>Meaning</th></tr>
-      <tr><td><b>Interrupt</b></td><td>A hardware signal that something needs attention (I/O finished, a key was pressed, a timer fired)<span class="tr-ar">يعني إشارة جاية من جهاز بتقاطع المعالج وتقوله بص، فيه حاجة محتاجة منك دلوقتي، فسيب اللي في إيدك وروح شوفها.</span></td></tr>
-      <tr><td><b>Interrupt vector</b></td><td>A table that holds <b>the addresses of all the service routines</b> — indexed by interrupt number<span class="tr-ar">يعني جدول جواه عنوان كل روتين خدمة، بتوصل للروتين اللي عايزه من رقم المقاطعة على طول، من غير ما تلف على الكود كله.</span></td></tr>
-      <tr><td><b>Trap / exception</b></td><td>A <b>software-generated</b> interrupt: a system call, a divide by zero, an invalid memory access<span class="tr-ar">يعني مقاطعة بس من جوه البرنامج نفسه مش من جهاز، زي ما تطلب من النظام حاجة، أو تقسم على صفر، أو تلمس ذاكرة مش بتاعتك.</span></td></tr>
-      <tr><td><b>DMA</b></td><td>Direct Memory Access: the controller moves a <b>whole block</b> to memory <b>without involving the CPU</b>, and interrupts <b>once per block</b> instead of once per byte<span class="tr-ar">يعني الهارد ينقل بلوك كبير للذاكرة لوحده من غير ما يشغل المعالج معاه، ويقاطعه مرة واحدة في آخر البلوك بدل مرة مع كل بايت، فالوقت بيتوفر كتير.</span></td></tr>
+      <tr><td data-h="Term"><b>Interrupt</b></td><td data-h="Meaning">A hardware signal that something needs attention (I/O finished, a key was pressed, a timer fired)<span class="tr-ar">يعني إشارة جاية من جهاز بتقاطع المعالج وتقوله بص، فيه حاجة محتاجة منك دلوقتي، فسيب اللي في إيدك وروح شوفها.</span></td></tr>
+      <tr><td data-h="Term"><b>Interrupt vector</b></td><td data-h="Meaning">A table that holds <b>the addresses of all the service routines</b> — indexed by interrupt number<span class="tr-ar">يعني جدول جواه عنوان كل روتين خدمة، بتوصل للروتين اللي عايزه من رقم المقاطعة على طول، من غير ما تلف على الكود كله.</span></td></tr>
+      <tr><td data-h="Term"><b>Trap / exception</b></td><td data-h="Meaning">A <b>software-generated</b> interrupt: a system call, a divide by zero, an invalid memory access<span class="tr-ar">يعني مقاطعة بس من جوه البرنامج نفسه مش من جهاز، زي ما تطلب من النظام حاجة، أو تقسم على صفر، أو تلمس ذاكرة مش بتاعتك.</span></td></tr>
+      <tr><td data-h="Term"><b>DMA</b></td><td data-h="Meaning">Direct Memory Access: the controller moves a <b>whole block</b> to memory <b>without involving the CPU</b>, and interrupts <b>once per block</b> instead of once per byte<span class="tr-ar">يعني الهارد ينقل بلوك كبير للذاكرة لوحده من غير ما يشغل المعالج معاه، ويقاطعه مرة واحدة في آخر البلوك بدل مرة مع كل بايت، فالوقت بيتوفر كتير.</span></td></tr>
     </table></div>
     <div class="trap"><b>Trap:</b> thinking DMA <b>cancels</b> interrupts. It reduces them: one per block instead of one per byte.</div>
     <div class="trap"><b>Trap:</b> mixing up the <b>interrupt vector</b> and the <b>page table</b>. The first holds the addresses of the service routines, the second the addresses of memory pages.</div>
@@ -231,14 +231,14 @@
   <header class="t-head"><span class="t-num">4.1</span><div><h3>The hierarchy, top to bottom</h3><p class="t-ar" dir="rtl">ترتيب وسائط التخزين من الأسرع للأبطأ</p></div></header>
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> Going up the hierarchy means faster, more expensive and smaller; going down means slower, cheaper and bigger. Two ideas sit under all of it: <b>volatile</b>, which loses its contents when the power goes, and <b>non-volatile</b>, which keeps them. RAM, cache and the registers are volatile; the disk, the SSD and tape are not. <b>Main memory is the only large storage the CPU can address directly</b> — every other device goes through I/O. <b>Caching</b> exists because of the enormous speed gap between the levels, and it works because programs show <b>locality</b>.</p>
-    <div class="tw-scroll"><table class="rb-cmp">
+    <div class="tw-scroll"><table class="rb-cmp rbc-h">
       <tr><th>Level</th><th>Volatile?</th><th>Note</th></tr>
-      <tr><td><b>Registers</b></td><td>Yes</td><td>Fastest, smallest, inside the CPU<span class="tr-ar">أسرع حاجة وأصغرها، وجوه المعالج نفسه، وبتضيع أول ما الكهربا تقطع.</span></td></tr>
-      <tr><td><b>Cache</b></td><td>Yes</td><td>Copies of recently used data, faster than main memory<span class="tr-ar">نسخة من البيانات اللي استخدمتها قريب، محفوظة جنب المعالج عشان يرجع لها بسرعة بدل ما ينزل للرام.</span></td></tr>
-      <tr><td><b>Main memory (RAM)</b></td><td>Yes</td><td>The only large storage the CPU can address directly<span class="tr-ar">أكبر حاجة المعالج يقدر يشتغل عليها مباشرة، وأي برنامج بيشتغل لازم يتشال فيه الأول.</span></td></tr>
-      <tr><td><b>SSD</b></td><td>No</td><td>Faster than a disk, no moving parts, more expensive per GB<span class="tr-ar">أسرع من الهارد العادي ومفيهوش حاجة بتلف، بس أغلى لو حسبت الجيجا.</span></td></tr>
-      <tr><td><b>Magnetic disk</b></td><td>No</td><td>Cheap, large, mechanical<span class="tr-ar">رخيص وبيشيل كتير، بس فيه أجزاء ميكانيكية بتلف فبطيء.</span></td></tr>
-      <tr><td><b>Optical / magnetic tape</b></td><td>No</td><td>Slowest; tape is for backup and archive<span class="tr-ar">أبطأ حاجة، والتُيوب بتتستخدم للنسخ الاحتياطي والأرشيف مش للشغل اليومي.</span></td></tr>
+      <tr><td data-h="Level"><b>Registers</b></td><td data-h="Volatile?">Yes</td><td data-h="Note">Fastest, smallest, inside the CPU<span class="tr-ar">أسرع حاجة وأصغرها، وجوه المعالج نفسه، وبتضيع أول ما الكهربا تقطع.</span></td></tr>
+      <tr><td data-h="Level"><b>Cache</b></td><td data-h="Volatile?">Yes</td><td data-h="Note">Copies of recently used data, faster than main memory<span class="tr-ar">نسخة من البيانات اللي استخدمتها قريب، محفوظة جنب المعالج عشان يرجع لها بسرعة بدل ما ينزل للرام.</span></td></tr>
+      <tr><td data-h="Level"><b>Main memory (RAM)</b></td><td data-h="Volatile?">Yes</td><td data-h="Note">The only large storage the CPU can address directly<span class="tr-ar">أكبر حاجة المعالج يقدر يشتغل عليها مباشرة، وأي برنامج بيشتغل لازم يتشال فيه الأول.</span></td></tr>
+      <tr><td data-h="Level"><b>SSD</b></td><td data-h="Volatile?">No</td><td data-h="Note">Faster than a disk, no moving parts, more expensive per GB<span class="tr-ar">أسرع من الهارد العادي ومفيهوش حاجة بتلف، بس أغلى لو حسبت الجيجا.</span></td></tr>
+      <tr><td data-h="Level"><b>Magnetic disk</b></td><td data-h="Volatile?">No</td><td data-h="Note">Cheap, large, mechanical<span class="tr-ar">رخيص وبيشيل كتير، بس فيه أجزاء ميكانيكية بتلف فبطيء.</span></td></tr>
+      <tr><td data-h="Level"><b>Optical / magnetic tape</b></td><td data-h="Volatile?">No</td><td data-h="Note">Slowest; tape is for backup and archive<span class="tr-ar">أبطأ حاجة، والتُيوب بتتستخدم للنسخ الاحتياطي والأرشيف مش للشغل اليومي.</span></td></tr>
     </table></div>
     <p><span class="hy">Caching</span> is copying information into a faster level temporarily. It works because programs show <b>locality</b>: they reuse the same data and the same region of memory.</p>
     <div class="trap"><b>Trap:</b> treating the <b>cache</b> as faster than the <b>register</b>. The register sits inside the CPU and is the fastest thing there is.</div>
@@ -296,11 +296,11 @@
       <li><b>Asymmetric multiprocessing</b> — one master processor controls the others; the master assigns work.</li>
       <li><b>Clustered systems</b> — two or more separate systems sharing storage and linked by a network, for high availability.</li>
     </ul>
-    <div class="tw-scroll"><table class="rb-cmp">
+    <div class="tw-scroll"><table class="rb-cmp rbc-h">
       <tr><th>Benefit</th><th>Why</th></tr>
-      <tr><td><b>Increased throughput</b></td><td>More work done in the same time</td></tr>
-      <tr><td><b>Economy of scale</b></td><td>Cheaper than the same number of separate systems</td></tr>
-      <tr><td><b>Increased reliability</b></td><td>If one processor fails, the others keep working (graceful degradation / fault tolerance)</td></tr>
+      <tr><td data-h="Benefit"><b>Increased throughput</b></td><td data-h="Why">More work done in the same time</td></tr>
+      <tr><td data-h="Benefit"><b>Economy of scale</b></td><td data-h="Why">Cheaper than the same number of separate systems</td></tr>
+      <tr><td data-h="Benefit"><b>Increased reliability</b></td><td data-h="Why">If one processor fails, the others keep working (graceful degradation / fault tolerance)</td></tr>
     </table></div>
     <div class="trap"><b>Trap:</b> saying multiprocessors <b>make each program faster</b>. They raise the number of programs running at the same time, not the speed of one program.</div>
   </div>
@@ -418,12 +418,12 @@
   <header class="t-head"><span class="t-num">7.1</span><div><h3>One manager per resource</h3><p class="t-ar" dir="rtl">كل مورد وليه مدير</p></div></header>
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> <b>Protection</b> works inside the machine: one process cannot read another process's memory. <b>Security</b> works from outside: someone trying to get into the system, which starts with user identification. That difference is what the “protection is …” wording is testing.</p>
-    <div class="tw-scroll"><table class="rb-cmp">
+    <div class="tw-scroll"><table class="rb-cmp rbc-h">
       <tr><th>Resource</th><th>Managed by</th><th>What it decides</th></tr>
-      <tr><td><b>Process</b></td><td>Process management</td><td>Create, suspend, resume, synchronise, communicate, terminate<span class="tr-ar">يعني كل حاجة ليها علاقة بالبرامج اللي شغالة: يعملها ويوقفها ويكملها ويخليها تتكلم مع بعض وتقفل في الآخر.</span></td></tr>
-      <tr><td><b>Memory</b></td><td>Memory management</td><td>Who gets memory, how much, and where<span class="tr-ar">يعني مين ياخد ذاكرة وقد إيه، وفين بالظبط تتحط.</span></td></tr>
-      <tr><td><b>Files</b></td><td>File-system management</td><td>Files, directories, access permissions<span class="tr-ar">يعني الملفات والفولدرات ومين مسموح له يقرا أو يكتب.</span></td></tr>
-      <tr><td><b>I/O devices</b></td><td>I/O subsystem</td><td>Buffering, caching, spooling, drivers<span class="tr-ar">يعني ينظم الكلام مع الأجهزة، يجمع الطلبات ويخزنها مؤقتا، ويتكلم مع كل جهاز بالدرايفر بتاعه.</span></td></tr>
+      <tr><td data-h="Resource"><b>Process</b></td><td data-h="Managed by">Process management</td><td data-h="What it decides">Create, suspend, resume, synchronise, communicate, terminate<span class="tr-ar">يعني كل حاجة ليها علاقة بالبرامج اللي شغالة: يعملها ويوقفها ويكملها ويخليها تتكلم مع بعض وتقفل في الآخر.</span></td></tr>
+      <tr><td data-h="Resource"><b>Memory</b></td><td data-h="Managed by">Memory management</td><td data-h="What it decides">Who gets memory, how much, and where<span class="tr-ar">يعني مين ياخد ذاكرة وقد إيه، وفين بالظبط تتحط.</span></td></tr>
+      <tr><td data-h="Resource"><b>Files</b></td><td data-h="Managed by">File-system management</td><td data-h="What it decides">Files, directories, access permissions<span class="tr-ar">يعني الملفات والفولدرات ومين مسموح له يقرا أو يكتب.</span></td></tr>
+      <tr><td data-h="Resource"><b>I/O devices</b></td><td data-h="Managed by">I/O subsystem</td><td data-h="What it decides">Buffering, caching, spooling, drivers<span class="tr-ar">يعني ينظم الكلام مع الأجهزة، يجمع الطلبات ويخزنها مؤقتا، ويتكلم مع كل جهاز بالدرايفر بتاعه.</span></td></tr>
     </table></div>
     <p><b>Protection</b> is keeping one process from touching another's memory or files. <b>Security</b> is defending the whole system from outside attacks — it needs the user to identify themselves first.</p>
     <div class="trap"><b>Trap:</b> using the two words interchangeably. They are not the same thing.</div>
@@ -483,14 +483,14 @@
   <header class="t-head"><span class="t-num">8.1</span><div><h3>Kernel data structures</h3><p class="t-ar" dir="rtl">الهياكل اللي الـ kernel بيستخدمها</p></div></header>
   <div class="en-sum" dir="ltr">
     <p class="en-core"><b>Core idea.</b> <b>Stack</b> is last in, first out, and it is where function parameters and return addresses live. <b>Queue</b> is first in, first out, exactly like the ready queue. <b>Bitmap</b> is one bit per block, so free and used are visible at a glance.</p>
-    <div class="tw-scroll"><table class="rb-cmp">
+    <div class="tw-scroll"><table class="rb-cmp rbc-h">
       <tr><th>Structure</th><th>Use in the kernel</th></tr>
-      <tr><td><b>Singly / doubly linked list</b></td><td>Lists of processes, devices, free memory blocks</td></tr>
-      <tr><td><b>Stack</b></td><td>Function calls, parameters, return addresses (LIFO)</td></tr>
-      <tr><td><b>Queue</b></td><td>Ready queue, waiting queue (FIFO)</td></tr>
-      <tr><td><b>Tree</b></td><td>File systems, process hierarchies</td></tr>
-      <tr><td><b>Hash table</b></td><td>Fast lookup — e.g. a filename to its inode</td></tr>
-      <tr><td><b>Bitmap</b></td><td>Which blocks or resources are free (one bit each)</td></tr>
+      <tr><td data-h="Structure"><b>Singly / doubly linked list</b></td><td data-h="Use in the kernel">Lists of processes, devices, free memory blocks</td></tr>
+      <tr><td data-h="Structure"><b>Stack</b></td><td data-h="Use in the kernel">Function calls, parameters, return addresses (LIFO)</td></tr>
+      <tr><td data-h="Structure"><b>Queue</b></td><td data-h="Use in the kernel">Ready queue, waiting queue (FIFO)</td></tr>
+      <tr><td data-h="Structure"><b>Tree</b></td><td data-h="Use in the kernel">File systems, process hierarchies</td></tr>
+      <tr><td data-h="Structure"><b>Hash table</b></td><td data-h="Use in the kernel">Fast lookup — e.g. a filename to its inode</td></tr>
+      <tr><td data-h="Structure"><b>Bitmap</b></td><td data-h="Use in the kernel">Which blocks or resources are free (one bit each)</td></tr>
     </table></div>
     <div class="trap"><b>Trap:</b> mixing the <b>text section</b> (the code), the <b>data section</b> (globals), the <b>heap</b> (allocated at run time) and the <b>stack</b> (the calls).</div>
   </div>
