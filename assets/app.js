@@ -100,18 +100,25 @@
     var s = SUBJ[sid];
     if (!s || !s.data) { dataReady[sid] = true; return Promise.resolve(); }
     return new Promise(function (res) {
-      var sc = document.createElement('script');
-      sc.src = s.data;
-      sc.onload = function () {
-        dataReady[sid] = true;
-        Q = {}; E = {};
-        (window.QUESTIONS || []).forEach(function (q) { (Q[q.t] = Q[q.t] || []).push(q); });
-        (window.ESSAYS || []).forEach(function (e) { (E[e.t] = E[e.t] || []).push(e); });
-        fillCounts();
-        res();
-      };
-      sc.onerror = function () { dataReady[sid] = true; res(); };
-      document.head.appendChild(sc);
+      var urls = [s.data].concat(s.data2 ? [s.data2] : []);
+      var k = 0;
+      function next() {
+        if (k >= urls.length) {
+          dataReady[sid] = true;
+          Q = {}; E = {};
+          (window.QUESTIONS || []).forEach(function (q) { (Q[q.t] = Q[q.t] || []).push(q); });
+          (window.ESSAYS || []).forEach(function (e) { (E[e.t] = E[e.t] || []).push(e); });
+          fillCounts();
+          res();
+          return;
+        }
+        var sc = document.createElement('script');
+        sc.src = urls[k++];
+        sc.onload = next;
+        sc.onerror = next;
+        document.head.appendChild(sc);
+      }
+      next();
     });
   }
 
