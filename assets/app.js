@@ -155,12 +155,12 @@
       box.className = 'quiz';
       var h = '<div class="q-head"><b>Practice</b><span class="q-score">0 / ' + qs.length + '</span></div>';
       qs.forEach(function (q, i) {
-        h += '<div class="q" data-ans="' + q.ans + '" data-qid="' + esc(q.id) + '">' +
-          '<p class="q-q"><i>' + (i + 1) + '</i><span>' + q.q + '</span></p><div class="q-opts">';
+        h += '<details class="q" data-ans="' + q.ans + '" data-qid="' + esc(q.id) + '">' +
+          '<summary class="q-q"><i>' + (i + 1) + '</i><span>' + q.q + '</span></summary><div class="q-opts">';
         q.opts.forEach(function (o, j) {
           h += '<button type="button" class="q-opt" data-i="' + j + '"><span>' + LETTER[j] + '</span><span class="ot">' + o + '</span></button>';
         });
-        h += '</div><div class="q-fb" hidden>' + q.why + '</div></div>';
+        h += '</div><div class="q-fb" hidden>' + q.why + '</div></details>';
       });
       es.forEach(function (e) {
         h += '<details class="essay"><summary><b>Essay question</b>' + e.q + '</summary><div class="essay-in"><h6>Plan</h6><ul>';
@@ -293,6 +293,26 @@
     });
   }
 
+  /* every question is a collapsed row: tap the question to open the options,
+     answer, and the reason appears underneath */
+  function collapseQuizRows(root) {
+    $$('section.quiz .q', root).forEach(function (q) {
+      if (q.tagName === 'DETAILS') return;
+      var d = document.createElement('details');
+      d.className = 'q';
+      ['ans', 'qid', 'done', 'pick'].forEach(function (k) {
+        if (q.dataset[k] != null) d.dataset[k] = q.dataset[k];
+      });
+      var sum = document.createElement('summary');
+      sum.className = 'q-q';
+      var qq = $('.q-q', q);
+      sum.innerHTML = qq ? qq.innerHTML : '<span>' + esc(q.textContent.trim().slice(0, 160)) + '</span>';
+      d.appendChild(sum);
+      $$('.q-opts, .opts, .q-fb, .why', q).forEach(function (c) { d.appendChild(c); });
+      q.parentNode.replaceChild(d, q);
+    });
+  }
+
   function decorate(s, c) {
     buildSectionBar(s, c);
     var part = $('.part', view);
@@ -309,6 +329,7 @@
       part.parentNode.insertBefore(chips, part.nextSibling);
     }
     buildQuizzes(view);
+    collapseQuizRows(view);
     /* the reason line under a question stays hidden until the reader answers it */
     $$('section.quiz .q:not([data-done]) .why', view).forEach(function (w) { w.hidden = true; });
     if (c.id === 'contents' && s.footer) {
