@@ -360,6 +360,33 @@ window.STUDY = {
      "file": "content/software/sw-03.html",
      "accent": "teal",
      "topics": ["s301","s302","s303","s304","s305","s306","s307","s308","s309"]
+    },
+    {
+     "id": "sw-04",
+     "num": "04",
+     "ar": "المحاضرة الرابعة · هندسة المتطلبات",
+     "en": "Lecture 4: Requirements engineering",
+     "file": "content/software/sw-04.html",
+     "accent": "indigo",
+     "topics": ["s401","s402","s403","s404","s405","s406","s407","s408","s409"]
+    },
+    {
+     "id": "sw-05",
+     "num": "05",
+     "ar": "المحاضرة الخامسة · نمذجة النظام والـ use cases",
+     "en": "Lecture 5: System modelling and use cases",
+     "file": "content/software/sw-05.html",
+     "accent": "teal",
+     "topics": ["s501","s502","s503","s504","s505","s506","s507","s508","s509","s50a","s50b"]
+    },
+    {
+     "id": "sw-06",
+     "num": "06",
+     "ar": "المحاضرة السادسة · رسم الأنشطة ورسم الحالة",
+     "en": "Lecture 6: Activity and state diagrams",
+     "file": "content/software/sw-06.html",
+     "accent": "indigo",
+     "topics": ["s601","s602","s603","s604","s605","s606","s607","s608"]
     }   ]
   },
   {
