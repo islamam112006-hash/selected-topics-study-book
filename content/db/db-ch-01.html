@@ -1,0 +1,227 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.rf{border:2px solid var(--bad);border-radius:16px;background:var(--bad-soft);margin:12px 0;overflow:hidden}
+.rf-b{display:block;background:var(--bad);color:#fff;font:800 11px var(--mono);padding:6px 12px;letter-spacing:.06em}
+.rf-h{padding:10px 14px 12px}
+.rf ul{margin:0;padding-inline-start:18px}
+.rf li{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="ch-01" data-c="indigo"><div class="part-num">01</div><div class="part-k"><bdi dir="ltr">CHAPTER 1</bdi> · التعريفات والخصائص والمستخدمون</div><h2>Databases: the <em>definitions</em> and the machine under them</h2></section>
+
+<section class="listen" dir="rtl"><div class="listen-h"><b>🎧 اسمع الشابتر كله</b></div>
+<div class="listen-row"><span class="listen-n"><bdi dir="ltr" class="nw">01</bdi></span><div class="listen-t"><b>الشابتر الأول: التعريفات وأساسيات</b><small><bdi dir="ltr" class="nw">4:58</bdi></small></div><audio preload="none" controls controlsList="nodownload" data-src="audio/db-ch-01.ogg"></audio></div></section>
+
+<article class="topic" id="topic-b101" data-topic="b101">
+<div class="sub"><span class="num">1.1</span><h3>Data, database, DBMS: the three words the exam starts with</h3></div>
+<p class="t-ar" dir="rtl">البيانات والداتابيز والـ DBMS: أول تلات كلمات في الامتحان</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE DEFINITIONS · EXACTLY AS HE WRITES THEM</span><span class="pb-src" dir="ltr">his chapter 1 deck · p.1</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الـ <bdi dir="ltr">data</bdi> وصف لأنشطة، والـ <bdi dir="ltr">database</bdi> مجموعة كيانات وعلاقات بينها، والـ <bdi dir="ltr">DBMS</bdi> سوفتوير بيديرها ويحافظ عليها.</p>
+<table class="tb">
+<tr><th>المصطلح</th><th>تعريفه</th></tr>
+<tr><td><bdi dir="ltr">Data</bdi></td><td>وصف للأنشطة اللي بتحصل جوه مؤسسة أو مجموعة مؤسسات مترابطة</td></tr>
+<tr><td><bdi dir="ltr">Database</bdi></td><td>مجموعة من الكيانات <bdi dir="ltr">entities</bdi> والعلاقات بينها، يعني مجموعة منظمة من بيانات ليها علاقة ببعضها</td></tr>
+<tr><td><bdi dir="ltr">DBMS</bdi></td><td>سوفتوير بيدير الداتابيز ويحافظ عليها، والسوفتوير هنا مجموعة برامج شغالة كوحدة واحدة</td></tr>
+<tr><td><bdi dir="ltr">Data model</bdi></td><td>قالب بيوصف البيانات ويخزنها، وبيخفي تفاصيل التخزين المنخفضة</td></tr>
+<tr><td><bdi dir="ltr">Schema</bdi></td><td>وصف البيانات بمصطلحات الموديل</td></tr>
+<tr><td><bdi dir="ltr">Integrity constraints</bdi></td><td>قواعد بتحافظ على البيانات متسقة وصحيحة</td></tr>
+<tr><td><bdi dir="ltr">Locks</bdi></td><td>طريقة الـ <bdi dir="ltr">DBMS</bdi> بيمنع بيها أكتر من معاملة من إنهم يعدلوا نفس الداتا في نفس الوقت</td></tr>
+<tr><td><bdi dir="ltr">Checkpointing</bdi></td><td>عملية حفظ حالة الداتابيز الحالية على الديسك</td></tr>
+<tr><td><bdi dir="ltr">Index</bdi></td><td>هيكل بيانات بيسرّع الوصول للداتا</td></tr>
+</table>
+<p>والـ <bdi dir="ltr">OS</bdi> سوفتوير بيحكم نظام الكمبيوتر، لكنه مش بديل عن الـ <bdi dir="ltr">DBMS</bdi>.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHY THE OS IS NOT ENOUGH · THE THREE CHALLENGES</span><span class="pb-src" dir="ltr">his chapter 1 deck · pp.1–2</span></div><div class="pb-b" dir="rtl">
+<p class="hl">نظام التشغيل بيتعامل مع الملف كنص عادي، وبيحمّل الملف كله في الرام، وده مش ممكن مع بيانات بالتيرا.</p>
+<table class="tb">
+<tr><th>الـ <bdi dir="ltr">OS</bdi> بيعمل إيه</th><th>ليه ده مش كفاية</th></tr>
+<tr><td>بيتعامل مع الملفات كنص عادي</td><td>مفيش أي هيكل داخلي للسجلات أو الجداول</td></tr>
+<tr><td>بيحمّل الملف كله في الـ <bdi dir="ltr">RAM</bdi></td><td>حتى لو محتاج جزء صغير، وده غير عملي في الملفات الضخمة</td></tr>
+<tr><td>أمان بكلمة سر أساسي</td><td>مفيش صلاحيات مرنة لكل مستخدم</td></tr>
+<tr><td>كل استعلام محتاج سكريبت مخصوص</td><td>كل سؤال عن الداتا يحتاج برنامج لوحده، وده معقد جداً مع البيانات الكبيرة</td></tr>
+</table>
+<p>والتحديات التلاتة اللي بتخلي الـ <bdi dir="ltr">DBMS</bdi> لازم: حجم بيانات ضخم يوصل لمئات الجيجابايت أو التيرا، وعدد مستخدمين كبير محتاج وصول متزامن، وعمليات متعددة في نفس الوقت من استعلام وتعديل وإدخال.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الأول</span><div class="rf-h"><ul>
+<li>س: ليه نظام التشغيل مش بيستخدم في إدارة ملفات الداتابيز؟ ج: لأنه بيتعامل مع الملف كنص عادي، وبيحمّل الملف كله في الذاكرة، وبيوفر أمان بكلمة سر بس، وكل استعلام محتاج سكريبت مخصوص. (ورقة التمارين · س٢)</li>
+<li>س: عرّف <bdi dir="ltr">database schema</bdi> و<bdi dir="ltr">transaction</bdi> و<bdi dir="ltr">index</bdi>. ج: الإسكيما وصف البيانات بمصطلحات الموديل، والمعاملة وحدة شغل ذرية معزولة، والفهرس هيكل بيسرّع الوصول. (س٦)</li>
+<li>صح أم خطأ: الـ <bdi dir="ltr">OS</bdi> بيعتبر الملف نص من الحروف. صح. (س١٠)</li>
+<li>صح أم خطأ: رؤية الملف واحدة في الـ <bdi dir="ltr">OS</bdi> وفي الـ <bdi dir="ltr">DBMS</bdi>. خطأ. (س٨-٧)</li>
+<li>صح أم خطأ: الـ <bdi dir="ltr">OS</bdi> بيتصنف كنظام هاردوير. خطأ، هو سوفتوير بيحكم النظام. (س٨-٤)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-b102" data-topic="b102">
+<div class="sub"><span class="num">1.2</span><h3>What the DBMS buys you, and where databases actually run</h3></div>
+<p class="t-ar" dir="rtl">الـ DBMS بيقدم إيه، والداتابيز بتشتغل فين</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE BENEFITS · NINE THINGS TO REMEMBER</span><span class="pb-src" dir="ltr">his chapter 1 deck · p.2</span></div><div class="pb-b" dir="rtl">
+<p class="hl">أهم مكسب هو <bdi dir="ltr">data independence</bdi>: المبرمج ما بيتأثرش بتغيير طريقة التخزين.</p>
+<table class="tb">
+<tr><th>الميزة</th><th>معناها</th></tr>
+<tr><td><bdi dir="ltr">Organizes and stores data</bdi></td><td>بينظم ويخزن الداتا بكفاءة في جداول أو نماذج</td></tr>
+<tr><td><bdi dir="ltr">Data independence</bdi></td><td>المطور مش متأثر بتغيير التخزين الفيزيائي</td></tr>
+<tr><td><bdi dir="ltr">Reduces redundancy</bdi></td><td>الداتا تتخزن مرة واحدة وتتشارك بين الكل</td></tr>
+<tr><td><bdi dir="ltr">Facilitates access</bdi></td><td>الوصول بيبقى بـ <bdi dir="ltr">SQL</bdi> كلغة استعلام قياسية</td></tr>
+<tr><td><bdi dir="ltr">Speeds development</bdi></td><td>مكتبات جاهزة وواجهات كفؤة توفر وقت التطوير</td></tr>
+<tr><td><bdi dir="ltr">Manages performance</bdi></td><td>بـ <bdi dir="ltr">indexes</bdi> و<bdi dir="ltr">pages</bdi> وهياكل داخلية زي <bdi dir="ltr">B-trees</bdi> و<bdi dir="ltr">hash</bdi></td></tr>
+<tr><td><bdi dir="ltr">Backup and recovery</bdi></td><td>ضمان الاستمرارية بعد الأعطال</td></tr>
+<tr><td><bdi dir="ltr">Concurrency</bdi></td><td>مستخدمين كتير شغالين في نفس الوقت من غير تعارض</td></tr>
+<tr><td><bdi dir="ltr">Deadlock resolution</bdi></td><td>يكتشف تعارض المعاملات ويخرج منه</td></tr>
+</table>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHERE DATABASES RUN</span><span class="pb-src" dir="ltr">his chapter 1 deck · p.3</span></div><div class="pb-b" dir="rtl">
+<p>التطبيقات اللي بتحتاج داتابيز: الشركات في المبيعات والحسابات والموارد البشرية والتصنيع والبيع الأونلاين، والبنوك في الحسابات والقروض والبطاقات والتداول، والجامعات في سجلات الطلبة والتسجيل والدرجات، والطيران في الحجوزات والجداول، والاتصالات في تسجيل المكالمات والفواتير والشبكات.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الأول</span><div class="rf-h"><ul>
+<li>س: الـ <bdi dir="ltr">DBMS</bdi> بيدي المستخدمين مكاسب زي <bdi dir="ltr">data independence</bdi>، إزاي؟ ج: بوصف الداتا على تلات مستويات، فأي تغيير في التخزين الفيزيائي ما بيأثرش على البرامج. (س١)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-b103" data-topic="b103">
+<div class="sub"><span class="num">1.3</span><h3>The data models, from the sixties to RDF</h3></div>
+<p class="t-ar" dir="rtl">نماذج البيانات من الستينات لحد RDF</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE MODELS · ONE LINE EACH</span><span class="pb-src" dir="ltr">his chapter 1 deck · pp.3–4</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الموديل العلائقي هو السائد من 1970، والباقي تاريخ بيتسأل عنه في الاختيار من متعدد.</p>
+<table class="tb">
+<tr><th>الموديل</th><th>فكرته</th></tr>
+<tr><td><bdi dir="ltr">Relational (1970)</bdi></td><td>بيانات في جداول صفوف وأعمدة، وهو السائد لحد اليوم زي <bdi dir="ltr">Oracle</bdi> و<bdi dir="ltr">IBM DB2</bdi></td></tr>
+<tr><td><bdi dir="ltr">Semantic</bdi></td><td>وصف عالي المستوى ومجرد، ومثاله موديل <bdi dir="ltr">ER</bdi> بكيانات وعلاقات</td></tr>
+<tr><td><bdi dir="ltr">Hierarchical (1960s)</bdi></td><td>الداتا شجرة أب وابن</td></tr>
+<tr><td><bdi dir="ltr">Network (1960s)</bdi></td><td>الداتا متصلة بعلاقات متعددة زي الجراف</td></tr>
+<tr><td><bdi dir="ltr">Deductive (1980s)</bdi></td><td>قواعد منطقية بتستنتج بيانات جديدة</td></tr>
+<tr><td><bdi dir="ltr">Object-oriented (1990s)</bdi></td><td>بيجمع الداتا مع الدوال، مستوحى من البرمجة الكائنية</td></tr>
+<tr><td><bdi dir="ltr">Object-relational (1990s)</bdi></td><td>بيخلط العلائقي مع الكائني</td></tr>
+<tr><td><bdi dir="ltr">Semi-structured (2000s)</bdi></td><td>نفس نوع العنصر ممكن تكون ليه خصائص مختلفة، ومثاله <bdi dir="ltr">XML</bdi></td></tr>
+<tr><td><bdi dir="ltr">RDF (recent)</bdi></td><td>معيار لنشر ومشاركة البيانات على الويب، وأساس الويب الدلالي وخرائط المعرفة</td></tr>
+</table>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الأول</span><div class="rf-h"><ul>
+<li>صح أم خطأ: الموديل الاستنتاجي <bdi dir="ltr">deductive</bdi> اتعمل بعد الـ <bdi dir="ltr">network</bdi> وقبل الـ <bdi dir="ltr">relational</bdi>. خطأ، الاستنتاجي في الثمانينات والعلائقي ١٩٧٠. (س٧-٢)</li>
+<li>صح أم خطأ: الموديل العلائقي اتعمل بعد الاستنتاجي وقبل الـ <bdi dir="ltr">network</bdi>. خطأ. (س٧-٧)</li>
+<li>اختيار: الموديل العلائقي اتعمل بعد موديل …؟ الجواب <bdi dir="ltr">network</bdi>. (س١٠)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-b104" data-topic="b104">
+<div class="sub"><span class="num">1.4</span><h3>The three levels, and why they buy data independence</h3></div>
+<p class="t-ar" dir="rtl">التلات مستويات، وإزاي بيدّوا استقلال البيانات</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THREE SCHEMAS · ONE OF EACH, MANY VIEWS</span><span class="pb-src" dir="ltr">his chapter 1 deck · p.4</span></div><div class="pb-b" dir="rtl">
+<p class="hl">قاعدة واحدة في الامتحان: <bdi dir="ltr">conceptual</bdi> واحد و<bdi dir="ltr">physical</bdi> واحد، لكن <bdi dir="ltr">external</bdi> كتير.</p>
+<table class="tb">
+<tr><th>المستوى</th><th>بيوصف إيه</th></tr>
+<tr><td><bdi dir="ltr">Conceptual schema (logical)</bdi></td><td>الكيانات والعلاقات والقيود بمصطلحات الموديل، وهنا بتقول الإسكيما</td></tr>
+<tr><td><bdi dir="ltr">Physical schema (internal)</bdi></td><td>إزاي الداتا متخزنة فعلاً من ملفات وفهارس، وهنا بتقول بتخزنها إزاي</td></tr>
+<tr><td><bdi dir="ltr">External schema (user views)</bdi></td><td>واجهات مخصصة وصلاحيات لكل مستخدم أو مجموعة، وهنا بتقول المستخدم بيشوفها إزاي</td></tr>
+</table>
+<p>والـ <bdi dir="ltr">DBMS</bdi> بيحقق <bdi dir="ltr">data independence</bdi> بالوصف على التلات مستويات دي، فأي تغيير في الفيزيائي ما بيكسرش الواجهات.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الأول</span><div class="rf-h"><ul>
+<li>اختيار: أي إسكيما بتلخص إزاي تتخزن الداتا والهياكل المساعدة زي الفهارس؟ الجواب <bdi dir="ltr">physical</bdi>. (س١٠)</li>
+<li>صح أم خطأ: الـ <bdi dir="ltr">conceptual schema</bdi> هي اللي بتلخص طريقة التخزين والفهارس. خطأ، دي الفيزيائية. (س٨-٦)</li>
+<li>صح أم خطأ: تصميم الإسكيما المنطقية والفيزيائية من شغل الـ <bdi dir="ltr">DBA</bdi>. صح. (س٧-٨)</li>
+<li>صح أم خطأ: تصميم الإسكيما المنطقية والفيزيائية من شغل مبرمج التطبيقات. خطأ. (س٧-٩)</li>
+<li>اختيار: تصميم أي إسكيما من شغل مبرمج التطبيقات؟ الجواب <bdi dir="ltr">external</bdi>. (س١٠)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-b105" data-topic="b105">
+<div class="sub"><span class="num">1.5</span><h3>The people, and the four jobs of the DBA</h3></div>
+<p class="t-ar" dir="rtl">الناس اللي بتشتغل على الداتابيز، وأربع شغلانات للـ DBA</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FOUR ROLES · THE DBA HAS FOUR DUTIES</span><span class="pb-src" dir="ltr">his chapter 1 deck · pp.4–5</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الـ <bdi dir="ltr">DBA</bdi> مش بيبني الـ <bdi dir="ltr">DBMS</bdi>، هو بيدير الداتابيز اللي جواه.</p>
+<table class="tb">
+<tr><th>الدور</th><th>بيعمل إيه</th></tr>
+<tr><td><bdi dir="ltr">DBMS designers / implementers</bdi></td><td>بيبنيوا سوفتوير الـ <bdi dir="ltr">DBMS</bdi> نفسه</td></tr>
+<tr><td><bdi dir="ltr">End users</bdi></td><td>بيخزنوا ويستخدموا الداتا من خلال التطبيقات</td></tr>
+<tr><td><bdi dir="ltr">Database application programmers</bdi></td><td>بيطوروا حزم وأدوات توصّل المستخدم للداتا</td></tr>
+<tr><td><bdi dir="ltr">Database administrator (DBA)</bdi></td><td>تصميم الإسكيما المنطقية والفيزيائية، والأمان والصلاحيات، وضبط الداتابيز مع تغير الاحتياج، وتوفر الداتا والاسترجاع بالنسخ الاحتياطية والسجلات</td></tr>
+</table>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الأول</span><div class="rf-h"><ul>
+<li>س: اشرح الأدوار المختلفة للـ <bdi dir="ltr">DBA</bdi> ومبرمج التطبيقات والمستخدم النهائي. ج: الـ <bdi dir="ltr">DBA</bdi> تصميم وأمان وضبط وتوفر واسترجاع، والمبرمج بيبني الأدوات، والمستخدم بيستخدمها. (س٥)</li>
+<li>صح أم خطأ: الـ <bdi dir="ltr">DBA</bdi> مسؤول عن تطوير الـ <bdi dir="ltr">DBMS</bdi>. خطأ، دي وظيفة الـ <bdi dir="ltr">implementors</bdi>. (س٨-٢)</li>
+<li>صح أم خطأ: منفذي الداتابيز <bdi dir="ltr">implementors</bdi> بيطوروا حزم تسهّل الوصول للمستخدم النهائي. خطأ، دي وظيفة مبرمجي التطبيقات. (س٧-١)</li>
+<li>صح أم خطأ: منفذ الداتابيز مسؤول عن توفر الداتا والاسترجاع بعد الفشل. خطأ، دي وظيفة الـ <bdi dir="ltr">DBA</bdi>. (س٧-٥)</li>
+<li>اختيار: الأمان والصلاحيات في الداتابيز مسموح بيهم مين؟ الجواب الـ <bdi dir="ltr">DBA</bdi>. (س١٠)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-b106" data-topic="b106">
+<div class="sub"><span class="num">1.6</span><h3>The languages and the constraints</h3></div>
+<p class="t-ar" dir="rtl">اللغات والقيود</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DDL, DML, SQL</span><span class="pb-src" dir="ltr">his chapter 1 deck · p.5</span></div><div class="pb-b" dir="rtl">
+<p class="hl"><bdi dir="ltr">DDL</bdi> بيوصف الشكل، و<bdi dir="ltr">DML</bdi> بيتعامل مع الداتا نفسها، و<bdi dir="ltr">SQL</bdi> بيجمع الاتنين.</p>
+<table class="tb">
+<tr><th>اللغة</th><th>بتعمل إيه</th></tr>
+<tr><td><bdi dir="ltr">DDL</bdi></td><td>بتعرّف الإسكيما: الجداول والعلاقات والقيود</td></tr>
+<tr><td><bdi dir="ltr">DML</bdi></td><td>بتتعامل مع الداتا نفسها: إدخال وحذف وتعديل واستعلام</td></tr>
+<tr><td><bdi dir="ltr">SQL</bdi></td><td>لغة موحدة بتحتوي الـ <bdi dir="ltr">DDL</bdi> والـ <bdi dir="ltr">DML</bdi></td></tr>
+</table>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>INTEGRITY CONSTRAINTS · FOUR KINDS</span><span class="pb-src" dir="ltr">his chapter 1 deck · p.5</span></div><div class="pb-b" dir="rtl">
+<p class="hl">أي عملية تخالف القيد بتترفض، والقيد بيتطبق وقت تعريف الإسكيما ووقت التشغيل.</p>
+<table class="tb">
+<tr><th>القيد</th><th>معناه</th><th>مثال</th></tr>
+<tr><td><bdi dir="ltr">Domain</bdi></td><td>قيمة العمود لازم تطابق نوعه</td><td>السن لازم يكون رقم صحيح</td></tr>
+<tr><td><bdi dir="ltr">Referential</bdi></td><td>القيمة لازم تكون موجودة في جدول تاني</td><td>المادة لازم تكون تابعة لقسم موجود</td></tr>
+<tr><td><bdi dir="ltr">Assertions</bdi></td><td>شروط عامة على الداتابيز</td><td>كل قسم لازم يقدم ٥ مواد على الأقل في الترم</td></tr>
+<tr><td><bdi dir="ltr">Authorization</bdi></td><td>مين يقدر يقرأ ويضيف ويعدل ويحذف</td><td>صلاحيات المستخدم</td></tr>
+</table>
+<p>والتطبيق على مرحلتين: وقت تعريف الإسكيما الـ <bdi dir="ltr">DBA</bdi> بيحددها، ووقت التشغيل الـ <bdi dir="ltr">DBMS</bdi> بيفحص كل تعديل واستعلام. و<bdi dir="ltr">domain</bdi> و<bdi dir="ltr">referential</bdi> حالتين خاصتين من الـ <bdi dir="ltr">assertions</bdi>.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الأول</span><div class="rf-h"><ul>
+<li>صح أم خطأ: الـ <bdi dir="ltr">DML</bdi> ما بيأثرش على الإسكيما لكن ممكن يأثر على محتوى الداتابيز. صح. (س٨-١)</li>
+<li>صح أم خطأ: قيد المجال <bdi dir="ltr">domain constraint</bdi> بيحدد عدد الحقول في العلاقة. خطأ، بيحدد نوع القيمة. (س٨-٨)</li>
+<li>اختيار: قيود التكامل بتتطبق إمتى؟ الجواب وقت إنشاء الداتابيز ووقت تشغيل التطبيق، الاتنين. (س١٠)</li>
+<li>صح أم خطأ: <bdi dir="ltr">SQL</bdi> من لغات الكمبيوتر عالية المستوى. صح. (س٨-٥)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-b107" data-topic="b107">
+<div class="sub"><span class="num">1.7</span><h3>Inside the DBMS: seven parts, two paths, one transaction</h3></div>
+<p class="t-ar" dir="rtl">جوه الـ DBMS: سبع أجزاء ومسارين ومعاملة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE SEVEN COMPONENTS</span><span class="pb-src" dir="ltr">his chapter 1 deck · p.6</span></div><div class="pb-b" dir="rtl">
+<p class="hl">سبعة مكونات، وكل أمر داخل بيمشي في مسار واحد منهم.</p>
+<table class="tb">
+<tr><th>المكون</th><th>وظيفته</th></tr>
+<tr><td><bdi dir="ltr">DDL processor</bdi></td><td>بيقرا أوامر الإسكيما ويحدّث هيكل الداتابيز</td></tr>
+<tr><td><bdi dir="ltr">Execution engine</bdi></td><td>بينفّذ أوامر الإسكيما والداتا</td></tr>
+<tr><td><bdi dir="ltr">Index / file / record manager</bdi></td><td>بيدير التخزين الفيزيائي والفهرسة والوصول للسجلات على الديسك</td></tr>
+<tr><td><bdi dir="ltr">Query processor</bdi></td><td>بيتعامل مع أوامر الاستعلام والتعديل من غير ما يغيّر الإسكيما</td></tr>
+<tr><td><bdi dir="ltr">Buffer manager</bdi></td><td>بيقسم الذاكرة لـ <bdi dir="ltr">buffers</bdi> فيها الداتا والميتاداتا والسجلات والإحصاءات والفهارس</td></tr>
+<tr><td><bdi dir="ltr">Storage manager</bdi></td><td>بيتعامل مع الديسك يجيب ويحفظ البلوكات</td></tr>
+<tr><td><bdi dir="ltr">Transaction manager</bdi></td><td>بيضمن <bdi dir="ltr">ACID</bdi> بالتسجيل والتحكم في التزامن وحل الجمود</td></tr>
+</table>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>TWO COMMAND PATHS · AND THE TRANSACTION MANAGER</span><span class="pb-src" dir="ltr">his chapter 1 deck · pp.6–7</span></div><div class="pb-b" dir="rtl">
+<p class="hl">المعاملة وحدة شغل بتتنفذ ذرياً ومعزولة، والـ <bdi dir="ltr">checkpointing</bdi> بيقصّر وقت الاسترجاع بعد العطل.</p>
+<table class="tb">
+<tr><th>المسار</th><th>بيمشي إزاي</th></tr>
+<tr><td><bdi dir="ltr">DDL</bdi></td><td>من الـ <bdi dir="ltr">DBA</bdi> للـ <bdi dir="ltr">DDL processor</bdi> للـ <bdi dir="ltr">execution engine</bdi> لمدير الملفات والفهرس، وبيحدّث الميتاداتا</td></tr>
+<tr><td><bdi dir="ltr">DML</bdi> استعلام</td><td>الـ <bdi dir="ltr">query compiler</bdi> بيحلل ويحسّن ويطلع <bdi dir="ltr">query plan</bdi>، والـ <bdi dir="ltr">execution engine</bdi> بيطلب الداتا من مدير الملفات، والـ <bdi dir="ltr">buffer</bdi> والـ <bdi dir="ltr">storage manager</bdi> بيجيبوها</td></tr>
+<tr><td><bdi dir="ltr">DML</bdi> معاملة</td><td>تسجيل كل تغيير على الديسك قبل تطبيقه عشان الاسترجاع، وقفل لمنع التعارض، وإلغاء معاملة واحدة لو حصل جمود</td></tr>
+</table>
+<p>والوصول من البرامج: أكتر المستخدمين بيتصلوا عن بعد <bdi dir="ltr">client</bdi> و<bdi dir="ltr">server</bdi>، والمعمارية إما <bdi dir="ltr">two-tier</bdi> والتطبيق بيبعت <bdi dir="ltr">SQL</bdi> للسيرفر مباشرة، أو <bdi dir="ltr">three-tier</bdi> والعميل واجهة بس بيكلم <bdi dir="ltr">application server</bdi> وهو اللي بيكلم الداتابيز، ودي الأنسب للتطبيقات الكبيرة والويب.</p>
+<p>و<bdi dir="ltr">SQL</bdi> لغة تعريفية <bdi dir="ltr">declarative</bdi> مش إجرائية، قوية في الداتا بس مش لغة برمجة كاملة، مفيش إدخال مستخدم ولا عرض ولا شبكات، فلازم تتجمع مع لغة مضيفة زي <bdi dir="ltr">C</bdi> أو <bdi dir="ltr">Java</bdi>، وإما بـ <bdi dir="ltr">APIs</bdi> زي <bdi dir="ltr">ODBC</bdi> و<bdi dir="ltr">JDBC</bdi> أو بـ <bdi dir="ltr">embedded SQL</bdi> مع <bdi dir="ltr">pre-compiler</bdi> بيحول أوامر <bdi dir="ltr">SQL</bdi> لنداءات في اللغة المضيفة.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الأول</span><div class="rf-h"><ul>
+<li>س: إيه هي الأجزاء الأساسية في الـ <bdi dir="ltr">DBMS</bdi> وكل واحد بيعمل إيه؟ ج: السبع مكونات في الجدول فوق. (س٤)</li>
+<li>س: إيه هي الأقفال <bdi dir="ltr">locks</bdi> وليه بتستخدم، وإيه <bdi dir="ltr">write-ahead logging</bdi> و<bdi dir="ltr">checkpointing</bdi>؟ ج: الأقفال بتمنع تعارض المعاملات، والتسجيل المسبق بيضمن الاسترجاع، والـ <bdi dir="ltr">checkpoint</bdi> بيقصّر وقت الاسترجاع. (س٣)</li>
+<li>صح أم خطأ: الـ <bdi dir="ltr">buffers</bdi> جزء من الذاكرة الرئيسية. صح. (س٧-٣)</li>
+<li>صح أم خطأ: مكوّن الـ <bdi dir="ltr">query compiler</bdi> بيستقبل استعلامات <bdi dir="ltr">SQL</bdi> ويطلع <bdi dir="ltr">query plans</bdi>. صح. (س٧-٤)</li>
+<li>أكمل: المكوّن المسؤول عن إنتاج الـ <bdi dir="ltr">query plan</bdi> هو …؟ الجواب الـ <bdi dir="ltr">query compiler</bdi>. (س٩-٢)</li>
+<li>اختيار: في أي معمارية برنامج التطبيق والداتابيز على سيرفر واحد؟ الجواب <bdi dir="ltr">two-tier</bdi>. (س١٠)</li></ul></div></div>
+</article>
