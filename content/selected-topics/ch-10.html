@@ -1,0 +1,99 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="p9" data-c="indigo"><div class="part-num">LR</div><div class="part-k"><bdi dir="ltr">LOGISTIC REGRESSION</bdi> · الموديل اللي بيحسب احتمال</div><h2>Logistic Regression: the <em>probability machine</em></h2></section>
+
+<article class="topic" id="topic-t91" data-topic="t91">
+<div class="sub"><span class="num">LR.1</span><h3>The sigmoid: from a score to a probability</h3></div>
+<p class="t-ar" dir="rtl">السيجمويد: من درجة لاحتمال</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE SIGMOID FUNCTION · §3</span><span class="pb-src" dir="ltr">his Logistic Regression summary · §3</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The sigmoid squeezes any score into a probability between 0 and 1, and at a score of zero it gives exactly one half.</p>
+<table class="tb">
+<tr><th>Property</th><th>What it means</th><th>Example</th></tr>
+<tr><td><b>Formula</b></td><td>the output is the predicted probability of the positive class</td><td>any score goes in, a probability comes out</td></tr>
+<tr><td><b>Output range</b></td><td>always squeezed between 0 and 1</td><td>a ceiling and a floor, whatever the score</td></tr>
+<tr><td><b>Inflection point</b></td><td>at a score of zero the output is exactly 0.5, the centre of the curve</td><td>the zero score is the halfway mark</td></tr>
+<tr><td><b>Asymptotes</b></td><td>towards plus infinity it approaches 1, towards minus infinity it approaches 0, and it never reaches either</td><td>confidence that grows towards certainty without becoming it</td></tr>
+</table>
+<p>Exam trap: remember that the curve passes through one half at zero, that its range is between 0 and 1, and that it only approaches the two ends.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-t92" data-topic="t92">
+<div class="sub"><span class="num">LR.2</span><h3>The logit: the link in the other direction</h3></div>
+<p class="t-ar" dir="rtl">اللوجيت: الرابط في الاتجاه التاني</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>LOGIT FUNCTION AND LINK · §4</span><span class="pb-src" dir="ltr">his Logistic Regression summary · §4</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The logit takes a probability and stretches it onto the whole number line; the sigmoid is its inverse and presses it back.</p>
+<p>The logit of a probability is the natural logarithm of that probability over its complement, and it equals the linear score the model builds. A probability of one half means balanced odds, so the logit there is zero: that point is the root of the curve.</p>
+<p>Logistic regression looks for the best linear weights to model that logit. In one line: the logit opens the score space, the sigmoid closes it back into a probability, and the weights are fitted on the logit, not on the probability.</p>
+<p>Exam trap: the logit goes from probability to score, the sigmoid goes from score to probability, and they are inverses. At one half the logit is zero, because the probability over its complement is one and the logarithm of one is zero.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-t93" data-topic="t93">
+<div class="sub"><span class="num">LR.3</span><h3>The 0.5 threshold, and what moving it costs</h3></div>
+<p class="t-ar" dir="rtl">حد القرار ٠٫٥، وتكلفة تحريكه</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DECISION BOUNDARY · §5</span><span class="pb-src" dir="ltr">his Logistic Regression summary · §5</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The model produces a probability and the threshold makes the decision. They are two separate steps.</p>
+<p>The usual threshold is one half: at or above it the case is predicted as the positive class, below it as the negative one. That is why a probability of 85 percent becomes a churn decision while 30 percent does not, and why the model itself never decides.</p>
+<table class="tb">
+<tr><th>Move</th><th>What it buys</th><th>What it costs</th></tr>
+<tr><td><b>Lower the threshold</b></td><td>catches more of the cases you are hunting</td><td>more false alarms</td></tr>
+<tr><td><b>Raise the threshold</b></td><td>fewer false alarms, so the positive class is harder to earn</td><td>misses more real cases</td></tr>
+</table>
+<p>The lecture's business note: companies change the threshold with the cost of the error. If losing a customer costs more than one extra retention offer, the threshold goes down. This is the same trade the precision and recall pair describes.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-t94" data-topic="t94">
+<div class="sub"><span class="num">LR.4</span><h3>How it learns, and what a weight tells you</h3></div>
+<p class="t-ar" dir="rtl">بيتعلم إزاي، والوزن بيقولك إيه</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ODDS, LOG-ODDS, AND WEIGHTS · §6</span><span class="pb-src" dir="ltr">his Logistic Regression summary · §6</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The sign of a weight gives the direction of the effect and its size gives the strength on the log-odds, not on the probability itself.</p>
+<p>Training finds the best weights and bias step by step, guided by a loss function that measures how wrong the predictions are and points the way to improve them.</p>
+<p>Odds are the probability of yes over the probability of no. The lecture's example: a customer with an 80 percent chance of staying and 20 percent of leaving has odds of four for staying, which reads as staying being four times more likely than leaving.</p>
+<p>Taking the natural logarithm of the odds gives the log-odds, and that is the linear score itself: the model gives every feature a coefficient, and the positive weight raises the chance of a yes while the negative one lowers it.</p>
+<p>Exam trap: the odds formula and the four from 80 over 20 are fixed points, and a weight moves the log-odds, not the probability by the same amount.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-t95" data-topic="t95">
+<div class="sub"><span class="num">LR.5</span><h3>Pros, cons, when to switch, and softmax</h3></div>
+<p class="t-ar" dir="rtl">المزايا والعيوب وامتى تغيّر، والسوفت ماكس</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>PROS AND CONS · §§8–9</span><span class="pb-src" dir="ltr">his Logistic Regression summary · §§8–9</span></div><div class="pb-b" dir="ltr">
+<p class="hl">It is fast, it speaks in probabilities, it explains itself, and its decision boundary is a straight line, which is both its strength and its limit.</p>
+<table class="tb">
+<tr><th>Pros</th><th>Cons</th></tr>
+<tr><td><b>Fast and efficient</b>: trains very quickly, even on large datasets</td><td><b>Sensitive to outliers</b>: an extreme value can pull the weights</td></tr>
+<tr><td><b>Great for probabilities</b>: it gives a chance such as 85 percent, not just a yes or no, which is what business decisions need</td><td><b>Linear decision boundary</b>: in the original feature space it can only draw straight lines or hyperplanes, so a churn pattern that rises, falls and rises again with age defeats it</td></tr>
+<tr><td><b>No distribution assumptions</b>: the data need not be bell-shaped</td><td><b>Needs feature engineering</b>: it works best after missing values, encoding and scaling are handled</td></tr>
+<tr><td><b>Highly interpretable</b>: the weights say each feature's effect on the log-odds, which you can explain to stakeholders</td><td><b>Switch when</b> the relation is complex and non-linear, or outliers dominate: tree-based models such as random forest and XGBoost shine there</td></tr>
+<tr><td><b>Regularization</b>: it handles high-dimensional data well with L1 (Lasso) or L2 (Ridge) to prevent overfitting</td><td></td></tr>
+</table>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE MULTI-CLASS EXTENSION · §10</span><span class="pb-src" dir="ltr">his Logistic Regression summary · §10</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Softmax is the same idea for more than two classes: it turns each class score into a probability, and the probabilities sum to one.</p>
+<p>The predicted class is the one with the highest probability, and binary logistic regression is just the special case of two classes. Practically the model is used for the probability it returns, which is what lets you rank customers by risk and send the retention offer to the riskiest first.</p>
+<p>The pipeline around it is the Phase 5 one: prepare the features, split the data, fit, then read the probabilities and score them with the classification metrics. No code here, by the way: the steps are the steps.</p>
+</div></div>
+</article>
