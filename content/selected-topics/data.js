@@ -487,3 +487,38 @@ var P4_IDS = ['t61','t62','t63','t64','t65','t66'];
 QUESTIONS = QUESTIONS.filter(function(q){ return P4_IDS.indexOf(q.t) < 0; });
 ESSAYS = ESSAYS.filter(function(e){ return P4_IDS.indexOf(e.t) < 0; });
 QUESTIONS = QUESTIONS.concat(QUESTIONS_P4);
+
+
+/* Phase 5 rebuilt from his book pp.39-41. */
+var QUESTIONS_P5 = [
+{id:'P5-01',t:'t71',src:'Book',q:'Phase 5 answers:',opts:['a question of its own choosing','the specific business question formulated in Phase 1','the cleaning question','the storage question'],ans:1,why:'The question was fixed in Phase 1.'},
+{id:'P5-02',t:'t71',src:'Book',q:'His picture for the model is:',opts:['a student studying past exam papers to solve new ones','a chef cooking','a doctor reading X-rays','a driver with a map'],ans:0,why:'Historical data is the past papers.'},
+{id:'P5-03',t:'t71',src:'Book',q:'Phase 5 is called:',opts:['the compass','the pantry','the computational engine of the project','the 80% rule'],ans:2,why:'Algorithms process historical data to find predictive patterns.'},
+{id:'P5-04',t:'t71',src:'Book',q:'The model processes:',opts:['no data','historical data','only future data','only text'],ans:1,why:'Past data in, predictive patterns out.'},
+{id:'P5-05',t:'t72',src:'Book',q:'The golden rule of the split is:',opts:['train and test on the same data','never test on the data used for learning','use all data for testing','use all data for training'],ans:1,why:'Otherwise the score is meaningless.'},
+{id:'P5-06',t:'t72',src:'Book',q:'The training set takes about:',opts:['70%','15%','50%','90%'],ans:0,why:'About 70 percent.'},
+{id:'P5-07',t:'t72',src:'Book',q:'The validation set is used to:',opts:['report the final score','fine-tune parameters and prevent overfitting','collect data','clean data'],ans:1,why:'It is the development-time check.'},
+{id:'P5-08',t:'t72',src:'Book',q:'The test set is:',opts:['seen during training','unseen hold-out data for the final unbiased evaluation','the same as validation','optional'],ans:1,why:'It is opened once, at the end.'},
+{id:'P5-09',t:'t72',src:'Book',q:'Overfitting means:',opts:['the model is too simple','memorization of the training data','too little data','a slow model'],ans:1,why:'It memorises instead of learning the pattern.'},
+{id:'P5-10',t:'t73',src:'Book',q:'Regression predicts:',opts:['a discrete category','a continuous numerical value','a cluster','a component'],ans:1,why:'Revenue, house prices.'},
+{id:'P5-11',t:'t73',src:'Book',q:'Classification predicts:',opts:['a continuous number','a discrete categorical label','a cluster','a dimension'],ans:1,why:'Fraud yes or no.'},
+{id:'P5-12',t:'t73',src:'Book',q:'Fraud detection is:',opts:['regression','classification','clustering','dimensionality reduction'],ans:1,why:'A yes or no label.'},
+{id:'P5-13',t:'t73',src:'Book',q:'Which is a supervised algorithm named in the book?',opts:['K-Means','Random Forest','PCA','DBSCAN'],ans:1,why:'Random Forest sits with logistic regression, decision trees, XGBoost and neural networks.'},
+{id:'P5-14',t:'t73',src:'Book',q:'The choice of algorithm depends on:',opts:['the file format','the nature of the target variable set in Phase 1','the number of rows only','the colour of the chart'],ans:1,why:'Target type decides the family.'},
+{id:'P5-15',t:'t74',src:'Book',q:'Clustering is used when:',opts:['a target label exists','no historical target label exists','the data is dirty','the model is deep'],ans:1,why:'It discovers natural groupings on its own.'},
+{id:'P5-16',t:'t74',src:'Book',q:'K-Means, DBSCAN and Hierarchical Clustering are:',opts:['regression models','clustering algorithms','dimensionality reduction','evaluation metrics'],ans:1,why:'All three are unsupervised clustering.'},
+{id:'P5-17',t:'t74',src:'Book',q:'Dimensionality reduction is for:',opts:['labelling rows','compressing many overlapping variables into fewer informative components','removing outliers','scaling'],ans:1,why:'Keep the core signal, drop the overlap.'},
+{id:'P5-18',t:'t74',src:'Book',q:'PCA and t-SNE are:',opts:['clustering algorithms','dimensionality reduction techniques','regression models','metrics'],ans:1,why:'Both compress the variable space.'},
+{id:'P5-19',t:'t75',src:'Book',q:'Hyperparameters are:',opts:['the data','configurable settings that control how the algorithm learns','the target','the metrics'],ans:1,why:'They steer the learning.'},
+{id:'P5-20',t:'t75',src:'Book',q:'Grid Search:',opts:['samples random combinations','tests every combination','does nothing','deletes features'],ans:1,why:'Random Search samples instead.'},
+{id:'P5-21',t:'t75',src:'Book',q:'On a dataset where 99% of transactions are legitimate, the useful metrics are:',opts:['accuracy alone','AUC-ROC and F1-score','R squared','RMSE'],ans:1,why:'Accuracy hides the fraud on imbalanced data.'},
+{id:'P5-22',t:'t75',src:'Book',q:'RMSE and MAE measure:',opts:['the share of correct labels','the average magnitude of prediction errors in real units','the variance explained','the number of clusters'],ans:1,why:'They are regression error measures.'},
+{id:'P5-23',t:'t75',src:'Book',q:'R squared closer to 1.0 means:',opts:['a worse model','higher explanatory power','more rows','more features'],ans:1,why:'It measures the variance the model explains.'},
+{id:'P5-24',t:'t76',src:'Book',q:'If the metrics show poor performance you go back to:',opts:['Phase 1','Phase 2','Phase 3, to engineer stronger features','Phase 6'],ans:2,why:'Feature engineering is the fix.'},
+{id:'P5-25',t:'t76',src:'Book',q:'If the model makes unexpected errors you go back to:',opts:['Phase 3','Phase 4, to re-examine distributions and anomalies','Phase 1','Phase 5 again'],ans:1,why:'EDA is where the anomaly investigation lives.'},
+{id:'P5-26',t:'t76',src:'Book',q:'Phase 5 is described as:',opts:['linear and one-way','heavily iterative','optional','purely statistical'],ans:1,why:'The loop back is part of the phase.'}
+];
+var P5_IDS = ['t71','t72','t73','t74','t75','t76'];
+QUESTIONS = QUESTIONS.filter(function(q){ return P5_IDS.indexOf(q.t) < 0; });
+ESSAYS = ESSAYS.filter(function(e){ return P5_IDS.indexOf(e.t) < 0; });
+QUESTIONS = QUESTIONS.concat(QUESTIONS_P5);
