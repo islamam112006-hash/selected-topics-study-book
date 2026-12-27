@@ -1,0 +1,102 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+.tb td b{font-weight:800}
+</style>
+<section class="part" id="p0" data-c="teal"><div class="part-num">02</div><div class="part-k"><bdi dir="ltr">PART 02</bdi> · المقدمة · الأساس والأنواع والحلقة</div><h2>Introduction: what <em>data analytics</em> is built from</h2></section>
+
+<article class="topic" id="topic-t01" data-topic="t01">
+<div class="sub"><span class="num">2.1.1</span><h3>The three foundations</h3></div>
+<p class="t-ar" dir="rtl">الأساسات التلاتة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THREE FOUNDATIONS · FIGURE 1-1</span><span class="pb-src" dir="ltr">§1.1 · p.13 · Figure 1-1</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Data analytics operates at the precise intersection of three foundational engineering and mathematical disciplines.</p>
+<p>Data is the input to nearly every modern system. Traditional software took user input and produced output from fixed logic; today's intelligent systems, from recommendation engines to self-driving cars, derive their logic from the data itself. The work is not only writing code: it is building data-driven pipelines that turn raw, chaotic bytes into structured knowledge that powers decisions.</p>
+<table class="tb">
+<tr><th>Discipline</th><th>What it brings</th></tr>
+<tr><td><b>Computer Science</b></td><td>Efficient data structures, algorithms, distributed computing, databases</td></tr>
+<tr><td><b>Statistics &amp; Mathematics</b></td><td>Probability, linear algebra, statistical inference, optimization</td></tr>
+<tr><td><b>Domain Knowledge</b></td><td>Understanding the context in which the data lives</td></tr>
+</table>
+<p>Figure 1-1 draws the three as overlapping circles: the work sits where all three meet, and a project that drops any one of them is weaker for it.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-t02" data-topic="t02">
+<div class="sub"><span class="num">2.2.1</span><h3>Analysis against Analytics: micro against macro, past against future</h3></div>
+<p class="t-ar" dir="rtl">تحليل البيانات الاتنين: الفعل الواحد والمجال الكامل</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>MICRO AGAINST MACRO · RETROSPECTIVE AGAINST PROSPECTIVE</span><span class="pb-src" dir="ltr">intro deck · slides 15–17 · and his intro summary</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Data Analysis is one act on data. Data Analytics is the whole discipline, and it contains the act.</p>
+<p>Data Analysis is a specific activity inside the broader field: inspecting, cleaning, transforming and modelling a dataset that already exists, to answer one question. It looks at past and present data, and its question is what happened and why. Data Analytics is the field and the complete system around the data: where it comes from, how it is collected, stored and organized, cleaned, modelled, deployed and monitored. It looks toward future trends and optimization, and its question is what will happen next and what the best action is.</p>
+<table class="tb">
+<tr><th></th><th>Data Analysis</th><th>Data Analytics</th></tr>
+<tr><td><b>Scope</b></td><td>a single step: examining, cleaning and summarizing a dataset to answer one question</td><td>the whole lifecycle: sources, storage, cleaning, modeling, visualization, deployment, monitoring</td></tr>
+<tr><td><b>Direction of time</b></td><td>retrospective: what happened, and why</td><td>prospective: what will happen, and what to do about it</td></tr>
+<tr><td><b>Scale</b></td><td>micro: one dataset, one question</td><td>macro: systems, pipelines, people, governance, business goals</td></tr>
+<tr><td><b>Typical output</b></td><td>an answer: a number, a trend, a chart, an insight</td><td>a capability: a model, a dashboard, a decision, a deployed service</td></tr>
+<tr><td><b>Who</b></td><td>a data analyst</td><td>a team: engineers, scientists, analysts, business owners</td></tr>
+<tr><td><b>Example</b></td><td>"churn rose from 22% to 26%"</td><td>a deployed churn model that scores every customer nightly and feeds a retention decision</td></tr>
+</table>
+<p>Analytics contains Analysis. The seven phases of this course are Analytics, and Phase 3 (wrangling) plus Phase 4 (EDA) are exactly the Analysis part inside it.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-t03" data-topic="t03">
+<div class="sub"><span class="num">2.3.1</span><h3>The four types of analytics</h3></div>
+<p class="t-ar" dir="rtl">الأنواع الأربعة للتحليل</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE ANALYTICS SPECTRUM · TABLE 1-2</span><span class="pb-src" dir="ltr">§1.3 · Table 1-2 · pp.18–19 · Figure 1-2 · p.19</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Moving up from descriptive to prescriptive raises both the technical effort and the business value.</p>
+<p>The questions we answer sit on a spectrum of complexity and value. Knowing where a question sits decides the algorithm and the scope of the project.</p>
+<table class="tb">
+<tr><th>Type</th><th>Question</th><th>Technical approach</th><th>Example</th></tr>
+<tr><td><b>Descriptive</b></td><td>What happened?</td><td>Aggregation, summary statistics, OLAP cubes, data visualization</td><td>A dashboard shows daily active users over the last month</td></tr>
+<tr><td><b>Diagnostic</b></td><td>Why did it happen?</td><td>Drill-down, cohort analysis, correlation, root-cause analysis</td><td>Finding that DAU dropped after a specific API deployment</td></tr>
+<tr><td><b>Predictive</b></td><td>What will happen?</td><td>Supervised machine learning (regression, classification), time-series forecasting</td><td>Predicting which users will churn next week with a logistic regression</td></tr>
+<tr><td><b>Prescriptive</b></td><td>What should we do?</td><td>Optimization algorithms, simulation, reinforcement learning, A/B testing</td><td>Recommending the optimal discount per user to keep them while minimizing cost</td></tr>
+</table>
+<p>Figure 1-2 plots the same four tiers against computational effort and strategic impact. Descriptive is the baseline; prescriptive is the frontier, and the job is to move up the stack.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-t04" data-topic="t04">
+<div class="sub"><span class="num">2.4.1</span><h3>The pipeline, and the loop that goes back</h3></div>
+<p class="t-ar" dir="rtl">الخط الناقل، والحلقة اللي بترجع</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>A PIPELINE THAT LOOPS BACK · FIGURE 1-3</span><span class="pb-src" dir="ltr">§1.3 · pp.17–18 · and §1.4 · p.20 · Figure 1-3</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The pipeline is not linear. It is highly iterative, with constant feedback loops between stages.</p>
+<p>From a computational standpoint, data analytics is a multi-stage transformation pipeline: raw data goes in, and insights, predictions, recommendations or decisions come out.</p>
+<p>Figure 1-3 draws the lifecycle as a circle of seven phases, running clockwise from Phase 0 (infrastructure setup) through discovery, acquisition, wrangling, EDA, modeling and deployment. A dashed arrow runs from deployment back to discovery, which is the loop: what the deployed model shows decides which question gets asked next, and a weak model sends the work back to an earlier phase rather than forward.</p>
+<p>The seven phases of this course are that circle, and each phase page of this book is one stop on it.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-t05" data-topic="t05">
+<div class="sub"><span class="num">2.5.1</span><h3>Two case studies: the whole system, and the true metric</h3></div>
+<p class="t-ar" dir="rtl">دراستين: النظام كله، والمقياس الحقيقي</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CASE STUDY 1 · HOLISTIC AGAINST ISOLATED</span><span class="pb-src" dir="ltr">§1.2.1 · pp.14–15</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The holistic analysis did not examine a single part; it examined the entire system.</p>
+<p>An e-commerce company saw a sustained decline in quarterly sales revenue. An isolated analysis looks only at the sales report and concludes that sales fell, which invites a commercial or marketing fix. The integrated analysis joins sales data with website behavior, marketing campaigns, inventory, shipping, customer complaints and competitor prices, and finds the cause is not the market at all: a shipping delay in one region drove cancellations and a loss of trust.</p>
+<p>The impact is a broader and more accurate picture, and hidden relationships between departments that no single report shows.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CASE STUDY 2 · THE MONEYBALL FRAMEWORK</span><span class="pb-src" dir="ltr">§1.2.2 · pp.15–16 · Table 1-1 · pp.16–17</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Analytics found the one metric that predicted winning, and the market had priced it wrong.</p>
+<p>In 2002 the Oakland A's had a payroll of 40 million dollars against rivals above 125 million, so the question was how to build a winning team without buying star talent. Instead of scouting on gut feeling and looks, the team identified the true key metric by feature selection: on-base percentage, how often a player avoids getting out and reaches base by any means, was the single best predictor of scoring runs and winning. The market undervalued players with a high on-base percentage because they lacked conventional athletic looks or celebrity status, and that inefficiency was the arbitrage.</p>
+<p>The results: 103 wins, tying the Yankees for the best record while spending under a third per win, and an American League record of 20 consecutive wins. Two years later the Boston Red Sox used the same framework to win their first championship in 86 years.</p>
+<table class="tb">
+<tr><th>Analytics principle</th><th>Moneyball application</th><th>Modern business equivalent</th></tr>
+<tr><td><b>Avoiding vanity metrics</b></td><td>Shifting focus from player popularity or style to raw on-base percentage</td><td>Focusing on conversion rates and customer lifetime value rather than traffic or likes</td></tr>
+<tr><td><b>Removing human bias</b></td><td>Replacing subjective scouting intuition with objective statistical data</td><td>Minimizing cognitive bias in hiring, marketing and operations through data-backed evaluation</td></tr>
+<tr><td><b>Leveling the playing field</b></td><td>Using data to outsmart competitors with far greater capital</td><td>Letting startups and lean teams outmaneuver giants by targeting overlooked opportunities</td></tr>
+</table>
+</div></div>
+</article>
