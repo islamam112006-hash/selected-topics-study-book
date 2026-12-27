@@ -1,0 +1,117 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.rf{border:2px solid var(--bad);border-radius:16px;background:var(--bad-soft);margin:12px 0;overflow:hidden}
+.rf-b{display:block;background:var(--bad);color:#fff;font:800 11px var(--mono);padding:6px 12px;letter-spacing:.06em}
+.rf-h{padding:10px 14px 12px}
+.rf ul{margin:0;padding-inline-start:18px}
+.rf li{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+</style>
+<section class="part" id="sw-09" data-c="teal"><div class="part-num">09</div><div class="part-k"><bdi dir="ltr">LECTURE 9</bdi> · اختبار السوفتوير ٢</div><h2>From <em>basis paths</em> to release testing</h2></section>
+
+<section class="listen" dir="rtl"><div class="listen-h"><b>🎧 اسمع المحاضرة كاملة</b></div>
+<div class="listen-row"><span class="listen-n"><bdi dir="ltr" class="nw">09</bdi></span><div class="listen-t"><b>المحاضرة التاسعة: اختبار السوفتوير ٢</b></div><audio preload="none" controls controlsList="nodownload" data-src="audio/sw-09.ogg"></audio></div></section>
+
+<article class="topic" id="topic-s901" data-topic="s901">
+<div class="sub"><span class="num">9.1</span><h3>Independent paths and the basis set</h3></div>
+<p class="t-ar" dir="rtl">المسارات المستقلة والمجموعة الأساسية</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>AT LEAST ONE NEW EDGE EACH TIME</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 5–10</span></div><div class="pb-b" dir="rtl">
+<p class="hl">المسار المستقل أي مسار في البرنامج بيدخل مجموعة جديدة من الجمل أو شرط جديد، وفي الرسم لازم يمر بحافة ما اتمشيش عليها قبل كده.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>تعريف المسار المستقل</td><td>أي مسار بيدخل مجموعة معالجة جديدة أو شرط جديد، ولازم يمر بحافة واحدة على الأقل ما اتمشيش قبل كده</td></tr>
+<tr><td>الاستقلال الخطي</td><td>لو المسار فيه عقدة جديدة مقارنة بكل المسارات المستقلة خطياً التانية، يبقى هو كمان مستقل خطياً</td></tr>
+<tr><td>المجموعة الأساسية <bdi dir="ltr">basis set</bdi></td><td>عدد المسارات فيها بيساوي التعقيد الدوري، وكل مسار جديد فيها بيضيف حافة جديدة</td></tr>
+</table>
+<p>وفي المحاضرة أمثلة: تعقيد ٢ يبقى مسارين، وتعقيد ٣ يبقى تلات مسارات، وتعقيد ٤ يبقى أربع مسارات، وأي مسار زيادة بيكرر حواف اتمشيت يبقى مش مستقل.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s902" data-topic="s902">
+<div class="sub"><span class="num">9.2</span><h3>Deriving the test cases</h3></div>
+<p class="t-ar" dir="rtl">استخراج حالات الاختبار</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>PATH · INPUT · EXPECTED OUTPUT</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 11–16</span></div><div class="pb-b" dir="rtl">
+<p class="hl">حالات الاختبار بتتصمم عشان تجبر تنفيذ المسارات المستقلة في المجموعة الأساسية، وكل حالة ليها مسار ومدخل ومخرجات متوقعة.</p>
+<table class="tb">
+<tr><th>العمود</th><th>معناه</th></tr>
+<tr><td>رقم الحالة <bdi dir="ltr">case #</bdi></td><td>ترقيم لحالات الاختبار</td></tr>
+<tr><td>المسار <bdi dir="ltr">path</bdi></td><td>المسار المستقل اللي الحالة بتجبر تنفيذه، زي ١-٢-٣-٢-٤-٥</td></tr>
+<tr><td>المدخل <bdi dir="ltr">input</bdi></td><td>القيمة اللي بتدخل، زي إن المتغير يساوي صفر أو عشرة</td></tr>
+<tr><td>المخرجات المتوقعة <bdi dir="ltr">expected outcomes</bdi></td><td>اللي المفروض يطلع، زي طباعة الصفر أو قيمة معينة للمتغير</td></tr>
+</table>
+<p>ومثال المحاضرة على دالة فيها حلقة وطباعة: المسار ١-٢-٤-٥ مع مدخل عشرة بيطلع مخرجات معينة، والمسار ١-٢-٣-٢-٤-٥ مع مدخل صفر بيطلع مخرجات تانية، والجدول الكبير بيمثل ٧ حالات لتعقيد ٧.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s903" data-topic="s903">
+<div class="sub"><span class="num">9.3</span><h3>Integration testing: two ways to look at it</h3></div>
+<p class="t-ar" dir="rtl">اختبار التكامل: وجهين للنظر</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>BLACK BOX AGAINST WHITE BOX</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 17–18</span></div><div class="pb-b" dir="rtl">
+<p class="hl">لما موديولات مختلفة تتجمع، لازم تتأكد إنها بتتفاعل صح، وده ممكن تتعامل معاه من وجهين: صندوق أسود أو صندوق أبيض.</p>
+<table class="tb">
+<tr><th>الوجه</th><th>تركيزه</th><th>تفاصيله</th></tr>
+<tr><td>صندوق أسود <bdi dir="ltr">black box</bdi></td><td>التحقق من الواجهات والسلوك الخارجي</td><td>مش محتاج تعرف الكود الداخلي، وده وجهة نظر المستخدم: بيهمنا إن مدخلات معينة تطلع مخرجات متوقعة</td></tr>
+<tr><td>صندوق أبيض <bdi dir="ltr">white box</bdi></td><td>الموديولات بتتوصل من جوه إزاي</td><td>بيختبر تدفق البيانات والتفاعلات على مستوى الكود، وده وجهة نظر المطور</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s904" data-topic="s904">
+<div class="sub"><span class="num">9.4</span><h3>System testing</h3></div>
+<p class="t-ar" dir="rtl">اختبار النظام</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE WHOLE SYSTEM, WITH EVERYTHING AROUND IT</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 19–20</span></div><div class="pb-b" dir="rtl">
+<p class="hl">اختبار النظام بيتأكد إن المكونات متوافقة وبتتفاعل صح وبتنقل الداتا الصح في الوقت الصح، وفيه النظام كله بيتختبر كوحدة واحدة.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>بيتأكد من إيه</td><td>توافق المكونات، وتفاعلها الصح، ونقل الداتا الصح في الوقت الصح عبر الواجهات</td></tr>
+<tr><td>بيحصل فيه إيه</td><td>كل مكونات النظام بتتجمع والنظام بيتختبر ككل</td></tr>
+<tr><td>مع إيه</td><td>السوفتوير بيتدمج مع عناصر النظام التانية زي الهاردوير والناس والمعلومات، وبتتعمل سلسلة اختبارات تكامل وتحقق للنظام</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s905" data-topic="s905">
+<div class="sub"><span class="num">9.5</span><h3>Release testing</h3></div>
+<p class="t-ar" dir="rtl">اختبار الإصدار</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>BLACK BOX · A SEPARATE TEAM</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 21–24</span></div><div class="pb-b" dir="rtl">
+<p class="hl">اختبار الإصدار بيتعمل على نسخة كاملة من النظام بفريق منفصل، والهدف منه إنه يتحقق إن النظام بيحقق متطلباته ويصلح للاستخدام.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>مين بيعمله</td><td>فريق اختبار منفصل عن فريق التطوير</td></tr>
+<tr><td>على إيه</td><td>نسخة كاملة من النظام قبل ما تتنشر للمستخدمين</td></tr>
+<tr><td>الهدف</td><td>التحقق من إن النظام بيحقق متطلباته وسليم للاستخدام</td></tr>
+</table>
+<p>وفي المحاضرة نقطتين مهمين للتفريق بين اختبار الإصدار وأنواع تانية، وأمثلة على الاختبار بيتعمل على النظام كله مش على وحدات.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s906" data-topic="s906">
+<div class="sub"><span class="num">9.6</span><h3>Alpha and beta testing</h3></div>
+<p class="t-ar" dir="rtl">اختبار ألفا وبيتا</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEVELOPER'S SITE AGAINST CUSTOMER'S SITE</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 25–26</span></div><div class="pb-b" dir="rtl">
+<p class="hl">اختبار ألفا بيتعمل في مكان المطور بمجموعة من المستخدمين، واختبار بيتا بيتعمل في أماكن العملاء بالمستخدمين نفسهم.</p>
+<table class="tb">
+<tr><th>النوع</th><th>فين</th><th>مين</th></tr>
+<tr><td><bdi dir="ltr">Alpha</bdi></td><td>في مكان المطور</td><td>مجموعة من المستخدمين مع فريق التطوير</td></tr>
+<tr><td><bdi dir="ltr">Beta</bdi></td><td>في أماكن العملاء</td><td>المستخدمين النهائيين في بيئتهم الحقيقية</td></tr>
+</table>
+<p>والاتنين تحت اختبار المستخدم <bdi dir="ltr">user testing</bdi>، يعني المرحلة التالتة بعد اختبار التطوير واختبار الإصدار.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الشيت النهائي · المحاضرة التاسعة</span><div class="rf-h"><ul>
+<li>اختيار: أي مستوى تفصيل بيختبر تعاون الموديولات؟ الجواب اختبار التكامل <bdi dir="ltr">integration testing</bdi>. (النهائي · س١٦٥)</li>
+<li>اختيار: الاختبار اللي بيعيد اختبار الوحدة والتكامل والنظام بعد التعديل للتأكد إن التغيير مدخلش أخطاء جديدة؟ الجواب اختبار الانحدار <bdi dir="ltr">regression test</bdi>. (النهائي · س١٦٦)</li>
+<li>اختيار: الاختبار اللي بيتعمل في مكان العميل هو بيتا، وألفا في مكان المطور. (النهائي · س١٦٦)</li>
+</ul></div></div>
+</article>

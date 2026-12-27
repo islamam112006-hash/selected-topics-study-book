@@ -1,0 +1,167 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.rf{border:2px solid var(--bad);border-radius:16px;background:var(--bad-soft);margin:12px 0;overflow:hidden}
+.rf-b{display:block;background:var(--bad);color:#fff;font:800 11px var(--mono);padding:6px 12px;letter-spacing:.06em}
+.rf-h{padding:10px 14px 12px}
+.rf ul{margin:0;padding-inline-start:18px}
+.rf li{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="sw-07" data-c="teal"><div class="part-num">07</div><div class="part-k"><bdi dir="ltr">LECTURE 7</bdi> · رسم التسلسل ورسم الكلاس</div><h2>Sequence diagrams and <em>class</em> diagrams</h2></section>
+
+<section class="listen" dir="rtl"><div class="listen-h"><b>🎧 اسمع المحاضرة كاملة</b></div>
+<div class="listen-row"><span class="listen-n"><bdi dir="ltr" class="nw">07</bdi></span><div class="listen-t"><b>المحاضرة السابعة: رسم التسلسل ورسم الكلاس</b></div><audio preload="none" controls controlsList="nodownload" data-src="audio/sw-07.ogg"></audio></div></section>
+
+<article class="topic" id="topic-s701" data-topic="s701">
+<div class="sub"><span class="num">7.1</span><h3>Interaction models: three kinds of interaction</h3></div>
+<p class="t-ar" dir="rtl">نماذج التفاعل: تلات أنواع تفاعل</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>USER · SYSTEM TO SYSTEM · COMPONENTS</span><span class="pb-src" dir="ltr">his lecture 7 deck · slide 6</span></div><div class="pb-b" dir="rtl">
+<p class="hl">كل الأنظمة فيها تفاعل، وكل نوع تفاعل بيوريك حاجة مختلفة عن النظام.</p>
+<table class="tb">
+<tr><th>نوع التفاعل</th><th>بيساعدك تعرف إيه</th></tr>
+<tr><td>تفاعل المستخدم</td><td>مدخلات ومخرجات المستخدم، وبيساعد في تحديد متطلبات المستخدم</td></tr>
+<tr><td>تفاعل النظام مع أنظمة تانية</td><td>بيوضح مشاكل التواصل اللي ممكن تحصل بين الأنظمة</td></tr>
+<tr><td>تفاعل مكونات النظام</td><td>بيساعدك تفهم لو تركيب النظام المقترح هيوصل للأداء والاعتمادية المطلوبة</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s702" data-topic="s702">
+<div class="sub"><span class="num">7.2</span><h3>Sequence diagrams: one flow through one use case</h3></div>
+<p class="t-ar" dir="rtl">رسم التسلسل: مسار واحد في حالة استخدام</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ORDERED BY TIME</span><span class="pb-src" dir="ltr">his lecture 7 deck · slide 7</span></div><div class="pb-b" dir="rtl">
+<p class="hl">رسم التسلسل بيوضح تسلسل التفاعلات في حالة استخدام معينة لتحقيق مهمة، وكل رسم بيمثل مسار واحد من مسارات الحالة.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>العلاقة بحالة الاستخدام</td><td>كل حالة استخدام محتاجة رسم تسلسل واحد أو أكتر لوصف سلوكها</td></tr>
+<tr><td>نوعه</td><td>من رسومات التفاعل مرتبة بالوقت</td></tr>
+<tr><td>بيوضح إيه</td><td>خطوة خطوة: الكائنات المطلوبة للمسار، والرسايل اللي الكائنات بتبعتها لبعض، والممثل اللي بيبدأ الحالة</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s703" data-topic="s703">
+<div class="sub"><span class="num">7.3</span><h3>The lifeline: role, class, and two dimensions</h3></div>
+<p class="t-ar" dir="rtl">خط الحياة: الدور والكلاس والبعدين</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>roleName:Class</span><span class="pb-src" dir="ltr">his lecture 7 deck · slides 8–10</span></div><div class="pb-b" dir="rtl">
+<p class="hl">خط الحياة خط رأسي متقطع بيمثل عمر الكائن، وفي أوله مستطيل مكتوب فيه الدور والكلاس بصيغة اسم الدور ثم نقطتين ثم اسم الكلاس.</p>
+<table class="tb">
+<tr><th>الحالة</th><th>الكتابة</th></tr>
+<tr><td>الدور والكلاس</td><td>اسم الدور ثم نقطتين ثم اسم الكلاس</td></tr>
+<tr><td>الدور بس</td><td>لو الكلاس مش مكتوب، النقطتين كمان بتتشال</td></tr>
+<tr><td>الكلاس بس</td><td>لازم تتكتب نقطتين قبله</td></tr>
+</table>
+<p>والرسم بعده بعدين: من فوق لتحت بيمثل مرور الوقت، ومن شمال ليمين بيمثل توزيع الكائنات.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s704" data-topic="s704">
+<div class="sub"><span class="num">7.4</span><h3>Messages: synchronous, asynchronous, response</h3></div>
+<p class="t-ar" dir="rtl">الرسايل: متزامنة وغير متزامنة والرد</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE ARROW TELLS THE TYPE</span><span class="pb-src" dir="ltr">his lecture 7 deck · slides 11–14</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الرسالة سهم من المرسل للمستقبل، وشكل السهم بيحدد نوع التواصل: متزامن أو غير متزامن.</p>
+<table class="tb">
+<tr><th>النوع</th><th>شكله</th><th>معناه</th></tr>
+<tr><td>متزامنة <bdi dir="ltr">synchronous</bdi></td><td>سهم بخط متصل ورأس مثلث مليان</td><td>المرسل بيستنى لحد ما يستقبل رسالة الرد قبل ما يكمل</td></tr>
+<tr><td>الرد <bdi dir="ltr">response</bdi></td><td>خط متقطع برأس سهم مفتوح</td><td>الرد على رسالة النداء</td></tr>
+<tr><td>غير متزامنة <bdi dir="ltr">asynchronous</bdi></td><td>سهم بخط متصل ورأس مفتوح</td><td>المرسل بيكمل بعد ما يبعت الرسالة</td></tr>
+</table>
+<p>وفي المحاضرة مثال رسالة الكائن لنفسه، ومثال ماكينة الصودا وشراء مشروب، ومثال عملية تسجيل الدخول.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s705" data-topic="s705">
+<div class="sub"><span class="num">7.5</span><h3>Alternatives, loops, and the system sequence diagram</h3></div>
+<p class="t-ar" dir="rtl">البدائل والتكرار ورسم تسلسل النظام</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>COMBINED FRAGMENTS · SSD</span><span class="pb-src" dir="ltr">his lecture 7 deck · slides 16–19</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الـ <bdi dir="ltr">alt fragment</bdi> بيمثل مسارات تنفيذ بديلة، وكل معامل فيه شرط، والـ <bdi dir="ltr">SSD</bdi> بيرسم النظام كصندوق أسود مع الممثلين والأحداث.</p>
+<table class="tb">
+<tr><th>المفهوم</th><th>التفصيل</th></tr>
+<tr><td>القطع المدمجة <bdi dir="ltr">combined fragments</bdi></td><td>عوامل بتوصف عدد من مسارات التنفيذ الممكنة</td></tr>
+<tr><td><bdi dir="ltr">alt</bdi></td><td>بيمثل تسلسلات بديلة، وكل معامل <bdi dir="ltr">operand</bdi> بيمثل مسار بديل في التنفيذ، ولكل معامل شرط <bdi dir="ltr">guard</bdi></td></tr>
+<tr><td>رسم تسلسل النظام <bdi dir="ltr">SSD</bdi></td><td>لحالة استخدام معينة، بيوضح النظام كصندوق أسود، والممثلين الخارجيين اللي بيتفاعلوا معاه، وأحداث النظام اللي الممثلين بيولدونها</td></tr>
+<tr><td>أمثلة الأحداث</td><td>إدخال العملات، وإدخال الاختيارات</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s706" data-topic="s706">
+<div class="sub"><span class="num">7.6</span><h3>Class diagrams: the static structure</h3></div>
+<p class="t-ar" dir="rtl">رسم الكلاس: التركيب الثابت</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE MOST WIDELY USED UML DIAGRAM</span><span class="pb-src" dir="ltr">his lecture 7 deck · slides 21–23</span></div><div class="pb-b" dir="rtl">
+<p class="hl">رسم الكلاس بيوضح الكلاسات والعلاقات بينها، وهو أكتر رسم مستخدم في الـ UML، وموديل الكلاس بيمسك التركيب الثابت للنظام.</p>
+<table class="tb">
+<tr><th>بيمسك إيه</th><th>التفصيل</th></tr>
+<tr><td>الكلاسات والكائنات</td><td>اللي في النظام</td></tr>
+<tr><td>الخصائص والعمليات</td><td>لكل كلاس كائنات</td></tr>
+<tr><td>العلاقات</td><td>بين الكائنات</td></tr>
+<tr><td>الفكرة</td><td>في الأنظمة الكائنية بنبني النظام حوالين الكائنات مش الوظايف</td></tr>
+</table>
+<p>والكائن <bdi dir="ltr">object</bdi> بيمثل حاجة في العالم الحقيقي زي مريض أو كورس أو دكتور، وبيظهر في وصف المشكلة كأسماء علم، واختياره بيعتمد على حكم المحلل والمشكلة نفسها، وممكن يكون فيه أكتر من تمثيل صحيح. والكلاس وصف لمجموعة كائنات ليها نفس الخصائص والعمليات والعلاقات والسلوك، والكائنات نسخ <bdi dir="ltr">instances</bdi> من الكلاسات.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s707" data-topic="s707">
+<div class="sub"><span class="num">7.7</span><h3>Attributes, operations, and visibility</h3></div>
+<p class="t-ar" dir="rtl">الخصائص والعمليات ومستوى الظهور</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>+ PUBLIC · - PRIVATE · # PROTECTED</span><span class="pb-src" dir="ltr">his lecture 7 deck · slides 24–25</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الخاصية بتخزن معلومة معروفة لكل النسخ، والعمليات بتخلي الكائنات تتواصل وتتصرف وترد.</p>
+<table class="tb">
+<tr><th>العلامة</th><th>معناها</th></tr>
+<tr><td><bdi dir="ltr">+</bdi> عام <bdi dir="ltr">public</bdi></td><td>الكل يقدر يوصله</td></tr>
+<tr><td><bdi dir="ltr">-</bdi> خاص <bdi dir="ltr">private</bdi></td><td>الكائن نفسه بس</td></tr>
+<tr><td><bdi dir="ltr">#</bdi> محمي <bdi dir="ltr">protected</bdi></td><td>الكلاس نفسه والكلاسات الفرعية</td></tr>
+</table>
+<p>وتعريف الخاصية ممكن يشمل مستوى الظهور والنوع والقيمة الابتدائية، والعمليات ممكن تشمل مستوى الظهور والمعاملات ونوع القيمة المرجعة.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s708" data-topic="s708">
+<div class="sub"><span class="num">7.8</span><h3>Associations and multiplicity</h3></div>
+<p class="t-ar" dir="rtl">الارتباطات والتعددية</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>HOW MANY OBJECTS ON EACH SIDE</span><span class="pb-src" dir="ltr">his lecture 7 deck · slides 27–28</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الارتباط علاقة بين كلاسين بيتنرسم بخط عليه اسم، والتعددية بتقول عدد الكائنات المرتبطة بكائن واحد في الطرف التاني.</p>
+<table class="tb">
+<tr><th>التعددية</th><th>معناها</th></tr>
+<tr><td><bdi dir="ltr">*</bdi></td><td>صفر أو أكتر</td></tr>
+<tr><td><bdi dir="ltr">1..*</bdi></td><td>واحد أو أكتر</td></tr>
+<tr><td><bdi dir="ltr">1..40</bdi></td><td>من واحد لأربعين</td></tr>
+<tr><td><bdi dir="ltr">5</bdi></td><td>خمسة بالظبط</td></tr>
+</table>
+<p>وسهم اتجاه القراءة اختياري، وبيحدد اتجاه قراءة اسم الارتباط.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s709" data-topic="s709">
+<div class="sub"><span class="num">7.9</span><h3>Aggregation, composition, generalization</h3></div>
+<p class="t-ar" dir="rtl">التجميع والتركيب والتعميم</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WEAK PART · STRONG PART · IS-A</span><span class="pb-src" dir="ltr">his lecture 7 deck · slides 29–31</span></div><div class="pb-b" dir="rtl">
+<p class="hl">التجميع انتماء ضعيف والجزء بيعيش لوحده، والتركيب انتماء قوي والجزء بيموت مع الكل، والتعميم وراثة يعني علاقة «هو نوع من».</p>
+<table class="tb">
+<tr><th>العلاقة</th><th>معناها</th><th>الشكل</th></tr>
+<tr><td><bdi dir="ltr">Aggregation</bdi></td><td>نسخ كلاس جزء من نسخة كلاس تاني، وانتماء ضعيف لأن الأجزاء بتوجد باستقلال عن الكل</td><td>معيّن عند طرف الكل، والتعددية عند طرف الكل ممكن تكون أكبر من واحد</td></tr>
+<tr><td><bdi dir="ltr">Composition</bdi></td><td>تركيب قوي، والجزء بيتنمي لكل واحد بس، وعمره مرتبط بالكل، والكل لازم يدير إنشاء وتدمير أجزائه</td><td>التعددية عند طرف التركيب لازم تكون صفر أو واحد</td></tr>
+<tr><td><bdi dir="ltr">Generalization</bdi></td><td>وراثة، وبتتسمى علاقة «هو نوع من»</td><td>سهم مثلث مفتوح للكلاس الأعلى</td></tr>
+</table>
+<p>وفي الوراثة: الكلاس اللي ملوش أب اسمه <bdi dir="ltr">base</bdi> أو <bdi dir="ltr">root</bdi>، واللي ملوش أبناء اسمه <bdi dir="ltr">leaf</bdi>، ولو ليه أب واحد يبقى وراثة مفردة <bdi dir="ltr">single</bdi>، ولو ليه أكتر من أب يبقى وراثة متعددة <bdi dir="ltr">multiple</bdi>.</p>
+</div></div>
+</article>

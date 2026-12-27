@@ -1,0 +1,134 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.rf{border:2px solid var(--bad);border-radius:16px;background:var(--bad-soft);margin:12px 0;overflow:hidden}
+.rf-b{display:block;background:var(--bad);color:#fff;font:800 11px var(--mono);padding:6px 12px;letter-spacing:.06em}
+.rf-h{padding:10px 14px 12px}
+.rf ul{margin:0;padding-inline-start:18px}
+.rf li{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+</style>
+<section class="part" id="sw-08" data-c="indigo"><div class="part-num">08</div><div class="part-k"><bdi dir="ltr">LECTURE 8</bdi> · اختبار السوفتوير ١</div><h2>Testing: the stages, and <em>white box</em> basis paths</h2></section>
+
+<section class="listen" dir="rtl"><div class="listen-h"><b>🎧 اسمع المحاضرة كاملة</b></div>
+<div class="listen-row"><span class="listen-n"><bdi dir="ltr" class="nw">08</bdi></span><div class="listen-t"><b>المحاضرة التامنة: اختبار السوفتوير ١</b></div><audio preload="none" controls controlsList="nodownload" data-src="audio/sw-08.ogg"></audio></div></section>
+
+<article class="topic" id="topic-s801" data-topic="s801">
+<div class="sub"><span class="num">8.1</span><h3>What testing is, and who should do it</h3></div>
+<p class="t-ar" dir="rtl">الاختبار إيه، ومين اللي يعمله</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>VERIFICATION AGAINST VALIDATION</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 5–6</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الاختبار عملية تحديد اكتمال وصحة وجودة السوفتوير، وتنفيذ البرنامج بهدف اكتشاف الأخطاء، وأكتر اختبار فاعلية بيعمله طرف تالت مستقل.</p>
+<table class="tb">
+<tr><th>الوجه</th><th>السؤال</th><th>تفاصيله</th></tr>
+<tr><td>التحقق <bdi dir="ltr">verification</bdi></td><td>هل بنبني المنتج صح؟</td><td>أثناء التطوير، بيشمل فحص مستندات كتبها ناس، وموجه للعملية، ومش بيطلب تنفيذ كود فبيعتبر اختبار ساكن <bdi dir="ltr">static</bdi></td></tr>
+<tr><td>التحقق من الصحة <bdi dir="ltr">validation</bdi></td><td>هل بنبني المنتج الصح؟</td><td>بعد التطوير وقبل الإصدار، بيشمل تنفيذ البرنامج على الكمبيوتر، وموجه للمنتج، وبيطلب تشغيل الكود</td></tr>
+</table>
+<p>والاختبار هدفه حاجتين: يوضح للمطور والعميل إن السوفتوير بيحقق متطلباته، ويكتشف المواقف اللي السلوك فيها غلط أو غير مرغوب أو مش مطابق.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s802" data-topic="s802">
+<div class="sub"><span class="num">8.2</span><h3>The three stages of testing</h3></div>
+<p class="t-ar" dir="rtl">مراحل الاختبار التلاتة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEVELOPMENT · RELEASE · USER</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 7–9</span></div><div class="pb-b" dir="rtl">
+<p class="hl">أي نظام تجاري لازم يعدي تلات مراحل: اختبار التطوير، واختبار الإصدار، واختبار المستخدم.</p>
+<table class="tb">
+<tr><th>المرحلة</th><th>بيحصل فيها إيه</th><th>مين بيعملها</th></tr>
+<tr><td>اختبار التطوير <bdi dir="ltr">development</bdi></td><td>النظام بيتختبر أثناء التطوير لاكتشاف الأخطاء والعيوب</td><td>مصممي النظام والمبرمجين</td></tr>
+<tr><td>اختبار الإصدار <bdi dir="ltr">release</bdi></td><td>فريق اختبار منفصل بيختبر نسخة كاملة من النظام قبل نشرها للمستخدمين</td><td>فريق اختبار مستقل</td></tr>
+<tr><td>اختبار المستخدم <bdi dir="ltr">user</bdi></td><td>المستخدمين بيختبروا النظام في بيئتهم</td><td>المستخدمين</td></tr>
+</table>
+<p>وتحت اختبار التطوير تلات مستويات: اختبار الوحدة <bdi dir="ltr">unit</bdi>، واختبار التكامل <bdi dir="ltr">integration</bdi>، واختبار النظام <bdi dir="ltr">system</bdi>.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s803" data-topic="s803">
+<div class="sub"><span class="num">8.3</span><h3>Unit testing: interfaces, computation, boundaries</h3></div>
+<p class="t-ar" dir="rtl">اختبار الوحدة: الواجهات والحسابات والحدود</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHERE THE COMMON ERRORS LIVE</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 10–11</span></div><div class="pb-b" dir="rtl">
+<p class="hl">اختبار الوحدة بيختبر وحدات البرنامج أو الكلاسات، وتركيزه على وظايف الكائنات والدوال، وأول حاجة تختبرها واجهة الموديول.</p>
+<table class="tb">
+<tr><th>الاختبار</th><th>بيتأكد من إيه</th></tr>
+<tr><td>واجهة الموديول <bdi dir="ltr">interface</bdi></td><td>إن المعلومات بتدخل وتخرج من الوحدة بشكل سليم، ويشمل التحقق من المدخلات والمخرجات</td></tr>
+<tr><td>تدفق البيانات</td><td>لازم يتختبر قبل أي اختبار تاني</td></tr>
+<tr><td>الحسابات</td><td>أخطاء شائعة: أولوية حسابية مفهومة غلط، وتهيئة غلط، وتمثيل رمزي غلط للتعبير</td></tr>
+<tr><td>الحدود <bdi dir="ltr">boundary</bdi></td><td>المقارنة نقطة بيتغير عندها مسار التنفيذ، فحالات الاختبار لازم تكشف أخطاء زي مقارنة أنواع بيانات مختلفة، ومعاملات منطقية أو أولويات غلط، وإنهاء حلقة غلط</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s804" data-topic="s804">
+<div class="sub"><span class="num">8.4</span><h3>Full knowledge against zero knowledge</h3></div>
+<p class="t-ar" dir="rtl">معرفة كاملة ومعرفة صفر</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>TEST AS A DEVELOPER, TEST AS A USER</span><span class="pb-src" dir="ltr">his lecture 8 deck · slide 12</span></div><div class="pb-b" dir="rtl">
+<p class="hl">اختبار المعرفة الكاملة بيتعمل من المطور للتأكد من تفاصيل التنفيذ، واختبار المعرفة الصفر بيتعمل من المستخدم للتأكد إن كل متطلب بيتعامل صح.</p>
+<table class="tb">
+<tr><th>النوع</th><th>مين بيعمله</th><th>بيتأكد من إيه</th></tr>
+<tr><td><bdi dir="ltr">Full knowledge</bdi></td><td>المطور</td><td>إن تفاصيل التنفيذ صح</td></tr>
+<tr><td><bdi dir="ltr">Zero knowledge</bdi></td><td>المستخدم</td><td>إن كل متطلب من متطلبات العميل بيتعامل معاه صح</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s805" data-topic="s805">
+<div class="sub"><span class="num">8.5</span><h3>Basis path testing: the four steps</h3></div>
+<p class="t-ar" dir="rtl">اختبار المسارات الأساسية: الأربع خطوات</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CFG · CCM · PATHS · CASES</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 13–15</span></div><div class="pb-b" dir="rtl">
+<p class="hl">اختبار المسارات الأساسية تقنية صندوق أبيض مبنية على تركيب التحكم، وكل المسارات المستقلة بتتنفذ عشان كل جملة تتشغل مرة على الأقل.</p>
+<table class="tb">
+<tr><th>الخطوة</th><th>بيتعمل فيها إيه</th></tr>
+<tr><td>١</td><td>بناء رسم تدفق التحكم <bdi dir="ltr">Control Flow Graph</bdi></td></tr>
+<tr><td>٢</td><td>حساب مقياس التعقيد الدوري <bdi dir="ltr">Cyclomatic Complexity Metric</bdi> للرسم</td></tr>
+<tr><td>٣</td><td>تحديد المسارات المستقلة</td></tr>
+<tr><td>٤</td><td>تصميم حالات الاختبار من المسارات المستقلة</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s806" data-topic="s806">
+<div class="sub"><span class="num">8.6</span><h3>Reading a flow graph</h3></div>
+<p class="t-ar" dir="rtl">إزاي تقرا رسم التدفق</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>NODES · EDGES · REGIONS · PREDICATE</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 16–22</span></div><div class="pb-b" dir="rtl">
+<p class="hl">كل دايرة عقدة بتمثل جملة أو أكتر، والأسهم حواف بتمثل تدفق التحكم، والمناطق المحصورة بينهم مناطق، والمنطقة اللي بره الرسم بتتحسب منطقة.</p>
+<table class="tb">
+<tr><th>العنصر</th><th>معناه</th></tr>
+<tr><td>العقدة <bdi dir="ltr">node</bdi></td><td>دايرة بتمثل جملة إجرائية أو أكتر، وتسلسل صناديق ومعيّن قرار ممكن يتجمعوا في عقدة واحدة</td></tr>
+<tr><td>الحافة <bdi dir="ltr">edge</bdi></td><td>سهم بيمثل تدفق التحكم</td></tr>
+<tr><td>المنطقة <bdi dir="ltr">region</bdi></td><td>مساحة محدودة بالحواف والعقد، والمساحة اللي بره الرسم بتتحسب منطقة كمان</td></tr>
+<tr><td>عقدة الشرط <bdi dir="ltr">predicate node</bdi></td><td>العقدة اللي فيها شرط</td></tr>
+</table>
+<p>والرسم بيتغير حسب نوع الجملة: التسلسل، وحلقة <bdi dir="ltr">while</bdi>، وحلقة <bdi dir="ltr">do-while</bdi>، والشرط <bdi dir="ltr">if</bdi>، وحالة <bdi dir="ltr">case</bdi>.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s807" data-topic="s807">
+<div class="sub"><span class="num">8.7</span><h3>Cyclomatic complexity: three ways, one number</h3></div>
+<p class="t-ar" dir="rtl">التعقيد الدوري: تلات طرق لنفس الرقم</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>V(G) = R = E − N + 2 = P + 1</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 24–30</span></div><div class="pb-b" dir="rtl">
+<p class="hl">التعقيد الدوري مقياس بيحسب عدد المسارات المستقلة في الرسم، وله تلات طرق بتدي نفس النتيجة.</p>
+<table class="tb">
+<tr><th>الطريقة</th><th>القانون</th><th>معناه</th></tr>
+<tr><td>المناطق</td><td><bdi dir="ltr">V(G) = R</bdi></td><td>عدد المناطق في الرسم، بما فيها المنطقة اللي بره</td></tr>
+<tr><td>الحواف والعقد</td><td><bdi dir="ltr">V(G) = E − N + 2</bdi></td><td>عدد الحواف ناقص عدد العقد زائد اتنين</td></tr>
+<tr><td>عُقد الشرط</td><td><bdi dir="ltr">V(G) = P + 1</bdi></td><td>عدد عُقد الشرط زائد واحد</td></tr>
+</table>
+<p>وفي المحاضرة أمثلة محلولة بالطرق التلاتة وبتطلع نفس الرقم: رسم فيه منطقتين يبقى التعقيد ٢، ورسم فيه تلات مناطق يبقى ٣، ورسم كبير فيه ١٩ حافة و١٤ عقدة و٦ عُقد شرط يبقى ٧ بالطرق التلاتة.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الشيت النهائي · المحاضرة التامنة</span><div class="rf-h"><ul>
+<li>صح أم خطأ: الاختبار الساكن بيتلاحظ فيه الخصائص السلوكية والأداء للبرنامج. خطأ، لأنه مش بينفذ الكود. (النهائي · س١٦٤)</li>
+<li>اختيار: إيه اللي استراتيجية صندوق أسود؟ الجواب رسوم السبب والنتيجة <bdi dir="ltr">cause-effect graphs</bdi>. (النهائي · س١٦٧)</li>
+<li>صح أم خطأ: اختبار الصندوق الأبيض بيتوسع كويس على مستويات تفصيل مختلفة. خطأ. (النهائي · س١٧٠)</li>
+<li>اختيار: مجموعة مدخلات وشروط تنفيذ مسبقة ومخرجات متوقعة تسمى إيه؟ الجواب حالة اختبار <bdi dir="ltr">test case</bdi>. (النهائي · س١٦٨)</li>
+</ul></div></div>
+</article>
