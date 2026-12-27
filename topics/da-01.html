@@ -32,7 +32,7 @@ h1{font-family:var(--ard);font-size:1.6rem;line-height:1.45;margin:12px 0 6px}
 .sub{color:var(--soft);margin:0 0 18px;font-size:.95rem}
 .lead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 26px;font-size:1.02rem}
 h2{font-family:var(--ard);font-size:1.12rem;margin:30px 0 8px;display:flex;align-items:baseline;gap:8px}
-h2 .n{color:var(--teal);font-size:.9rem;font-weight:700}
+h2 .n{flex:0 0 auto;width:24px;height:24px;border-radius:50%;background:var(--teal-soft);color:var(--teal);font-family:var(--en);font-size:.8rem;font-weight:700;display:grid;place-items:center}
 p{margin:0 0 10px}
 bdi{unicode-bidi:isolate}
 .en{font-family:var(--en);font-size:.94em}
@@ -63,10 +63,10 @@ footer{margin-top:26px;color:var(--soft);font-size:.82rem;text-align:center}
 <div class="wrap">
 
   <span class="chip">DA · الموضوع ١</span>
-  <h1>المرحلة ٠ — التجهيز قبل ما تبدأ</h1>
+  <h1>المرحلة ٠ · التجهيز قبل ما تبدأ</h1>
   <p class="sub">قبل أي تحليل: بتجهّز المكان. من هنا مطلعش نتيجة ولا موديل.</p>
 
-  <p class="lead">المشروع كله بيتوقّع مين عميل هيسيب الشركة (<bdi class="en">churn</bdi>). الموضوع ده مش عن التوقع نفسه، عن المكان اللي هتحسب فيه.</p>
+  <p class="lead">المشروع كله بيتوقّع مين عميل هيسيب الشركة (<bdi class="en">churn</bdi>). الموضوع ده مش عن التوقع نفسه، هو عن المكان اللي هتحسب فيه.</p>
 
   <h2><span class="n">١</span> مثال قبل أي تعريف</h2>
   <p>تخيل مطبخ من غير سكاكين ومن غير تلاجة. مش هتعرف تطبخ، مهما كنت شاطر.</p>
@@ -107,10 +107,9 @@ footer{margin-top:26px;color:var(--soft);font-size:.82rem;text-align:center}
   <div class="trap"><b>فخ:</b> «المرحلة ٠ هي تحميل الداتا من <bdi class="en">Kaggle</bdi>». غلط. التحميل ده المرحلة ٢. المرحلة ٠ تجهيز بس.</div>
   <p>ولو السؤال «إيه اللي يحصل لو شيلت المرحلة ٠؟» الإجابة دايمًا: مشاكل في اللي بعدها — مفيش مكان تحفظ فيه، أو مفيش صلاحية، أو الداتا نفسها مكسورة.</p>
 
-  <p>الموضوع ده وقف هنا. باقي المرحلة ٠ (الأدوات، التخزين، الـ <bdi class="en">ETL</bdi>، الأمان) بقى موضوعات لوحدها.</p>
-
+  
   <div class="next">
-    <h2>الجاي</h2>
+    <h2>الجاي · باقي المرحلة ٠ بقى موضوعات لوحدها</h2>
     <ul>
       <li><b>٢ — الأدوات:</b> <bdi class="en">Anaconda</bdi> ولا <bdi class="en">Colab</bdi>، وكل مكتبة بتعمل إيه</li>
       <li><b>٣ — التخزين:</b> <bdi class="en">warehouse</bdi> ولا <bdi class="en">lake</bdi>، وشكل الفولدرات</li>
