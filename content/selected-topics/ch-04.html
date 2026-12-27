@@ -1,0 +1,142 @@
+<style>
+.sub{display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="p4" data-c="teal"><div class="part-num">05</div><div class="part-k">PART 05 · PHASE 2 · DATA ACQUISITION</div><h2>Phase 2: the <em>pantry</em> and the delivery route</h2></section><article class="topic" id="topic-t41" data-topic="t41">
+<div class="sub"><span class="num">5.1.1</span><h3>Phase 2: the pantry, and why it comes first</h3></div>
+<p class="t-ar" dir="rtl">المرحلة 2: المخزن والهدف التقني</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE PANTRY · WHY PHASE 2 EXISTS</span><span class="pb-src" dir="ltr">§1.4.3.1 · p.28 · and your summary p.1</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Extracting raw data from its native systems and moving it into a centralized storage area where analysts and data scientists can access it.</p>
+<p>If Phase 0 is the kitchen and Phase 1 is the menu, Phase 2 is sourcing the ingredients and carrying them to the pantry.</p>
+<p>The book’s picture is a food manufacturing plant: raw data lives across farms and markets, and the job is to collect it, transport it efficiently and unload it into the plant’s storage without spoilage or loss.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Side</th><th>His picture</th><th>What it settles</th></tr><tr><td data-h="Side">Phase 0</td><td data-h="His picture">the kitchen</td><td data-h="What it settles">what can we compute with</td></tr><tr><td data-h="Side">Phase 1</td><td data-h="His picture">the menu</td><td data-h="What it settles">what do we want to answer</td></tr><tr><td data-h="Side">Phase 2</td><td data-h="His picture">the pantry and the delivery route</td><td data-h="What it settles">where the raw ingredients come from and how they arrive</td></tr><tr><td data-h="Side">The technical goal</td><td data-h="His picture">one centralized store</td><td data-h="What it settles">raw data leaves its native systems and lands where analysts and data scientists can reach it</td></tr><tr><td data-h="Side">Why it matters</td><td data-h="His picture">the lifeblood</td><td data-h="What it settles">without reliable acquisition pipelines nothing downstream runs: no cleaning, no modelling, no reporting</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.3.1 · p.28 · and your summary p.1</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>المرحلة 2: المخزن والهدف التقني</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li>المرحلة 2 هي المخزن: بنجيب الداتا الخام من أنظمتها الأصلية وننقلها لمخزن مركزي واحد.</li>
+<li>الهدف التقني حرفيًا: نقل الداتا الخام لمخزن مركزي — مش تحليلها.</li>
+<li>التشبيه: مصنع أكل — المكونات من مزارع وأسواق مختلفة، تتجمع وتتنقل وتتفرغ في المخزن من غير تلف أو فقد.</li>
+<li>الكتاب بيسميها <b>شريان الحياة</b> — من غيرها مفيش تنضيف ولا موديل ولا تقرير.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>المطبخ جاهز، والأكلة اتحددت، بس لسه مفيش مكونات في التلاجة. ده شغل المرحلة 2.</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> Phase 2 cleans and transforms the data. No: Phase 2 only collects and moves it; cleaning and transforming is Phase 3.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · خلاصة المواصلات · p.1 · فخ امتحان</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> The goal of Phase 2 is to analyse the data. No: the goal is moving raw data into a central store, not analysing it.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.3.1 · p.28</span></div>
+</article>
+<article class="topic" id="topic-t42" data-topic="t42">
+<div class="sub"><span class="num">5.2.1</span><h3>Identify the sources: five places data lives</h3></div>
+<p class="t-ar" dir="rtl">تحديد المصادر: خمس أماكن للداتا</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>IDENTIFY THE SOURCES</span><span class="pb-src" dir="ltr">§1.4.3.2 · pp.28–29 · and your summary p.1</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Determining exactly where the necessary data resides, before any extraction starts.</p>
+<p>The book lists five source systems, and each one has its own access route.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Source</th><th>What it is</th><th>His example</th></tr><tr><td data-h="Source">Internal databases</td><td data-h="What it is">transaction logs, ERP systems, customer registries stored inside the organization</td><td data-h="His example">the customer table and the invoice log in the company database</td></tr><tr><td data-h="Source">Third-party APIs</td><td data-h="What it is">external pipelines giving live streams: weather feeds, stock market tickers, social media posts (X/Twitter)</td><td data-h="His example">a delivery app pulling live weather from an outside API</td></tr><tr><td data-h="Source">Web scraping</td><td data-h="What it is">programmatic harvesting of unstructured text and images from public pages that have no dedicated API</td><td data-h="His example">competitor prices scraped from their product pages</td></tr><tr><td data-h="Source">Log files</td><td data-h="What it is">telemetry and event logs: user clicks, application crashes, browsing behaviour</td><td data-h="His example">a server error log showing when and why a page fell</td></tr><tr><td data-h="Source">IoT sensors</td><td data-h="What it is">real-time telemetry (temperature, pressure, velocity) broadcast by connected machinery</td><td data-h="His example">a factory heat sensor sending a reading every second</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.3.2 · pp.28–29</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>تحديد المصادر: خمس أماكن للداتا</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li>خمس مصادر بس: قواعد داتا داخلية، و Third-Party APIs، و Web Scraping، و Log Files، و IoT Sensors.</li>
+<li>الداخلي داخل الشركة (عملاء، فواتير، ERP)، والخارجي برّا (طقس، أسهم، سوشيال).</li>
+<li>Web Scraping مش بديل مفضل — ده الحل لما مفيش API أصلًا.</li>
+<li>Log Files من أنظمتنا (نقرات، أعطال، سلوك تصفح) — مش مصدر خارجي.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>أول خطوة في المرحلة 2 مش كود — ده خريطة: كل نوع داتا قاعد فين بالظبط؟</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> Web scraping is the preferred route even when an API exists. No: scraping is the fallback for public pages with no dedicated API.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · p.1 · فخ امتحان</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> Log files are an external source. No: logs come from our own systems; the third-party API is the external one.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.3.2 · p.29</span></div>
+</article>
+<article class="topic" id="topic-t43" data-topic="t43">
+<div class="sub"><span class="num">5.3.1</span><h3>Extract: the right tool for each source</h3></div>
+<p class="t-ar" dir="rtl">الاستخراج: الأداة الصح لكل مصدر</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>EXTRACT · TOOL PER SOURCE</span><span class="pb-src" dir="ltr">§1.4.3.2 · p.29 · and your summary pp.2–3</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Connecting to each source with the library or protocol that source actually speaks.</p>
+<p>One tool per source, and the exam likes to swap them.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Tool</th><th>What it does</th><th>His example</th></tr><tr><td data-h="Tool">requests (Python)</td><td data-h="What it does">talking to web servers and pulling data from HTTP APIs</td><td data-h="His example">a GET on a weather API that returns JSON</td></tr><tr><td data-h="Tool">BeautifulSoup</td><td data-h="What it does">parsing HTML and pulling targeted text elements off a page layout</td><td data-h="His example">the product price taken out of one tag on a store page</td></tr><tr><td data-h="Tool">SQLAlchemy</td><td data-h="What it does">database drivers that query relational tables with standard SQL</td><td data-h="His example">pulling the customer table out of PostgreSQL</td></tr><tr><td data-h="Tool">ETL frameworks</td><td data-h="What it does">automated integration pipelines built to extract high volumes</td><td data-h="His example">Airflow or Fivetran scheduling the nightly pull</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.3.2 · p.29</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الاستخراج: الأداة الصح لكل مصدر</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li>الاستخراج ليه أداة لكل مصدر: <b>requests</b> لل APIs، <b>BeautifulSoup</b> لل HTML، <b>SQLAlchemy</b> للجداول، و<b>ETL</b> للأحجام الكبيرة.</li>
+<li>Airflow و Fivetran أمثلة <b>Enterprise ETL Pipeline Tools</b> — سؤال جاي من ورقة العمل نفسها.</li>
+<li>في ورقة العمل بتوثّق طريقة الاستخراج: REST API GET، أو SQL Query، أو HTML Parsing.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>متبدّلش requests مع BeautifulSoup: الأولى بتكلّم سيرفرات، والتانية بتقرا صفحة HTML.</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> requests and BeautifulSoup do the same job. No: requests calls APIs; BeautifulSoup parses HTML pages.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · p.2 · فخ امتحان</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> Airflow and Fivetran are Python parsing libraries. No: they are enterprise ETL pipeline tools.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · p.3 · worksheet question</span></div>
+</article>
+<article class="topic" id="topic-t44" data-topic="t44">
+<div class="sub"><span class="num">5.4.1</span><h3>Ingest: the staging area and the file formats</h3></div>
+<p class="t-ar" dir="rtl">التحميل: المخزن المركزي وصيغ الملفات</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>INGEST · STAGING AND FORMATS</span><span class="pb-src" dir="ltr">§1.4.3.2 · pp.29–30 · and your summary p.2</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Loading the extracted data into a centralized staging area, and parsing the file format it arrives in.</p>
+<p>The staging area is a data lake or a data warehouse; the format decides how fast it can be read later.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Format</th><th>What it is</th><th>His example</th></tr><tr><td data-h="Format">CSV</td><td data-h="What it is">simple, human-readable tabular text</td><td data-h="His example">a sales table that opens straight in Excel</td></tr><tr><td data-h="Format">JSON / BSON</td><td data-h="What it is">flexible nested key-value structures used across web services</td><td data-h="His example">an API reply carrying a customer and their orders inside it</td></tr><tr><td data-h="Format">Parquet / Avro</td><td data-h="What it is">high-performance columnar, compressed formats built for big data and fast parallel queries</td><td data-h="His example">billions of rows stored compressed and read in parallel</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.3.2 · pp.29–30</p>
+<h5 class="ip-h5">Where the raw data lands</h5>
+<p>A staging area is the intermediate central place: a <b>data lake</b> (an AWS S3 bucket), a <b>data warehouse</b> staging schema (Snowflake), or a local staging folder. Everything raw piles up there before any cleaning.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التحميل: المخزن المركزي وصيغ الملفات</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li>التحميل (Ingest) معناه الداتا تدخل <b>Staging Area</b> — Data Lake أو Data Warehouse — زي ما هي.</li>
+<li>تلات صيغ: <b>CSV</b> بسيط ومقروء، <b>JSON/BSON</b> متداخل ومرن، <b>Parquet/Avro</b> عمودي مضغوط للبيانات الضخمة.</li>
+<li>التحويل والتنضيف مش هنا — ده شغل المرحلة 3.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>المخزن بيستلم الخام زي ما هو. النضافة بتبدأ بعدين.</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> Ingest converts the data into a clean, standard form. No: ingest stores the raw data as it is; conversion and cleaning come later.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · p.2 · فخ امتحان</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> Parquet is a row-based text format like CSV. No: Parquet and Avro are columnar and compressed, built for big data.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.3.2 · p.30</span></div>
+</article>
+<article class="topic" id="topic-t45" data-topic="t45">
+<div class="sub"><span class="num">5.5.1</span><h3>The three Vs: volume, velocity, variety</h3></div>
+<p class="t-ar" dir="rtl">التحديات التلاتة: الحجم والسرعة والتنوع</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE THREE Vs</span><span class="pb-src" dir="ltr">§1.4.3.2 · p.30 · and your summary p.3</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Every acquisition pipeline is measured against three challenges: volume, velocity and variety.</p>
+<p>These are the three Vs, and each one points at a different part of the pipeline.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>The V</th><th>What it means</th><th>His example</th></tr><tr><td data-h="The V">Volume</td><td data-h="What it means">massive scale, terabytes to petabytes, taxing network bandwidth and demanding distributed storage</td><td data-h="His example">5 GB of structured and semi-structured files sitting in S3 object storage</td></tr><tr><td data-h="The V">Velocity</td><td data-h="What it means">different delivery speeds: batch processing such as nightly updates, or a real-time stream such as instant fraud detection or stock trading</td><td data-h="His example">a nightly sales report is batch; stopping a fraud as it happens is streaming</td></tr><tr><td data-h="The V">Variety</td><td data-h="What it means">a mixed blend of structured tables, semi-structured JSON payloads and fully unstructured images, audio or raw text</td><td data-h="His example">raw JSON and text logs landing in a data lake under schema-on-read</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.3.2 · p.30</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التحديات التلاتة: الحجم والسرعة والتنوع</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><b>Volume</b> = الحجم (تيرابايت/بيتابايت) وبيضغط على الشبكة ويطلب تخزين موزع.</li>
+<li><b>Velocity</b> = السرعة: دفعات (Batch) مجدولة أو تدفق لحطي (Streaming).</li>
+<li><b>Variety</b> = تنوع الصيغ: منظم، ونصف منظم، وغير منظم.</li>
+<li>مثال الكشف عن احتيال لحطي = <b>Velocity</b>، ومثال التيرابايت = <b>Volume</b>.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>الامتحان بيبدّلهم: Velocity مش الحجم، و Variety مش عدد المصادر.</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> Velocity means the volume of the data. No: velocity is speed; volume is size.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · p.3 · فخ امتحان</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> Variety means the number of sources. No: variety is the mix of formats, not how many sources you have.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · p.3 · فخ امتحان</span></div>
+</article>
+<article class="topic" id="topic-t46" data-topic="t46">
+<div class="sub"><span class="num">5.6.1</span><h3>The three key questions, and the summary</h3></div>
+<p class="t-ar" dir="rtl">التلات أسئلة، والخلاصة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THREE QUESTIONS · ONE SUMMARY</span><span class="pb-src" dir="ltr">§1.4.3.3 · p.30 · and your summary p.4</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Phase 2 ends when the raw data sits in the staging area with the three Vs accounted for, not when it looks clean.</p>
+<p>The book judges the phase by three questions.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Key question</th><th>What the answer looks like</th></tr><tr><td data-h="Key question">Where exactly does each piece of data live?</td><td data-h="What the answer looks like">internal databases, third-party APIs, scraping targets, log files, IoT sensors</td></tr><tr><td data-h="Key question">What is the extraction route for that source?</td><td data-h="What the answer looks like">an API GET with requests, a SQL query through SQLAlchemy, HTML parsing with BeautifulSoup, or an ETL pipeline</td></tr><tr><td data-h="Key question">Where does the raw data land, and in what format?</td><td data-h="What the answer looks like">a staging area (data lake or warehouse) in CSV, JSON or Parquet/Avro, with volume, velocity and variety planned for</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.3.3 · p.30</p>
+<h5 class="ip-h5">The whole phase in one line</h5>
+<p>Identify the sources, extract with the right tool, ingest into one staging area, and respect the three Vs. Without reliable acquisition pipelines the downstream tools cannot clean, model or report.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التلات أسئلة، والخلاصة</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li>تلات أسئلة: الداتا فين؟ وطريقة الاستخراج إيه؟ وتنزل فين وبأي صيغة؟</li>
+<li>ومعاهم التلاتة Vs لازم يتحسبوا.</li>
+<li>المرحلة تخلص لما الخام يبقى في المخزن — مش لما يبقى نضيف.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>المرحلة 2 بتسلّم الخام. المرحلة 3 هي اللي بتنضف.</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> Phase 2 ends once the data is clean. No: it ends when the raw data is ingested with the three Vs accounted for; cleaning is Phase 3.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.3.3 · p.30</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> Without acquisition pipelines the later phases still work. No: the book calls them the lifeblood; nothing downstream runs.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.3.3 · p.30</span></div>
+</article>
