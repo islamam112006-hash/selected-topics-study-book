@@ -1,0 +1,176 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.rf{border:2px solid var(--bad);border-radius:16px;background:var(--bad-soft);margin:12px 0;overflow:hidden}
+.rf-b{display:block;background:var(--bad);color:#fff;font:800 11px var(--mono);padding:6px 12px;letter-spacing:.06em}
+.rf-h{padding:10px 14px 12px}
+.rf ul{margin:0;padding-inline-start:18px}
+.rf li{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="db-05" data-c="indigo"><div class="part-num">05</div><div class="part-k"><bdi dir="ltr">CHAPTER 5</bdi> · القاموس</div><h2>The dictionary: <em>every definition</em> the doctor put in the syllabus</h2></section>
+<article class="topic" id="topic-b501" data-topic="b501">
+<header class="t-head"><span class="t-num"><bdi dir="ltr">5.1</bdi></span><div><h3>Hardware, memory and storage: the physical layer</h3></div></header>
+<p class="t-ar" dir="rtl">الهاردوير والذاكرة والتخزين</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>HARDWARE</span><span class="pb-src" dir="ltr">book §5.1 · p.117</span></div><div class="pb-b" dir="ltr">
+<p><b>Hardware</b> refers to the physical, tangible elements of a computer system: the CPU, the hard drives, the graphics cards.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>MAIN MEMORY · RAM</span><span class="pb-src" dir="ltr">book §5.1 · p.117</span></div><div class="pb-b" dir="ltr">
+<p><b>Main memory (RAM)</b> is the fast temporary storage the CPU uses to hold the data and program instructions it is actively working on.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>TERABYTES · TB</span><span class="pb-src" dir="ltr">book §5.1 · p.117</span></div><div class="pb-b" dir="ltr">
+<p>A <b>terabyte</b> is a unit of storage of about one trillion bytes, or 1,000 gigabytes.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DATA PAGE · BLOCK</span><span class="pb-src" dir="ltr">book §5.1 · p.118</span></div><div class="pb-b" dir="ltr">
+<p>A <b>data page</b> is the fundamental fixed-size unit of storage and I/O in an RDBMS: the smallest chunk read from or written to disk at once. Rows are grouped into pages, so fetching one page beats fetching rows one by one.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SYSTEM FAILURE</span><span class="pb-src" dir="ltr">book §5.1 · p.117</span></div><div class="pb-b" dir="ltr">
+<p>A <b>system failure</b> is when a computer or network stops performing its intended functions, from a failing component or a software bug, showing up as a freeze, a reboot or an abrupt shutdown.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FILE ORGANIZATION</span><span class="pb-src" dir="ltr">book §5.1 · p.119</span></div><div class="pb-b" dir="ltr">
+<p><b>File organization</b> is the method of structuring and storing records on secondary storage so that access, insertion, deletion and update stay efficient.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">الهاردوير هو الجزء المادي، والرام هي الذاكرة السريعة المؤقتة اللي المعالج بيشتغل فيها.</span></li>
+<li><span class="ar-line">التيرابايت ألف جيجابايت، والـ data page أصغر وحدة قراءة وكتابة على الديسك.</span></li>
+<li><span class="ar-line">الـ file organization هو طريقة ترتيب السجلات على التخزين الثانوي، وفشل النظام ليه سبب هاردوير أو سوفتوير.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على تعريف واحد منهم في الاختيار، وأشهرهم الـ data page لأنها أصغر وحدة I/O.</p>
+</div>
+<div class="trap"><b>فخ:</b> تخلط بين الرام والتخزين الدائم. الرام مؤقتة وسريعة، والملفات على الديسك. <small dir="ltr" class="nw">p.117</small></div>
+<div class="trap"><b>فخ:</b> تفتكر إن الـ page مجموعة صفوف على الديسك بس. هي وحدة القراءة والكتابة، يعني وحدة الـ I/O. <small dir="ltr" class="nw">p.118</small></div>
+</div></details>
+</article>
+
+<article class="topic" id="topic-b502" data-topic="b502">
+<header class="t-head"><span class="t-num"><bdi dir="ltr">5.2</bdi></span><div><h3>The data models: seven definitions in one place</h3></div></header>
+<p class="t-ar" dir="rtl">موديلات البيانات: سبع تعريفات</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>HIERARCHICAL MODEL</span><span class="pb-src" dir="ltr">book §5.1 · p.119</span></div><div class="pb-b" dir="ltr">
+<p>The <b>hierarchical</b> model organizes data as a tree with one root, branching into parent and child nodes.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>NETWORK MODEL</span><span class="pb-src" dir="ltr">book §5.1 · p.120</span></div><div class="pb-b" dir="ltr">
+<p>The <b>network</b> model uses a graph: records are nodes, relationships are edges, so many-to-many relationships are possible, an advance over the strictly hierarchical model.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>OBJECT-ORIENTED MODEL</span><span class="pb-src" dir="ltr">book §5.1 · p.119</span></div><div class="pb-b" dir="ltr">
+<p>The <b>object-oriented</b> model represents entities as objects that combine data and behaviour in one unit.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>OBJECT-RELATIONAL MODEL</span><span class="pb-src" dir="ltr">book §5.1 · p.119</span></div><div class="pb-b" dir="ltr">
+<p>The <b>object-relational</b> model combines the relational and the object-oriented models, bridging traditional databases and object-oriented programming.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEDUCTIVE MODEL</span><span class="pb-src" dir="ltr">book §5.1 · p.119</span></div><div class="pb-b" dir="ltr">
+<p>The <b>deductive</b> model combines facts stored in the database with rules, and infers information that is not stored directly.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>XML MODEL</span><span class="pb-src" dir="ltr">book §5.1 · p.120</span></div><div class="pb-b" dir="ltr">
+<p>The <b>XML</b> model represents a document as a hierarchical tree; it is how XML data is processed by tools and languages.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>RDF MODEL</span><span class="pb-src" dir="ltr">book §5.1 · p.117</span></div><div class="pb-b" dir="ltr">
+<p><b>RDF</b> represents information as subject-predicate-object triples forming a directed graph, using IRIs and literals so data can be linked and carry meaning.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">كل موديل ليه شكل بياناته: شجرة للهرمي، جراف للشبكي، جداول للعلائقي، كائنات للكائني.</span></li>
+<li><span class="ar-line">الكائني العلائقي بيخلط الاتنين، والاستنتاجي بيستنتج من قواعد، و RDF تلاتيات.</span></li>
+<li><span class="ar-line">الـ XML شجرة كمان، لكن بيمثل مستند مش جدول.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي «أنهي موديل بيسمح بعلاقات متعدد لمتعدد؟» والجواب الشبكي، أو على ترتيب ظهور الموديلات.</p>
+</div>
+<div class="trap"><b>فخ:</b> تفتكر إن الهرمي بيسمح بأكتر من أب. لأ، عنده جذر واحد وكل عقدة أب واحد، واللي كسر القيد ده هو الشبكي. <small dir="ltr" class="nw">p.119</small></div>
+<div class="trap"><b>فخ:</b> تخلط بين RDF و XML. الاتنين أشكال تمثيل، لكن RDF تلاتيات بجراف موجه. <small dir="ltr" class="nw">p.117</small></div>
+</div></details>
+</article>
+
+<article class="topic" id="topic-b503" data-topic="b503">
+<header class="t-head"><span class="t-num"><bdi dir="ltr">5.3</bdi></span><div><h3>Transactions: atomicity, concurrency, durability</h3></div></header>
+<p class="t-ar" dir="rtl">المعاملات: الذرية والتزامن والاستمرارية</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>TRANSACTION</span><span class="pb-src" dir="ltr">book §5.1 · p.120</span></div><div class="pb-b" dir="ltr">
+<p>A <b>transaction</b> is a series of database operations executed as one logical unit; his example is withdrawing 100 dollars: read, test, subtract, write, commit, or abort.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ATOMICITY</span><span class="pb-src" dir="ltr">book §5.1 · p.121</span></div><div class="pb-b" dir="ltr">
+<p><b>Atomicity</b> is all or nothing: either every step succeeds, or the database is left unchanged, by committing on success and rolling back on failure.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CONCURRENCY</span><span class="pb-src" dir="ltr">book §5.1 · p.121</span></div><div class="pb-b" dir="ltr">
+<p><b>Concurrency</b> means several transactions running at the same time must not harm each other; the programmer writes as if alone.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DURABILITY</span><span class="pb-src" dir="ltr">book §5.1 · p.120</span></div><div class="pb-b" dir="ltr">
+<p><b>Durability</b> means that when a transaction completes, the DBMS guarantees its results are recorded and not lost.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">المعاملة سلسلة عمليات كوحدة واحدة، ومثالها السحب من الحساب.</span></li>
+<li><span class="ar-line">الذرية كل حاجة أو لا شيء، والتزامن إن المعاملات المتزامنة ما تضرش بعض.</span></li>
+<li><span class="ar-line">الاستمرارية إن النتيجة بعد الـ commit متضيعش لو النظام وقع.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي «أنهي خاصية معناها النتيجة مش بتضيع بعد الـ commit؟» والجواب durability، أو على المسؤول عن المعاملات.</p>
+</div>
+<div class="trap"><b>فخ:</b> تخلط بين الذرية والاستمرارية. الذرية عن كل العمليات مع بعض، والاستمرارية عن بقاء النتيجة بعد النجاح. <small dir="ltr" class="nw">p.121</small></div>
+<div class="trap"><b>فخ:</b> تفتكر إن التزامن معناه منع أي تنفيذ متزامن. معناه إن النتيجة تبقى زي التنفيذ المتسلسل. <small dir="ltr" class="nw">p.121</small></div>
+</div></details>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · كويز الداتابيز</span><div class="rf-h"><ul>
+<li><span class="rq">مين المسؤول عن إدارة المعاملات في الـ DBMS؟</span><span class="ra">الجواب: الـ transaction manager.</span><span class="rs">(كويز ١)</span></li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-b504" data-topic="b504">
+<header class="t-head"><span class="t-num"><bdi dir="ltr">5.4</bdi></span><div><h3>Languages and execution: the rest of the dictionary</h3></div></header>
+<p class="t-ar" dir="rtl">اللغات والتنفيذ: باقي القاموس</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>BOOLEAN EXPRESSION</span><span class="pb-src" dir="ltr">book §5.1 · p.118</span></div><div class="pb-b" dir="ltr">
+<p>A <b>boolean expression</b> is a logical statement that evaluates to one of two outcomes, true or false.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SCRIPT</span><span class="pb-src" dir="ltr">book §5.1 · p.117</span></div><div class="pb-b" dir="ltr">
+<p>A <b>script</b> is a set of instructions in a scripting language such as JavaScript or Python that tells a computer how to perform a task.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>PREDICATE</span><span class="pb-src" dir="ltr">book §5.1 · p.117</span></div><div class="pb-b" dir="ltr">
+<p>A <b>predicate</b> is the part of a sentence containing the verb and describing the subject; in "the cat chased the mouse" the predicate is "chased the mouse".</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SQL PRE-COMPILER</span><span class="pb-src" dir="ltr">book §5.1 · p.118</span></div><div class="pb-b" dir="ltr">
+<p>An <b>SQL pre-compiler</b> processes embedded SQL statements before the host language compiler and turns them into calls to a database API.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>QUERY PLAN</span><span class="pb-src" dir="ltr">book §5.1 · p.119</span></div><div class="pb-b" dir="ltr">
+<p>A <b>query plan</b> is a tree structure built from the textual form of the query.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SQL</span><span class="pb-src" dir="ltr">book §5.1 · p.121</span></div><div class="pb-b" dir="ltr">
+<p><b>SQL</b> is a logical declarative query language: you say what you want, not how; one expression can translate to several relational algebra expressions, it has bag semantics and is case insensitive.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SELECT STATEMENT</span><span class="pb-src" dir="ltr">book §5.1 · p.122</span></div><div class="pb-b" dir="ltr">
+<p><b>SELECT</b> is projection in relational algebra, building one output tuple for every tuple that passes the WHERE conditions.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">المصطلحات دي كلها تعريفات قصيرة، وكل واحد في بلوك لوحده عشان ميتلخبطش مع التاني.</span></li>
+<li><span class="ar-line">SQL لغة تعريفية، يعني تقول عايز إيه مش إزاي، وبتتحول لأكتر من تعبير جبر علائقي.</span></li>
+<li><span class="ar-line">الـ query plan شجرة من نص الاستعلام، والـ pre-compiler بيحول SQL لأوامر API.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي «SQL لغة إيه؟» والجواب تعريفية عالية المستوى، أو على معنى الـ predicate.</p>
+</div>
+<div class="trap"><b>فخ:</b> تفتكر إن SQL إجرائية زي الجافا. هي تعريفية، بتقول إيه المطلوب مش إزاي. <small dir="ltr" class="nw">p.121</small></div>
+<div class="trap"><b>فخ:</b> تخلط بين الـ query plan والاستعلام نفسه. الخطة شجرة تنفيذ، مش نص السؤال. <small dir="ltr" class="nw">p.119</small></div>
+</div></details>
+</article>
+

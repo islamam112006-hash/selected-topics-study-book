@@ -1,0 +1,120 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.rf{border:2px solid var(--bad);border-radius:16px;background:var(--bad-soft);margin:12px 0;overflow:hidden}
+.rf-b{display:block;background:var(--bad);color:#fff;font:800 11px var(--mono);padding:6px 12px;letter-spacing:.06em}
+.rf-h{padding:10px 14px 12px}
+.rf ul{margin:0;padding-inline-start:18px}
+.rf li{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="db-06" data-c="amber"><div class="part-num">06</div><div class="part-k"><bdi dir="ltr">CHAPTER 6</bdi> · للمعرفة فقط</div><h2>Entity-relationship models: <em>the key points only</em></h2></section>
+
+<section class="listen" dir="rtl"><div class="listen-h"><b>⚠️ الشابتر ده للمعرفة فقط</b></div>
+<div class="listen-row" style="display:block"><div class="listen-t"><b>الدكتور قال إن الشابتر ده للمعرفة فقط، مش محور امتحان</b><small>أهم النقط بس، من غير تعمق</small></div></div></section>
+
+<article class="topic" id="topic-b601" data-topic="b601">
+<header class="t-head"><span class="t-num"><bdi dir="ltr">6.1</bdi></span><div><h3>The ER model: entities, attributes, keys</h3></div></header>
+<p class="t-ar" dir="rtl">موديل الـ ER: الكيانات والخصائص والمفاتيح</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ENTITY AND ATTRIBUTE</span><span class="pb-src" dir="ltr">book §6.2 · p.124</span></div><div class="pb-b" dir="ltr">
+<p>An <b>entity</b> is a thing in the world that the database describes, and an <b>attribute</b> is a property of it. An entity class is a set of entities of the same kind, drawn as a rectangle.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>KEY OF AN ENTITY</span><span class="pb-src" dir="ltr">book §6.2.2 · p.126</span></div><div class="pb-b" dir="ltr">
+<p>A <b>key</b> is the attribute, or set of attributes, that identifies each entity in the class uniquely, and it is underlined in the diagram.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>MULTIVALUED AND DERIVED ATTRIBUTES</span><span class="pb-src" dir="ltr">book §6.8.1 · p.141</span></div><div class="pb-b" dir="ltr">
+<p>A <b>multivalued</b> attribute can hold several values for one entity, and a <b>derived</b> attribute is computed from others rather than stored.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">الكيان هو الشيء اللي بنوصفه، والخاصية هي صفته.</span></li>
+<li><span class="ar-line">المفتاح بيميز كل كيان بشكل فريد، وبيتكتب تحته خط في الرسم.</span></li>
+<li><span class="ar-line">الخاصية متعددة القيم ليها أكتر من قيمة، والمشتقة بتتحسب من غيرها.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال على الـ ER بييجي في الورق قليل، ولو جه بيكون على المفتاح أو على نوع العلاقة.</p>
+</div>
+<div class="trap"><b>فخ:</b> تفتكر إن كل خاصية لازم تكون مفتاح. المفتاح خاصية واحدة أو مجموعة بتميز، مش أي خاصية. <small dir="ltr" class="nw">p.126</small></div>
+<div class="trap"><b>فخ:</b> تخلط بين الخاصية متعددة القيم والخاصية المشتقة. الأولى ليها قيم كتير، والتانية بتتحسب. <small dir="ltr" class="nw">p.141</small></div>
+</div></details>
+</article>
+
+<article class="topic" id="topic-b602" data-topic="b602">
+<header class="t-head"><span class="t-num"><bdi dir="ltr">6.2</bdi></span><div><h3>Relationships and cardinality: 1:1, 1:N, M:N</h3></div></header>
+<p class="t-ar" dir="rtl">العلاقات والكارديناليتي</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>RELATIONSHIP</span><span class="pb-src" dir="ltr">book §6.3 · p.127</span></div><div class="pb-b" dir="ltr">
+<p>A <b>relationship</b> is an association between two entity classes, drawn as a diamond, and it can carry its own attributes.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ONE-TO-MANY</span><span class="pb-src" dir="ltr">book §6.3.1 · p.128</span></div><div class="pb-b" dir="ltr">
+<p>In a <b>one-to-many</b> relationship one entity on the first side relates to many on the second, but not the other way round.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>MANY-TO-MANY</span><span class="pb-src" dir="ltr">book §6.3.3 · p.130</span></div><div class="pb-b" dir="ltr">
+<p>A <b>many-to-many</b> relationship lets many entities on each side relate to many on the other; it cannot be mapped to a table without a join table.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>RECURSIVE RELATIONSHIP</span><span class="pb-src" dir="ltr">book §6.3.4 · p.131</span></div><div class="pb-b" dir="ltr">
+<p>A <b>recursive</b> relationship relates an entity class to itself, such as an employee who manages other employees.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WEAK ENTITY</span><span class="pb-src" dir="ltr">book §6.7 · p.138</span></div><div class="pb-b" dir="ltr">
+<p>A <b>weak entity</b> cannot be identified by its own attributes; it takes part of its key from the entity it depends on, and is drawn with a double rectangle.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">العلاقة بين كيانين، وليها كارديناليتي: واحد لواحد أو واحد لكثير أو كثير لكثير.</span></li>
+<li><span class="ar-line">العلاقة الكثير لكثير بتحتاج جدول وسيط لما تتحول لجداول.</span></li>
+<li><span class="ar-line">الكيان الضعيف بياخد جزء من مفتاحه من الكيان اللي بيعتمد عليه.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال لو جه بيكون «إزاي تحول علاقة كثير لكثير لجداول؟» والجواب بجدول وسيط.</p>
+</div>
+<div class="trap"><b>فخ:</b> تفتكر إن علاقة كثير لكثير بتتحول لعمود مفتاح أجنبي في أحد الجدولين. لأ، بجدول وسيط. <small dir="ltr" class="nw">p.130</small></div>
+<div class="trap"><b>فخ:</b> تنسى إن الكيان الضعيف مش ليه مفتاح كامل لوحده، وده اللي بيخليه ضعيف. <small dir="ltr" class="nw">p.138</small></div>
+</div></details>
+</article>
+
+<article class="topic" id="topic-b603" data-topic="b603">
+<header class="t-head"><span class="t-num"><bdi dir="ltr">6.3</bdi></span><div><h3>From ER to tables: the mapping rules</h3></div></header>
+<p class="t-ar" dir="rtl">من الـ ER للجداول: قواعد التحويل</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ENTITY CLASS TO TABLE</span><span class="pb-src" dir="ltr">book §6.10 · p.145</span></div><div class="pb-b" dir="ltr">
+<p>Each entity class becomes a table, and its attributes become the columns.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>RELATIONSHIP TO FOREIGN KEY</span><span class="pb-src" dir="ltr">book §6.10.1 · p.147</span></div><div class="pb-b" dir="ltr">
+<p>A one-to-many relationship becomes a foreign key on the many side, and a one-to-one relationship becomes a foreign key on either side.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>MANY-TO-MANY TO A JOIN TABLE</span><span class="pb-src" dir="ltr">book §6.10.1 · p.147</span></div><div class="pb-b" dir="ltr">
+<p>A many-to-many relationship becomes its own table whose primary key is the pair of keys of the two sides.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">كل كيان بيتحول لجدول، وخصائصه أعمدة.</span></li>
+<li><span class="ar-line">واحد لكثير بيبقى مفتاح أجنبي في جانب الكثرة، وكثير لكثير بيبقى جدول وسيط.</span></li>
+<li><span class="ar-line">ده أهم جزء في الشابتر لو جه منه سؤال.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال على التحويل هو أشهر سؤال ER، والجواب قواعد التحويل التلاتة.</p>
+</div>
+<div class="trap"><b>فخ:</b> تفتكر إن كل علاقة بتبقى جدول. لأ، واحد لكثير بتبقى عمود. <small dir="ltr" class="nw">p.147</small></div>
+<div class="trap"><b>فخ:</b> تنسى إن جدول الوسيط مفتاحه الأساسي هو زوج المفتاحين، مش مفتاح جديد. <small dir="ltr" class="nw">p.147</small></div>
+</div></details>
+</article>
+
