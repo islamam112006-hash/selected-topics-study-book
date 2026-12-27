@@ -387,6 +387,33 @@ window.STUDY = {
      "file": "content/software/sw-06.html",
      "accent": "indigo",
      "topics": ["s601","s602","s603","s604","s605","s606","s607","s608"]
+    },
+    {
+     "id": "sw-07",
+     "num": "07",
+     "ar": "المحاضرة السابعة · رسم التسلسل ورسم الكلاس",
+     "en": "Lecture 7: Sequence and class diagrams",
+     "file": "content/software/sw-07.html",
+     "accent": "teal",
+     "topics": ["s701","s702","s703","s704","s705","s706","s707","s708","s709"]
+    },
+    {
+     "id": "sw-08",
+     "num": "08",
+     "ar": "المحاضرة التامنة · اختبار السوفتوير ١",
+     "en": "Lecture 8: Software testing, part 1",
+     "file": "content/software/sw-08.html",
+     "accent": "indigo",
+     "topics": ["s801","s802","s803","s804","s805","s806","s807"]
+    },
+    {
+     "id": "sw-09",
+     "num": "09",
+     "ar": "المحاضرة التاسعة · اختبار السوفتوير ٢",
+     "en": "Lecture 9: Software testing, part 2",
+     "file": "content/software/sw-09.html",
+     "accent": "teal",
+     "topics": ["s901","s902","s903","s904","s905","s906"]
     }   ]
   },
   {
