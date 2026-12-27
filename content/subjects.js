@@ -335,83 +335,32 @@ window.STUDY = {
    "data": "content/software/data.js",
    "chapters": [
     {
-     "id": "ch-01",
+     "id": "sw-01",
      "num": "01",
-     "ar": "الأساسيات والعمليات",
-     "en": "Foundations and processes",
-     "file": "content/software/ch-01.html",
+     "ar": "المحاضرة الأولى · المقدمة",
+     "en": "Lecture 1: Introduction to software engineering",
+     "file": "content/software/sw-01.html",
      "accent": "teal",
-     "topics": [
-      "s111",
-      "s112",
-      "s113",
-      "s114",
-      "s121",
-      "s122",
-      "s123",
-      "s124",
-      "s125"
-     ]
+     "topics": ["s101","s102","s103","s104","s105","s106","s107","s108","s109","s10a","s10b"]
     },
     {
-     "id": "ch-02",
+     "id": "sw-02",
      "num": "02",
-     "ar": "المتطلبات والـ agile",
-     "en": "Requirements and agile",
-     "file": "content/software/ch-02.html",
-     "accent": "teal",
-     "topics": [
-      "s231",
-      "s232",
-      "s233",
-      "s234",
-      "s235",
-      "s236",
-      "s237"
-     ]
+     "ar": "المحاضرة التانية · عمليات التطوير",
+     "en": "Lecture 2: Software processes",
+     "file": "content/software/sw-02.html",
+     "accent": "indigo",
+     "topics": ["s201","s202","s203","s204","s205","s206","s207","s208"]
     },
     {
-     "id": "ch-03",
+     "id": "sw-03",
      "num": "03",
-     "ar": "الموديلنج بالـ UML",
-     "en": "Modelling with UML",
-     "file": "content/software/ch-03.html",
+     "ar": "المحاضرة التالتة · التطوير الرشيق",
+     "en": "Lecture 3: Agile software development",
+     "file": "content/software/sw-03.html",
      "accent": "teal",
-     "topics": [
-      "s311",
-      "s312",
-      "s313",
-      "s321",
-      "s322",
-      "s331",
-      "s332",
-      "s341",
-      "s342",
-      "s351",
-      "s352",
-      "s353"
-     ]
-    },
-    {
-     "id": "ch-04",
-     "num": "04",
-     "ar": "الاختبار",
-     "en": "Testing",
-     "file": "content/software/ch-04.html",
-     "accent": "teal",
-     "topics": [
-      "s411",
-      "s412",
-      "s421",
-      "s422",
-      "s423",
-      "s431",
-      "s441",
-      "s442",
-      "s443"
-     ]
-    }
-   ]
+     "topics": ["s301","s302","s303","s304","s305","s306","s307","s308","s309"]
+    }   ]
   },
   {
    "id": "db",
