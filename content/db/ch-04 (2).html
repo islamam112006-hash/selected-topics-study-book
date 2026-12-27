@@ -1,0 +1,500 @@
+<section class="listen" dir="rtl"><div class="listen-h"><b>🎧 اسمع الشابتر كله</b></div>
+<div class="listen-row"><span class="listen-n"><bdi dir="ltr" class="nw">04</bdi></span><div class="listen-t"><b>الشابتر الرابع: الصور الطبيعية والـ ER</b><small><bdi dir="ltr" class="nw">4:40</bdi></small></div><audio preload="none" controls controlsList="nodownload" data-src="audio/db-ch-04.ogg"></audio></div></section>
+<section class="part" id="p4" data-c="violet">
+  <div class="part-num">04</div>
+  <div class="part-k">PART 04 · REDUNDANCY · التكرار والتفكيك</div>
+  <h2>Why a bad schema hurts, and the four guidelines</h2>
+  <p class="part-en">Storing the same fact in several tuples wastes space and creates three anomalies: insertion (you cannot record a fact without inventing another), deletion (deleting one row destroys unrelated facts), and modification (one change must be made in many places, and a missed copy leaves the database contradicting itself). The cure is decomposition guided by four rules: clear semantics per relation, less redundancy, fewer nulls, and no possibility of spurious tuples.</p>
+  <p class="part-ar" dir="rtl"><span class="exref">الورقة بتسأل: إيه الـ anomalies اللي الجدول ده معرّض لها، وادي مثال لكل واحدة.</span> الجواب بيتكتب من الجدول نفسه، مش من كتاب.</p>
+</section>
+
+<article class="topic" id="topic-b401" data-topic="b401">
+  <header class="t-head"><span class="t-num">4.1</span><div><h3>The three anomalies, on a worked table</h3><p class="t-ar" dir="rtl">التلات مشاكل بأمثلة</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Three anomalies: <b>insertion</b>, where a fact cannot be added without inventing another; <b>deletion</b>, where removing a row destroys information you did not mean to remove; <b>modification</b>, where the same fact sits in several rows and one edit has to be repeated in all of them. The cause is redundancy.</p>
+    <p><span class="exref">The 2/1/worked problem gives a table (InstaCover: employees of a company and their contract to work at a hotel) and asks for an example of each anomaly.</span> The shape of the answer:</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Anomaly</th><th>What goes wrong</th><th>Example to write</th></tr>
+        <tr><td><b>Insertion</b></td><td>You cannot add one fact without also inventing another</td><td>A new hotel with no employees yet cannot be inserted, because the table's key needs an employee</td></tr>
+        <tr><td><b>Deletion</b></td><td>Deleting one row destroys a fact you wanted to keep</td><td>Deleting the last employee of a hotel erases the hotel's address too</td></tr>
+        <tr><td><b>Modification</b></td><td>The same fact sits in many rows, so one change means many updates</td><td>Changing a hotel's address means updating every employee row for that hotel; miss one and the table contradicts itself</td></tr>
+      </table></div>
+      <p>The cause in one sentence, and it is the sentence the question's fill-in wants: <b>data redundancy is the root cause of the insertion, deletion and modification anomalies</b>.</p>
+    <div class="trap"><b>Trap:</b> inventing a “query anomaly”. There are three: insertion, deletion and modification.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التلات مشاكل بأمثلة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 التلات anomalies</h5>
+      <ol>
+        <li><b>Insertion</b>: مش قادر تضيف حقيقة لوحدها من غير ما تخترع حقيقة تانية.</li>
+        <li><b>Deletion</b>: بتمسح صف فتضيع معلومة ملكش نية تمسحها.</li>
+        <li><b>Modification</b>: نفس المعلومة في كذا صف، فتعديل واحد لازم يتكرر في كلهم.</li>
+      </ol>
+      <p>والسبب: <b>التكرار</b>. <span class="exref">والفراغ في ورقة ٣٠/١٢/٢٠٢٥ (س٢-أ) إجابته: data redundancy، وده اللي بيتكرر.</span></p></div>
+    <div class="trap"><b>فخ:</b> مفيش anomaly من نوع <span class="qen">«query anomaly»</span> في السلايد. التلاتة بس: insertion · deletion · modification، وخلاص.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-b402" data-topic="b402">
+  <header class="t-head"><span class="t-num">4.2</span><div><h3>Decomposition and the four guidelines</h3><p class="t-ar" dir="rtl">إزاي تفكك الجدول صح</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The four guidelines: each column has a clear meaning, each relation carries one fact, less repetition, fewer nulls, and no spurious tuples — so joins run on a key, not on a column that merely shares a name. A decomposition is right when joining the pieces back returns exactly the same rows, which is lossless, and every FD can still be enforced, which is dependency preserving.</p>
+    <p>The lecture's four informal measures of a good schema:</p>
+      <ol>
+        <li>The semantics of every attribute is clear in the schema — one relation, one entity or relationship.</li>
+        <li>Redundant information in tuples is reduced.</li>
+        <li>NULL values in tuples are reduced.</li>
+        <li>The possibility of generating <b>spurious tuples</b> is disallowed.</li>
+      </ol>
+      <p><b>Spurious tuples</b> appear when you join two relations on an attribute that is not a foreign key, or on attributes that merely share a name: the join produces pairs that never existed. That is why the join in a decomposed design must go through the key.</p>
+      <p><b>Decomposition</b> means splitting one relation into two that carry the same information. The test that it was done properly: joining the pieces back gives exactly the original rows (<b>lossless</b>), and every FD is still enforceable on some piece (<b>dependency preserving</b>). The normalization questions are decomposition questions with a target normal form attached.</p>
+    <div class="trap"><b>Trap:</b> thinking any decomposition improves the design. A wrong one produces rows that never existed, which is worse than redundancy.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>إزاي تفكك الجدول صح</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 الأربع قواعد</h5>
+      <ol>
+        <li>معنى كل عمود واضح، وكل relation لحقيقة واحدة.</li>
+        <li>تكرار أقل.</li>
+        <li>null أقل.</li>
+        <li>مفيش <b>spurious tuples</b>: الوصل لازم يكون على مفتاح، مش على عمود بنفس الاسم بس.</li>
+      </ol>
+      <p>والتفكيك الصح: لو رجّعت الجداول لبعض ترجع نفس الصفوف بالظبط (lossless)، وكل FD لسه ممكن تتنفذ (dependency preserving).</p></div>
+    <div class="trap"><b>فخ:</b> «أي تفكيك بيحسّن التصميم» ← لأ. التفكيك الغلط بيولّد صفوف مش موجودة (spurious)، وده أسوأ من التكرار.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="part" id="p5" data-c="indigo">
+  <div class="part-num">05</div>
+  <div class="part-k">PART 05 · NORMAL FORMS · الصور الطبيعية</div>
+  <h2>1NF → 2NF → 3NF → BCNF, and the two questions the question asks</h2>
+  <p class="part-en">A relation is in 1NF when every attribute value is atomic. It is in 2NF when it is in 1NF and no non-prime attribute depends on part of a key (no partial dependency). It is in 3NF when it is in 2NF and no non-prime attribute depends transitively on the key through a non-key. It is in BCNF when every FD X → A has X as a superkey. Each form is strictly stronger than the one before, and there are relations in 3NF that are not in BCNF.</p>
+  <p class="part-ar" dir="rtl">المطلوب: جدول تتحوّله لـ 2NF أو 3NF. الإجابة كلها في إنك تسمّي الاعتماد وتقول ليه، مش في الرسم.</p>
+</section>
+
+<article class="topic" id="topic-b403" data-topic="b403">
+  <header class="t-head"><span class="t-num">5.1</span><div><h3>1NF and 2NF: the partial dependency</h3><p class="t-ar" dir="rtl">الصف الأول والتاني</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> <b>1NF</b>: every value atomic, nothing holding more than one value and no table inside a table. <b>2NF</b>: no partial dependency, so no non-prime column depending on part of the key. With a single-column key there is no partial dependency, so the table is 2NF automatically. On EMP_PROJ with key {Ssn, Pnumber}: Ename depends on Ssn alone, Pname and Plocation on Pnumber alone, Hours on both — so it splits into EMP(Ssn, Ename), PROJ(Pnumber, Pname, Plocation) and WORKS_ON(Ssn, Pnumber, Hours).</p>
+    <p><b>1NF</b> disallows multivalued attributes, composite attributes and nested relations: every value in a tuple must be atomic. The lecture's example is a DEPARTMENT relation with a Dlocations column holding several locations in one cell; the 1NF fix is one row per location, which introduces redundancy — and that redundancy is what 2NF then removes.</p>
+      <p><b>2NF</b>, the slide's wording: R is in 2NF if it is in 1NF and <b>every non-prime attribute is fully functionally dependent on the primary key</b> — in other words, it has no partial dependency.</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Dependency</th><th>Type</th><th>Why</th></tr>
+        <tr><td>{SSN, PNUMBER} → HOURS</td><td>Full</td><td>Neither SSN → HOURS nor PNUMBER → HOURS holds</td></tr>
+        <tr><td>{SSN, PNUMBER} → ENAME</td><td>Partial</td><td>SSN → ENAME already holds, so the key is not needed whole</td></tr>
+      </table></div>
+      <p><b>the question's 2NF question (the set, Q5b):</b> EMP_PROJ(Ssn, Pnumber, Hours, Ename, Pname, Plocation) with Ssn → Ename, Pnumber → {Pname, Plocation}, {Ssn, Pnumber} → Hours. The key is {Ssn, Pnumber}. Ename depends on part of the key (Ssn), and Pname, Plocation depend on the other part (Pnumber): three partial dependencies. The 2NF decomposition:</p>
+      <ul>
+        <li><b>EMP(Ssn, Ename)</b> — key Ssn.</li>
+        <li><b>PROJ(Pnumber, Pname, Plocation)</b> — key Pnumber.</li>
+        <li><b>WORKS_ON(Ssn, Pnumber, Hours)</b> — key {Ssn, Pnumber}.</li>
+      </ul>
+      <p><b>Another 2NF question:</b> Clients(ssn, firstName, lastName, address, phoneNumber). Is it in 2NF? Yes — the key is the single attribute ssn, so there is no proper subset for a non-prime attribute to depend on. A single-attribute key can never have a partial dependency.</p>
+    <div class="trap"><b>Trap:</b> reading 2NF as “every column relates to the key”. It means no column depends on part of the key.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الصف الأول والتاني</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 1NF و2NF</h5>
+      <ol>
+        <li><b>1NF</b>: كل قيمة atomic — مفيش خانة فيها أكتر من قيمة، ومفيش جدول جوه جدول.</li>
+        <li><b>2NF</b>: مفيش <b>partial dependency</b> — مفيش عمود non-prime بيعتمد على جزء من المفتاح.</li>
+        <li>لو المفتاح عمود واحد، مفيش partial أصلًا، فالجدول 2NF أوتوماتيك.</li>
+      </ol>
+      <p><b>EMP_PROJ</b>: المفتاح {Ssn, Pnumber}. Ename بتعتمد على Ssn بس، وPname وPlocation على Pnumber بس، وHours على الاتنين. التفكيك: EMP(Ssn, Ename) · PROJ(Pnumber, Pname, Plocation) · WORKS_ON(Ssn, Pnumber, Hours).</p></div>
+    <div class="trap"><b>فخ:</b> الـ 2NF مش معناها «كل عمود ليه علاقة بالمفتاح» — معناها مفيش عمود بيعتمد على <b>جزء</b> من المفتاح. <span class="exref">الفرق ده هو اللي بيتسأل.</span></div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-b404" data-topic="b404">
+  <header class="t-head"><span class="t-num">5.2</span><div><h3>3NF: the transitive dependency</h3><p class="t-ar" dir="rtl">الصف التالت</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Transitivity: X→Y and Y→Z give X→Z without touching Z. <b>3NF</b> is 2NF plus no non-prime attribute depending transitively on the key, and if the middle Y is a candidate key the problem is not a problem. On EMP_DEPT, Ssn→Dnumber→{Dname, Dmgr_ssn}, so it splits into EMP(Ename, Ssn, Bdate, Address, Dnumber) and DEPT(Dnumber, Dname, Dmgr_ssn).</p>
+    <p><b>Transitive dependency:</b> X → Z that can be derived from X → Y and Y → Z. <b>3NF:</b> R is in 3NF if it is in 2NF and no non-prime attribute is transitively dependent on the primary key.</p>
+      <p><span class="exref">The lecture's examples: SSN → DMGRSSN is transitive, because SSN → DNUMBER and DNUMBER → DMGRSSN.</span> SSN → ENAME is not transitive, because no attribute X sits between them.</p>
+      <p>One note the slide adds and the questions like: in X → Y and Y → Z with X the primary key, this is a problem <b>only if Y is not a candidate key</b>. If Y is a candidate key, the transitive dependency is harmless. <span class="exref">EMP(SSN, Emp#, Salary) with SSN → Emp# → Salary is the example: Emp# is a candidate key, so nothing is broken.</span></p>
+      <p><b>the question's 3NF question (the set, Q5a):</b> EMP_DEPT(Ename, Ssn, Bdate, Address, Dnumber, Dname, Dmgr_ssn) with Ssn → all of the employee attributes, Dnumber → {Dname, Dmgr_ssn}. The key is Ssn. Dnumber is not a candidate key, and Dname and Dmgr_ssn depend on Ssn only through Dnumber: transitive. The 3NF decomposition:</p>
+      <ul>
+        <li><b>EMP(Ename, Ssn, Bdate, Address, Dnumber)</b> — key Ssn, Dnumber is the foreign key.</li>
+        <li><b>DEPT(Dnumber, Dname, Dmgr_ssn)</b> — key Dnumber.</li>
+      </ul>
+    <div class="trap"><b>Trap:</b> decomposing just because a chain is visible. When the middle attribute is a candidate key, it is not a violation.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الصف التالت</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 3NF بالخطوات</h5>
+      <ol>
+        <li>الـ transitive: X→Y و Y→Z يبقى X→Z من غير ما تلمس Z، ودي القاعدة.</li>
+        <li>3NF = 2NF + مفيش non-prime بيعتمد transitive على المفتاح.</li>
+        <li>لو الـ Y في النص مفتاح candidate، المشكلة مش مشكلة.</li>
+      </ol>
+      <p><b>EMP_DEPT</b>: Ssn→Dnumber→{Dname, Dmgr_ssn}. التفكيك: EMP(Ename, Ssn, Bdate, Address, Dnumber) و DEPT(Dnumber, Dname, Dmgr_ssn).</p></div>
+    <div class="trap"><b>فخ:</b> لو الـ Y في النص candidate key، السلايد بيقول إن ده مش مخالفة. فماتفككش جدول لمجرد إنك شايف سلسلة.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-b405" data-topic="b405">
+  <header class="t-head"><span class="t-num">5.3</span><div><h3>BCNF, and the ladder in one line</h3><p class="t-ar" dir="rtl">آخر صورة والخلاصة</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The ladder in four lines: <b>1NF</b>, every value atomic; <b>2NF</b>, no dependency on part of the key; <b>3NF</b>, no transitive dependency on the key; <b>BCNF</b>, the left side of every FD is a superkey. Each is stronger than the one before, and the reverse does not hold: some tables are 3NF and not BCNF, TEACH being the example.</p>
+    <p><b>BCNF:</b> R is in BCNF if whenever an FD X → A holds in R, X is a superkey of R. It is stricter than 3NF because it does not allow the "X is a candidate key" exception.</p>
+      <p><span class="exref">The lecture's example of a relation in 3NF but not BCNF: TEACH(student, course, instructor) with {student, course} → instructor and instructor → course.</span> {student, course} is the candidate key, so the relation is in 3NF; but instructor is not a superkey, so it is not in BCNF. Decomposing gives (student, instructor) and (instructor, course).</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Form</th><th>Test in one line</th><th>The slide's informal wording</th></tr>
+        <tr><td><b>1NF</b></td><td>Every value atomic</td><td>No lists in a cell</td></tr>
+        <tr><td><b>2NF</b></td><td>No non-prime depends on part of a key</td><td>All attributes depend on the <em>whole</em> key</td></tr>
+        <tr><td><b>3NF</b></td><td>No non-prime depends transitively on the key</td><td>…and nothing but the key</td></tr>
+        <tr><td><b>BCNF</b></td><td>Every FD's left side is a superkey</td><td>…and every determinant is a key</td></tr>
+      </table></div>
+      <p>Each form is strictly stronger than the one before: every 2NF is 1NF, every 3NF is 2NF, every BCNF is 3NF, and the reverse does not hold.</p>
+    <div class="trap"><b>Trap:</b> reversing it. Every BCNF table is 3NF; not every 3NF table is BCNF.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>آخر درجة والخلاصة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 السلم كله في أربع سطور</h5>
+      <ol>
+        <li><b>1NF</b>: كل قيمة atomic، يعني مش مركّبة.</li>
+        <li><b>2NF</b>: مفيش اعتماد على جزء من المفتاح.</li>
+        <li><b>3NF</b>: مفيش اعتماد transitive على المفتاح.</li>
+        <li><b>BCNF</b>: كل FD طرفها الشمال superkey، ودي القاعدة.</li>
+      </ol>
+      <p>وكل واحدة أقوى من اللي قبلها، والعكس مش صح: فيه جداول 3NF ومش BCNF (زي TEACH).</p></div>
+    <div class="trap"><b>فخ:</b> كل BCNF هي 3NF، بس مش كل 3NF هي BCNF. <span class="exref">الجملة دي بتتسأل true/false وفيها لبس.</span></div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-b406" data-topic="b406">
+  <header class="t-head"><span class="t-num">5.4</span><div><h3>How to write the answer</h3><p class="t-ar" dir="rtl">شكل الإجابة الصح</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> The order of the answer: state the key and prove it by closure, list the FDs and mark the ones with part of the key or a middle attribute, name the normal form the table breaks and why in one sentence, decompose, then give each new table its key and the foreign keys that link them, and check the result is in the form asked for. What loses marks is decomposing without naming the dependency, or forgetting to say which column is the key in the new tables.</p>
+    <p>Both normalization questions are marked for the reasoning, so write them in this order:</p>
+      <ol>
+        <li><b>State the key.</b> Show the closure in one line: (Ssn)⁺ = all attributes, so Ssn is the key. For a composite key, say which attributes it is.</li>
+        <li><b>List the FDs</b> the question gives, and mark the ones that involve a <em>part</em> of the key (partial) or a <em>non-key attribute in the middle</em> (transitive).</li>
+        <li><b>Name the normal form</b> the relation fails, and why, in one sentence: "Ename depends on Ssn alone, which is part of the key {Ssn, Pnumber}, so it is a partial dependency and the relation is not in 2NF."</li>
+        <li><b>Decompose</b> and give the key of every new relation, plus the foreign keys that tie them back.</li>
+        <li><b>Check the target.</b> If they asked for 3NF, say why the result is in 3NF: no non-prime attribute depends on part of a key or through a non-key.</li>
+      </ol>
+      <p>What loses the answer: decomposing without naming the dependency, and forgetting to say which attribute is the key in the new relations.</p>
+    <div class="trap"><b>Trap:</b> answering with the tables alone. Without the sentence naming the partial dependency the answer is short of marks; the naming is most of the answer.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>شكل الإجابة الكاملة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 ترتيب الإجابة</h5>
+      <ol>
+        <li>قول المفتاح وأثبت بالـ closure، وخلاص.</li>
+        <li>اكتب الـ FDs، وعلّم اللي فيها جزء من المفتاح أو عمود في النص.</li>
+        <li>سمّي الصورة اللي الجدول بيكسرها وليه، بجملة واحدة.</li>
+        <li>فكّك، وحدد مفتاح كل جدول جديد والـ FK اللي بيربطهم.</li>
+        <li>اتأكد إن الناتج في الصورة المطلوبة وقول ليه.</li>
+      </ol>
+      <p>اللي بيضيّع الإجابة: تفكيك من غير تسمية الاعتماد، أو نسيان تقول مين المفتاح في الجداول الجديدة.</p></div>
+    <div class="trap"><b>فخ:</b> الإجابة اللي فيها الجداول بس من غير جملة «دي partial dependency» بتنقص. والتسمية هي معظم الإجابة.</div>
+    </div>
+  </details>
+</article>
+
+
+<section class="part" id="p6" data-c="teal">
+  <div class="part-num">06</div>
+  <div class="part-k">PART 06 · ER · طريقة القراءة والتحويل</div>
+  <h2>From the paragraph to the schema, in four steps</h2>
+  <p class="part-en">The ER question is always the same shape: a paragraph of requirements, then "design the ER schema" or "design the DB schema and state the primary key and foreign key of each relation". The method: mine the paragraph for entities (the nouns the text describes with attributes), relationships (the verbs that connect two entities, with their cardinality read off the sentence), then draw, then convert — 1:N puts the foreign key on the many side, M:N becomes its own relation, a multivalued attribute becomes its own relation, and a weak entity takes its owner key.</p>
+  <p class="part-ar" dir="rtl">سؤال الـ ER هو أكبر سؤال في الشابتر، وأسهل واحد لو اتعمل بالطريقة: استخرج الكيانات، وحدد العلاقات وكارديناليتها، وحوّل. <span class="exref">الجزء ده بيعلّم الطريقة بس؛ السؤالين (المزاد والعيادة) هيتحلوا في يوم ٣ مع الورق.</span></p>
+</section>
+
+<article class="topic" id="topic-b407" data-topic="b407">
+  <header class="t-head"><span class="t-num">6.1</span><div><h3>Mining the paragraph: entities and attributes</h3><p class="t-ar" dir="rtl">استخرج الكيانات من النص</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Read the paragraph for signals: “is described by” or “has attributes” marks an entity with columns behind it; “identified by a unique …” marks its key; “each … can … many” marks a 1:N relationship from the other side; “many … many” marks M:N, which becomes a table of its own; “must” and “may” mark mandatory or optional participation; “is a” or “categorized as” marks a specialization such as buyer and seller.</p>
+    <p>The question never gives you a diagram; it gives you English. Read it twice with a pen and mark three kinds of word:</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>What you see in the text</th><th>What it becomes</th><th>Example from the questions</th></tr>
+        <tr><td>A noun the text says is "described by" or "has" attributes</td><td>An <b>entity</b> (rectangle)</td><td>"A doctor is described by Id, name, and specialization" → DOCTOR</td></tr>
+        <tr><td>A noun with its own identity ("identified by a unique …")</td><td>An entity with a <b>key</b>, underlined</td><td>"identified by a unique member id" → MEMBER(member_id)</td></tr>
+        <tr><td>A verb joining two nouns, with a number word</td><td>A <b>relationship</b> (diamond) with cardinality</td><td>"Each doctor can treat many patients, but each patient is assigned to only one doctor" → 1:N</td></tr>
+        <tr><td>An attribute that can hold several values ("many medical tests")</td><td>A <b>multivalued attribute</b> (double oval) or its own relation</td><td>"An appointment can include many medical tests"</td></tr>
+        <tr><td>A subtype split ("a member is a buyer or a seller")</td><td><b>Specialisation</b> (triangle) with a constraint</td><td>the auction question's buyer/seller split</td></tr>
+      </table></div>
+      <p>The signals to underline every time: <b>"is described by"</b> and <b>"has attributes"</b> introduce attributes; <b>"identified by"</b> introduces a key; <b>"each … can … many"</b> and <b>"only one"</b> carry the cardinality; <b>"must"</b> and <b>"may"</b> carry participation.</p>
+    <div class="trap"><b>Trap:</b> turning every noun into an entity. Address and phone are usually columns, unless the text gives them entities of their own.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>استخرج الكيانات من النص</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 علامات في النص تدور عليها</h5>
+      <ol>
+        <li><b><span class="qen">«is described by»</span> / <span class="qen">«has attributes»</span></b> ← كيان ووراه أعمدة.</li>
+        <li><b><span class="qen">«identified by a unique …»</span></b> ← مفتاح الكيان.</li>
+        <li><b><span class="qen">«each … can … many»</span></b> ← علاقة 1:N من الناحية التانية.</li>
+        <li><b><span class="qen">«many … many»</span></b> ← علاقة M:N وهتتحول لجدول لوحدها.</li>
+        <li><b><span class="qen">«must»</span> / <span class="qen">«may»</span></b> ← مشاركة إجبارية أو اختيارية.</li>
+        <li><b><span class="qen">«is a»</span> / <span class="qen">«categorized as»</span></b> ← تخصص (buyer/seller).</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> كل اسم في النص مش كيان. <span class="qen">«address»</span> و<span class="qen">«phone»</span> عادةً أعمدة، مش كيانات، إلا لو النص قال إن ليها كيانات خاصة بيها.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-b408" data-topic="b408">
+  <header class="t-head"><span class="t-num">6.2</span><div><h3>Cardinality, participation and weak entities</h3><p class="t-ar" dir="rtl">الكاردينالية والمشاركة</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Cardinality comes from the sentence: 1:N reads “each X has many Y, each Y has one X”, M:N has “many” on both sides. Total participation is “must” and draws two lines; partial is “may” and draws one. A <b>weak entity</b> has no key of its own: its key is the owner's key plus a partial key.</p>
+    <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Term</th><th>Means</th><th>How the sentence sounds</th></tr>
+        <tr><td><b>1:1</b></td><td>One of each side<span class="tr-ar"><span class="exref">يعني كل واحد في الناحية دي ليه واحد بس في الناحية التانية، ومفيش حد بيتكرر.</span></span></td><td>"a member manages one branch, a branch has one manager"</td></tr>
+        <tr><td><b>1:N</b></td><td>One on the left, many on the right<span class="tr-ar">يعني الواحد في الناحية الشمال ليه كتير في اليمين، لكن كل واحد من اليمين تابع لواحد بس.</span></td><td>"each doctor treats many patients, each patient is assigned to one doctor"</td></tr>
+        <tr><td><b>M:N</b></td><td>Many on both sides<span class="tr-ar"><span class="exref">يعني الاتنين بيتكرروا، كل واحد ليه كتير في الناحية التانية، فمحتاج جدول وسيط بينهم.</span></span></td><td>"an appointment can include many tests, a test can be in many appointments"</td></tr>
+        <tr><td><b>Total participation</b></td><td>Every entity of that side must take part<span class="tr-ar">يعني مفيش كيان في الناحية دي مسموح يبقى بره العلاقة، كله لازم يشارك.</span></td><td>"every patient <em>must</em> be assigned to a doctor" (double line)</td></tr>
+        <tr><td><b>Partial participation</b></td><td>Some may take part, some not<span class="tr-ar">يعني المشاركة اختيارية، ممكن يشارك وممكن لأ.</span></td><td>"a test <em>may</em> be included in appointments" (single line)</td></tr>
+        <tr><td><b>Weak entity</b></td><td>Cannot be identified without its owner<span class="tr-ar">يعني الكيان ده مش ليه هوية لوحده، لازم صاحبه اللي بيميزه، فبيتشال معاه.</span></td><td>"an appointment is identified by its Id <em>within</em> a patient"</td></tr>
+      </table></div>
+      <p><b>Weak entities</b> get a double rectangle, a double diamond for the identifying relationship, and a <b>partial key</b> (dashed underline). Their full key is the owner's key plus the partial key. <span class="exref">the questions' examples that look weak but are not: an appointment with its own unique Id is a normal entity even if it always belongs to a patient.</span></p>
+    <div class="trap"><b>Trap:</b> calling an entity weak because it cannot exist alone. An entity with its own id is a normal entity; weak means no complete key.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الكاردينالية والمشاركة</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 الكاردينالية من الجملة</h5>
+      <ol>
+        <li><b>1:N</b>: <span class="qen">«each X has many Y, each Y has one X»</span>.</li>
+        <li><b>M:N</b>: <span class="qen">«many»</span> من الناحيتين.</li>
+        <li><b>Total</b>: <span class="qen">«must»</span> — خطين. <b>Partial</b>: <span class="qen">«may»</span> — خط واحد.</li>
+        <li><b>Weak entity</b>: مالهاش مفتاح كامل لوحدها؛ مفتاحها = مفتاح المالك + مفتاح جزئي.</li>
+      </ol></div>
+    <div class="trap"><b>فخ:</b> كيان عنده Id خاص بيه يبقى كيان عادي مش weak، حتى لو مابيتوجدش من غير كيان تاني. الـ weak هي اللي مالهاش مفتاح كامل.</div>
+    </div>
+  </details>
+</article>
+
+
+<article class="topic" id="topic-b409" data-topic="b409">
+  <header class="t-head"><span class="t-num">6.3</span><div><h3>From the diagram to relations: the four conversion rules</h3><p class="t-ar" dir="rtl">التحويل لجدول ومفاتيح</p></div></header>
+  <div class="en-sum" dir="ltr">
+    <p class="en-core"><b>Core idea.</b> Four conversion rules: a strong entity becomes a table with its key as the primary key; a 1:N relationship puts the foreign key on the many side; an M:N relationship becomes its own table keyed by both sides plus any relationship attribute; a multi-valued attribute becomes its own table with the owner's key and the value. Write the answer as RELATION(key, other columns, foreign keys), the key underlined and every foreign key naming the table it points to.</p>
+    <p>The second half of the question is always "design a DB schema. State the primary key and foreign key for each relation." Four rules cover every case the questions use:</p>
+      <div class="tw-scroll"><table class="rb-cmp">
+        <tr><th>Case</th><th>Rule</th><th>Result</th></tr>
+        <tr><td><b>Strong entity</b></td><td>One relation, its key is the primary key</td><td>DOCTOR(Id, name, specialization)</td></tr>
+        <tr><td><b>1:N relationship</b></td><td>Put the foreign key on the <b>many</b> side</td><td>PATIENT(Id, name, phone, doctor_id → DOCTOR.Id)</td></tr>
+        <tr><td><b>M:N relationship</b></td><td>Its own relation, key = both keys, plus any relationship attribute</td><td>APPT_TEST(appt_id → APPOINTMENT, test_id → TEST)</td></tr>
+        <tr><td><b>Multivalued attribute</b></td><td>Its own relation: owner key + the value</td><td>MEMBER_PHONE(member_id, phone)</td></tr>
+      </table></div>
+      <p>Two more that come up: a <b>1:1</b> relationship puts the foreign key on the side that is totally participating (or either side, with a unique constraint); a <b>weak entity</b> takes the owner's key as part of its own primary key and as a foreign key.</p>
+      <p>Write the answer as a list, relation by relation, in this form: <b>RELATION(key attributes, other attributes, foreign keys)</b> — underlining the primary key and naming the referenced relation for each foreign key. That is what "state the primary key and foreign key for each relation" is marked against.</p>
+    <div class="trap"><b>Trap:</b> putting the foreign key on the one side of a 1:N. It belongs on the many side, or you end up storing a list of keys in one cell.</div>
+  </div>
+  <details class="ar-lesson" dir="rtl">
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التحويل لجدول ومفاتيح</small></span><span class="ar-plus"></span></summary>
+    <div class="ar-body">
+    <div class="ar-deep"><h5>📌 الأربع قواعد</h5>
+      <ol>
+        <li><b>كيان قوي</b>: جدول، ومفتاحه هو الـ PK، وخلاص.</li>
+        <li><b>1:N</b>: الـ FK في ناحية الـ many، ودي القاعدة.</li>
+        <li><b>M:N</b>: جدول لوحده، ومفتاحه الاتنين مع بعض + أي خاصية للعلاقة.</li>
+        <li><b>عمود متعدد القيم</b>: جدول لوحده (مفتاح المالك + القيمة).</li>
+      </ol>
+      <p>واكتب الإجابة بالشكل ده: <b>RELATION(المفتاح، باقي الأعمدة، الـ FKs)</b> — المفتاح تحته خط، وكل FK مكتوب بيرجع لأنهي جدول.</p></div>
+    <div class="trap"><b>فخ:</b> ناس بتحط الـ FK في ناحية الـ 1 في علاقة 1:N. الصح إنه في ناحية الـ many، وإلا هتخزن قائمة مفاتيح في خانة واحدة.</div>
+    </div>
+  </details>
+</article>
+
+
+</div>
+
+<section class="block" id="map-sec">
+  <div class="wrap">
+    <div class="sec-h"><h2>خريطة <em>اليوم</em></h2><p>الـ algebra والـ FDs والصور الطبيعية والـ ER في شبكة واحدة.</p></div>
+    <div class="map" id="map">
+      <div class="map-ch"><h4>الـ algebra · العمليات</h4>
+        <a href="#topic-t11"><em>1.1</em>كل عملية وبتعمل إيه في الشكل</a>
+        <a href="#topic-t12"><em>1.2</em>الشرط اللي بيتلخبط كفراغ</a>
+      </div>
+      <div class="map-ch"><h4>الـ algebra · الوصل</h4>
+        <a href="#topic-t21"><em>2.1</em>من الضرب للـ natural join</a>
+        <a href="#topic-t22"><em>2.2</em>اللي بيكمّل الصورة</a>
+      </div>
+      <div class="map-ch"><h4>الـ FDs · التعريف والقواعد</h4>
+        <a href="#topic-t31"><em>3.1</em>تعريفها واختبارها</a>
+        <a href="#topic-t32"><em>3.2</em>الاستنتاج والتكافؤ</a>
+      </div>
+      <div class="map-ch"><h4>الـ FDs · الـ closure والمفاتيح</h4>
+        <a href="#topic-t33"><em>3.3</em>الـ closure خطوة بخطوة</a>
+        <a href="#topic-t34"><em>3.4</em>المفتاح من الـ FDs</a>
+        <a href="#topic-t35"><em>3.5</em>مفتاح تاني بنفس الطريقة</a>
+      </div>
+      <div class="map-ch"><h4>التكرار والتفكيك</h4>
+        <a href="#topic-t41"><em>4.1</em>التلات مشاكل بأمثلة</a>
+        <a href="#topic-t42"><em>4.2</em>إزاي تفكك الجدول صح</a>
+      </div>
+      <div class="map-ch"><h4>الصور الطبيعية 1NF · 2NF</h4>
+        <a href="#topic-t51"><em>5.1</em>الصف الأول والتاني</a>
+      </div>
+      <div class="map-ch"><h4>الصور الطبيعية 3NF · BCNF</h4>
+        <a href="#topic-t52"><em>5.2</em>الصف التالت</a>
+        <a href="#topic-t53"><em>5.3</em>آخر درجة والخلاصة</a>
+        <a href="#topic-t54"><em>5.4</em>شكل الإجابة الكاملة</a>
+      </div>
+      <div class="map-ch"><h4>الـ ER · الطريقة والتحويل</h4>
+        <a href="#topic-t61"><em>6.1</em>استخرج الكيانات من النص</a>
+        <a href="#topic-t62"><em>6.2</em>الكاردينالية والمشاركة</a>
+        <a href="#topic-t63"><em>6.3</em>التحويل لجدول ومفاتيح</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="cheat">
+  <div class="wrap">
+    <div class="sec-h"><h2>خلاصة <em>الخلاويص</em></h2><p><span class="exref">آخر ساعة قبل الامتحان — الخمس ورقات في صفحة واحدة.</span></p></div>
+    <nav class="kx-nav"><a href="#kx-1">١ · العمليات</a><a href="#kx-2">٢ · الـ FDs</a><a href="#kx-3">٣ · التكرار</a><a href="#kx-4">٤ · الصور الطبيعية</a><a href="#kx-5">٥ · الـ ER</a></nav>
+
+    <section class="kx-ch" id="kx-1" style="--kc:oklch(0.6 0.12 185)"><header><i>١</i><div><b>العمليات</b><small>σ · π · ρ · × · ⋈</small></div></header><div class="kx-body" dir="rtl">
+      <ul>
+    <li><b>σ</b> تختار صفوف، وعدد الأعمدة مايتغيرش.</li>
+    <li><b>π</b> تختار أعمدة، وبتشيل الصفوف المكررة.</li>
+    <li><b>ρ</b> تغيير أسماء بس.</li>
+    <li><b>×</b>: أعمدة = مجموع، صفوف = حاصل ضرب.</li>
+    <li><b>⋈</b> = × + شرط. والـ natural join بتشيل العمود المشترك.</li>
+    <li><b>∪ ∩ −</b> بتحتاج union compatible: نفس عدد الأعمدة ونوع متوافق.</li>
+  </ul>
+    </div></section>
+
+    <section class="kx-ch" id="kx-2" style="--kc:oklch(0.62 0.16 40)"><header><i>٢</i><div><b>الـ FDs</b><small>X → Y · closure · keys</small></div></header><div class="kx-body" dir="rtl">
+      <ul>
+    <li><b>X → Y</b>: صفين اتفقوا في X لازم يتفقوا في Y، ودي القاعدة.</li>
+    <li><b>Trivial</b>: Y جزء من X، ودي القاعدة.</li>
+    <li>القواعد: transitive · decomposition · union · accumulation · augmentation، احفظهم بالترتيب.</li>
+    <li><b>Closure</b>: ابدأ بـ X، وضيف يمين أي FD شمالها داخل المجموعة، لحد ما تقف.</li>
+    <li><b>Superkey</b>: X⁺ = كل الأعمدة. <b>Key</b>: ومفيش مجموعة أصغر.</li>
+    <li>أي عمود مش على يمين أي FD لازم يكون في كل مفتاح.</li>
+  </ul>
+    </div></section>
+
+    <section class="kx-ch" id="kx-3" style="--kc:oklch(0.55 0.13 230)"><header><i>٣</i><div><b>التكرار</b><small>anomalies · decomposition</small></div></header><div class="kx-body" dir="rtl">
+      <ul>
+    <li><b>Insertion</b>: مش قادر تضيف حقيقة لوحدها.</li>
+    <li><b>Deletion</b>: تمسح صف فتضيع حقيقة تانية.</li>
+    <li><b>Modification</b>: تعديل واحد في كذا صف.</li>
+    <li>السبب دايمًا: <b>التكرار</b>.</li>
+    <li>التفكيك لازم يكون <b>lossless</b> و<b>dependency preserving</b>.</li>
+  </ul>
+    </div></section>
+
+    <section class="kx-ch" id="kx-4" style="--kc:oklch(0.55 0.2 300)"><header><i>٤</i><div><b>الصور الطبيعية</b><small>1NF · 2NF · 3NF · BCNF</small></div></header><div class="kx-body" dir="rtl">
+      <ul>
+    <li><b>1NF</b>: كل قيمة atomic، يعني مش مركّبة.</li>
+    <li><b>2NF</b>: مفيش اعتماد على جزء من المفتاح.</li>
+    <li><b>3NF</b>: مفيش اعتماد transitive على المفتاح (إلا لو اللي في النص candidate key).</li>
+    <li><b>BCNF</b>: كل FD شمالها superkey، ودي القاعدة.</li>
+    <li>السلم: 1NF ← 2NF ← 3NF ← BCNF، وكل واحدة أقوى.</li>
+  </ul>
+    </div></section>
+
+    <section class="kx-ch" id="kx-5" style="--kc:oklch(0.6 0.12 185)"><header><i>٥</i><div><b>الـ ER</b><small>entities · relationships · conversion</small></div></header><div class="kx-body" dir="rtl">
+      <ul>
+    <li><b><span class="qen">«is described by»</span></b> ← كيان وأعمدة. <b><span class="qen">«identified by»</span></b> ← مفتاح.</li>
+    <li><b>1:N</b>: الـ FK في ناحية الـ many، ودي القاعدة.</li>
+    <li><b>M:N</b>: جدول لوحده بمفتاحين.</li>
+    <li><b>Multivalued</b>: جدول لوحده.</li>
+    <li><b>Weak entity</b>: مفتاح المالك + مفتاح جزئي.</li>
+    <li>الإجابة: RELATION(PK, باقي الأعمدة, FKs) — المفتاح تحته خط.</li>
+  </ul>
+    </div></section>
+  </div>
+</section>
+
+<section class="block" id="quiz-sec"><div class="wrap">
+<div class="sec-h"><h2>Quick <em>check</em></h2><p>Fourteen questions taken from the questions — tap one for the answer.</p></div>
+
+
+</div></section>
+
+
+<script>
+(function (){
+  var body=document.body, bar=document.getElementById('bar'), prog=document.getElementById('prog');
+  var burger=document.getElementById('burger'), drawer=document.getElementById('drawer'), dx=document.getElementById('drawer-x');
+  function closeD(){drawer.classList.remove('open');burger.setAttribute('aria-expanded','false')}
+  burger.addEventListener('click',function (){drawer.classList.toggle('open');burger.setAttribute('aria-expanded',drawer.classList.contains('open'))});
+  dx.addEventListener('click',closeD);
+  drawer.addEventListener('click',function(e){if(e.target===drawer)closeD});
+  drawer.querySelectorAll('a').forEach(function(a){a.addEventListener('click',closeD)});
+  document.getElementById('t-dark').addEventListener('click',function (){body.classList.toggle('dark')});
+  var sizes=[1,1.12,1.24,1],si=0;
+  document.getElementById('t-size').addEventListener('click',function (){si=(si+1)%sizes.length;document.documentElement.style.setProperty('--fs',sizes[si])});
+  document.getElementById('t-reset').addEventListener('click',function (){try{localStorage.clear()}catch(e){};window.scrollTo({top:0,behavior:'smooth'})});
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight;
+    if(prog)prog.style.width=(h>0?(window.scrollY/h*100):0)+'%';
+    var cur=null;
+    document.querySelectorAll('section.part').forEach(function(sec){
+      var r=sec.getBoundingClientRect();
+      if(r.top<window.innerHeight*0.45)cur=sec.id;
+    });
+    document.querySelectorAll('#toc a').forEach(function(a){a.classList.toggle('on',a.getAttribute('href')==='#'+cur)});
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  // build TOC
+  var toc=document.getElementById('toc');
+  if(toc){
+    var h=document.createElement('h6');h.textContent='الأجزاء';toc.appendChild(h);
+    document.querySelectorAll('section.part').forEach(function(sec){
+      var n=sec.querySelector('.part-num'), t=sec.querySelector('h2');
+      var a=document.createElement('a');a.href='#'+sec.id;
+      a.innerHTML='<em>'+(n?n.textContent.trim():'')+'</em><span>'+(t?t.textContent.trim():'')+'</span>';
+      toc.appendChild(a);
+    });
+  }
+  onScroll();
+})();
+</script>
+
+<script>
+(function (){
+  document.querySelectorAll('.quiz').forEach(function(box){
+    var total=box.querySelectorAll('.q').length, ring=box.querySelector('.q-ring b');
+    function upd(){
+      var done=box.querySelectorAll('.q.done').length, ok=box.querySelectorAll('.q.okq').length;
+      if(ring) ring.textContent=ok+'/'+total;
+    }
+    box.querySelectorAll('.q').forEach(function(q){
+      q.querySelectorAll('.opt').forEach(function(btn){
+        btn.addEventListener('click',function (){
+          if(q.classList.contains('done')) return;
+          var a=+q.dataset.a, i=+btn.dataset.i;
+          q.classList.add('done');
+          if(i===a){ btn.classList.add('ok'); q.classList.add('okq'); }
+          else{
+            btn.classList.add('no');
+            var good=q.querySelector('.opt[data-i="'+a+'"]'); if(good) good.classList.add('ok');
+          }
+          upd();
+        });
+      });
+    });
+    upd();
+  });
+})();
+</script>
+</body>
+</html>
+
+<!-- restore-parity-v2 -->
