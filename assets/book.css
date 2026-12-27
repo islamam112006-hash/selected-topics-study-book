@@ -837,3 +837,7 @@ table.rb-cmp tr:hover td{background:color-mix(in oklch,var(--c) 13%,transparent)
 .rf .qen,.rf .exref,.rf .n{background:color-mix(in oklch,var(--bad) 12%,transparent)!important;color:var(--bad)!important;border:1px solid color-mix(in oklch,var(--bad) 30%,transparent)!important;border-radius:999px!important;padding:0 8px!important;font-size:.86em!important;font-weight:800!important;white-space:nowrap!important}
 .rf .band,.rf .sn,.rf .dirty{background:color-mix(in oklch,var(--bad) 8%,transparent)!important;color:var(--ink2)!important;border:1px solid color-mix(in oklch,var(--bad) 18%,transparent)!important;font-weight:700!important;opacity:.9!important}
 @media (max-width:520px){.rf{padding:12px 12px 14px!important;border-radius:14px!important}.rf li{padding:10px 11px!important;font-size:14px!important;line-height:2.05!important}.rf .qen,.rf .exref{font-size:.8em!important}}
+
+/* rf bidi v1: a row that starts in English reads left-to-right, and Latin runs stay intact */
+.rf li,.rf p{unicode-bidi:plaintext}
+.rf li b,.rf li bdi,.rf li span,.rf li i,.rf p b,.rf p bdi,.rf p span{unicode-bidi:isolate}
