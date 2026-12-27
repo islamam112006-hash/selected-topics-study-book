@@ -75,8 +75,8 @@
 <p>وإزاي تعرف إن فيه تكرار؟ بتحلل الـ <bdi dir="ltr">FDs</bdi>، فلو <bdi dir="ltr">dept_name → budget</bdi> و<bdi dir="ltr">dept_name → building</bdi>، يبقى معلومة القسم بتعتمد على اسم القسم بس، فهتتكرر مع كل صف.</p>
 </div></div>
 <div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
-<li>أكمل: التكرار <bdi dir="ltr">data redundancy</bdi> في قواعد البيانات هو السبب الجذري لمشاكل ……… . ج: تخزين مكرر ومشاكل التعديل والإدخال والحذف. (س٦)</li>
-<li>صح أم خطأ: قيم <bdi dir="ltr">NULL</bdi> بتساعد في منع التخزين المكرر ومشاكل التعديل. خطأ، بتساعد في الإدخال والحذف بس. (س٧ في ورقة الشابتر التالت)</li></ul></div></div>
+<li><span class="rq">أكمل: التكرار <bdi dir="ltr">data redundancy</bdi> في قواعد البيانات هو السبب الجذري لمشاكل ……… .</span><span class="ra">تخزين مكرر ومشاكل التعديل والإدخال والحذف.</span><span class="rs">(س٦)</span></li>
+<li><span class="rq">صح أم خطأ: قيم <bdi dir="ltr">NULL</bdi> بتساعد في منع التخزين المكرر ومشاكل التعديل. خطأ، بتساعد في الإدخال والحذف بس.</span><span class="rs">(س٧ في ورقة الشابتر التالت)</span></li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b403" data-topic="b403">
@@ -92,8 +92,8 @@
 <p>وخد بالك من التقسيمة: الاعتماد التافه <bdi dir="ltr">trivial FD</bdi> صح دايماً ومش مفيد، زي إن العنوان والسنة بيحددوا العنوان. والاعتماد غير التافه <bdi dir="ltr">non-trivial</bdi> هو المفيد، لأنه هو اللي بيكشف التكرار وبيوجه التطبيع.</p>
 </div></div>
 <div class="rf" dir="rtl"><span class="rf-b">٢ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
-<li>أكمل: الاعتماد <bdi dir="ltr">X → A1, A2, …, An</bdi> بيتحقق في العلاقة <bdi dir="ltr">R</bdi> بالظبط لما كل واحد من ……… . ج: كل واحد من <bdi dir="ltr">X → A1</bdi> و<bdi dir="ltr">X → A2</bdi> لحد <bdi dir="ltr">X → An</bdi> بيتحقق، يعني بتقسم الطرف اليمين. (س٦)</li>
-<li>س: من نسخة جدول <bdi dir="ltr">Drinkers(name, addr, beersLiked, manf, favBeer)</bdi>، استنتج الـ <bdi dir="ltr">FDs</bdi> اللي بتتحقق. ج: الاسم بيحدد العنوان والبيرة المفضلة، والبيرة بتحدد المصنع، والاسم مع البيرة المفضلة بيحددوا المصنع. (س٤)</li></ul></div></div>
+<li><span class="rq">أكمل: الاعتماد <bdi dir="ltr">X → A1, A2, …, An</bdi> بيتحقق في العلاقة <bdi dir="ltr">R</bdi> بالظبط لما كل واحد من ……… .</span><span class="ra">كل واحد من <bdi dir="ltr">X → A1</bdi> و<bdi dir="ltr">X → A2</bdi> لحد <bdi dir="ltr">X → An</bdi> بيتحقق، يعني بتقسم الطرف اليمين.</span><span class="rs">(س٦)</span></li>
+<li><span class="rq">س: من نسخة جدول <bdi dir="ltr">Drinkers(name, addr, beersLiked, manf, favBeer)</bdi>، استنتج الـ <bdi dir="ltr">FDs</bdi> اللي بتتحقق.</span><span class="ra">الاسم بيحدد العنوان والبيرة المفضلة، والبيرة بتحدد المصنع، والاسم مع البيرة المفضلة بيحددوا المصنع.</span><span class="rs">(س٤)</span></li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b404" data-topic="b404">
@@ -113,8 +113,8 @@
 <p>والمثال المشروح بتاعه: عندك <bdi dir="ltr">F = {A → BC, CD → F, BE → D}</bdi> على <bdi dir="ltr">R(A, B, C, D, E, F)</bdi>، والسؤال هل <bdi dir="ltr">AE → CDF</bdi> صح؟ الطريق: من <bdi dir="ltr">A → BC</bdi> بتوسّع لـ <bdi dir="ltr">AE → BCE</bdi>، ومن <bdi dir="ltr">BE → D</bdi> تطلع <bdi dir="ltr">AE → D</bdi>، وتجمعهم يبقى <bdi dir="ltr">AE → BCDE</bdi>، وتفكك تطلع <bdi dir="ltr">AE → CD</bdi>، وأخيراً من <bdi dir="ltr">CD → F</bdi> بالتعدي تطلع <bdi dir="ltr">AE → F</bdi>، فتجمع النتيجة <bdi dir="ltr">AE → CDF</bdi> صح.</p>
 </div></div>
 <div class="rf" dir="rtl"><span class="rf-b">٣ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
-<li>س: من نسخة الجدول، استنتج الاعتمادات اللي بتتحقق وارجع مفتاح و<bdi dir="ltr">superkey</bdi>. ج: الاعتمادات اللي بتتحقق بتطلع من الأعمدة اللي بتتكرر مع بعض، وأول مفتاح بيطلع هو أقل مجموعة بتحدد باقي الأعمدة، وأي مجموعة أكبر منه بتبقى <bdi dir="ltr">superkey</bdi>. (س٤)</li>
-<li>القاعدة اللي بتستخدمها في المسألة دي هي التوسيع ثم التعدي، وبتكتبهم خطوة خطوة زي المثال فوق. (س٤)</li></ul></div></div>
+<li><span class="rq">س: من نسخة الجدول، استنتج الاعتمادات اللي بتتحقق وارجع مفتاح و<bdi dir="ltr">superkey</bdi>.</span><span class="ra">الاعتمادات اللي بتتحقق بتطلع من الأعمدة اللي بتتكرر مع بعض، وأول مفتاح بيطلع هو أقل مجموعة بتحدد باقي الأعمدة، وأي مجموعة أكبر منه بتبقى <bdi dir="ltr">superkey</bdi>.</span><span class="rs">(س٤)</span></li>
+<li><span class="rq">القاعدة اللي بتستخدمها في المسألة دي هي التوسيع ثم التعدي، وبتكتبهم خطوة خطوة زي المثال فوق.</span><span class="rs">(س٤)</span></li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b405" data-topic="b405">
@@ -132,8 +132,8 @@
 <p>ومثال المحاضرة على <bdi dir="ltr">R(A, B, C, D, E, F)</bdi> بالاعتمادات <bdi dir="ltr">AB → C</bdi> و<bdi dir="ltr">BC → AD</bdi> و<bdi dir="ltr">D → E</bdi> و<bdi dir="ltr">CF → B</bdi>: نبدأ بـ <bdi dir="ltr">{A, B}</bdi>، ومن <bdi dir="ltr">AB → C</bdi> نضيف <bdi dir="ltr">C</bdi>، ومن <bdi dir="ltr">BC → AD</bdi> نضيف <bdi dir="ltr">D</bdi>، ومن <bdi dir="ltr">D → E</bdi> نضيف <bdi dir="ltr">E</bdi>، والاعتماد <bdi dir="ltr">CF → B</bdi> مش بينفع لأن <bdi dir="ltr">F</bdi> مش موجودة، فالغلق النهائي <bdi dir="ltr">{A, B, C, D, E}</bdi>.</p>
 </div></div>
 <div class="rf" dir="rtl"><span class="rf-b">٤ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
-<li>س: اطلع أعلى صورة طبيعية للعلاقة <bdi dir="ltr">R(A, B, C, D, E)</bdi> بالاعتمادات <bdi dir="ltr">BC → D</bdi> و<bdi dir="ltr">AC → BE</bdi> و<bdi dir="ltr">B → E</bdi>. ج: بتطلع غلق <bdi dir="ltr">{A, C}</bdi> بيجيب كل الأعمدة، ومفيش مجموعة أصغر بتجيبهم، فيبقى <bdi dir="ltr">AC</bdi> هي المفتاح المرشح الوحيد. (س٣)</li>
-<li>ملاحظة السؤال نفسه: <bdi dir="ltr">A</bdi> و<bdi dir="ltr">C</bdi> مش بيتجابوا من أي عمود تاني، وده اللي بيخليهم في كل مفتاح. (س٣)</li></ul></div></div>
+<li><span class="rq">س: اطلع أعلى صورة طبيعية للعلاقة <bdi dir="ltr">R(A, B, C, D, E)</bdi> بالاعتمادات <bdi dir="ltr">BC → D</bdi> و<bdi dir="ltr">AC → BE</bdi> و<bdi dir="ltr">B → E</bdi>.</span><span class="ra">بتطلع غلق <bdi dir="ltr">{A, C}</bdi> بيجيب كل الأعمدة، ومفيش مجموعة أصغر بتجيبهم، فيبقى <bdi dir="ltr">AC</bdi> هي المفتاح المرشح الوحيد.</span><span class="rs">(س٣)</span></li>
+<li><span class="rq">ملاحظة السؤال نفسه: <bdi dir="ltr">A</bdi> و<bdi dir="ltr">C</bdi> مش بيتجابوا من أي عمود تاني، وده اللي بيخليهم في كل مفتاح.</span><span class="rs">(س٣)</span></li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b406" data-topic="b406">
@@ -152,7 +152,7 @@
 <p>والمصطلحين الأخيرين هما اللي بيتسألوا في الشكل التاني والتالت، فخد بالك منهم.</p>
 </div></div>
 <div class="rf" dir="rtl"><span class="rf-b">٥ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
-<li>س: في <bdi dir="ltr">R(A, B, C, D)</bdi> بالاعتمادات <bdi dir="ltr">A → B</bdi> و<bdi dir="ltr">B → C</bdi> و<bdi dir="ltr">C → A</bdi>، اطلع كل المفاتيح المرشحة. ج: <bdi dir="ltr">A</bdi> و<bdi dir="ltr">B</bdi> و<bdi dir="ltr">C</bdi>، كل واحد لوحده بيحدد الباقي، فيبقى في تلات مفاتيح مرشحة. (س٢)</li></ul></div></div>
+<li><span class="rq">س: في <bdi dir="ltr">R(A, B, C, D)</bdi> بالاعتمادات <bdi dir="ltr">A → B</bdi> و<bdi dir="ltr">B → C</bdi> و<bdi dir="ltr">C → A</bdi>، اطلع كل المفاتيح المرشحة.</span><span class="ra"><bdi dir="ltr">A</bdi> و<bdi dir="ltr">B</bdi> و<bdi dir="ltr">C</bdi>، كل واحد لوحده بيحدد الباقي، فيبقى في تلات مفاتيح مرشحة.</span><span class="rs">(س٢)</span></li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b407" data-topic="b407">
@@ -169,7 +169,7 @@
 <p>ولو العلاقة مش في الشكل الأول، عندك تقنيتين: تفكك العمود المخالف لعلاقة منفصلة مع ترحيل المفتاح الأساسي، أو توسّع المفتاح الأساسي بحيث كل قيمة متعددة تبقى صف لوحدها. والمحاضرة بتفضل الأولى لأنها بتتجنب التكرار وهي أعم، والتانية بتعمل تكرار وبتتفكك تاني في المراحل اللي بعدها.</p>
 </div></div>
 <div class="rf" dir="rtl"><span class="rf-b">٦ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
-<li>س: عرّف التطبيع <bdi dir="ltr">data normalization</bdi> في قواعد البيانات العلائقية. ج: مراحل بتمشي فيها الإسكيما عشان تقلل التكرار ومشاكل الإدخال والحذف والتعديل، وبتنتهي بإن كل جدول عنده مفتاح أساسي والقيم فيه ذرية. (س١)</li></ul></div></div>
+<li><span class="rq">س: عرّف التطبيع <bdi dir="ltr">data normalization</bdi> في قواعد البيانات العلائقية.</span><span class="ra">مراحل بتمشي فيها الإسكيما عشان تقلل التكرار ومشاكل الإدخال والحذف والتعديل، وبتنتهي بإن كل جدول عنده مفتاح أساسي والقيم فيه ذرية.</span><span class="rs">(س١)</span></li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b408" data-topic="b408">
@@ -188,9 +188,9 @@
 <p>ولو لقيت اعتماد جزئي، الحل تفكك العلاقة لعلاقات أصغر، بحيث كل عمود غير أولي يرتبط بالجزء اللي بيعتمد عليه اعتماد كامل. والنتيجة كل العلاقات في الشكل التاني ومفيش اعتماد جزئي.</p>
 </div></div>
 <div class="rf" dir="rtl"><span class="rf-b">٧ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
-<li>س: عندك <bdi dir="ltr">R(A, B, C, D, E, F, G, H)</bdi> والاعتمادات <bdi dir="ltr">A → BD</bdi> و<bdi dir="ltr">B → C</bdi> و<bdi dir="ltr">E → FG</bdi> و<bdi dir="ltr">AE → H</bdi>، حوّلها للشكل التاني. ج: المفتاح <bdi dir="ltr">AE</bdi>، والاعتماد <bdi dir="ltr">A → BD</bdi> اعتماد جزئي، فتفكك لعلاقة <bdi dir="ltr">(A, B, C, D)</bdi> وعلاقة <bdi dir="ltr">(A, E, F, G, H)</bdi>. (س١)</li>
-<li>س: العلاقة اللي فيها <bdi dir="ltr">A → B</bdi> و<bdi dir="ltr">B → C</bdi> و<bdi dir="ltr">C → A</bdi>، هل هي في الشكل التاني؟ ج: أيوه، لأن كل المفاتيح المرشحة عمود واحد، فمفيش اعتماد جزئي أصلاً. (س٢)</li>
-<li>س: في نسخة <bdi dir="ltr">Drinkers</bdi>، هل العلاقة في الشكل التاني وليه؟ ج: لا، لأن المفتاح <bdi dir="ltr">(name, beersLiked)</bdi> و<bdi dir="ltr">name → addr</bdi> اعتماد على جزء من المفتاح بس. (س٤)</li></ul></div></div>
+<li><span class="rq">س: عندك <bdi dir="ltr">R(A, B, C, D, E, F, G, H)</bdi> والاعتمادات <bdi dir="ltr">A → BD</bdi> و<bdi dir="ltr">B → C</bdi> و<bdi dir="ltr">E → FG</bdi> و<bdi dir="ltr">AE → H</bdi>، حوّلها للشكل التاني.</span><span class="ra">المفتاح <bdi dir="ltr">AE</bdi>، والاعتماد <bdi dir="ltr">A → BD</bdi> اعتماد جزئي، فتفكك لعلاقة <bdi dir="ltr">(A, B, C, D)</bdi> وعلاقة <bdi dir="ltr">(A, E, F, G, H)</bdi>.</span><span class="rs">(س١)</span></li>
+<li><span class="rq">س: العلاقة اللي فيها <bdi dir="ltr">A → B</bdi> و<bdi dir="ltr">B → C</bdi> و<bdi dir="ltr">C → A</bdi>، هل هي في الشكل التاني؟</span><span class="ra">أيوه، لأن كل المفاتيح المرشحة عمود واحد، فمفيش اعتماد جزئي أصلاً.</span><span class="rs">(س٢)</span></li>
+<li><span class="rq">س: في نسخة <bdi dir="ltr">Drinkers</bdi>، هل العلاقة في الشكل التاني وليه؟</span><span class="ra">لا، لأن المفتاح <bdi dir="ltr">(name, beersLiked)</bdi> و<bdi dir="ltr">name → addr</bdi> اعتماد على جزء من المفتاح بس.</span><span class="rs">(س٤)</span></li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b409" data-topic="b409">
@@ -208,6 +208,6 @@
 <p>والفرق بين التاني والتالت في سطر: التاني بيمنع الاعتماد على جزء من المفتاح، والتالت بيمنع الاعتماد على عمود مش مفتاح. والاتنين بيتسألوا في نفس المسألة، فالأول تشوف المفتاح، وبعدين الاعتماد الجزئي، وبعدين المتعدي.</p>
 </div></div>
 <div class="rf" dir="rtl"><span class="rf-b">٨ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
-<li>س: اطلع أعلى صورة طبيعية للعلاقة بالاعتمادات <bdi dir="ltr">BC → D</bdi> و<bdi dir="ltr">AC → BE</bdi> و<bdi dir="ltr">B → E</bdi>. ج: المفتاح <bdi dir="ltr">AC</bdi>، والاعتماد <bdi dir="ltr">B → E</bdi> بيخلي <bdi dir="ltr">E</bdi> يعتمد على جزء من المفتاح وهو <bdi dir="ltr">C</bdi> مش لوحده، فبعد التفكيك العلاقة بتوصل للشكل التالت لأن مفيش اعتماد متعدي على عمود غير مفتاح. (س٣)</li>
-<li>ترتيب الشغل في أي مسألة من النوع ده: المفتاح من الغلق، وبعده الاعتماد الجزئي، وبعده المتعدي، وبعده تحكم على أعلى صورة. (س٣)</li></ul></div></div>
+<li><span class="rq">س: اطلع أعلى صورة طبيعية للعلاقة بالاعتمادات <bdi dir="ltr">BC → D</bdi> و<bdi dir="ltr">AC → BE</bdi> و<bdi dir="ltr">B → E</bdi>.</span><span class="ra">المفتاح <bdi dir="ltr">AC</bdi>، والاعتماد <bdi dir="ltr">B → E</bdi> بيخلي <bdi dir="ltr">E</bdi> يعتمد على جزء من المفتاح وهو <bdi dir="ltr">C</bdi> مش لوحده، فبعد التفكيك العلاقة بتوصل للشكل التالت لأن مفيش اعتماد متعدي على عمود غير مفتاح.</span><span class="rs">(س٣)</span></li>
+<li><span class="rq">ترتيب الشغل في أي مسألة من النوع ده: المفتاح من الغلق، وبعده الاعتماد الجزئي، وبعده المتعدي، وبعده تحكم على أعلى صورة.</span><span class="rs">(س٣)</span></li></ul></div></div>
 </article>
