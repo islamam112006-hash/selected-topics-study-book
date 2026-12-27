@@ -346,3 +346,33 @@ var P0_IDS = ['t21','t22','t23','t24','t25','t26','t27','t28'];
 QUESTIONS = QUESTIONS.filter(function(q){ return P0_IDS.indexOf(q.t) < 0; });
 ESSAYS = ESSAYS.filter(function(e){ return P0_IDS.indexOf(e.t) < 0; });
 QUESTIONS = QUESTIONS.concat(QUESTIONS_P0);
+
+/* Phase 1 rebuilt from his book pp.25-28 and his Phase 1 summary. */
+var QUESTIONS_P1 = [
+{id:'P1-01',t:'t31',src:'Book',q:'Phase 1 is compared to:',opts:['a compass: without a defined problem you set sail without one','the kitchen','the refrigerator','the recipe book'],ans:0,why:'The book says proceeding without defining the problem is like setting sail without a compass.'},
+{id:'P1-02',t:'t31',src:'Book',q:'Phase 0 and Phase 1 stand for:',opts:['storage and processing','capabilities and requirements','code and data','models and metrics'],ans:1,why:'Phase 0 is what we can do; Phase 1 is what we want.'},
+{id:'P1-03',t:'t31',src:'Book',q:'The relationship between Phase 0 and Phase 1 is:',opts:['one way only','independent','mutual and iterative','sequential and final'],ans:2,why:'It runs both ways: requirements push the stack, and the stack limits the requirements.'},
+{id:'P1-04',t:'t31',src:'Book',q:'Skipping Phase 1 and starting to code means:',opts:['you save time','you get a faster model','you skip storage','you sail without a compass'],ans:3,why:'The book uses exactly that image for it.'},
+{id:'P1-05',t:'t32',src:'Book',q:'The technical goal of Phase 1 is to:',opts:['translate a vague business complaint into a precise, measurable data problem','clean the data','train the model','build the storage layer'],ans:0,why:'That is the definition given in the technical goal.'},
+{id:'P1-06',t:'t32',src:'Book',q:'A statement like "why are we losing sales?" is:',opts:['a finished data problem','a business complaint the analyst must translate','a target variable','a success metric'],ans:1,why:'The analyst turns it into a measurable objective.'},
+{id:'P1-07',t:'t32',src:'Book',q:'A target variable can be:',opts:['only binary','only continuous','binary, continuous or a probability','always a percentage'],ans:2,why:'Will the customer churn, the expected purchase amount, or the risk of failure.'},
+{id:'P1-08',t:'t32',src:'Book',q:'"Will the customer churn? yes or no" is which type of target:',opts:['continuous','probability','categorical feature','binary'],ans:3,why:'A yes or no outcome is the binary case.'},
+{id:'P1-09',t:'t32',src:'Book',q:'"Risk of hardware failure (%)" is which type of target:',opts:['probability','binary','continuous','a feature'],ans:0,why:'A percentage risk is the probability case.'},
+{id:'P1-10',t:'t32',src:'Book',q:'A complaint like "sales are falling" is:',opts:['already a data problem','a symptom, not a data problem','a target variable','a KPI'],ans:1,why:'Your summary calls it a symptom; the data problem comes after digging.'},
+{id:'P1-11',t:'t33',src:'Book',q:'Technical metrics include:',opts:['revenue lift and churn reduction','budget and schedule','accuracy, precision and recall','storage and pipelines'],ans:2,why:'Those are the statistical indicators the book names.'},
+{id:'P1-12',t:'t33',src:'Book',q:'Which is a business KPI from the book:',opts:['accuracy of 90%','recall of 0.8','precision of 0.7','a 10% reduction in customer churn'],ans:3,why:'Business metrics are the measurable business impact.'},
+{id:'P1-13',t:'t33',src:'Book',q:'95% accuracy means:',opts:['nothing on its own: a high accuracy can be useless to the business','the model is good','the project succeeded','the data is clean'],ans:0,why:'Your summary flags this as an exam trap.'},
+{id:'P1-14',t:'t33',src:'Book',q:'Mixing accuracy with revenue lift is:',opts:['fine, they are the same','an explicit error: one is technical, the other is a business KPI','recommended','required'],ans:1,why:'Your summary lists the mix-up as an explicit error.'},
+{id:'P1-15',t:'t34',src:'Book',q:'The feasibility study asks:',opts:['which model is best','how many charts we need','does the data exist, is the volume enough, is the quality enough','who writes the code'],ans:2,why:'Those are the three checks in the core activities.'},
+{id:'P1-16',t:'t34',src:'Book',q:'Which of these is one of his six feasibility dimensions:',opts:['model accuracy','dashboard design','feature selection','legal and ethical'],ans:3,why:'The six are data, technical, economic, operational, legal/ethical and schedule.'},
+{id:'P1-17',t:'t34',src:'Book',q:'Latency and uptime are:',opts:['non-functional requirements','functional requirements','business KPIs','target variables'],ans:0,why:'The prediction itself is the functional part; latency and uptime are not.'},
+{id:'P1-18',t:'t34',src:'Book',q:'The feasibility study is done:',opts:['after the model is trained','before spending time and capital','during deployment','only if the model fails'],ans:1,why:'It is the reality check before the spending starts.'},
+{id:'P1-19',t:'t35',src:'Book',q:'Which is one of the three key questions of Phase 1:',opts:['how many layers are there','which cloud provider to rent','what is the unit of analysis','how big is the file'],ans:2,why:'The three are the unit of analysis, the timeframe, and the decisions made with the result.'},
+{id:'P1-20',t:'t35',src:'Book',q:'The unit of analysis can be:',opts:['only a user','only a transaction','only a sensor','a user, a transaction or a sensor reading'],ans:3,why:'The book gives all three examples.'},
+{id:'P1-21',t:'t35',src:'Book',q:'"What decisions will be made with the result?" is answered by:',opts:['the action the prediction triggers, such as a 15% discount email','the model accuracy','the size of the dataset','the storage tier'],ans:0,why:'The book uses the retention discount as the example.'},
+{id:'P1-22',t:'t35',src:'Book',q:'Model drift is:',opts:['a constraint','a risk, not a constraint','a deliverable','a metric'],ans:1,why:'Your summary warns against mixing the categories.'}
+];
+var P1_IDS = ['t31','t32','t33','t34','t35'];
+QUESTIONS = QUESTIONS.filter(function(q){ return P1_IDS.indexOf(q.t) < 0; });
+ESSAYS = ESSAYS.filter(function(e){ return P1_IDS.indexOf(e.t) < 0; });
+QUESTIONS = QUESTIONS.concat(QUESTIONS_P1);
