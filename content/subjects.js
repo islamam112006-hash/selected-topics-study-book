@@ -514,7 +514,7 @@ window.STUDY = {
     {
      "id": "ch-06",
      "num": "06",
-     "ar": "الشابتر السادس · موديل ER · للمعرفة فقط",
+     "ar": "الشابتر السادس · موديل الكيانات والعلاقات · للمعرفة فقط",
      "en": "Chapter 6: ER models (knowledge only)",
      "file": "content/db/ch-06.html",
      "accent": "amber",
