@@ -28,10 +28,9 @@
     <div class="ar-body">
     <div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
       <ol> <li>الشابترين محتواهم كله <b>مصطلحات</b> و<b>رسمة واحدة</b>: الـ <bdi dir="ltr" class="nw">process state diagram</bdi>. مفيش حسابات.</li> <li>أهم فكرة في الشابترين هي الـ <b>context switch</b>: بيحصل إمتى، وكلفته إيه.</li> <li>بعدها <b>system calls</b> و<b>process states</b> و<b>PCB</b>: كل واحد فيهم تعريف قصير وفرق بيتلخبط.</li> <li>يعني خطة اليوم: تفهم الـ ٦ خدمات والـ ٦ أنواع system calls، وتثبّت الـ ٥ حالات والـ ٧ حقول في الـ <bdi dir="ltr" class="nw">PCB</b>، وتعرف ترسم الحالات من غير ما تنسى <span class="nb">سهم <bdi dir="ltr" class="nw">waiting → ready</bdi>بالظبط.</span></li> </ol></div>
-    
+    <div class="trap"><b>فخ:</b> ناس بتحفظ الحالات الخمسة وبتنسى إن <bdi dir="ltr" class="nw">waiting</bdi> مش بتروح لـ <bdi dir="ltr" class="nw">running</bdi> على طول — لازم تعدي <span class="nb">على <bdi dir="ltr" class="nw">ready</bdi>الأول.</span><span class="exref"> السهم ده هو اللي بيتسأل.</span></div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> ناس بتحفظ الحالات الخمسة وبتنسى إن <bdi dir="ltr" class="nw">waiting</bdi> مش بتروح لـ <bdi dir="ltr" class="nw">running</bdi> على طول — لازم تعدي <span class="nb">على <bdi dir="ltr" class="nw">ready</bdi>الأول.</span><span class="exref"> السهم ده هو اللي بيتسأل.</span></div>
   <div class="trap"><b>Trap:</b> memorising the five states but forgetting that <b>waiting</b> never goes straight to <b>running</b> — it passes through <b>ready</b> first. That arrow is the point.</div>
 
 </article>
@@ -76,10 +75,9 @@
         <li><b>الاتصال</b>: بين العمليات، محليًا أو على الشبكة — <bdi dir="ltr" class="nw">shared memory</bdi> <span class="nb">أو <bdi dir="ltr" class="nw">message passing</bdi>الاتنين.</span></li>
         <li><b>كشف الأخطاء</b>: في المعالج والذاكرة والأجهزة وبرامج المستخدم.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">Error detection</bdi> <span class="nb">مش <bdi dir="ltr" class="nw">protection</bdi>خالص.</span> الأول بيكتشف الخطأ وياخد إجراء، والتاني بيمنع عملية إنها تلمس موارد عملية تانية.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">Error detection</bdi> <span class="nb">مش <bdi dir="ltr" class="nw">protection</bdi>خالص.</span> الأول بيكتشف الخطأ وياخد إجراء، والتاني بيمنع عملية إنها تلمس موارد عملية تانية.</div>
   <div class="trap"><b>Trap:</b> treating <b>error detection</b> as protection. Error detection finds a fault and acts on it; protection stops a process touching another process's resources.</div>
 
 </article>
@@ -109,10 +107,9 @@
         <li><b>Protection</b>: الوصول للموارد متحكم فيه من جوّه، والعمليات ما تتداخلش في بعض.</li>
         <li><b>Security</b>: الدفاع من برّه — <span class="nb"><bdi dir="ltr" class="nw">authentication</bdi>،</span> والأجهزة الخارجية.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> لو السؤال قال <span class="qline-ltr" dir="ltr"><span class="qen">«control access to resources»</span></span> دي <bdi dir="ltr" class="nw">protection</bdi>؛ لو قال <span class="qline-ltr" dir="ltr"><span class="qen">«user authentication»</span></span> <span class="nb">دي <bdi dir="ltr" class="nw">security</bdi>مش حاجة تانية.</span></div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> لو السؤال قال <span class="qline-ltr" dir="ltr"><span class="qen">«control access to resources»</span></span> دي <bdi dir="ltr" class="nw">protection</bdi>؛ لو قال <span class="qline-ltr" dir="ltr"><span class="qen">«user authentication»</span></span> <span class="nb">دي <bdi dir="ltr" class="nw">security</bdi>مش حاجة تانية.</span></div>
   <div class="trap"><b>Trap:</b> if the wording is <b>control access to resources</b> the answer is protection; if it is <b>user authentication</b> the answer is security, and nothing else.</div>
 
 </article>
@@ -143,10 +140,9 @@
         <li><bdi dir="ltr" class="nw">GUI</bdi> = أيقونات + ماوس + سطح مكتب. <bdi dir="ltr" class="nw">Touch</bdi> = إيماءات وكيبورد افتراضي. <bdi dir="ltr" class="nw">Voice</bdi> = أوامر صوتية.</li>
         <li>أنظمة كتير فيها الاتنين مع بعض: <bdi dir="ltr" class="nw">CLI</bdi> و<span class="nb"><bdi dir="ltr" class="nw">GUI</bdi>مع بعض.</span></li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> الـ <bdi dir="ltr" class="nw">shell</bdi> مش لازم تكون جزء من الـ <bdi dir="ltr" class="nw">kernel</bdi> — السلايد بتقول <span class="qline-ltr" dir="ltr"><span class="qen">«sometimes»</span></span>.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> الـ <bdi dir="ltr" class="nw">shell</bdi> مش لازم تكون جزء من الـ <bdi dir="ltr" class="nw">kernel</bdi> — السلايد بتقول <span class="qline-ltr" dir="ltr"><span class="qen">«sometimes»</span></span>.</div>
   <div class="trap"><b>Trap:</b> assuming the <b>shell</b> must be part of the <b>kernel</b>. It does not have to be.</div>
 
 </article>
@@ -207,10 +203,9 @@
         <li>كل <bdi dir="ltr" class="nw">system call</bdi> ليها <b>رقم</b>، والواجهة عندها <b>جدول</b> بالفهارس دي.</li>
         <li>اللي بينادي مش محتاج يعرف التنفيذ — الـ <bdi dir="ltr" class="nw">API</bdi> ومكتبة الدعم بيخفوا التفاصيل.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> سؤال <span class="qline-ltr" dir="ltr"><span class="qen">«the interface to the services of the OS is provided by …»</span></span> الإجابة <bdi dir="ltr" class="nw">system calls</bdi> — مش <bdi dir="ltr" class="nw">API</bdi> <span class="nb">ومش <bdi dir="ltr" class="nw">library</bdi>ولا حاجة.</span> الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي البرنامج بيكتبها، بس الواجهة نفسها هي <span class="nb">الـ <bdi dir="ltr" class="nw">system call</bdi>نفسها.</span></div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> سؤال <span class="qline-ltr" dir="ltr"><span class="qen">«the interface to the services of the OS is provided by …»</span></span> الإجابة <bdi dir="ltr" class="nw">system calls</bdi> — مش <bdi dir="ltr" class="nw">API</bdi> <span class="nb">ومش <bdi dir="ltr" class="nw">library</bdi>ولا حاجة.</span> الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي البرنامج بيكتبها، بس الواجهة نفسها هي <span class="nb">الـ <bdi dir="ltr" class="nw">system call</bdi>نفسها.</span></div>
   <div class="trap"><b>Trap:</b> answering <b>API</b> or <b>library</b> to “the interface to the services of the OS is provided by …”. The answer is <b>system calls</b>. The API is what the program is written against; the interface itself is the system call.</div>
 
 </article>
@@ -240,10 +235,9 @@
         <li><b>Stack</b>: البرنامج بيـ<bdi dir="ltr" class="nw">push</bdi> والـ OS بتـ<span class="nb"><bdi dir="ltr" class="nw">pop</bdi>هي.</span></li>
         <li>البلوك والـ stack مش بيحدّوا عدد ولا طول الـ parameters، وخلاص.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> لو السؤال <span class="qline-ltr" dir="ltr"><span class="qen">«which approach is taken by Linux and Solaris»</span></span> الإجابة <b>block/table</b>، مش الـ stack خالص.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> لو السؤال <span class="qline-ltr" dir="ltr"><span class="qen">«which approach is taken by Linux and Solaris»</span></span> الإجابة <b>block/table</b>، مش الـ stack خالص.</div>
   <div class="trap"><b>Trap:</b> answering <b>stack</b> to “which approach is taken by Linux and Solaris”. It is the <b>block/table</b>.</div>
 
 </article>
@@ -275,10 +269,9 @@
         <li>رسايل أو ذاكرة مشتركة → <span class="nb"><bdi dir="ltr" class="nw">communications</bdi>على طول.</span></li>
         <li>وقت وتاريخ وخصائص → <bdi dir="ltr" class="wrap nw">information maintenance</bdi>؛ صلاحيات ومنع وسماح → <span class="nb"><bdi dir="ltr" class="nw">protection</bdi>على طول.</span></li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">get time</bdi> دي <bdi dir="ltr" class="wrap nw">information maintenance</bdi> <span class="nb">مش <bdi dir="ltr" class="nw">process control</bdi>،</span> رغم إنها بتتنده من عملية.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">get time</bdi> دي <bdi dir="ltr" class="wrap nw">information maintenance</bdi> <span class="nb">مش <bdi dir="ltr" class="nw">process control</bdi>،</span> رغم إنها بتتنده من عملية.</div>
   <div class="trap"><b>Trap:</b> <b>get time</b> is information maintenance, not process control, even though a process is the one calling it.</div>
 
 </article>
