@@ -442,8 +442,8 @@ window.STUDY = {
     {
      "id": "ch-02",
      "num": "02",
-     "ar": "الشابتر التاني · النماذج والمعمارية والموديل العلائقي",
-     "en": "Chapter 2: models, architecture, relational model",
+     "ar": "الشابتر التاني · الموديل العلائقي والقيود و SQL",
+     "en": "Chapter 2: relational model, constraints, SQL",
      "file": "content/db/ch-02.html",
      "accent": "teal",
      "topics": [
@@ -463,8 +463,8 @@ window.STUDY = {
     {
      "id": "ch-03",
      "num": "03",
-     "ar": "الجبر العلائقي والـ joins والاعتماد الوظيفي",
-     "en": "Relational algebra, joins, functional dependencies",
+     "ar": "الجبر العلائقي والـ joins و SQL",
+     "en": "Relational algebra, joins, SQL",
      "file": "content/db/ch-03.html",
      "accent": "indigo",
      "topics": [
@@ -482,8 +482,8 @@ window.STUDY = {
     {
      "id": "ch-04",
      "num": "04",
-     "ar": "التكرار والصور الطبيعية والـ ER",
-     "en": "Redundancy, normal forms, ER",
+     "ar": "التكرار والاعتماد الوظيفي والصور الطبيعية",
+     "en": "Redundancy, functional dependencies, normal forms",
      "file": "content/db/ch-04.html",
      "accent": "teal",
      "topics": [
@@ -502,4 +502,3 @@ window.STUDY = {
   }
  ]
 };
-
