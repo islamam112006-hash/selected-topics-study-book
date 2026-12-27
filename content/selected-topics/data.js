@@ -415,3 +415,40 @@ var P2_IDS = ['t41','t42','t43','t44','t45','t46'];
 QUESTIONS = QUESTIONS.filter(function(q){ return P2_IDS.indexOf(q.t) < 0; });
 ESSAYS = ESSAYS.filter(function(e){ return P2_IDS.indexOf(e.t) < 0; });
 QUESTIONS = QUESTIONS.concat(QUESTIONS_P2);
+
+
+/* Phase 3 rebuilt from his book pp.31-33. */
+var QUESTIONS_P3 = [
+{id:'P3-01',t:'t51',src:'Book',q:'Phase 3 is called the 80% rule because:',opts:['80% of the data is thrown away','analysts spend about 80% of project time cleaning and preparing data','80% of the model is data','80% of projects fail'],ans:1,why:'Only about 20% of the time is left for modelling and evaluation.'},
+{id:'P3-02',t:'t51',src:'Book',q:'The remaining 20% of the time goes to:',opts:['collecting data','cleaning','model building and statistical evaluation','writing the report'],ans:2,why:'Cleaning takes the 80; the model takes the rest.'},
+{id:'P3-03',t:'t51',src:'Book',q:'The technical goal of Phase 3 is to:',opts:['collect raw data','turn messy inconsistent raw data into a clean standardized structured format','train the model','deploy the model'],ans:1,why:'Clean, standardized and structured, ready for analysis or a model.'},
+{id:'P3-04',t:'t51',src:'Book',q:'Garbage In, Garbage Out means:',opts:['models are always wrong','the predictive capability of a model depends on the quality of its input','data is garbage','cleaning is optional'],ans:1,why:'Input quality sets the ceiling on what the model can do.'},
+{id:'P3-05',t:'t51',src:'Book',q:'His picture for raw data is:',opts:['freshly harvested produce that needs washing and prep','a finished meal','a clean table','a printed report'],ans:0,why:'Dirty, holding bad parts, and needing prep before cooking.'},
+{id:'P3-06',t:'t52',src:'Book',q:'The three ways to handle missing values are:',opts:['delete, impute, flag','sort, filter, join','scale, encode, derive','read, write, store'],ans:0,why:'Deletion, imputation and flagging.'},
+{id:'P3-07',t:'t52',src:'Book',q:'Deletion fits when:',opts:['the column is important','the missing proportion is negligible','the data is text','the model is a tree'],ans:1,why:'Losing a few rows costs nothing when the gap is tiny.'},
+{id:'P3-08',t:'t52',src:'Book',q:'Imputation fills gaps with:',opts:['a random value','the mean, median or mode','zero always','the next row'],ans:1,why:'A statistical metric stands in for the missing value.'},
+{id:'P3-09',t:'t52',src:'Book',q:'Flagging does what?',opts:['deletes the row','adds a dedicated indicator variable that the value was absent','rounds the value','duplicates the row'],ans:1,why:'The absence itself becomes information for the model.'},
+{id:'P3-10',t:'t52',src:'Book',q:'Null and NaN refer to:',opts:['outliers','blank or missing entries','duplicated rows','scaled values'],ans:1,why:'They mark a value that is not there.'},
+{id:'P3-11',t:'t53',src:'Book',q:'Outliers are detected with:',opts:['the mean and the mode','the Interquartile Range or the Z-score','one-hot encoding','a pivot table'],ans:1,why:'IQR and Z-score are the two detection routes the book names.'},
+{id:'P3-12',t:'t53',src:'Book',q:'After detection, outliers are:',opts:['always deleted','trimmed or capped','encoded','imputed with the mean'],ans:1,why:'Trim or cap, not blind deletion.'},
+{id:'P3-13',t:'t53',src:'Book',q:'A recorded age of 200 or a negative salary is:',opts:['a missing value','an outlier','a duplicate','a scaled value'],ans:1,why:'Both are his examples of extreme values that distort the distribution.'},
+{id:'P3-14',t:'t53',src:'Book',q:'Egypt, egypt and EG should be:',opts:['kept as three categories','standardized into one canonical representation','deleted','flagged'],ans:1,why:'That is deduplication and standardization of text.'},
+{id:'P3-15',t:'t53',src:'Book',q:'Duplicates are removed because they:',opts:['slow the database','skew the counts','break the model','waste memory'],ans:1,why:'Repeated entries inflate every count built on them.'},
+{id:'P3-16',t:'t54',src:'Book',q:'A date stored as the text 2026-09-13 is fixed by:',opts:['scaling','data type conversion into a real Date object','encoding','imputation'],ans:1,why:'Type conversion puts the value in the form the tool understands.'},
+{id:'P3-17',t:'t54',src:'Book',q:'Min-Max scaling maps values to:',opts:['0 to 1','minus one to one','a mean of zero','ranks'],ans:0,why:'It squeezes every value into the 0 to 1 range.'},
+{id:'P3-18',t:'t54',src:'Book',q:'Z-score standardization:',opts:['maps to 0 to 1','re-scales values onto a uniform balance','creates binary columns','removes duplicates'],ans:1,why:'It centres and balances the feature.'},
+{id:'P3-19',t:'t54',src:'Book',q:'One-Hot encoding:',opts:['expands categories into separate binary columns of 1 and 0','ranks categories 1, 2, 3','deletes categories','scales numbers'],ans:0,why:'Red, Green and Blue become three flag columns.'},
+{id:'P3-20',t:'t54',src:'Book',q:'Label encoding:',opts:['creates binary columns','maps ordered categories into integer ranks','scales to 0 to 1','fills missing values'],ans:1,why:'Low, Medium, High become 1, 2, 3.'},
+{id:'P3-21',t:'t55',src:'Book',q:'Feature engineering means:',opts:['collecting more rows','deriving new predictive indicators from the variables you already have','deleting columns','scaling the data'],ans:1,why:'New indicators, not new data.'},
+{id:'P3-22',t:'t55',src:'Book',q:'From a raw timestamp you can build:',opts:['a mean and a median','the Day of the Week and an Is_Weekend flag','a duplicate row','a binary column per category'],ans:1,why:'His exact example from 2026-09-13 14:30.'},
+{id:'P3-23',t:'t55',src:'Book',q:'The Is_Weekend flag compared to the raw timestamp:',opts:['is always worse','often predicts retail sales behaviour better','is the same thing','cannot be used'],ans:1,why:'That is why feature engineering earns its place.'},
+{id:'P3-24',t:'t56',src:'Book',q:'Memory-efficient tabular manipulation is the job of:',opts:['dplyr','pandas','Spark','SQL'],ans:1,why:'pandas is the primary tool for tabular cleaning and transformation.'},
+{id:'P3-25',t:'t56',src:'Book',q:'dplyr belongs to:',opts:['Python','R','SQL','Java'],ans:1,why:'It is the streamlined R package ecosystem for statistical manipulation.'},
+{id:'P3-26',t:'t56',src:'Book',q:'Spark is used for:',opts:['small tables on a laptop','transforming multi-terabyte datasets in parallel','drawing charts','writing reports'],ans:1,why:'Distributed wrangling at scale.'},
+{id:'P3-27',t:'t56',src:'Book',q:'The three layers of preprocessing run in this order:',opts:['transformation, cleaning, feature engineering','cleaning, transformation, feature engineering','feature engineering, cleaning, transformation','cleaning, feature engineering, transformation'],ans:1,why:'Fix what is wrong, make it readable, then make it predictive.'},
+{id:'P3-28',t:'t56',src:'Book',q:'Figure 1-4 shows:',opts:['the lifecycle phases','raw bytes turning into reliable structured knowledge','the four layers of Phase 0','the three Vs'],ans:1,why:'The transformation pipeline end to end.'}
+];
+var P3_IDS = ['t51','t52','t53','t54','t55','t56'];
+QUESTIONS = QUESTIONS.filter(function(q){ return P3_IDS.indexOf(q.t) < 0; });
+ESSAYS = ESSAYS.filter(function(e){ return P3_IDS.indexOf(e.t) < 0; });
+QUESTIONS = QUESTIONS.concat(QUESTIONS_P3);
