@@ -1,0 +1,139 @@
+<style>
+.sub{display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="p6" data-c="violet"><div class="part-num">07</div><div class="part-k">PART 07 · PHASE 4 · EXPLORATORY ANALYSIS</div><h2>Phase 4: <em>listening</em> to the data</h2></section><article class="topic" id="topic-t61" data-topic="t61">
+<div class="sub"><span class="num">7.1.1</span><h3>Phase 4: reading the data before prescribing</h3></div>
+<p class="t-ar" dir="rtl">المرحلة 4: نقرا الداتا قبل ما نوصف علاج</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>EDA · THE X-RAY, NOT THE PRESCRIPTION</span><span class="pb-src" dir="ltr">§1.4.5 · §1.4.5.1 · p.35</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Understanding the internal structure, discovering hidden patterns, and identifying anomalies using statistical summaries and visual graphs.</p>
+<p>Think of EDA as a doctor examining X-rays and lab results: before prescribing a treatment or building a model, you examine the underlying patterns and the health of the dataset.</p>
+<p>The goal here is not to build predictive algorithms yet, but to gain a comprehensive intuition about what the data is actually telling you.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Side</th><th>What it settles</th></tr><tr><td data-h="Side">His picture</td><td data-h="What it settles">a doctor reading X-rays and labs before prescribing</td></tr><tr><td data-h="Side">The goal</td><td data-h="What it settles">structure, hidden patterns and anomalies, through summaries and graphs</td></tr><tr><td data-h="Side">What it is not</td><td data-h="What it settles">model building: no predictive algorithm yet</td></tr><tr><td data-h="Side">What it produces</td><td data-h="What it settles">intuition about what the data is actually saying</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.5.1 · p.35</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>المرحلة 4: نقرا الداتا قبل ما نوصف علاج</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li>المرحلة 4 هي الاستكشاف: بنسمع الداتا ونفهم حكايتها.</li>
+<li>التشبيه: دكتور بيقرا أشعة وتحاليل قبل ما يكتب علاج.</li>
+<li>مفيش موديل هنا — الهدف الفهم، مش التنبؤ.</li>
+<li>المخرج: البنية، والأنماط المخفية، والشواذ.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>لو دخلت الموديل على طول، هتبني على افتراضات مش متأكدة. الاستكشاف هو اللي بيكشفها.</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> Phase 4 builds the first predictive model. No: no model yet; it is summaries, graphs and intuition.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.1 · p.35</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> EDA is only about drawing charts. No: it covers statistical summaries as well as visuals, and it ends in hypotheses.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.1 · p.35</span></div>
+</article>
+<article class="topic" id="topic-t62" data-topic="t62">
+<div class="sub"><span class="num">7.2.1</span><h3>Univariate analysis: one variable at a time</h3></div>
+<p class="t-ar" dir="rtl">التحليل الأحادي: عمود واحد في المرة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>UNIVARIATE · ONE COLUMN AT A TIME</span><span class="pb-src" dir="ltr">§1.4.5.2 · p.36</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Examining one variable at a time to understand its individual distribution, spread and central tendencies.</p>
+<p>The visuals and the summary statistics answer different questions about the same column.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Technique</th><th>What it shows</th></tr><tr><td data-h="Technique">Histogram</td><td data-h="What it shows">the frequency distribution: where the values concentrate</td></tr><tr><td data-h="Technique">Box plot</td><td data-h="What it shows">the median, the range, and the numerical outliers at a glance</td></tr><tr><td data-h="Technique">Mean and median</td><td data-h="What it shows">the central position of the data</td></tr><tr><td data-h="Technique">Variance and standard deviation</td><td data-h="What it shows">how spread out the values are</td></tr><tr><td data-h="Technique">Skewness</td><td data-h="What it shows">whether the distribution is symmetrical or tilted left or right</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.5.2 · p.36</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التحليل الأحادي: عمود واحد في المرة</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li>الأحادي = عمود واحد: توزيعه، تشتته، ومركزه.</li>
+<li>الرسم: Histogram للتكرار، و Box Plot للموسط والشواذ.</li>
+<li>الأرقام: Mean/Median للمركز، Variance/SD للتشتت، و Skewness للميل.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>كل رسمة بتجاوب سؤال مختلف عن نفس العمود.</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> A box plot shows the correlation between two variables. No: that is a scatter plot; the box plot shows median, range and outliers of one variable.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.2 · p.36</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> Skewness measures how spread out the values are. No: spread is variance and standard deviation; skewness measures the tilt.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.2 · p.36</span></div>
+</article>
+<article class="topic" id="topic-t63" data-topic="t63">
+<div class="sub"><span class="num">7.3.1</span><h3>Bivariate and multivariate analysis</h3></div>
+<p class="t-ar" dir="rtl">التحليل الثنائي والمتعدد</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>BIVARIATE AND MULTIVARIATE</span><span class="pb-src" dir="ltr">§1.4.5.2 · pp.36–37</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Studying the relationship between two or more variables at once to uncover interdependencies and correlations.</p>
+<p>Three visuals carry this layer, and each answers a different question.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Visual</th><th>What it answers</th><th>His example</th></tr><tr><td data-h="Visual">Scatter plot</td><td data-h="What it answers">how two numerical variables move against each other</td><td data-h="His example">ad spend against revenue</td></tr><tr><td data-h="Visual">Correlation matrix (Pearson / Spearman)</td><td data-h="What it answers">the strength and direction of the relationship, as a coefficient from -1 to +1</td><td data-h="His example">the table of coefficients across the variables</td></tr><tr><td data-h="Visual">Pair plot</td><td data-h="What it answers">the same pairwise scatter view across every variable at once</td><td data-h="His example">a grid of plots for rapid comparison</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.5.2 · pp.36–37</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التحليل الثنائي والمتعدد</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li>الثنائي/المتعدد = علاقة بين عمودين أو أكتر.</li>
+<li>Scatter للعلاقة بين رقمين (Ad Spend مع Revenue).</li>
+<li>Correlation Matrix بتدي معامل من −1 لـ +1 — الإتجاه والقوة.</li>
+<li>Pair Plot شبكة من الرسوم لكل المتغيرات مع بعض.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>معامل الارتباط قريب من +1 أو −1 معناه علاقة قوية، وقريب من صفر معناه مفيش علاقة خطية واضحة.</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> A correlation coefficient runs from 0 to 1. No: it runs from -1 to +1, so the sign carries the direction.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.2 · p.37</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> A pair plot shows one variable against itself only. No: it is a grid of pairwise scatter plots across all variables.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.2 · p.37</span></div>
+</article>
+<article class="topic" id="topic-t64" data-topic="t64">
+<div class="sub"><span class="num">7.4.1</span><h3>Hypothesis generation: EDA as an engine, not a description</h3></div>
+<p class="t-ar" dir="rtl">توليد الفروض: الاستكشاف محرك مش وصف</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>HYPOTHESIS GENERATION</span><span class="pb-src" dir="ltr">§1.4.5.2 · p.37</span></div><div class="pb-b" dir="ltr">
+<p class="hl">EDA is not merely descriptive: it is the engine for forming data-backed hypotheses to test later.</p>
+<p>His example: while plotting customer drop-off against login times you notice higher churn among users who log in late at night. That observation becomes a testable hypothesis: server maintenance latency during night shifts directly affects user churn.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Step</th><th>What happens</th></tr><tr><td data-h="Step">1. Plot</td><td data-h="What happens">customer drop-off against login times</td></tr><tr><td data-h="Step">2. Notice</td><td data-h="What happens">churn is higher among late-night logins</td></tr><tr><td data-h="Step">3. State a hypothesis</td><td data-h="What happens">night-shift maintenance latency affects churn</td></tr><tr><td data-h="Step">4. Later</td><td data-h="What happens">test it formally, in the modelling phase</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.5.2 · p.37</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>توليد الفروض: الاستكشاف محرك مش وصف</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li>الاستكشاف مش وصف وبس — هو بيولّد فروض تتاختبر بعدين.</li>
+<li>مثاله: ترسم التسريب مع وقت الدخول، تلاقي التسريب أعلى في الليل.</li>
+<li>الفرضية: تأخير الصيانة بالليل بيأثر على التسريب.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>الرسمة بتديك سؤال، والموديل هو اللي بيجاوب عليه.</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> EDA ends with the charts. No: it ends with hypotheses you will test in the modelling phase.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.2 · p.37</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> A hypothesis from EDA is already a proven result. No: it is a testable statement, tested later.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.2 · p.37</span></div>
+</article>
+<article class="topic" id="topic-t65" data-topic="t65">
+<div class="sub"><span class="num">7.5.1</span><h3>The tools: from a notebook to a boardroom dashboard</h3></div>
+<p class="t-ar" dir="rtl">الأدوات: من النوتبوك للوحة المديرين</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE TOOLS</span><span class="pb-src" dir="ltr">§1.4.5.2 · p.37</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Each tool answers a different audience: the notebook, the statistician, the web reader, and the executive dashboard.</p>
+<p>The book splits the toolset by what each one is actually for.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Tool</th><th>What it is for</th></tr><tr><td data-h="Tool">Matplotlib</td><td data-h="What it is for">the foundational plotting library in Python</td></tr><tr><td data-h="Tool">Seaborn</td><td data-h="What it is for">built on Matplotlib, high-level statistical plots with aesthetic defaults</td></tr><tr><td data-h="Tool">Plotly</td><td data-h="What it is for">interactive, web-ready graphs with hover, zoom and pan</td></tr><tr><td data-h="Tool">ggplot2 (R)</td><td data-h="What it is for">the Grammar of Graphics implementation, elegant and straightforward to code</td></tr><tr><td data-h="Tool">Tableau and Power BI</td><td data-h="What it is for">drag-and-drop business intelligence for dynamic executive dashboards</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.5.2 · p.37</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الأدوات: من النوتبوك للوحة المديرين</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li>بايثون: Matplotlib الأساس، Seaborn فوقها للرسوم الإحصائية، Plotly للتفاعل.</li>
+<li>R: ggplot2.</li>
+<li>البيزنس: Tableau و Power BI للداشبوردز.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>كل أداة لجمهورها: المحلل، والمدير، والمتصفح.</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> Seaborn is a separate plotting engine with nothing to do with Matplotlib. No: it is built on top of Matplotlib.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.2 · p.37</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> Tableau and Power BI are for training models. No: they are drag-and-drop BI tools for dashboards.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.2 · p.37</span></div>
+</article>
+<article class="topic" id="topic-t66" data-topic="t66">
+<div class="sub"><span class="num">7.6.1</span><h3>The summary: EDA as the compass of the pipeline</h3></div>
+<p class="t-ar" dir="rtl">الخلاصة: الاستكشاف بوصلة الخط كله</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE SUMMARY · WHY IT MATTERS</span><span class="pb-src" dir="ltr">§1.4.5.3 · p.38</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Without EDA, analysts risk building complex models on flawed assumptions or missing critical business insights entirely.</p>
+<p>The phase summary names the goal and the three activities in order.</p>
+<div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Key question</th><th>What the answer looks like</th></tr><tr><td data-h="Key question">What is the shape of each column?</td><td data-h="What the answer looks like">univariate: histogram, box plot, mean, median, variance, skewness</td></tr><tr><td data-h="Key question">How do the columns move together?</td><td data-h="What the answer looks like">bivariate and multivariate: scatter plots, correlation matrices, pair plots</td></tr><tr><td data-h="Key question">What should we test next?</td><td data-h="What the answer looks like">hypotheses formed from what the plots showed</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.5.3 · p.38</p>
+<h5 class="ip-h5">The whole phase in one line</h5>
+<p>Understand the structure, the patterns and the anomalies with summaries and visuals, then leave with hypotheses. No model yet.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الخلاصة: الاستكشاف بوصلة الخط كله</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li>من غير استكشاف، بتبني موديلات معقدة على افتراضات غلط.</li>
+<li>الهدف: البنية والأنماط والشواذ بالأرقام والرسوم.</li>
+<li>النشاط: أحادي، ثنائي/متعدد، ثم توليد فروض.</li>
+</ol>
+<div class="ar-deep"><h5>🗣️ بالبلدي</h5>
+<p>المرحلة 4 بوصلة الخط كله: لو غلطت فيها، كل اللي بعدها غلط.</p></div></div></div></details>
+<div class="trap" dir="ltr"><b>Trap:</b> EDA is optional if the data was already cleaned. No: cleaning makes it tidy, EDA makes it understood.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.3 · p.38</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> EDA can be replaced by going straight to modelling. No: the book calls it the compass of the pipeline.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.5.3 · p.38</span></div>
+</article>
