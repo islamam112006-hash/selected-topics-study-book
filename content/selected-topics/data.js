@@ -376,3 +376,42 @@ var P1_IDS = ['t31','t32','t33','t34','t35'];
 QUESTIONS = QUESTIONS.filter(function(q){ return P1_IDS.indexOf(q.t) < 0; });
 ESSAYS = ESSAYS.filter(function(e){ return P1_IDS.indexOf(e.t) < 0; });
 QUESTIONS = QUESTIONS.concat(QUESTIONS_P1);
+
+
+/* Phase 2 rebuilt from his book pp.28-30 and his Phase 2 summary. */
+var QUESTIONS_P2 = [
+{id:'P2-01',t:'t41',src:'Book',q:'Phase 2 is best described as:',opts:['building the analytics platform','collecting raw data from its sources and moving it into one central store','cleaning and transforming the data','training the model'],ans:1,why:'The book calls it data acquisition and ingestion: gather and move, nothing else.'},
+{id:'P2-02',t:'t41',src:'Book',q:'The technical goal of Phase 2 is:',opts:['to analyse the data','to extract raw data from its native systems and move it to a centralized storage area','to model the data','to visualise the data'],ans:1,why:'Central store first; analysis comes much later in the lifecycle.'},
+{id:'P2-03',t:'t41',src:'Book',q:'Which phase cleans and transforms the data?',opts:['Phase 1','Phase 2','Phase 3','Phase 5'],ans:2,why:'Cleaning and preprocessing is Phase 3. Phase 2 only collects and moves.'},
+{id:'P2-04',t:'t41',src:'Book',q:'The book calls acquisition pipelines:',opts:['the kitchen','the menu','the lifeblood of the ecosystem','the compass'],ans:2,why:'Without reliable acquisition pipelines the downstream tools cannot clean, model or report.'},
+{id:'P2-05',t:'t41',src:'Book',q:'His picture for Phase 2 is:',opts:['the kitchen','the menu','sourcing the ingredients and delivering them to the pantry','the compass'],ans:2,why:'Kitchen is Phase 0, menu is Phase 1, pantry is Phase 2.'},
+{id:'P2-06',t:'t42',src:'Book',q:'Competitor prices on a site with no API are collected by:',opts:['web scraping','an internal database','IoT sensors','an ERP system'],ans:0,why:'Scraping is the route for public pages that have no dedicated API.'},
+{id:'P2-07',t:'t42',src:'Book',q:'Weather feeds, stock tickers and social posts are:',opts:['log files','third-party APIs','internal databases','IoT sensors'],ans:1,why:'They are external pipelines giving live streams.'},
+{id:'P2-08',t:'t42',src:'Book',q:'User clicks, crashes and browsing behaviour are collected from:',opts:['third-party APIs','web scraping','log files','customer registries'],ans:2,why:'Telemetry and event logs recorded by our own systems.'},
+{id:'P2-09',t:'t42',src:'Book',q:'A factory heat sensor sending a reading every second is:',opts:['an IoT sensor','a log file','a third-party API','an internal database'],ans:0,why:'Real-time telemetry broadcast by connected machinery.'},
+{id:'P2-10',t:'t42',src:'Book',q:'Customer registries, ERP systems and transaction logs are:',opts:['third-party APIs','internal databases','web scraping targets','streams'],ans:1,why:'They live inside the organization.'},
+{id:'P2-11',t:'t42',src:'Book',q:'Web scraping is chosen because:',opts:['it is always faster than an API','it is the fallback when the page has no dedicated API','it is cheaper than a database','it replaces log files'],ans:1,why:'Scraping is the fallback, never the preferred route over an existing API.'},
+{id:'P2-12',t:'t43',src:'Book',q:'Which library parses HTML and pulls targeted text off a page?',opts:['requests','SQLAlchemy','BeautifulSoup','Airflow'],ans:2,why:'BeautifulSoup is the scraping and parsing tool.'},
+{id:'P2-13',t:'t43',src:'Book',q:'requests is used to:',opts:['parse HTML','talk to web servers and pull data from HTTP APIs','query relational tables','schedule pipelines'],ans:1,why:'requests calls the API; it does not parse pages.'},
+{id:'P2-14',t:'t43',src:'Book',q:'SQLAlchemy gives you:',opts:['a web scraper','database drivers that query relational tables with standard SQL','an ETL scheduler','a file format'],ans:1,why:'It connects to the database and speaks SQL.'},
+{id:'P2-15',t:'t43',src:'Book',q:'Airflow and Fivetran are examples of:',opts:['Python parsing libraries','enterprise ETL pipeline tools','file formats','storage engines'],ans:1,why:'They automate integration pipelines at volume.'},
+{id:'P2-16',t:'t43',src:'Book',q:'The worksheet records the extraction route as:',opts:['REST API GET, SQL query, or HTML parsing','only SQL','only scraping','whatever works on the day'],ans:0,why:'Every source has its own documented protocol.'},
+{id:'P2-17',t:'t44',src:'Book',q:'Extracted data lands first in:',opts:['the model','a staging area such as a data lake or a data warehouse','a dashboard','the report'],ans:1,why:'The staging area is the intermediate central store.'},
+{id:'P2-18',t:'t44',src:'Book',q:'Which format is columnar and compressed for big data?',opts:['CSV','JSON','Parquet and Avro','TXT'],ans:2,why:'Columnar and compressed, built for fast parallel queries.'},
+{id:'P2-19',t:'t44',src:'Book',q:'JSON is best described as:',opts:['simple human-readable tabular text','flexible nested key-value structures used across web services','a columnar format','a database engine'],ans:1,why:'Nested and flexible, common in web services.'},
+{id:'P2-20',t:'t44',src:'Book',q:'CSV is best described as:',opts:['simple human-readable tabular text','a nested structure','a compressed columnar format','a query language'],ans:0,why:'Plain tabular text.'},
+{id:'P2-21',t:'t44',src:'Book',q:'During ingest the data is stored:',opts:['already cleaned','raw, as it is','encoded and scaled','aggregated'],ans:1,why:'Conversion and cleaning come later, in Phase 3.'},
+{id:'P2-22',t:'t45',src:'Book',q:'Instant fraud detection during payment is an example of:',opts:['volume','velocity','variety','veracity'],ans:1,why:'Real-time streaming is velocity.'},
+{id:'P2-23',t:'t45',src:'Book',q:'Terabytes to petabytes of data is:',opts:['volume','velocity','variety','validity'],ans:0,why:'Size is volume.'},
+{id:'P2-24',t:'t45',src:'Book',q:'Structured tables plus semi-structured JSON plus images and audio is:',opts:['volume','velocity','variety','veracity'],ans:2,why:'The mix of formats is variety.'},
+{id:'P2-25',t:'t45',src:'Book',q:'Nightly batch updates versus a real-time stream belongs to:',opts:['volume','velocity','variety','governance'],ans:1,why:'Delivery speed is velocity.'},
+{id:'P2-26',t:'t45',src:'Book',q:'Which one is NOT one of the book\'s three Vs?',opts:['volume','velocity','variety','veracity'],ans:3,why:'The book lists exactly three: volume, velocity, variety.'},
+{id:'P2-27',t:'t46',src:'Book',q:'Phase 2 ends when:',opts:['the data looks clean','the raw data sits in the staging area with the three Vs accounted for','the model is trained','the report is written'],ans:1,why:'Clean is Phase 3; the phase closes on ingestion.'},
+{id:'P2-28',t:'t46',src:'Book',q:'The order of the three core activities is:',opts:['extract, identify, ingest','identify, extract, ingest','ingest, identify, extract','identify, ingest, extract'],ans:1,why:'Sources first, then extraction, then loading.'},
+{id:'P2-29',t:'t46',src:'Book',q:'Without reliable acquisition pipelines:',opts:['later phases still work','the downstream tools cannot clean, model or report','the data cleans itself','nothing changes'],ans:1,why:'The book calls them the lifeblood.'},
+{id:'P2-30',t:'t46',src:'Book',q:'The three key questions of the phase ask:',opts:['how many rows, how many columns, how fast','where the data lives, how it is extracted, where it lands and in what format','who pays, who owns, who audits','which tool, which cloud, which language'],ans:1,why:'Sources, route, destination and format.'}
+];
+var P2_IDS = ['t41','t42','t43','t44','t45','t46'];
+QUESTIONS = QUESTIONS.filter(function(q){ return P2_IDS.indexOf(q.t) < 0; });
+ESSAYS = ESSAYS.filter(function(e){ return P2_IDS.indexOf(e.t) < 0; });
+QUESTIONS = QUESTIONS.concat(QUESTIONS_P2);
