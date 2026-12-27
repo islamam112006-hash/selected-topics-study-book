@@ -1,3 +1,16 @@
+<style>
+.sub{display:flex;align-items:center;gap:10px;margin:26px 0 4px;direction:ltr}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);direction:ltr}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+</style>
 <section class="part" id="p1" data-c="teal">
   <div class="part-num">01</div>
   <div class="part-k"><span class="exref">PART 01 · قبل ما تذاكر · الشابترين في الامتحان</span></div>
@@ -7,10 +20,13 @@
 </section>
 
 <article class="topic" id="topic-o201" data-topic="o201">
-  <header class="t-head"><span class="t-num">1.1</span><div><h3><span class="exref">The exam, counted from four papers</span></h3><p class="t-ar" dir="rtl">نقاط الجزء ده — من المادة نفسها</p></div></header>
-  <div class="en-sum" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> These two chapters are vocabulary plus one diagram: the <b>process state diagram</b>. There is no arithmetic. The most important idea across both is the <b>context switch</b> — when it happens and what it costs. After that come system calls, process states and the PCB, each a short definition with a difference that gets confused. The plan: the six services and the six kinds of system call, the five states and the seven fields of the PCB, and drawing the states without missing the <b>waiting → ready</b> arrow.</p>
-    <p><span class="hy">Two chapters, one shape</span>: Chapter 2 gives the services an OS offers and the call that reaches them; Chapter 3 gives the process — its states, its PCB, its scheduling and how it is created and how processes talk to each other.</p>
+<div class="sub"><span class="num">1.1</span><h3><span class="exref">The exam, counted from four papers</span></h3></div>
+<p class="t-ar" dir="rtl">نقاط الجزء ده — من المادة نفسها</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span></span><span class="pb-src" dir="ltr"></span></div><div class="pb-b" dir="ltr">
+    <p class="hl">These two chapters are vocabulary plus one diagram: the process state diagram.</p>
+<p>There is no arithmetic. The most important idea across both is the context switch — when it happens and what it costs. After that come system calls, process states and the PCB, each a short definition with a difference that gets confused. The plan: the six services and the six kinds of system call, the five states and the seven fields of the PCB, and drawing the states without missing the waiting → ready arrow.</p>
+    <p class="hl">Two chapters, one shape</p>
+<p>: Chapter 2 gives the services an OS offers and the call that reaches them; Chapter 3 gives the process — its states, its PCB, its scheduling and how it is created and how processes talk to each other.</p>
       <p class="small">The MCQ block asks definitions; the long question asks the state diagram. Nothing in Ch.2 or Ch.3 needs a calculation — the arithmetic belongs to Ch.5 scheduling.</p>
     
   </div>
@@ -22,8 +38,8 @@
         <li><span class="qen">«Shared memory is faster than message passing … require the more time-consuming task of kernel intervention»</span></li>
         <li><span class="qen">«Process – a program in execution»</span> <span class="qen">«Program is passive entity stored on disk; process is active»</span></li>
       </ul>
-    </div>
-  <details class="ar-lesson" dir="rtl">
+    </div></div>
+<details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>نقاط الجزء ده — من المادة نفسها</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
     <div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
@@ -45,10 +61,12 @@
 </section>
 
 <article class="topic" id="topic-o202" data-topic="o202">
-  <header class="t-head"><span class="t-num">2.1</span><div><h3>The six services that help the user</h3><p class="t-ar" dir="rtl">الستة اللي بتريّح المستخدم</p></div></header>
-  <div class="en-sum" dir="ltr">
+<div class="sub"><span class="num">2.1</span><h3>The six services that help the user</h3></div>
+<p class="t-ar" dir="rtl">الستة اللي بتريّح المستخدم</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SERVICES FOR USERS AND PROGRAMS</span><span class="pb-src" dir="ltr">§2.2.1 · p.44</span></div><div class="pb-b" dir="ltr">
     <p class="en-core"><b>Core idea.</b> The six in one line: <b>user interface</b> (CLI, GUI, touch, or batch); <b>program execution</b> (load into memory, run, end normally or with an error); <b>I/O operations</b> (the program never touches the device itself); <b>file-system manipulation</b> (read, write, create, delete, search, permissions); <b>communications</b> (between processes, locally or over a network, by shared memory or message passing); <b>error detection</b> (in the CPU, memory, devices and user programs).</p>
-    <p><span class="hy">Almost every operating system provides the same first set of services.</span><span class="exref"> What matters is naming them and matching an example to each one.</span></p>
+    <p class="hl">Almost every operating system provides the same first set of services.</p>
+<p><span class="exref"> What matters is naming them and matching an example to each one.</span></p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Service</th><th>What it does</th></tr>
         <tr><td data-h="Service"><b>User interface</b></td><td data-h="What it does">CLI, GUI, touch screen or batch — every OS has some form of it<span class="tr-ar">يعني الطريقة اللي بتكلم بيها الجهاز، أوامر مكتوبة أو أيقونات أو لمس، وأي نظام لازم يكون فيه واحدة منهم.</span></td></tr>
@@ -62,8 +80,8 @@
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 الخدمات الستة اللي بتساعد المستخدم</div>
       <p dir="rtl">السلايد بتقول حرفيًا:</p><p class="qline-ltr" dir="ltr"><span class="qen">«One set of operating-system services provides functions that are helpful to the user»</span></p><p dir="rtl">— يعني المجموعة دي معرّفة بإنها للمستخدم، والتانية للجهاز. و<bdi dir="ltr" class="nw">Communications</bdi> جوّاها متقسّمة لموديلين: <bdi dir="ltr" class="nw">shared memory</bdi> و<bdi dir="ltr" class="nw">message passing</bdi> — وده اللي بيربط الشابتر التالت.</p>
-    </div>
-  <details class="ar-lesson" dir="rtl">
+    </div></div>
+<details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الستة اللي بتريّح المستخدم</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
     <div class="ar-deep"><h5>📌 الستة في سطر</h5>
@@ -84,10 +102,13 @@
 
 
 <article class="topic" id="topic-o203" data-topic="o203">
-  <header class="t-head"><span class="t-num">2.2</span><div><h3>The services that keep the machine alive</h3><p class="t-ar" dir="rtl">التلاتة اللي بيحتاجها الجهاز نفسه</p></div></header>
-  <div class="en-sum" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> <b>Resource allocation</b> decides who gets the CPU, memory and I/O when more than one job wants them. <b>Logging</b> records who used what and for how long, and accounting comes out of it. <b>Protection</b> controls access to resources from inside, keeping processes out of each other. <b>Security</b> is the defence from outside: authentication and external devices.</p>
-    <p><span class="hy">A second set of services exists for the system, not for the user.</span> They matter because they explain why the OS must sit between programs and hardware at all.</p>
+<div class="sub"><span class="num">2.2</span><h3>The services that keep the machine alive</h3></div>
+<p class="t-ar" dir="rtl">التلاتة اللي بيحتاجها الجهاز نفسه</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SERVICES FOR SYSTEM EFFICIENCY</span><span class="pb-src" dir="ltr">§2.2.2 · p.46</span></div><div class="pb-b" dir="ltr">
+    <p class="hl">Resource allocation decides who gets the CPU, memory and I/O when more than one job wants them.</p>
+<p>Logging records who used what and for how long, and accounting comes out of it. Protection controls access to resources from inside, keeping processes out of each other. Security is the defence from outside: authentication and external devices.</p>
+    <p class="hl">A second set of services exists for the system, not for the user.</p>
+<p>They matter because they explain why the OS must sit between programs and hardware at all.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Service</th><th>What it does</th><th>Example</th></tr>
         <tr><td data-h="Service"><b>Resource allocation</b></td><td data-h="What it does">When several users or jobs run at once, resources are handed out to each of them<span class="tr-ar">يعني لما كذا مستخدم أو شغل يشتغلوا في نفس الوقت، كل واحد ياخد نصيبه من الموارد.</span></td><td data-h="Example">CPU cycles, main memory, file storage, I/O devices</td></tr>
@@ -96,8 +117,8 @@
       </table></div>
       <p>Protection is about the inside, security is about the outside. The slides define them that way in one sentence each, and the MCQ uses exactly that split.</p>
     
-  </div>
-  <details class="ar-lesson" dir="rtl">
+  </div></div>
+<details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التلاتة اللي بيحتاجها الجهاز نفسه</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
     <div class="ar-deep"><h5><span class="exref">📌 الفرق اللي بيتسأل</span></h5>
@@ -116,10 +137,12 @@
 
 
 <article class="topic" id="topic-o204" data-topic="o204">
-  <header class="t-head"><span class="t-num">2.3</span><div><h3>The interface: CLI, GUI, touch, voice</h3><p class="t-ar" dir="rtl">الواجهة اللي إنت بتشوفها</p></div></header>
-  <div class="en-sum" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> The CLI may sit inside the kernel or be a system program, and there is more than one shell. If a command is simply the name of a program, adding a new feature needs no change to the shell — that point is worth holding. GUI is icons, a mouse and a desktop; touch is gestures and a virtual keyboard; voice is spoken commands. Many systems carry the CLI and the GUI side by side.</p>
-    <p><span class="hy">The user interface is one of the six services, but the deck gives each kind its own slide.</span></p>
+<div class="sub"><span class="num">2.3</span><h3>The interface: CLI, GUI, touch, voice</h3></div>
+<p class="t-ar" dir="rtl">الواجهة اللي إنت بتشوفها</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE INTERFACE</span><span class="pb-src" dir="ltr">§2.3 · p.46</span></div><div class="pb-b" dir="ltr">
+    <p class="hl">The CLI may sit inside the kernel or be a system program, and there is more than one shell.</p>
+<p>If a command is simply the name of a program, adding a new feature needs no change to the shell — that point is worth holding. GUI is icons, a mouse and a desktop; touch is gestures and a virtual keyboard; voice is spoken commands. Many systems carry the CLI and the GUI side by side.</p>
+    <p class="hl">The user interface is one of the six services, but the deck gives each kind its own slide.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Interface</th><th>What defines it</th></tr>
         <tr><td data-h="Interface"><b>CLI</b> (command line)</td><td data-h="What defines it">Direct command entry. Sometimes implemented in the kernel, sometimes as a system program. Multiple flavours exist (the shells). It fetches a command and executes it; commands are either built in or just the names of programs — which is why adding a feature needs no change to the shell<span class="tr-ar">يعني تكتب الأوامر بإيدك سطر ورا سطر، وأي أمر جديد بيتضاف كبرنامج لوحده من غير ما تعدل القشرة نفسها.</span></td></tr>
@@ -129,8 +152,8 @@
       </table></div>
       <p>Most modern systems ship both a CLI and a GUI at once — the deck says so explicitly.</p>
     
-  </div>
-  <details class="ar-lesson" dir="rtl">
+  </div></div>
+<details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الواجهة اللي إنت بتشوفها</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
     <div class="ar-deep"><h5>📌 اللي بيتحفظ</h5>
@@ -175,10 +198,13 @@
 </section>
 
 <article class="topic" id="topic-o205" data-topic="o205">
-  <header class="t-head"><span class="t-num">3.1</span><div><h3>What a system call is, and the API in front of it</h3><p class="t-ar" dir="rtl">الـ system call والـ API</p></div></header>
-  <div class="en-sum" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> Programs reach it through an <b>API</b>: Win32 on Windows, the Java API for Java. Every system call has a <b>number</b>, and the interface holds a table indexed by those numbers. The caller need not know the implementation — the API and the run-time support library hide it.</p>
-    <p><span class="hy">A system call is the programming interface to the services provided by the OS.</span> Programs almost never call it directly: they go through a high-level API.</p>
+<div class="sub"><span class="num">3.1</span><h3>What a system call is, and the API in front of it</h3></div>
+<p class="t-ar" dir="rtl">الـ system call والـ API</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SYSTEM CALLS AND THE API</span><span class="pb-src" dir="ltr">§2.4 · p.47</span></div><div class="pb-b" dir="ltr">
+    <p class="hl">Programs reach it through an API: Win32 on Windows, the Java API for Java.</p>
+<p>Every system call has a number, and the interface holds a table indexed by those numbers. The caller need not know the implementation — the API and the run-time support library hide it.</p>
+    <p class="hl">A system call is the programming interface to the services provided by the OS.</p>
+<p>Programs almost never call it directly: they go through a high-level API.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Point</th><th>Detail</th></tr>
         <tr><td data-h="Point">Written in</td><td data-h="Detail">Usually C or C++<span class="tr-ar">يعني مكتوب بلغة قريبة من الهاردوير عشان يبقى سريع، والغالب سي أو سي بلس بلس.</span></td></tr>
@@ -192,8 +218,8 @@
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h"><span class="exref">🔴 الجملة اللي بيتسأل عليها</span></div>
       <p dir="rtl">السلايد:</p><p class="qline-ltr" dir="ltr"><span class="qen">«The caller need know nothing about how the system call is implemented»</span></p><p dir="rtl">— والقصد إن الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي بتخفي التفاصيل، ومكتبة الدعم وقت التشغيل هي اللي بتنفّذ. وبرضه: <span class="qline-ltr" dir="ltr"><span class="qen">«a number is associated with each system call»</span></span> — الرقم ده هو مفتاح الجدول.</p>
-    </div>
-  <details class="ar-lesson" dir="rtl">
+    </div></div>
+<details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ system call والـ API</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
     <div class="ar-deep"><h5>📌 اللي بيتحفظ</h5>
@@ -212,10 +238,13 @@
 
 
 <article class="topic" id="topic-o206" data-topic="o206">
-  <header class="t-head"><span class="t-num">3.2</span><div><h3>How the parameters reach the OS</h3><p class="t-ar" dir="rtl">إزاي الـ parameters بتوصل</p></div></header>
-  <div class="en-sum" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> Three ways to pass the parameters. <b>Registers</b>: fastest and simplest, but limited by how many registers there are. <b>Block or table</b>: the parameters sit in a block in memory and a register holds the block's address — the way Linux and Solaris do it. <b>Stack</b>: the program pushes and the OS pops. Block and stack put no limit on the number or length of the parameters.</p>
-    <p><span class="hy">Three methods are used to pass parameters to the OS.</span><span class="exref"> The exam asks which one Linux and Solaris use.</span></p>
+<div class="sub"><span class="num">3.2</span><h3>How the parameters reach the OS</h3></div>
+<p class="t-ar" dir="rtl">إزاي الـ parameters بتوصل</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>HOW PARAMETERS ARRIVE</span><span class="pb-src" dir="ltr">§2.4 · p.48</span></div><div class="pb-b" dir="ltr">
+    <p class="hl">Three ways to pass the parameters.</p>
+<p>Registers: fastest and simplest, but limited by how many registers there are. Block or table: the parameters sit in a block in memory and a register holds the block's address — the way Linux and Solaris do it. Stack: the program pushes and the OS pops. Block and stack put no limit on the number or length of the parameters.</p>
+    <p class="hl">Three methods are used to pass parameters to the OS.</p>
+<p><span class="exref"> The exam asks which one Linux and Solaris use.</span></p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Method</th><th>How</th><th>Limit</th></tr>
         <tr><td data-h="Method"><b>Registers</b></td><td data-h="How">The simplest: parameters are placed in registers</td><td data-h="Limit">Sometimes there are more parameters than registers</td></tr>
@@ -224,8 +253,8 @@
       </table></div>
       <p>Block and stack do not limit the number or the length of the parameters; registers do.</p>
     
-  </div>
-  <details class="ar-lesson" dir="rtl">
+  </div></div>
+<details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>إزاي الـ parameters بتوصل</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
     <div class="ar-deep"><h5>📌 التلات طرق</h5>
@@ -244,10 +273,13 @@
 
 
 <article class="topic" id="topic-o207" data-topic="o207">
-  <header class="t-head"><span class="t-num">3.3</span><div><h3>The six types of system calls</h3><p class="t-ar" dir="rtl">الستة أنواع</p></div></header>
-  <div class="en-sum" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> Telling them apart: anything about a process being created, ending, or calling another process is <b>process control</b>. Files are <b>file management</b>; devices are <b>device management</b>. Messages or shared memory are <b>communications</b>. Time, date and attributes are <b>information maintenance</b>. Permissions, denying and allowing are <b>protection</b>.</p>
-    <p><span class="hy">The deck groups system calls into six families.</span> An MCQ gives you a call and asks which family it belongs to.</p>
+<div class="sub"><span class="num">3.3</span><h3>The six types of system calls</h3></div>
+<p class="t-ar" dir="rtl">الستة أنواع</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE SIX TYPES</span><span class="pb-src" dir="ltr">§2.5 · p.48</span></div><div class="pb-b" dir="ltr">
+    <p class="hl">Telling them apart: anything about a process being created, ending, or calling another process is process control.</p>
+<p>Files are file management; devices are device management. Messages or shared memory are communications. Time, date and attributes are information maintenance. Permissions, denying and allowing are protection.</p>
+    <p class="hl">The deck groups system calls into six families.</p>
+<p>An MCQ gives you a call and asks which family it belongs to.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Type</th><th>Calls in it</th></tr>
         <tr><td data-h="Type"><b>Process control</b></td><td data-h="Calls in it">create / terminate a process, end, abort, load, execute, get and set process attributes, wait for time, wait for an event, signal an event, allocate and free memory, dump memory on error, debuggers and single stepping, locks for shared data</td></tr>
@@ -258,8 +290,8 @@
         <tr><td data-h="Type"><b>Protection</b></td><td data-h="Calls in it">control access to resources, get and set permissions, allow and deny user access</td></tr>
       </table></div>
     
-  </div>
-  <details class="ar-lesson" dir="rtl">
+  </div></div>
+<details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الستة أنواع</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
     <div class="ar-deep"><h5>📌 إزاي تفرّق بينهم في سؤال</h5>
