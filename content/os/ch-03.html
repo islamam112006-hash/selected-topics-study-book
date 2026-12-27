@@ -39,10 +39,9 @@
         <li>الـ <bdi dir="ltr" class="nw">PC</bdi> والـ <bdi dir="ltr" class="nw">registers</bdi> = النشاط الحالي.</li>
         <li>برنامج واحد ممكن يبقى كذا عملية — نفس البرنامج عند كذا مستخدم.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr"><span class="qen">«no parallel execution of instructions of a single process»</span></span> — العملية الواحدة تعليماتها بتتنفذ بالترتيب؛ التوازي بيبقى بين عمليات أو threads، وده الفرق.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr"><span class="qen">«no parallel execution of instructions of a single process»</span></span> — العملية الواحدة تعليماتها بتتنفذ بالترتيب؛ التوازي بيبقى بين عمليات أو threads، وده الفرق.</div>
   <div class="trap"><b>Trap:</b> forgetting that the instructions of <b>one</b> process run in order. Parallel execution is between processes or threads, not inside a single process.</div>
 
 </article>
@@ -78,10 +77,9 @@
         <li><b>مفيش سهم</b> من <bdi dir="ltr" class="nw">waiting</bdi> لـ <bdi dir="ltr" class="nw">running</bdi> — لازم تعدي <span class="nb">على <bdi dir="ltr" class="nw">ready</bdi>الأول.</span></li>
         <li>اكتب تحت كل دايرة سطر واحد بالمعنى — ده اللي بيفرق.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">Running → ready</bdi> بيحصل لما الـ <bdi dir="ltr" class="nw">scheduler</bdi> يسحب الـ <bdi dir="ltr" class="nw">CPU</bdi> (زي ما الـ <bdi dir="ltr" class="nw">quantum</bdi> يخلص)، مش لما العملية <span class="nb">تطلب <bdi dir="ltr" class="nw">I/O</bdi>مش العكس.</span></div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">Running → ready</bdi> بيحصل لما الـ <bdi dir="ltr" class="nw">scheduler</bdi> يسحب الـ <bdi dir="ltr" class="nw">CPU</bdi> (زي ما الـ <bdi dir="ltr" class="nw">quantum</bdi> يخلص)، مش لما العملية <span class="nb">تطلب <bdi dir="ltr" class="nw">I/O</bdi>مش العكس.</span></div>
   <div class="trap"><b>Trap:</b> <b>running → ready</b> happens when the scheduler takes the CPU away, as when the quantum ends. It is not the process asking for I/O — that is running → waiting.</div>
 
 </article>
@@ -116,10 +114,9 @@
         <li><b>معلومات الحساب</b>: وقت المعالج والوقت الكلي والحدود.</li>
         <li><b>حالة الـ I/O</b>: الأجهزة والملفات المفتوحة.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> سؤال <span class="qline-ltr" dir="ltr"><span class="qen">«a PCB does not contain …»</span></span> — مفيش فيه <b>الكود نفسه</b> ولا محتوى الملفات؛ هو بيانات إدارة، مش الداتا.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> سؤال <span class="qline-ltr" dir="ltr"><span class="qen">«a PCB does not contain …»</span></span> — مفيش فيه <b>الكود نفسه</b> ولا محتوى الملفات؛ هو بيانات إدارة، مش الداتا.</div>
   <div class="trap"><b>Trap:</b> “a PCB does not contain …” — it holds no code and no file contents. It is management data, not the data itself.</div>
 
 </article>
@@ -174,10 +171,9 @@
         <li>العمليات بتتنقل بينهم مع تغيّر الحالة، والطوابير معمولة من <span class="nb">الـ <bdi dir="ltr" class="nw">PCBs</bdi>دول.</span></li>
         <li>هدف <span class="nb">الـ <bdi dir="ltr" class="nw">scheduler</bdi>:</span> استخدام أعلى للـ <bdi dir="ltr" class="nw">CPU</bdi> وتبديل سريع.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">PCBs</bdi> بتاعة العمليات الحالية في …»</span> <span class="nb">الإجابة <bdi dir="ltr" class="nw">ready queue</bdi>،</span> مش <span class="nb">الـ <bdi dir="ltr" class="nw">job queue</bdi>خالص.</span></div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">PCBs</bdi> بتاعة العمليات الحالية في …»</span> <span class="nb">الإجابة <bdi dir="ltr" class="nw">ready queue</bdi>،</span> مش <span class="nb">الـ <bdi dir="ltr" class="nw">job queue</bdi>خالص.</span></div>
   <div class="trap"><b>Trap:</b> the PCBs of the running processes are in the <b>ready queue</b>, not in the job queue.</div>
 
 </article>
@@ -209,10 +205,9 @@
         <li>كل ما الـ <bdi dir="ltr" class="nw">OS</bdi> والـ <bdi dir="ltr" class="nw">PCB</bdi> أعقد، التبديل أطول.</li>
         <li><bdi dir="ltr" class="nw">quantum</bdi> صغير في <bdi dir="ltr" class="nw">RR</bdi> = <bdi dir="ltr" class="nw">context switches</bdi> أكتر = وقت ضايع أكتر.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> في سؤال عدّ الـ switches، الـ switch بيحصل عند كل تغيير للعملية اللي شغالة — بما فيها لما العملية تخلص أو <span class="nb">تطلب <bdi dir="ltr" class="nw">I/O</bdi>،</span> مش بس لما الـ <bdi dir="ltr" class="nw">quantum</bdi> يخلص.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> في سؤال عدّ الـ switches، الـ switch بيحصل عند كل تغيير للعملية اللي شغالة — بما فيها لما العملية تخلص أو <span class="nb">تطلب <bdi dir="ltr" class="nw">I/O</bdi>،</span> مش بس لما الـ <bdi dir="ltr" class="nw">quantum</bdi> يخلص.</div>
   <div class="trap"><b>Trap:</b> in a switch-counting question a switch happens at every change of the running process — including when a process ends or asks for I/O, not only when its quantum ends.</div>
 
 </article>
@@ -264,10 +259,9 @@
         <li>خيارات الموارد: كل حاجة مشتركة، أو جزء، أو مفيش.</li>
         <li>خيارات التنفيذ: متزامنين، أو الأب يستنى.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr"><span class="qen">«Which system call creates the new process?»</span></span> = <span class="nb"><bdi dir="ltr" class="nw">fork</bdi>،</span> و<span class="qline-ltr" dir="ltr"><span class="qen">«used by a parent to determine the termination of a child»</span></span> = <span class="nb"><bdi dir="ltr" class="nw">wait</bdi>.</span> متبدلهمش.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr"><span class="qen">«Which system call creates the new process?»</span></span> = <span class="nb"><bdi dir="ltr" class="nw">fork</bdi>،</span> و<span class="qline-ltr" dir="ltr"><span class="qen">«used by a parent to determine the termination of a child»</span></span> = <span class="nb"><bdi dir="ltr" class="nw">wait</bdi>.</span> متبدلهمش.</div>
   <div class="trap"><b>Trap:</b> swapping the two answers. “Which system call creates the new process?” is <b>fork</b>; “used by a parent to determine the termination of a child” is <b>wait</b>.</div>
 
 </article>
@@ -295,10 +289,9 @@
         <li><span class="nb"><bdi dir="ltr" class="nw">Chrome</bdi>:</span> <bdi dir="ltr" class="nw">browser</bdi> + <bdi dir="ltr" class="nw">renderer</bdi> لكل موقع + <bdi dir="ltr" class="nw">plug-in</bdi> لكل نوع.</li>
         <li>الفايدة: موقع يهنج ميسحبش المتصفح كله.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">renderer</bdi> لكل <b>موقع</b>، و<bdi dir="ltr" class="nw">plug-in</bdi> لكل <b>نوع إضافة</b> — الاتنين بيتلخبطوا في السؤال.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">renderer</bdi> لكل <b>موقع</b>، و<bdi dir="ltr" class="nw">plug-in</bdi> لكل <b>نوع إضافة</b> — الاتنين بيتلخبطوا في السؤال.</div>
   <div class="trap"><b>Trap:</b> a <b>renderer per website</b> and a <b>plug-in process per plug-in type</b>. The two get swapped in the question.</div>
 
 </article>
@@ -352,10 +345,9 @@
         <li>ليه بتتعاونوا؟ مشاركة معلومات، تسريع <span class="nb">حساب، <bdi dir="ltr" class="nw">modularity</bdi>وكفاية.</span></li>
         <li><span class="nb"><bdi dir="ltr" class="nw">Unbounded</bdi>:</span> المنتج ما بيستناش. <span class="nb"><bdi dir="ltr" class="nw">Bounded</bdi>:</span> بيستنى لو الـ buffer اتملى.</li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> <span class="nb">في <bdi dir="ltr" class="nw">shared memory</bdi>،</span> الـ <bdi dir="ltr" class="nw">OS</bdi> مش هي اللي بتحدد مكان الداتا ولا بتنظّمها — العمليات هي المسؤولة. الـ <bdi dir="ltr" class="nw">OS</bdi> بس بتسمح بإلغاء الحماية عن المنطقة.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <span class="nb">في <bdi dir="ltr" class="nw">shared memory</bdi>،</span> الـ <bdi dir="ltr" class="nw">OS</bdi> مش هي اللي بتحدد مكان الداتا ولا بتنظّمها — العمليات هي المسؤولة. الـ <bdi dir="ltr" class="nw">OS</bdi> بس بتسمح بإلغاء الحماية عن المنطقة.</div>
   <div class="trap"><b>Trap:</b> with shared memory the OS does not place the data or organise it — the processes are responsible. The OS only lifts the protection from the region.</div>
 
 </article>
@@ -384,10 +376,9 @@
         <li>الـ link في المباشر واحد لكل زوج؛ في غير المباشر ممكن يخدم أكتر من عمليتين.</li>
         <li>الخصائص المنطقية: <bdi dir="ltr" class="nw">direct/indirect</bdi> · <bdi dir="ltr" class="nw">sync/async</bdi> · <span class="nb"><bdi dir="ltr" class="wrap nw">automatic/explicit buffering</bdi>.</span></li>
       </ol></div>
-    
+    <div class="trap"><b>فخ:</b> الـ <bdi dir="ltr" class="nw">rendezvous</bdi> معناها إن الاتنين مستنيين بعض (تزامن كامل) — مش معناها رسالة فاضية.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> الـ <bdi dir="ltr" class="nw">rendezvous</bdi> معناها إن الاتنين مستنيين بعض (تزامن كامل) — مش معناها رسالة فاضية.</div>
   <div class="trap"><b>Trap:</b> <b>rendezvous</b> means both sides wait for each other, full synchronisation. It does not mean an empty message.</div>
 
 </article>
