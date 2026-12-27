@@ -841,3 +841,6 @@ table.rb-cmp tr:hover td{background:color-mix(in oklch,var(--c) 13%,transparent)
 /* rf bidi v1: a row that starts in English reads left-to-right, and Latin runs stay intact */
 .rf li,.rf p{unicode-bidi:plaintext}
 .rf li b,.rf li bdi,.rf li span,.rf li i,.rf p b,.rf p bdi,.rf p span{unicode-bidi:isolate}
+
+/* listen row at phone width: keep the chapter title on two calm lines */
+@media (max-width:520px){.listen-t b{font-size:13.5px!important;line-height:1.5!important}.listen-row{gap:9px!important}}
