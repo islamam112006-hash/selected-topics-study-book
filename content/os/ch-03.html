@@ -22,10 +22,10 @@
 <article class="topic" id="topic-o301" data-topic="o301">
 <div class="sub"><span class="num">4.1</span><h3>Program vs process, and the four parts in memory</h3></div>
 <p class="t-ar" dir="rtl">الفرق بين البرنامج والعملية</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>PROGRAM VS PROCESS</span><span class="pb-src" dir="ltr">Process in OS 00b7 p.57</span></div><div class="pb-b" dir="ltr">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>PROGRAM VS PROCESS</span><span class="pb-src" dir="ltr">Process in OS · p.57</span></div><div class="pb-b" dir="ltr">
     <p class="hl">The four parts in memory: text is the code, data is the global variables, heap is memory taken at run time, stack holds function parameters, return addresses and local variables.</p>
 <p>The PC and the registers are the current activity. One program can be several processes — the same program running for several users.</p>
-    <p class="hl">A program is a passive entity stored on disk; a process is active.</p>
+    <p>A program is a passive entity stored on disk; a process is active.</p>
 <p>The program becomes a process when its executable file is loaded into memory.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Part</th><th>What sits there</th></tr>
@@ -66,10 +66,10 @@
 <article class="topic" id="topic-o302" data-topic="o302">
 <div class="sub"><span class="num">4.2</span><h3>The five states, and the arrows between them</h3></div>
 <p class="t-ar" dir="rtl">الخمس حالات — السؤال الطويل</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE FIVE STATES</span><span class="pb-src" dir="ltr">Five-state lifecycle 00b7 p.62</span></div><div class="pb-b" dir="ltr">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE FIVE STATES</span><span class="pb-src" dir="ltr">Five-state lifecycle · p.62</span></div><div class="pb-b" dir="ltr">
     <p class="hl">Five circles: new, ready, running, waiting, terminated.</p>
 <p>The arrows: new → ready; ready → running (the scheduler); running → waiting (an I/O request); waiting → ready (the event happened); running → ready (the quantum ran out); running → terminated. There is no arrow from waiting to running: it passes through ready. One line under each circle in your own words is what makes the drawing yours.</p>
-    <p class="hl">As a process executes it changes state, and the diagram of those states is the long question that repeats.</p>
+    <p>As a process executes it changes state, and the diagram of those states is the long question that repeats.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>State</th><th>Meaning</th></tr>
         <tr><td data-h="State"><b>New</b></td><td data-h="Meaning">The process is being created<span class="tr-ar">يعني البرنامج لسه بيتولد، النظام بيجهز له اللي محتاجه قبل ما يبقى جاهز يشتغل.</span></td></tr>
@@ -106,10 +106,10 @@
 <article class="topic" id="topic-o303" data-topic="o303">
 <div class="sub"><span class="num">4.3</span><h3>The PCB: everything the OS needs to resume you</h3></div>
 <p class="t-ar" dir="rtl">الـ PCB — سبعة حقول</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE PCB</span><span class="pb-src" dir="ltr">PCB 00b7 pp.60201367</span></div><div class="pb-b" dir="ltr">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE PCB</span><span class="pb-src" dir="ltr">PCB · pp.60–67</span></div><div class="pb-b" dir="ltr">
     <p class="hl">The seven fields: state, the PC and the registers — those three are what put the process back where it stopped.</p>
 <p>Scheduling information: priority and queue pointers. Memory information: the memory reserved for the process. Accounting information: CPU time used, elapsed time, limits. I/O status: devices and open files.</p>
-    <p class="hl">Each process has one process control block (also called a task control block).</p>
+    <p>Each process has one process control block (also called a task control block).</p>
 <p>It is the record the OS saves and reloads on every switch.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Field</th><th>Content</th></tr>
@@ -172,10 +172,10 @@
 <article class="topic" id="topic-o304" data-topic="o304">
 <div class="sub"><span class="num">5.1</span><h3>Queues, and what the scheduler is trying to do</h3></div>
 <p class="t-ar" dir="rtl">الطوابير والهدف</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>QUEUES AND THE SCHEDULER</span><span class="pb-src" dir="ltr">CPU scheduling 00b7 pp.82201385</span></div><div class="pb-b" dir="ltr">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>QUEUES AND THE SCHEDULER</span><span class="pb-src" dir="ltr">CPU scheduling · pp.82–85</span></div><div class="pb-b" dir="ltr">
     <p class="hl">Two queues.</p>
 <p>The ready queue holds everything in memory waiting for the CPU; the wait queues hold everything waiting for an event, usually I/O. Processes move between them as their state changes, and the queues are made of the PCBs. The scheduler's goal: high CPU utilisation and fast switching.</p>
-    <p class="hl">The process scheduler selects among available processes for the next execution on a CPU core.</p>
+    <p>The process scheduler selects among available processes for the next execution on a CPU core.</p>
 <p>Its goal: maximise CPU use and switch processes onto the core quickly.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Queue</th><th>Holds</th></tr>
@@ -206,10 +206,10 @@
 <article class="topic" id="topic-o305" data-topic="o305">
 <div class="sub"><span class="num">5.2</span><h3>Context switch: pure overhead</h3></div>
 <p class="t-ar" dir="rtl">الـ context switch</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CONTEXT SWITCH</span><span class="pb-src" dir="ltr">Context switch 00b7 pp.67201370</span></div><div class="pb-b" dir="ltr">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CONTEXT SWITCH</span><span class="pb-src" dir="ltr">Context switch · pp.67–70</span></div><div class="pb-b" dir="ltr">
     <p class="hl">A context switch saves the state of the old process in its PCB and loads the state of the new one.</p>
 <p>That time is overhead: no useful work is done. The more complex the OS and the PCB, the longer the switch. A small quantum in RR means more context switches and more time lost.</p>
-    <p class="hl">A context switch happens when the CPU switches from one process to another.</p>
+    <p>A context switch happens when the CPU switches from one process to another.</p>
 <p>The system saves the state of the old process and loads the saved state of the new one; the context lives in the PCB.</p>
       <ul>
         <li><b>Context-switch time is pure overhead</b>: the system does no useful work while switching.</li>
@@ -265,10 +265,10 @@
 <article class="topic" id="topic-o306" data-topic="o306">
 <div class="sub"><span class="num">6.1</span><h3>fork, exec and wait</h3></div>
 <p class="t-ar" dir="rtl">التلاتة اللي بيعملوا العملية</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FORK, EXEC, WAIT</span><span class="pb-src" dir="ltr">Process creation 00b7 pp.71201375</span></div><div class="pb-b" dir="ltr">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FORK, EXEC, WAIT</span><span class="pb-src" dir="ltr">Process creation · pp.71–75</span></div><div class="pb-b" dir="ltr">
     <p class="hl">fork creates a new process; exec replaces the process's memory with another program; wait lets the parent wait for the child and collect its status.</p>
 <p>The tree is parent, children, grandchildren, each with its own pid. Resources: everything shared, some shared, or nothing shared. Execution: the two run concurrently, or the parent waits.</p>
-    <p class="hl">A parent creates children, which create more processes, forming a tree.</p>
+    <p>A parent creates children, which create more processes, forming a tree.</p>
 <p>Each process is identified and managed by a process identifier, the pid.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Call</th><th>What it does</th></tr>
@@ -300,10 +300,10 @@
 <article class="topic" id="topic-o307" data-topic="o307">
 <div class="sub"><span class="num">6.2</span><h3><span class="exref">exit, abort, and the Chrome example</span></h3></div>
 <p class="t-ar" dir="rtl">الإنهاء — وليه كروم كذا عملية</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>EXIT AND ABORT</span><span class="pb-src" dir="ltr">Process termination 00b7 pp.76201381</span></div><div class="pb-b" dir="ltr">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>EXIT AND ABORT</span><span class="pb-src" dir="ltr">Process termination · pp.76–81</span></div><div class="pb-b" dir="ltr">
     <p class="hl">exit: the process ends itself, returns a status to the parent through wait, and the OS frees its resources.</p>
 <p>abort: the parent ends the child — it used too many resources, its task is done, or the parent is exiting. Chrome: a browser process, a renderer per website, and a plug-in process per plug-in type, so one hung site does not drag the whole browser down.</p>
-    <p class="hl">A process ends itself with exit; a parent can end a child with abort.</p>
+    <p>A process ends itself with exit; a parent can end a child with abort.</p>
       <ul>
         <li><b>exit</b>: the process executes its last statement and asks the OS to delete it. Status data returns to the parent through wait, and the OS deallocates the resources.</li>
         <li><b>abort</b>: the parent terminates a child. Three reasons the deck gives: the child exceeded its allocated resources, the task is no longer required, or the parent is exiting and the OS does not allow a child to outlive its parent.</li>
@@ -354,10 +354,10 @@
 <article class="topic" id="topic-o308" data-topic="o308">
 <div class="sub"><span class="num">7.1</span><h3>Shared memory, and the producer-consumer problem</h3></div>
 <p class="t-ar" dir="rtl">الذاكرة المشتركة والـ producer-consumer</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SHARED MEMORY</span><span class="pb-src" dir="ltr">IPC 00b7 pp.1172013136</span></div><div class="pb-b" dir="ltr">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SHARED MEMORY</span><span class="pb-src" dir="ltr">IPC · pp.117–136</span></div><div class="pb-b" dir="ltr">
     <p class="hl">Shared memory is faster because there is no system call per message, but the processes themselves must not write the same place at the same moment.</p>
 <p>Message passing is easier in distributed systems and better for small data. Processes cooperate to share information, speed up computation, and for modularity and convenience. Unbounded buffer: the producer never waits. Bounded: it waits when the buffer is full.</p>
-    <p class="hl">A process is independent if it shares no data; it is cooperating if it can affect, or be affected by, other processes.</p>
+    <p>A process is independent if it shares no data; it is cooperating if it can affect, or be affected by, other processes.</p>
 <p>Three reasons to cooperate: information sharing, computation speedup, and modularity.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Model</th><th>How it works</th><th>Trade-off</th></tr>
@@ -391,10 +391,10 @@
 <article class="topic" id="topic-o309" data-topic="o309">
 <div class="sub"><span class="num">7.2</span><h3>Message passing: direct, indirect, synchronous</h3></div>
 <p class="t-ar" dir="rtl">الرسايل: مباشر وغير مباشر</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>MESSAGE PASSING</span><span class="pb-src" dir="ltr">IPC message passing 00b7 p.127</span></div><div class="pb-b" dir="ltr">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>MESSAGE PASSING</span><span class="pb-src" dir="ltr">IPC message passing · p.127</span></div><div class="pb-b" dir="ltr">
     <p class="hl">Two operations only: send and receive, with a fixed or a variable message size.</p>
 <p>Direct names the other party; indirect goes through a mailbox or port with its own id. A direct link belongs to one pair; an indirect one can serve more than two processes. The design choices: direct or indirect, synchronous or asynchronous, automatic or explicit buffering.</p>
-    <p class="hl">Message passing lets processes communicate and synchronise without sharing an address space.</p>
+    <p>Message passing lets processes communicate and synchronise without sharing an address space.</p>
 <p>It provides two operations: send(message) and receive(message), with messages of fixed or variable size.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th></th><th>Direct</th><th>Indirect</th></tr>
