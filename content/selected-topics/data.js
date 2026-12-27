@@ -452,3 +452,38 @@ var P3_IDS = ['t51','t52','t53','t54','t55','t56'];
 QUESTIONS = QUESTIONS.filter(function(q){ return P3_IDS.indexOf(q.t) < 0; });
 ESSAYS = ESSAYS.filter(function(e){ return P3_IDS.indexOf(e.t) < 0; });
 QUESTIONS = QUESTIONS.concat(QUESTIONS_P3);
+
+
+/* Phase 4 rebuilt from his book pp.35-38. */
+var QUESTIONS_P4 = [
+{id:'P4-01',t:'t61',src:'Book',q:'The technical goal of Phase 4 is to:',opts:['train the model','understand structure, hidden patterns and anomalies through summaries and graphs','clean the data','collect the data'],ans:1,why:'EDA is understanding, not modelling.'},
+{id:'P4-02',t:'t61',src:'Book',q:'His picture for EDA is:',opts:['a chef tasting the food','a doctor reading X-rays and labs before prescribing','a driver checking the map','a teacher marking exams'],ans:1,why:'You examine before you prescribe.'},
+{id:'P4-03',t:'t61',src:'Book',q:'In Phase 4 you build:',opts:['the first predictive model','no predictive model yet','the dashboard only','the database'],ans:1,why:'Predictive algorithms come later, in modelling.'},
+{id:'P4-04',t:'t61',src:'Book',q:'EDA works with:',opts:['only charts','statistical summaries and visual graphs together','only SQL','only the model'],ans:1,why:'Both summaries and visuals carry the phase.'},
+{id:'P4-05',t:'t61',src:'Book',q:'Why does EDA come before modelling?',opts:['it is faster','so the model is not built on flawed assumptions','it is required by law','it replaces cleaning'],ans:1,why:'Without it you risk building on wrong assumptions or missing insight.'},
+{id:'P4-06',t:'t62',src:'Book',q:'Univariate analysis examines:',opts:['two variables together','one variable at a time','all variables at once','only the target'],ans:1,why:'One column: distribution, spread, central tendency.'},
+{id:'P4-07',t:'t62',src:'Book',q:'A histogram shows:',opts:['the median and the outliers','the frequency distribution and where values concentrate','the correlation','the skewness only'],ans:1,why:'It is the frequency picture of one variable.'},
+{id:'P4-08',t:'t62',src:'Book',q:'A box plot is used to:',opts:['show a frequency table','spot the median, the range and the numerical outliers','plot two variables','draw a trend line'],ans:1,why:'Median, range and outliers at a glance.'},
+{id:'P4-09',t:'t62',src:'Book',q:'Variance and standard deviation measure:',opts:['the central position','how spread out the values are','the tilt of the distribution','the correlation'],ans:1,why:'Spread, not centre.'},
+{id:'P4-10',t:'t62',src:'Book',q:'Skewness tells you:',opts:['how spread the values are','whether the distribution is symmetrical or tilted left or right','the number of outliers','the median'],ans:1,why:'It is the tilt, not the spread.'},
+{id:'P4-11',t:'t63',src:'Book',q:'Bivariate analysis studies:',opts:['one variable','the relationship between two or more variables','the model','the missing values'],ans:1,why:'Interdependencies and correlations.'},
+{id:'P4-12',t:'t63',src:'Book',q:'His example for a scatter plot is:',opts:['age against salary only','ad spend against revenue','row count against columns','time against nothing'],ans:1,why:'Two numerical variables mapped against each other.'},
+{id:'P4-13',t:'t63',src:'Book',q:'A correlation coefficient runs from:',opts:['0 to 1','-1 to +1','-100 to 100','1 to 10'],ans:1,why:'The sign gives the direction, the size gives the strength.'},
+{id:'P4-14',t:'t63',src:'Book',q:'A pair plot gives you:',opts:['one scatter plot','a grid of pairwise scatter plots across all variables','a box plot per variable','a correlation table'],ans:1,why:'Rapid visual comparison across every pair.'},
+{id:'P4-15',t:'t64',src:'Book',q:'EDA ends with:',opts:['a finished model','hypotheses that will be tested later','a dashboard','a cleaned dataset'],ans:1,why:'It is the engine for data-backed hypotheses.'},
+{id:'P4-16',t:'t64',src:'Book',q:'His churn example produced the hypothesis that:',opts:['users like the app','night-shift maintenance latency affects user churn','churn is random','login times do not matter'],ans:1,why:'Noticed while plotting drop-off against login times.'},
+{id:'P4-17',t:'t64',src:'Book',q:'A hypothesis from EDA is:',opts:['a proven result','a testable statement to test formally later','a chart','a metric'],ans:1,why:'EDA proposes; modelling tests.'},
+{id:'P4-18',t:'t65',src:'Book',q:'The foundational plotting library in Python is:',opts:['Seaborn','Matplotlib','Plotly','ggplot2'],ans:1,why:'Seaborn is built on top of it.'},
+{id:'P4-19',t:'t65',src:'Book',q:'Seaborn is:',opts:['a database','built on Matplotlib, with high-level statistical plots','a BI tool','an R package'],ans:1,why:'High-level statistical plots with aesthetic defaults.'},
+{id:'P4-20',t:'t65',src:'Book',q:'Plotly is used for:',opts:['static print charts','interactive web-ready graphs with hover, zoom and pan','dashboards for executives only','data cleaning'],ans:1,why:'Interactive, web-ready.'},
+{id:'P4-21',t:'t65',src:'Book',q:'ggplot2 belongs to:',opts:['Python','R','SQL','Power BI'],ans:1,why:'The Grammar of Graphics implementation in R.'},
+{id:'P4-22',t:'t65',src:'Book',q:'Tableau and Power BI are:',opts:['plotting libraries','drag-and-drop BI tools for executive dashboards','model trainers','databases'],ans:1,why:'They turn exploratory insight into dashboards.'},
+{id:'P4-23',t:'t66',src:'Book',q:'Without EDA the risk is:',opts:['slower code','building complex models on flawed assumptions','bigger files','no dashboard'],ans:1,why:'Or missing critical business insights entirely.'},
+{id:'P4-24',t:'t66',src:'Book',q:'The three activities of Phase 4 in order are:',opts:['cleaning, transformation, modelling','univariate, bivariate and multivariate, hypothesis generation','collect, extract, ingest','train, validate, test'],ans:1,why:'One column, then relationships, then hypotheses.'},
+{id:'P4-25',t:'t66',src:'Book',q:'The book calls EDA:',opts:['the engine of the model','the compass of the entire data pipeline','the 80% rule','the pantry'],ans:1,why:'Get it wrong and everything after it is wrong.'},
+{id:'P4-26',t:'t66',src:'Book',q:'Phase 4 tools listed in the summary are:',opts:['pandas and dplyr only','Matplotlib, Seaborn, Plotly, ggplot2, and Tableau or Power BI','Excel and Word','SQL and Spark'],ans:1,why:'Python libraries, the R ecosystem, and BI dashboards.'}
+];
+var P4_IDS = ['t61','t62','t63','t64','t65','t66'];
+QUESTIONS = QUESTIONS.filter(function(q){ return P4_IDS.indexOf(q.t) < 0; });
+ESSAYS = ESSAYS.filter(function(e){ return P4_IDS.indexOf(e.t) < 0; });
+QUESTIONS = QUESTIONS.concat(QUESTIONS_P4);
