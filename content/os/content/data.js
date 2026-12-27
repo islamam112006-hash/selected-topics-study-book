@@ -1,2 +1,24 @@
-var QUESTIONS = [];
+var QUESTIONS = [
+{id:'OS1-01',t:'o101',src:'Book p.7',q:'Chapter 1 of his book is best described as:',opts:['the arithmetic chapter','the vocabulary chapter: the OS, the machine, storage, protection','the scheduling chapter','the modelling chapter'],ans:1,why:'Everything later stands on these definitions.'},
+{id:'OS1-02',t:'o101',src:'Book p.7',q:'Chapter 1 covers all of these EXCEPT:',opts:['what an operating system is','the storage hierarchy','interrupts and DMA','round robin scheduling'],ans:3,why:'Scheduling comes in the later chapters.'},
+{id:'OS1-03',t:'o101',src:'Book p.7',q:'The chapter is judged by:',opts:['arithmetic','knowing eight ideas and ten small definitions','writing code','drawing charts'],ans:1,why:'Definitions, not calculation.'},
+{id:'OS1-04',t:'o102',src:'Book p.7',q:'The two red frames in each part are:',opts:['the doctor emphasis and the part points','questions and answers','charts and tables','the summary and the exam'],ans:0,why:'That is how the page is read.'},
+{id:'OS1-05',t:'o102',src:'Book p.7',q:'A frame that is not the doctor emphasis is labelled:',opts:['as his emphasis anyway','as the most important thing in the part','as a question','as a trap'],ans:1,why:'The page does not claim a quote that is not there.'},
+{id:'OS1-06',t:'o102',src:'Book p.7',q:'Traps on the page are there to:',opts:['fill space','show the wrong answer examiners like','test the reader','repeat the text'],ans:1,why:'Each trap names the wrong idea and the right one.'},
+{id:'OS1-07',t:'o103',src:'Book p.8',q:'An operating system is:',opts:['a program that manages the hardware','an application like Word','a database','a compiler'],ans:0,why:'It sits between the user and the hardware.'},
+{id:'OS1-08',t:'o103',src:'Book p.8',q:'The two views of an operating system are:',opts:['the user view and the system view','the hardware view and the software view','the local view and the remote view','the old view and the new view'],ans:0,why:'Convenience and performance against resource allocation and control.'},
+{id:'OS1-09',t:'o103',src:'Book p.8',q:'The four components, bottom to top, are:',opts:['users, applications, OS, hardware','hardware, operating system, application programs, users','OS, hardware, users, applications','applications, users, hardware, OS'],ans:1,why:'Hardware first, users last.'},
+{id:'OS1-10',t:'o104',src:'Book p.8',q:'Which is NOT something the OS is responsible for?',opts:['allocating resources among programs','controlling program execution','writing the business report','protecting programs from each other'],ans:2,why:'The report belongs to the analyst.'},
+{id:'OS1-11',t:'o104',src:'Book p.8',q:'Multiprogramming increases:',opts:['memory size','CPU utilization','disk speed','screen size'],ans:1,why:'The CPU stays busy while one program waits.'},
+{id:'OS1-12',t:'o104',src:'Book p.8',q:'Time sharing is the logical extension of:',opts:['multiprocessing','multiprogramming','clustering','virtualization'],ans:1,why:'Many users sharing the machine in turns.'},
+{id:'OS1-13',t:'o105',src:'Book pp.16-17',q:'An interrupt is:',opts:['a hardware or software signal that makes the CPU stop and serve','a program error only','a type of memory','a scheduling policy'],ans:0,why:'The device raises it, the CPU dispatches it.'},
+{id:'OS1-14',t:'o105',src:'Book pp.16-17',q:'The table of pointers holding the addresses of the service routines is the:',opts:['page table','interrupt vector','file table','process table'],ans:1,why:'The interrupt vector.'},
+{id:'OS1-15',t:'o105',src:'Book p.17',q:'The order of an interrupt is:',opts:['handled, signalled, caught','raised by the device, caught by the CPU, dispatched to the handler','dispatched, raised, caught','caught, raised, handled'],ans:1,why:'Raise, catch, dispatch.'},
+{id:'OS1-16',t:'o106',src:'Book pp.10-16',q:'The four hardware pieces named in the chapter include all EXCEPT:',opts:['the CPU','the memory','the I/O devices','the compiler'],ans:3,why:'The compiler is software.'},
+{id:'OS1-17',t:'o106',src:'Book p.16',q:'The bus is:',opts:['a storage device','the path that carries data between the pieces','a program','a file system'],ans:1,why:'It connects the pieces.'},
+{id:'OS1-18',t:'o106',src:'Book pp.22-24',q:'DMA lets a device:',opts:['move data to memory without the CPU copying each byte','run a program','store files','schedule processes'],ans:0,why:'The CPU is interrupted once, at the end.'},
+{id:'OS1-19',t:'o107',src:'Book pp.18-21',q:'The storage hierarchy runs:',opts:['from slow and cheap at the top to fast and expensive','from fast and expensive at the top to slow and cheap at the bottom','randomly','by file size'],ans:1,why:'Registers, cache, main memory, disk, tape.'},
+{id:'OS1-20',t:'o107',src:'Book p.18',q:'Main memory is:',opts:['non volatile','volatile','read only','a cache'],ans:1,why:'It loses its content when power goes.'},
+{id:'OS1-21',t:'o107',src:'Book p.20',q:'A cache is used to:',opts:['store files forever','hold recently used data so the gap in speed is bridged','replace the disk','run programs'],ans:1,why:'It absorbs a speed difference.'}
+];
 var ESSAYS = [];
