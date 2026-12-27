@@ -85,7 +85,8 @@
 <p class="t-ar" dir="rtl">تعريف الـ OS والفرق بين نظرة المستخدم ونظرة النظام</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEFINITION · TWO VIEWS</span><span class="pb-src" dir="ltr">§1.2 · p.8</span></div><div class="pb-b" dir="ltr">
     <p class="en-core"><b>Core idea.</b> An operating system is a program, but a special kind: it controls the hardware and shares the resources among the programs. One program is always running — the kernel — and it stays in memory while everything else comes and goes. The user view is convenience and performance; the system view is allocating resources and controlling them so no program damages another. The four components, bottom to top: hardware, the operating system, application programs, users.</p>
-    <p class="hl">An operating system is a program that manages the computer hardware</span>. It acts as an intermediary between the user and the hardware, and it is the program that is always running — the <b>kernel</b>.</p>
+    <p class="hl">An operating system is a program that manages the computer hardware.</p>
+<p>It acts as an intermediary between the user and the hardware, and it is the program that is always running — the kernel.</p>
     <div class="tw-scroll"><table class="rb-cmp rbc-h">
       <tr><th>View</th><th>What it means</th><th>Example</th></tr>
       <tr><td data-h="View"><b>User view</b></td><td data-h="What it means">Convenience: make the machine easy to use; on a phone or a laptop, performance and battery matter more than resource sharing<span class="tr-ar">يعني الجهاز يبقى سهل ومريح لك، مش لازم تعرف هو شغال إزاي من جوه، واللي يهمك السرعة والبطارية أكتر من إنه يتقسم بين كذا حد.</span></td><td data-h="Example">You open an app, you don't think about the CPU</td></tr>
@@ -173,7 +174,8 @@
 <p class="t-ar" dir="rtl">الـ interrupt — إزاي الهاردوير بينادي على الـ OS</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>INTERRUPTS · THE HARDWARE'S CALL</span><span class="pb-src" dir="ltr">§1.4 · pp.16–17</span></div><div class="pb-b" dir="ltr">
     <p class="en-core"><b>Core idea.</b> The CPU does not know that I/O has finished unless something tells it, and the thing that tells it is the <b>interrupt</b>. The device controller raises an interrupt on the bus; the CPU stops, saves where it was, and reads the <b>interrupt vector</b> to know where to go. A <b>trap</b> is the same mechanism from software: a system call, or a fault such as dividing by zero. That is what gets a program into kernel mode, the dangerous mode. <b>DMA</b> exists for speed: instead of the CPU moving byte by byte and interrupting on every byte, the controller moves a whole block and interrupts once.</p>
-    <p class="hl">An operating system is interrupt driven</span>: the CPU sits in a loop until something interrupts it. A device controller raises an interrupt on the bus; the CPU stops, saves the address of the interrupted instruction, and jumps to the <b>interrupt service routine</b> found through the <b>interrupt vector</b>.</p>
+    <p class="hl">An operating system is interrupt driven: the CPU sits in a loop until something interrupts it.</p>
+<p>A device controller raises an interrupt on the bus; the CPU stops, saves the address of the interrupted instruction, and jumps to the interrupt service routine found through the interrupt vector.</p>
     <div class="tw-scroll"><table class="rb-cmp rbc-h">
       <tr><th>Term</th><th>Meaning</th></tr>
       <tr><td data-h="Term"><b>Interrupt</b></td><td data-h="Meaning">A hardware signal that something needs attention (I/O finished, a key was pressed, a timer fired)<span class="tr-ar">يعني إشارة جاية من جهاز بتقاطع المعالج وتقوله بص، فيه حاجة محتاجة منك دلوقتي، فسيب اللي في إيدك وروح شوفها.</span></td></tr>
@@ -276,7 +278,8 @@
       <tr><td data-h="Level"><b>Magnetic disk</b></td><td data-h="Volatile?">No</td><td data-h="Note">Cheap, large, mechanical<span class="tr-ar">رخيص وبيشيل كتير، بس فيه أجزاء ميكانيكية بتلف فبطيء.</span></td></tr>
       <tr><td data-h="Level"><b>Optical / magnetic tape</b></td><td data-h="Volatile?">No</td><td data-h="Note">Slowest; tape is for backup and archive<span class="tr-ar">أبطأ حاجة، والتُيوب بتتستخدم للنسخ الاحتياطي والأرشيف مش للشغل اليومي.</span></td></tr>
     </table></div>
-    <p class="hl">Caching</span> is copying information into a faster level temporarily. It works because programs show <b>locality</b>: they reuse the same data and the same region of memory.</p>
+    <p class="hl">Caching is copying information into a faster level temporarily.</p>
+<p>It works because programs show locality: they reuse the same data and the same region of memory.</p>
     
     
   </div>
@@ -387,7 +390,8 @@
 <p class="t-ar" dir="rtl">الـ bootstrap — أول برنامج بيشتغل</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>BOOTSTRAP AND STARTUP</span><span class="pb-src" dir="ltr">§1.3 · pp.13–15</span></div><div class="pb-b" dir="ltr">
     <p class="en-core"><b>Core idea.</b> The bootstrap sits in <b>ROM</b> (or firmware): not on the disk and not in RAM. Its job is to set the machine up — registers, controllers, memory — and then load the kernel and start it.</p>
-    <p class="hl">The bootstrap program is loaded at power-up or reboot</span>. It sits in <b>ROM</b> (or firmware), initialises all aspects of the system — registers, device controllers, memory contents — and then loads the operating system kernel and starts it.</p>
+    <p class="hl">The bootstrap program is loaded at power-up or reboot.</p>
+<p>It sits in ROM (or firmware), initialises all aspects of the system — registers, device controllers, memory contents — and then loads the operating system kernel and starts it.</p>
     
   </div>
   <div class="rf rf-rep"><div class="rf-h">📌 خلاصة الجزء</div>
@@ -500,7 +504,8 @@
 <p class="t-ar" dir="rtl">الـ virtualization — نظام جوه نظام</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>VIRTUALIZATION</span><span class="pb-src" dir="ltr">§1.8 · pp.39–43</span></div><div class="pb-b" dir="ltr">
     <p class="en-core"><b>Core idea.</b> A <b>VMM</b>, or hypervisor, runs on the host and makes a whole operating system run as if it owned a machine of its own. Each guest believes it has the hardware; in fact it is taking resources from the host underneath it.</p>
-    <p class="hl">Virtualization lets operating systems run as applications within other operating systems</span>. A <b>virtual machine manager (VMM)</b> runs on the host and gives each guest its own virtual CPU, memory and devices.</p>
+    <p class="hl">Virtualization lets operating systems run as applications within other operating systems.</p>
+<p>A virtual machine manager (VMM) runs on the host and gives each guest its own virtual CPU, memory and devices.</p>
   </div><div class="rf rf-rep"><div class="rf-h">📌 خلاصة الجزء</div>
       <p dir="rtl"><b></p><p class="qline-ltr" dir="ltr"><span class="qen">«…… is a technology that allows operating systems to run as applications within other operating systems»</p><p dir="rtl"></b> — <span class="nb">الإجابة <bdi dir="ltr" class="nw">Virtualization</bdi>، ودي كلمة بتتكرر كتير.</span><span class="exref"> جت بنصها في ورقة 2024 (الاختيارات كانت </span><bdi dir="ltr" class="wrap nw">Database / Wireless / None / Virtualization</bdi>).</p>
     </div></div>
