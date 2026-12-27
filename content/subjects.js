@@ -518,7 +518,7 @@ window.STUDY = {
      "en": "Chapter 6: ER models (knowledge only)",
      "file": "content/db/ch-06.html",
      "accent": "amber",
-     "topics": ["b601","b602","b603"]
+     "topics": []
     }
    ]
   }
