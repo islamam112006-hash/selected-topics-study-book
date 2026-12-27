@@ -67,4 +67,8 @@ var QUESTIONS = [
 {id:'D065',t:'b602',src:'Databases',q:'In an ER diagram a relationship is drawn as …',opts:['A rectangle','A diamond','An ellipse','A double rectangle'],ans:1,why:'Relationships are diamonds, and they can carry their own attributes.'},
 {id:'D066',t:'b602',src:'Databases',q:'A recursive relationship relates an entity class to itself.',opts:['True','False'],ans:0,why:'An example is an employee who manages other employees: both sides are the same entity class.'},
 {id:'D067',t:'b602',src:'Databases',q:'How is a many-to-many relationship mapped to tables?',opts:['A foreign key on one side','A foreign key on both sides of the same table','Its own table whose key is the pair of keys of the two sides','It cannot be mapped'],ans:2,why:'Many-to-many needs a join table whose primary key is the pair of keys of the two sides.'},
+
+{id:'D068',t:'b603',src:'Databases',q:'Each entity class in the ER model becomes …',opts:['A column','A table','A foreign key','A join table'],ans:1,why:'Each entity class becomes a table and its attributes become the columns.'},
+{id:'D069',t:'b603',src:'Databases',q:'A one-to-many relationship is mapped to tables by putting a foreign key on the many side.',opts:['True','False'],ans:0,why:'One-to-many becomes a foreign key on the many side; one-to-one can put it on either side.'},
+{id:'D070',t:'b603',src:'Databases',q:'How is a many-to-many relationship mapped to tables?',opts:['A foreign key on the one side','A join table whose primary key is the pair of keys of the two sides','A single column in the first table','It cannot be mapped'],ans:1,why:'Many-to-many becomes its own table whose primary key is the pair of keys of the two sides.'},
 ];
