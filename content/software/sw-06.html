@@ -1,0 +1,155 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.rf{border:2px solid var(--bad);border-radius:16px;background:var(--bad-soft);margin:12px 0;overflow:hidden}
+.rf-b{display:block;background:var(--bad);color:#fff;font:800 11px var(--mono);padding:6px 12px;letter-spacing:.06em}
+.rf-h{padding:10px 14px 12px}
+.rf ul{margin:0;padding-inline-start:18px}
+.rf li{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="sw-06" data-c="indigo"><div class="part-num">06</div><div class="part-k"><bdi dir="ltr">LECTURE 6</bdi> · رسم الأنشطة ورسم الحالة</div><h2>Two behavioural diagrams: <em>activity</em> flow, and <em>state</em> change</h2></section>
+
+<section class="listen" dir="rtl"><div class="listen-h"><b>🎧 اسمع المحاضرة كاملة</b></div>
+<div class="listen-row"><span class="listen-n"><bdi dir="ltr" class="nw">06</bdi></span><div class="listen-t"><b>المحاضرة السادسة: رسم الأنشطة ورسم الحالة</b></div><audio preload="none" controls controlsList="nodownload" data-src="audio/sw-06.ogg"></audio></div></section>
+
+<article class="topic" id="topic-s601" data-topic="s601">
+<div class="sub"><span class="num">6.1</span><h3>Activity diagrams: a flowchart of the process</h3></div>
+<p class="t-ar" dir="rtl">رسم الأنشطة: فلوشارت للعملية</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>STEP BY STEP · PARALLEL · WHO DOES WHAT</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 4–5</span></div><div class="pb-b" dir="rtl">
+<p class="hl">رسم الأنشطة بيدي نظرة مبسطة خطوة خطوة للنظام أثناء عملية، وبيبين الخطوات وترتيبها واللي بيتعمل بالتوازي ونقاط القرار.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>منظوره</td><td>منظور العملية <bdi dir="ltr">process perspective</bdi>، وشبيه بالفلوشارت</td></tr>
+<tr><td>بيعرض إيه</td><td>خطوات اسمها أنشطة <bdi dir="ltr">activities</bdi>، وتسلسلها، واللي ممكن يتعمل بالتوازي، ونقاط القرار والتفرعات</td></tr>
+<tr><td>ممكن يمتد</td><td>يوضح مين المسؤول عن كل نشاط</td></tr>
+<tr><td>النشاط</td><td>مهمة ممكن يعملها شخص أو كمبيوتر</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s602" data-topic="s602">
+<div class="sub"><span class="num">6.2</span><h3>The elements: start, stop, fork, join, note</h3></div>
+<p class="t-ar" dir="rtl">العناصر: البداية والنهاية والتفريع والدمج والملاحظة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE COFFEE EXAMPLE, STEP BY STEP</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 6–11</span></div><div class="pb-b" dir="rtl">
+<p class="hl">العناصر الأساسية أنشطة وانتقالات، وأول نشاط يخلص بيفعّل الانتقال اللي بعده، والبداية والنهاية دايرتين مليانين.</p>
+<table class="tb">
+<tr><th>العنصر</th><th>شكله ومعناه</th></tr>
+<tr><td>النشاط والانتقال</td><td>العناصر الأساسية، وخلاص النشاط بيفعّل الانتقال الخارج منه، ولما الانتقال الداخل يتفعل النشاط يبدأ</td></tr>
+<tr><td>البداية والنهاية</td><td>نشاطين معرّفين مسبقاً <bdi dir="ltr">start</bdi> و<bdi dir="ltr">stop</bdi>، بيتنرسموا دايرتين مليانين، وممكن يكون فيه أكتر من نقطة نهاية لو ده بيوضح أكتر</td></tr>
+<tr><td>أعمدة التزامن <bdi dir="ltr">synchronization bars</bdi></td><td>خطوط أفقية عريضة، العليا تفريع <bdi dir="ltr">fork</bdi> والتحتانية دمج <bdi dir="ltr">join</bdi>، واللي بينهم بيتنفذ بالتوازي</td></tr>
+<tr><td>الملاحظة <bdi dir="ltr">note</bdi></td><td>مستطيل طرفه الأعلى اليمين مطوي، وبيتعلق بالعنصر بخط متقطع</td></tr>
+</table>
+<p>ومثال المحاضرة عملية تحضير مشروب ساخن: املأ الكاتيل بماية، واغلي الماية، وبعدها القهوة، وأخيراً الكوباية. والمطلوب بعدها تعيد رسم الرسم بحيث تتأكد إن الكوباية نضيفة، ولو مش نضيفة تغسلها.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s603" data-topic="s603">
+<div class="sub"><span class="num">6.3</span><h3>Decisions, guards, and merge nodes</h3></div>
+<p class="t-ar" dir="rtl">القرارات والشروط وعُقد الدمج</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ONE GUARD MUST BE TRUE</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 12–13</span></div><div class="pb-b" dir="rtl">
+<p class="hl">كل انتقال خارج من معيّن القرار له شرط <bdi dir="ltr">guard</bdi> بيحدد المسار، ولازم واحد بس من الشروط يتحقق.</p>
+<table class="tb">
+<tr><th>العنصر</th><th>معناه</th></tr>
+<tr><td>معيّن القرار <bdi dir="ltr">decision</bdi></td><td>شكل معيّن، وكل انتقال خارج منه له شرط بيحدد المسار اللي هيتاخد</td></tr>
+<tr><td>القاعدة</td><td>لازم يتحقق شرط واحد بالظبط من الشروط المتعلقة، فدايماً فيه انتقال واحد بيتاخد</td></tr>
+<tr><td>عقدة الدمج <bdi dir="ltr">merge</bdi></td><td>نفس شكل المعيّن، بتجمع المسارات البديلة المتعارضة، وبيوصلها مسار واحد بس للخارج</td></tr>
+</table>
+<p>والفرق بيتفرض بالمعيّنات للانتقالات البديلة، وأعمدة التزامن للتفريع <bdi dir="ltr">fork</bdi> والدمج <bdi dir="ltr">join</bdi> المتوازي.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s604" data-topic="s604">
+<div class="sub"><span class="num">6.4</span><h3>Swim-lanes: who is responsible</h3></div>
+<p class="t-ar" dir="rtl">الـ swim-lanes: مين المسؤول</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE LIBRARY LENDING EXAMPLE</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 14–17</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الـ <bdi dir="ltr">swim-lanes</bdi> بتقسم الرسم لمقاطع متوازية، كل مقطع فيه اسم دور وفي أنشطته، والانتقالات بتتنقل من مقطع لمقطع.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>بتعمل إيه</td><td>بتجمع الأنشطة المرتبطة بأدوار مختلفة، وبتوضح الدور المسؤول عن كل نشاط</td></tr>
+<tr><td>امتى تستخدمها</td><td>لما الموديل فيه أكتر من دور، فتقدر تحدد مين مسؤول عن نشاط معين وفي أي مرحلة كل دور بيتفاعل</td></tr>
+<tr><td>مثال المكتبة</td><td>المقطع الشمال فيه أنشطة عضو المكتبة وقت الاستعارة، والمقطع اليمين فيه نظام الخدمة الذاتية للمكتبة لنفس العملية، يعني إصدار نسخة الكتاب</td></tr>
+</table>
+<p>وقصة الاستعارة في المحاضرة: العضو بيبص على الرفوف ويختار نسخة، وياخد عدد كتب في حدود معينة، وبعد مدة المكتبة بتتوقع إرجاع الكتب. ووقت الاستعارة بيستنى في الطابور ويسلم الكتب لأمين المكتبة، والأمين بيسجل كل استعارة جديدة قبل ما يسلم الكتب، وبعدها بيستعد للعضو اللي بعده.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s605" data-topic="s605">
+<div class="sub"><span class="num">6.5</span><h3>Multiple initial and final nodes</h3></div>
+<p class="t-ar" dir="rtl">أكتر من نقطة بداية ونهاية</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CONCURRENCY · END ALL · END ONE PATH</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 21–23</span></div><div class="pb-b" dir="rtl">
+<p class="hl">أكتر من نقطة بداية بتمثل التوازي، وأكتر من نقطة نهاية الرسم أول واحدة توصل بتقفل النشاط كله، ونقطة نهاية المسار بتقفل مسار واحد بس.</p>
+<table class="tb">
+<tr><th>الحالة</th><th>معناها</th></tr>
+<tr><td>أكتر من بداية</td><td>لموديل التوازي، يعني أكتر من مسار تنفيذ ممكن يكون شغال في نفس الوقت. مثال المحاضرة: لو نشاط «محاضرة» اتفعل، نقطتي البداية بيتفعلوا والمسارين بيشتغلوا، واحد لأنشطة الطلبة وواحد لأنشطة المحاضر، وفي «كتابة الامتحان» المسارين بيتدموا</td></tr>
+<tr><td>أكتر من نهاية</td><td>أول نقطة نهاية توصلها التنفيذ بتنهي النشاط كله. مثال: المشاركة في الكورس بتنتهي لو الواجب منتجحش أو الامتحان اتاخد</td></tr>
+<tr><td>نهاية المسار <bdi dir="ltr">flow final</bdi></td><td>لو عايز تنهي مسار تنفيذ واحد بس وتسيب المسارات التانية شغالة، بتستخدم نقطة نهاية المسار</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s606" data-topic="s606">
+<div class="sub"><span class="num">6.6</span><h3>Event-driven modelling and state diagrams</h3></div>
+<p class="t-ar" dir="rtl">النمذجة بالاحداث ورسم الحالة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FINITE STATES · EVENTS CAUSE TRANSITIONS</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 25–27</span></div><div class="pb-b" dir="rtl">
+<p class="hl">رسم الحالة بيوضح حالات النظام والأحداث اللي بتعمل انتقال من حالة لحالة، ومش بيوضح تدفق الداتا جوه النظام.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>النمذجة بالاحداث</td><td>بتوضح النظام بيرد إزاي على أحداث خارجية وداخلية، والنظام له عدد محدود من الحالات، والأحداث ممكن تعمل انتقال</td></tr>
+<tr><td>الرسم المدعوم</td><td><bdi dir="ltr">UML</bdi> بيدعم النمذجة بالأحداث برسم الآلة الحالة <bdi dir="ltr">State Machine Diagram</bdi> أو رسم الحالة</td></tr>
+<tr><td>بيعرض إيه</td><td>حالات النظام والأحداث اللي بتسبب الانتقال، ومش بيعرض تدفق الداتا</td></tr>
+<tr><td>مثال بسيط</td><td>قاعة محاضرات ليها حالتين: فاضية أو مشغولة، ولما محاضرة تبدأ الحالة تبقى مشغولة، ولما تخلص وتتحرر ترجع فاضية</td></tr>
+</table>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الشيت النهائي · المحاضرة السادسة</span><div class="rf-h"><ul>
+<li>اختيار: الـ <bdi dir="ltr">UML</bdi> بيدعم النمذجة بالأحداث باستخدام ……… ؟ الجواب رسم الآلة الحالة <bdi dir="ltr">State Machine Diagram</bdi>. (النهائي · س٦٨)</li>
+<li>اختيار: إيه اللي مش مدعوم في الـ <bdi dir="ltr">UML</bdi> من ناحية النمذجة المعتمدة على الداتا؟ الجواب الرسومات اللي مش من التلاتاشر نوع. (النهائي · س٦٩)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s607" data-topic="s607">
+<div class="sub"><span class="num">6.7</span><h3>Drawing a state: entry, exit, do</h3></div>
+<p class="t-ar" dir="rtl">رسم الحالة: الدخول والخروج والأثناء</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE ROUNDED RECTANGLE AND ITS TWO SECTIONS</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 28–31</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الحالة مستطيل بحواف مدورة فيه اسمها، ولو ليها أنشطة داخلية بيتقسم لقسمين: فوق الاسم وتحت الأنشطة.</p>
+<table class="tb">
+<tr><th>النشاط الداخلي</th><th>معناه</th></tr>
+<tr><td><bdi dir="ltr">Entry</bdi></td><td>اللي بيحصل لما النظام يدخل الحالة</td></tr>
+<tr><td><bdi dir="ltr">Exit</bdi></td><td>اللي بيحصل لما النظام يخرج من الحالة</td></tr>
+<tr><td><bdi dir="ltr">Do</bdi></td><td>اللي بيحصل والنظام جوه الحالة</td></tr>
+</table>
+<p>والتلاتة دول أكتر الفئات استخداماً، وممكن تضيف غيرهم لو محتاج. ومثال المحاضرة جهاز الفاكس وليه حالتين: في الإرسال، وخامل.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s608" data-topic="s608">
+<div class="sub"><span class="num">6.8</span><h3>Adding details to a transition</h3></div>
+<p class="t-ar" dir="rtl">تفاصيل الانتقال</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>EVENT AND GUARD</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 32–34</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الانتقال ليه خاصيتين: الحدث اللي بيفعّله والشرط اللي بيسمح بتنفيذه.</p>
+<table class="tb">
+<tr><th>الخاصية</th><th>معناها</th></tr>
+<tr><td><bdi dir="ltr">Event</bdi></td><td>الحدث، أو المحفز <bdi dir="ltr">trigger</bdi>، اللي بيعمل انتقال الحالة</td></tr>
+<tr><td><bdi dir="ltr">Guard</bdi></td><td>الشرط، أو الحالة <bdi dir="ltr">condition</bdi>، اللي بتمكّن تنفيذ الانتقال</td></tr>
+</table>
+<p>ومثال المحاضرة على التفاصيل جهاز الفاكس والأسانسير، والتلميح في آخر سلايد إن العربية هي الأسانسير في المثال.</p>
+</div></div>
+</article>

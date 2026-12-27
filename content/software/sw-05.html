@@ -1,0 +1,208 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.rf{border:2px solid var(--bad);border-radius:16px;background:var(--bad-soft);margin:12px 0;overflow:hidden}
+.rf-b{display:block;background:var(--bad);color:#fff;font:800 11px var(--mono);padding:6px 12px;letter-spacing:.06em}
+.rf-h{padding:10px 14px 12px}
+.rf ul{margin:0;padding-inline-start:18px}
+.rf li{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="sw-05" data-c="teal"><div class="part-num">05</div><div class="part-k"><bdi dir="ltr">LECTURE 5</bdi> · نمذجة النظام والـ use cases</div><h2>Modelling with <em>UML</em>: use cases, actors, and the arrows between them</h2></section>
+
+<section class="listen" dir="rtl"><div class="listen-h"><b>🎧 اسمع المحاضرة كاملة</b></div>
+<div class="listen-row"><span class="listen-n"><bdi dir="ltr" class="nw">05</bdi></span><div class="listen-t"><b>المحاضرة الخامسة: نمذجة النظام والـ use cases</b></div><audio preload="none" controls controlsList="nodownload" data-src="audio/sw-05.ogg"></audio></div></section>
+
+<article class="topic" id="topic-s501" data-topic="s501">
+<div class="sub"><span class="num">5.1</span><h3>System modelling, and when you use it</h3></div>
+<p class="t-ar" dir="rtl">نمذجة النظام، وامتى بتستخدمها</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ABSTRACT MODELS · THREE TIMES</span><span class="pb-src" dir="ltr">his lecture 5 deck · slides 4–5</span></div><div class="pb-b" dir="rtl">
+<p class="hl">نمذجة النظام عملية عمل موديلات مجردة للنظام، كل موديل بيعرض منظور مختلف، وتمثيل النظام بقى يعني رسمه بترميز جرافيكي مبني على <bdi dir="ltr">UML</bdi>.</p>
+<table class="tb">
+<tr><th>امتى بتستخدم</th><th>الموديل بيعمل إيه</th></tr>
+<tr><td>في هندسة المتطلبات</td><td>بيساعد في استخلاص متطلبات النظام</td></tr>
+<tr><td>في عملية التصميم</td><td>بيوصف النظام للمهندسين اللي بينفذوه</td></tr>
+<tr><td>بعد التنفيذ</td><td>بيوثق تركيب النظام وطريقة تشغيله</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s502" data-topic="s502">
+<div class="sub"><span class="num">5.2</span><h3>UML: thirteen diagrams, two families</h3></div>
+<p class="t-ar" dir="rtl">الـ UML: تلاتاشر رسم، وعيلتين</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>STRUCTURAL · BEHAVIOURAL</span><span class="pb-src" dir="ltr">his lecture 5 deck · slides 6–7</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الـ <bdi dir="ltr">UML</bdi> مجموعة تلاتاشر نوع رسم لنمذجة أنظمة السوفتوير، ومقسمين لعيلتين: تركيبية وسلوكية.</p>
+<table class="tb">
+<tr><th>الرسومات التركيبية <bdi dir="ltr">structural</bdi></th><th>الرسومات السلوكية <bdi dir="ltr">behavioural</bdi></th></tr>
+<tr><td><bdi dir="ltr">Class</bdi></td><td><bdi dir="ltr">Use Case</bdi></td></tr>
+<tr><td><bdi dir="ltr">Object</bdi></td><td><bdi dir="ltr">Sequence</bdi></td></tr>
+<tr><td><bdi dir="ltr">Component</bdi></td><td><bdi dir="ltr">Activity</bdi></td></tr>
+<tr><td><bdi dir="ltr">Composite Structure</bdi></td><td><bdi dir="ltr">State Machine</bdi></td></tr>
+<tr><td><bdi dir="ltr">Deployment</bdi></td><td><bdi dir="ltr">Communication</bdi></td></tr>
+<tr><td><bdi dir="ltr">Package</bdi></td><td><bdi dir="ltr">Interaction Overview</bdi></td></tr>
+<tr><td>—</td><td><bdi dir="ltr">Timing</bdi></td></tr>
+</table>
+<p>ستة تركيبية وسبعة سلوكية، ومجموعهم تلاتاشر.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الشيت النهائي · المحاضرة الخامسة</span><div class="rf-h"><ul>
+<li>اختيار: الـ <bdi dir="ltr">UML</bdi> بقى معيار فعال لوصف إيه؟ الجواب نمذجة أنظمة السوفتوير. (النهائي · س٦١)</li>
+<li>اختيار: رسمين من الـ <bdi dir="ltr">UML</bdi> بيمثلوا نمذجة التفاعل <bdi dir="ltr">interaction modeling</bdi>؟ الجواب <bdi dir="ltr">Use Case</bdi> و<bdi dir="ltr">Sequence</bdi>. (النهائي · س٧٢)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s503" data-topic="s503">
+<div class="sub"><span class="num">5.3</span><h3>Use case modelling: the two things it shows</h3></div>
+<p class="t-ar" dir="rtl">نمذجة حالات الاستخدام: بترسم إيه</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>USE CASES AND ACTORS</span><span class="pb-src" dir="ltr">his lecture 5 deck · slides 8–9</span></div><div class="pb-b" dir="rtl">
+<p class="hl">نمذجة حالات الاستخدام بتدعم استخلاص المتطلبات لأنها بتوصف المستخدم بيتوقع إيه من النظام، وبتوريك حاجتين: حالات الاستخدام والممثلين.</p>
+<table class="tb">
+<tr><th>العنصر</th><th>معناه</th></tr>
+<tr><td><bdi dir="ltr">Use case</bdi></td><td>النظام المفروض يعمل إيه</td></tr>
+<tr><td><bdi dir="ltr">Actor</bdi></td><td>أي شخص أو حاجة بره نطاق النظام بس بتتفاعل معاه، فرد أو مجموعة أو شركة</td></tr>
+<tr><td>دورها</td><td>أداة نقاش بين المطور والمستخدم، وبتوفر لغة مشتركة للاتفاق على وظايف النظام</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s504" data-topic="s504">
+<div class="sub"><span class="num">5.4</span><h3>Drawing it: the ellipse, the box, and the boundary</h3></div>
+<p class="t-ar" dir="rtl">الرسم: الشكل البيضاوي والصندوق وحدود النظام</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SYMBOLS AND THE SYSTEM BOUNDARY</span><span class="pb-src" dir="ltr">his lecture 5 deck · slides 10–13</span></div><div class="pb-b" dir="rtl">
+<p class="hl">حالة الاستخدام بتترسم شكل بيضاوي فيه اسمها، والممثلين بره مستطيل بيمثل حدود النظام.</p>
+<table class="tb">
+<tr><th>العنصر</th><th>تفاصيله</th></tr>
+<tr><td>شكل حالة الاستخدام</td><td>فيه أكتر من بديل كلهم صح، بس الأول هو الشائع: شكل بيضاوي فيه اسم الحالة</td></tr>
+<tr><td>حدود النظام <bdi dir="ltr">system boundary</bdi></td><td>مستطيل حوالين حالات الاستخدام، وبيفرز بين المكونات الداخلية والخارجية، فالممثلين خارجيين والحالات داخلية</td></tr>
+<tr><td>استخدامها</td><td>اختيارية في <bdi dir="ltr">UML</bdi>، وبنستخدمها لما النظام معقد وفيه أكتر من نظام فرعي</td></tr>
+</table>
+<p>ومثال المحاضرة: نظام إدارة الطلبة، والممثل أستاذ، والحالات: استعلام عن بيانات طالب، وإصدار شهادة، وإعلان امتحان. ومثال تاني نظام فندق: عمل حجز وتسجيل دخول وتسجيل خروج، والحجز ممكن يعمله موظف الاستقبال أو الضيف عن طريق التليفون أو الويب.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s505" data-topic="s505">
+<div class="sub"><span class="num">5.5</span><h3>Who the actors are: primary against secondary</h3></div>
+<p class="t-ar" dir="rtl">الممثلين: أساسي وثانوي</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>HUMAN OR NOT · WHO STARTS IT</span><span class="pb-src" dir="ltr">his lecture 5 deck · slides 14–15</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الممثل ممكن يكون إنسان أو غير إنسان زي سيرفر الإيميل، والأساسي هو اللي بيبدأ الحالة وبيستفيد منها، والثانوي بيساعد من غير فايدة مباشرة.</p>
+<table class="tb">
+<tr><th>النوع</th><th>معناه</th><th>السؤال اللي بيفرق</th></tr>
+<tr><td>إنسان أو غير إنسان</td><td>زي طالب أو أستاذ، أو سيرفر إيميل</td><td>—</td></tr>
+<tr><td>أساسي <bdi dir="ltr">primary</bdi></td><td>بيبدأ تنفيذ حالة الاستخدام وبياخد فايدة فعلية منها</td><td>مين اللي بيبدأ الحالة؟</td></tr>
+<tr><td>ثانوي <bdi dir="ltr">secondary</bdi></td><td>بيساعد الممثل الأساسي يكمل الحالة ومبياخدش فايدة مباشرة</td><td>مين اللي بيساعد أو بيقدم خدمة؟</td></tr>
+</table>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٢ · اللي بيتكرر في الشيت النهائي · المحاضرة الخامسة</span><div class="rf-h"><ul>
+<li>صح أم خطأ: الممثل في حالة الاستخدام دايماً شخص بيمثل دور ممكن ناس مختلفة تلعبه. خطأ، لأن الممثل ممكن يكون غير إنسان زي سيرفر الإيميل. (النهائي · س٢٣ وس٥٦)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-s506" data-topic="s506">
+<div class="sub"><span class="num">5.6</span><h3>Use case descriptions: the six parts</h3></div>
+<p class="t-ar" dir="rtl">وصف حالة الاستخدام: الست أجزاء</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE MINIMUM A DESCRIPTION MUST CONTAIN</span><span class="pb-src" dir="ltr">his lecture 5 deck · slides 16–17</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الرسم لوحده مبينظمش الترتيب، فلازم وصف مكتوب أو جدول أو رسم تسلسل، والوصف لازم فيه ست أجزاء على الأقل.</p>
+<table class="tb">
+<tr><th>الجزء</th><th>معناه</th></tr>
+<tr><td><bdi dir="ltr">Use case</bdi></td><td>المعرّف والاسم</td></tr>
+<tr><td><bdi dir="ltr">Initiator</bdi></td><td>اسم الممثل اللي بيبدأ العملية</td></tr>
+<tr><td><bdi dir="ltr">Pre-condition</bdi></td><td>شرط لازم يتحقق قبل ما الحالة تتنفذ</td></tr>
+<tr><td><bdi dir="ltr">Post-condition</bdi></td><td>شرط لازم يتحقق بعد ما الحالة تخلص</td></tr>
+<tr><td><bdi dir="ltr">Main success scenario</bdi></td><td>تسلسل واحد للخطوات بيوصف السيناريو الناجح الأساسي، وممكن ترقم الخطوات</td></tr>
+<tr><td><bdi dir="ltr">Goal</bdi></td><td>وصف قصير لهدف حالة الاستخدام</td></tr>
+</table>
+<p>والرسم مش بيعرض ترتيب تنفيذ الحالات، وحالات الاستخدام مستقلة عن التنفيذ.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s507" data-topic="s507">
+<div class="sub"><span class="num">5.7</span><h3>Scenarios: one instance of a use case</h3></div>
+<p class="t-ar" dir="rtl">السيناريوهات: نسخة واحدة من حالة الاستخدام</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE LIBRARY EXAMPLE</span><span class="pb-src" dir="ltr">his lecture 5 deck · slide 19</span></div><div class="pb-b" dir="rtl">
+<p class="hl">السيناريو تسلسل تفاعلات بين النظام وممثلين، وكل حالة استخدام ليها مجموعة سيناريوهات، والسيناريو نسخة واحدة منها.</p>
+<table class="tb">
+<tr><th>السيناريو</th><th>الظروف</th><th>النتيجة</th></tr>
+<tr><td>عضو مكتبة عايز يستعير كتاب</td><td>معندوش كتب مستعارة متأخرة</td><td>بيسمحوله يستعير</td></tr>
+<tr><td>عضو تاني عايز يستعير كتاب</td><td>تعدى الحد المسموح من الكتب</td><td>مش بيسمحوله</td></tr>
+</table>
+<p>وفي الاتنين العضو عايز يستعير كتاب، بس الظروف والنتايج مختلفة، والسيناريو الناجح الأساسي بيوضح الخطوات المعتادة للوصول للهدف.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s508" data-topic="s508">
+<div class="sub"><span class="num">5.8</span><h3>The four relationships, and «include»</h3></div>
+<p class="t-ar" dir="rtl">العلاقات الأربعة، وعلاقة include</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ASSOCIATION · INCLUDE · EXTEND · GENERALIZATION</span><span class="pb-src" dir="ltr">his lecture 5 deck · slides 21–25</span></div><div class="pb-b" dir="rtl">
+<p class="hl">أربع علاقات: الارتباط بين ممثل وحالة، والـ include والـ extend بين حالات، والتعميم بين الممثلين وأحياناً بين الحالات.</p>
+<table class="tb">
+<tr><th>العلاقة</th><th>بين مين</th><th>معناها</th></tr>
+<tr><td><bdi dir="ltr">Association</bdi></td><td>ممثل وحالة استخدام</td><td>بس، وبتوضح إن الممثل بيتعامل مع الحالة دي</td></tr>
+<tr><td><bdi dir="ltr">Include</bdi></td><td>حالتين</td><td>سلوك حالة بيتدمج في سلوك حالة تانية، والاتجاه بسهم متقطع من الحالة الأصلية للحالة الجديدة</td></tr>
+<tr><td><bdi dir="ltr">Extend</bdi></td><td>حالتين</td><td>حالة بتضيف سلوك اختياري أو شرطي لحالة أساسية</td></tr>
+<tr><td><bdi dir="ltr">Generalization</bdi></td><td>ممثلين، وأحياناً حالات</td><td>علاقة وراثة، يعني علاقة «هو نوع من»</td></tr>
+</table>
+<p>والـ include بتستخدمها لما تلاقي سلوك مشترك في أكتر من حالة استخدام: بتسجله في حالة جديدة وبتوصله بالحالات اللي جاي منها بسهم متقطع مكتوب عليه <bdi dir="ltr">include</bdi>.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s509" data-topic="s509">
+<div class="sub"><span class="num">5.9</span><h3>«extend»: the optional behaviour</h3></div>
+<p class="t-ar" dir="rtl">الـ extend: السلوك الاختياري</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THREE THINGS TO CONSIDER</span><span class="pb-src" dir="ltr">his lecture 5 deck · slides 26–29</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الـ <bdi dir="ltr">extend</bdi> بيسمح لحالة إنها توسّع وظايف حالة أساسية وتضيف عليها، وبيتحط في نقاط امتداد محددة.</p>
+<table class="tb">
+<tr><th>الاعتبار</th><th>معناه</th></tr>
+<tr><td>الاعتماد</td><td>الحالة الممتدة <bdi dir="ltr">extending</bdi> بتعتمد على الحالة الأساسية <bdi dir="ltr">base</bdi></td></tr>
+<tr><td>الاختيارية</td><td>الحالة الممتدة عادة اختيارية</td></tr>
+<tr><td>الاستقلال</td><td>الحالة الأساسية لازم تكون ليها معنى لوحدها</td></tr>
+</table>
+<p>ولازم تضيف شرط لكل امتداد، بملاحظة <bdi dir="ltr">note</bdi> بتحدد امتى السلوك البديل ده هيتضمن. وفي المحاضرة مثال اختياري ومثال شرطي.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s50a" data-topic="s50a">
+<div class="sub"><span class="num">5.10</span><h3>Generalization between actors</h3></div>
+<p class="t-ar" dir="rtl">التعميم بين الممثلين</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>IS A · AND THE ABSTRACT ACTOR</span><span class="pb-src" dir="ltr">his lecture 5 deck · slides 30–34</span></div><div class="pb-b" dir="rtl">
+<p class="hl">لو الممثلين ليهم خصائص مشتركة، بيتعمل بينهم تعميم، والممثل الفرعي بيرتبط بكل الحالات اللي الممثل الأعلى بيرتبط بيها.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>مثال المحاضرة</td><td>مش الأساتذة بس، كمان المعيدين — يعني كل الباحثين — مسموح لهم يشوفوا بيانات الطلبة</td></tr>
+<tr><td>القاعدة</td><td>لو الممثل <bdi dir="ltr">Y</bdi> بيورث من <bdi dir="ltr">X</bdi>، يبقى <bdi dir="ltr">Y</bdi> بيرتبط بكل الحالات اللي <bdi dir="ltr">X</bdi> بيرتبط بيها</td></tr>
+<tr><td>المعنى</td><td>التعميم بيعبّر عن علاقة «هو نوع من» <bdi dir="ltr">is a</bdi></td></tr>
+<tr><td>الوراثة المتعددة</td><td>مسموحة</td></tr>
+<tr><td>الممثل المجرد <bdi dir="ltr">{abstract}</bdi></td><td>بيجمع الخصائص المشتركة للممثلين الفرعيين ويوصفها في ممثل أعلى مجرد</td></tr>
+</table>
+<p>وفي المحاضرة مثال يفرق بين حالتين: لو أستاذ ومعيد مطلوبين مع بعض لتنفيذ استعلام بيانات الطالب، أو واحد منهم بس كفاية.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s50b" data-topic="s50b">
+<div class="sub"><span class="num">5.11</span><h3>Generalization between use cases</h3></div>
+<p class="t-ar" dir="rtl">التعميم بين حالات الاستخدام</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>A GENERALIZES B</span><span class="pb-src" dir="ltr">his lecture 5 deck · slides 35–36</span></div><div class="pb-b" dir="rtl">
+<p class="hl">حالة <bdi dir="ltr">A</bdi> بتعمم حالة <bdi dir="ltr">B</bdi>، فـ <bdi dir="ltr">B</bdi> بتورث سلوك <bdi dir="ltr">A</bdi> وعلاقاتها، وممكن توسّعه أو تعيد كتابته.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>الوراثة</td><td><bdi dir="ltr">B</bdi> بتورث سلوك <bdi dir="ltr">A</bdi>، وتقدر توسّعه أو تستبدله</td></tr>
+<tr><td>العلاقات</td><td><bdi dir="ltr">B</bdi> بتورث كمان كل علاقات <bdi dir="ltr">A</bdi></td></tr>
+<tr><td><bdi dir="ltr">{abstract}</bdi></td><td>الحالة المجردة مينفعش تتنفذ مباشرة، والوحيدة القابلة للتنفيذ هي <bdi dir="ltr">B</bdi></td></tr>
+</table>
+</div></div>
+</article>

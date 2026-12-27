@@ -1,0 +1,217 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.rf{border:2px solid var(--bad);border-radius:16px;background:var(--bad-soft);margin:12px 0;overflow:hidden}
+.rf-b{display:block;background:var(--bad);color:#fff;font:800 11px var(--mono);padding:6px 12px;letter-spacing:.06em}
+.rf-h{padding:10px 14px 12px}
+.rf ul{margin:0;padding-inline-start:18px}
+.rf li{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="sw-04" data-c="indigo"><div class="part-num">04</div><div class="part-k"><bdi dir="ltr">LECTURE 4</bdi> · هندسة المتطلبات</div><h2>Requirements <em>engineering</em>: find them, write them, check them</h2></section>
+
+<section class="listen" dir="rtl"><div class="listen-h"><b>🎧 اسمع المحاضرة كاملة</b></div>
+<div class="listen-row"><span class="listen-n"><bdi dir="ltr" class="nw">04</bdi></span><div class="listen-t"><b>المحاضرة الرابعة: هندسة المتطلبات</b></div><audio preload="none" controls controlsList="nodownload" data-src="audio/sw-04.ogg"></audio></div></section>
+
+<article class="topic" id="topic-s401" data-topic="s401">
+<div class="sub"><span class="num">4.1</span><h3>Stakeholders, and what requirements engineering means</h3></div>
+<p class="t-ar" dir="rtl">أصحاب المصلحة، ومعنى هندسة المتطلبات</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FIVE KINDS OF STAKEHOLDER</span><span class="pb-src" dir="ltr">his lecture 4 deck · slide 5</span></div><div class="pb-b" dir="rtl">
+<p class="hl">صاحب المصلحة أي شخص أو منظمة بيتأثر بالنظام اللي بيتعمل، وفيه خمس أنواع.</p>
+<table class="tb">
+<tr><th>النوع</th><th>معناه</th></tr>
+<tr><td>أصحاب النظام <bdi dir="ltr">system owners</bdi></td><td>اللي بيدفعوا فلوس الشغل</td></tr>
+<tr><td>المستخدمين النهائيين <bdi dir="ltr">end users</bdi></td><td>الناس اللي هتستخدم النظام</td></tr>
+<tr><td>مديرين النظام <bdi dir="ltr">system managers</bdi></td><td>اللي بيديروا النظام</td></tr>
+<tr><td>مجموعات المشروع</td><td>اللي مشاركة في التطوير: مهندسي النظم والسوفتوير والتدريب والاختبار</td></tr>
+<tr><td>أصحاب مصلحة خارجيين</td><td>زي التسويق والجهات الحكومية</td></tr>
+</table>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>REQUIREMENT · ENGINEERING · REQUIREMENTS ENGINEERING</span><span class="pb-src" dir="ltr">his lecture 4 deck · slide 6</span></div><div class="pb-b" dir="rtl">
+<p class="hl">المتطلب وظيفة أو قيد أو خاصية لازم النظام يوفرها، والهندسة معناها تقنيات منظمة، فالهندسة بتعرّف المتطلبات وتديرها وتختبرها بشكل منظم.</p>
+<table class="tb">
+<tr><th>الكلمة</th><th>معناها</th></tr>
+<tr><td><bdi dir="ltr">Requirement</bdi></td><td>وظيفة أو قيد أو خاصية تانية لازم النظام يوفرها عشان تلبي احتياجات المستخدم المقصود</td></tr>
+<tr><td><bdi dir="ltr">Engineering</bdi></td><td>معناها إن فيه تقنيات منظمة ومحددة كويس بتتستخدم</td></tr>
+<tr><td><bdi dir="ltr">Requirements engineering</bdi></td><td>إن متطلبات المنتج تتعرف وتدار وتتختبر بشكل منظم، يعني عملية تحديد الخدمات اللي العميل عايزها من النظام والقيود اللي بيشتغل ويتطور تحتها</td></tr>
+</table>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في بنك الأسئلة · المحاضرة الرابعة</span><div class="rf-h"><ul>
+<li>اختيار: إيه أفضل وصف لهندسة المتطلبات؟ الجواب تعريف وإدارة واختبار متطلبات النظام بشكل منظم. (س١)</li>
+<li>اختيار: إيه نوع من أنواع أصحاب المصلحة؟ الجواب أصحاب النظام <bdi dir="ltr">system owners</bdi>. (س٤)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-s402" data-topic="s402">
+<div class="sub"><span class="num">4.2</span><h3>User requirements against system requirements</h3></div>
+<p class="t-ar" dir="rtl">متطلبات المستخدم ومتطلبات النظام</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHAT AGAINST HOW</span><span class="pb-src" dir="ltr">his lecture 4 deck · slides 7–9</span></div><div class="pb-b" dir="rtl">
+<p class="hl">متطلبات المستخدم بتقول النظام المفروض يعمل إيه بلغة طبيعية ورسومات، ومتطلبات النظام مستند منظم بيحدد إزاي يتنفذ.</p>
+<table class="tb">
+<tr><th>وجه المقارنة</th><th><bdi dir="ltr">User requirements</bdi></th><th><bdi dir="ltr">System requirements</bdi></th></tr>
+<tr><td>الشكل</td><td>جمل بلغة طبيعية مع رسومات</td><td>مستند منظم فيه مواصفات تقنية مفصلة</td></tr>
+<tr><td>التركيز</td><td>على <bdi dir="ltr">what</bdi>، النظام المفروض يعمل إيه</td><td>على <bdi dir="ltr">how</bdi>، إزاي النظام هيعمل كده</td></tr>
+<tr><td>المستوى</td><td>عام</td><td>محدد ومفصل</td></tr>
+</table>
+<p>وفي المحاضرة تسمية تانية: مستند مواصفات متطلبات البيزنس <bdi dir="ltr">BRS</bdi> بيقول النظام يعمل إيه من منظور البيزنس، ومستند مواصفات متطلبات النظام <bdi dir="ltr">SRS</bdi> بيحدد إزاي النظام هيحقق الأهداف دي تقنياً.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s403" data-topic="s403">
+<div class="sub"><span class="num">4.3</span><h3>Functional requirements</h3></div>
+<p class="t-ar" dir="rtl">المتطلبات الوظيفية</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHAT THE SYSTEM MUST DO</span><span class="pb-src" dir="ltr">his lecture 4 deck · slides 10–12</span></div><div class="pb-b" dir="rtl">
+<p class="hl">المتطلب الوظيفي حاجة النظام لازم يعملها، وبيتكتب عادة باسم وفعل، وبيتسمى كمان متطلب سلوكي أو تشغيلي.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>تسمية تانية</td><td>متطلبات سلوكية <bdi dir="ltr">behavioral</bdi> أو تشغيلية <bdi dir="ltr">operational</bdi>، لأنها بتحدد المدخلات والمخرجات والعلاقات السلوكية بينهم</td></tr>
+<tr><td>محتواها</td><td>الخدمات اللي النظام يقدمها، ورد فعله لمدخلات معينة، وسلوكه في مواقف معينة</td></tr>
+<tr><td>على إيه بتعتمد</td><td>نوع السوفتوير والمستخدمين المتوقعين ونوع النظام اللي السوفتوير شغال جواه</td></tr>
+<tr><td>ممكن تحدد</td><td>حاجات النظام ميعملهاش</td></tr>
+<tr><td>الصيغة</td><td>اسم + فعل، زي: النظام بيطبع فاتورة</td></tr>
+</table>
+<p>ومثالها في نظام <bdi dir="ltr">MHC-PMS</bdi>: المستخدم يقدر يبحث في قوايم المواعيد لكل العيادات، والنظام يطلع كل يوم لكل عيادة قايمة بالمرضى المتوقع حضورهم، وكل موظف يتعرف برقمه الوظيفي المكوّن من تمن أرقام.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٢ · اللي بيتكرر في بنك الأسئلة · المحاضرة الرابعة</span><div class="rf-h"><ul>
+<li>اختيار: إيه مثال على المتطلب الوظيفي؟ الجواب إن النظام يخزن ملفات المستخدمين. (س٢)</li>
+<li>اختيار: المتطلبات الوظيفية بتتسمى كمان إيه؟ الجواب متطلبات سلوكية <bdi dir="ltr">behavioral</bdi>. (س١١)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-s404" data-topic="s404">
+<div class="sub"><span class="num">4.4</span><h3>Complete and consistent, and why big systems fail at it</h3></div>
+<p class="t-ar" dir="rtl">الكمال والاتساق، وليه الأنظمة الكبيرة بتفشل فيهم</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>TWO PROPERTIES, ONE PRACTICAL TRUTH</span><span class="pb-src" dir="ltr">his lecture 4 deck · slide 13</span></div><div class="pb-b" dir="rtl">
+<p class="hl">مواصفات المتطلبات الوظيفية لازم تكون كاملة ومتسقة، وفي الأنظمة الكبيرة ده شبه مستحيل عملياً.</p>
+<table class="tb">
+<tr><th>الخاصية</th><th>معناها</th></tr>
+<tr><td>كامل <bdi dir="ltr">complete</bdi></td><td>كل الخدمات اللي المستخدم محتاجها متعرّفة</td></tr>
+<tr><td>متسق <bdi dir="ltr">consistent</bdi></td><td>المتطلبات مفيش فيها تعريفات متناقضة</td></tr>
+</table>
+<p>والسبب إن ده صعب في الأنظمة الكبيرة والمركبة: سهل تغلط أو تسيب حاجة وأنت بتكتب المواصفات، وفيه أصحاب مصلحة كتير في النظام الكبير.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٣ · اللي بيتكرر في بنك الأسئلة · المحاضرة الرابعة</span><div class="rf-h"><ul>
+<li>اختيار: معنى كلمة متسق <bdi dir="ltr">consistent</bdi> في المتطلبات إيه؟ الجواب إن المتطلبات مفيهاش تعريفات متناقضة. (س٥)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-s405" data-topic="s405">
+<div class="sub"><span class="num">4.5</span><h3>Non-functional requirements, and their three classes</h3></div>
+<p class="t-ar" dir="rtl">المتطلبات غير الوظيفية وتصنيفاتها التلاتة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>PRODUCT · ORGANIZATIONAL · EXTERNAL</span><span class="pb-src" dir="ltr">his lecture 4 deck · slides 14–19</span></div><div class="pb-b" dir="rtl">
+<p class="hl">غير الوظيفية بتحدد خصائص النظام زي الاعتمادية والأمان وقيود زي زمن الاستجابة، وممكن تكون أهم من الوظيفية لأن النظام كله يبقى بلا فايدة لو متحققتش.</p>
+<table class="tb">
+<tr><th>التصنيف</th><th>معناه</th></tr>
+<tr><td>متطلبات المنتج <bdi dir="ltr">product</bdi></td><td>خصائص جودة: المنتج لازم يتصرف بطريقة معينة، زي سرعة التنفيذ والاعتمادية والأمان</td></tr>
+<tr><td>متطلبات تنظيمية <bdi dir="ltr">organizational</bdi></td><td>متطلبات واسعة مستمدة من السياسات والإجراءات الداخلية في منظمة العميل أو المطور</td></tr>
+<tr><td>متطلبات خارجية <bdi dir="ltr">external</bdi></td><td>متطلبات جاية من بره النظام: قوانين حكومية أو لوائح أو معايير صناعة</td></tr>
+</table>
+<p>وغالباً بتتطبق على النظام كله مش على ميزة أو خدمة لوحدها، وبتتكتب عادة بحال <bdi dir="ltr">adverb</bdi>، زي: النظام بيطبع الفواتير بسرعة. والصيغة دي بتقابل الوظيفي اللي بيتكتب باسم وفعل.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٤ · اللي بيتكرر في بنك الأسئلة · المحاضرة الرابعة</span><div class="rf-h"><ul>
+<li>اختيار: المتطلب غير الوظيفي إيه؟ الجواب متطلب بيحدد الأداء أو الأمان. (س٣)</li>
+<li>اختيار: إيه مثال على متطلب غير وظيفي؟ الجواب إن النظام يستجيب لتصرفات المستخدم في خلال ثانيتين. (س٨)</li>
+<li>اختيار: أي تصنيف فيه متطلبات المنتج؟ الجواب المتطلبات غير الوظيفية. (س٧)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-s406" data-topic="s406">
+<div class="sub"><span class="num">4.6</span><h3>The four activities of requirements engineering</h3></div>
+<p class="t-ar" dir="rtl">أنشطة هندسة المتطلبات الأربعة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FEASIBILITY · ELICITATION · SPECIFICATION · VALIDATION</span><span class="pb-src" dir="ltr">his lecture 4 deck · slides 21–24</span></div><div class="pb-b" dir="rtl">
+<p class="hl">هندسة المتطلبات عملية تكرارية أنشطتها متداخلة، وفيها أربع أنشطة أساسية.</p>
+<table class="tb">
+<tr><th>النشاط</th><th>بيعمل إيه</th></tr>
+<tr><td>دراسة الجدوى <bdi dir="ltr">feasibility study</bdi></td><td>بتقرر إذا كان النظام المقترح يستاهل ويقدر يتعمل بتقنيات السوفتوير والهاردوير الحالية، وبتشوف لو ينفع يتعمل في حدود الميزانية، ولازم تكون رخيصة وسريعة نسبياً، ولو ينفع يندمج مع أنظمة تانية مستخدمة</td></tr>
+<tr><td>استخلاص وتحليل المتطلبات <bdi dir="ltr">elicitation and analysis</bdi></td><td>استخراج المتطلبات من أصحاب المصلحة، والفريق التقني بيشتغل مع العملاء عشان يعرف مجال التطبيق والخدمات المطلوبة والأداء المطلوب وقيود الهاردوير</td></tr>
+<tr><td>مواصفات المتطلبات <bdi dir="ltr">specification</bdi></td><td>كتابة المتطلبات وتنظيمها بشكل رسمي في مستند واضح ومنظم</td></tr>
+<tr><td>التحقق من المتطلبات <bdi dir="ltr">validation</bdi></td><td>مراجعة المواصفات بحثاً عن أخطاء وغموض ونقص وتعارض، للتأكد إنها صح</td></tr>
+</table>
+<p>والمخرج النهائي بعد المواصفات والتحقق هو مستند المتطلبات.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٥ · اللي بيتكرر في بنك الأسئلة · المحاضرة الرابعة</span><div class="rf-h"><ul>
+<li>اختيار: إيه اللي مش نشاط أساسي في هندسة المتطلبات؟ الجواب نشر المتطلبات <bdi dir="ltr">requirements deployment</bdi>. (س٦)</li>
+<li>اختيار: الهدف من دراسة الجدوى إيه؟ الجواب إنها تقرر إذا كان النظام يستاهل وممكن تحقيقه. (س٩)</li>
+<li>اختيار: إيه اللي بيضمن إن النظام ينفع يتعمل بالتقنية الحالية؟ الجواب دراسة الجدوى. (س١٠)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s407" data-topic="s407">
+<div class="sub"><span class="num">4.7</span><h3>The elicitation and analysis process</h3></div>
+<p class="t-ar" dir="rtl">عملية استخلاص وتحليل المتطلبات</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THREE STEPS HE NUMBERS</span><span class="pb-src" dir="ltr">his lecture 4 deck · slides 25–27</span></div><div class="pb-b" dir="rtl">
+<p class="hl">العملية تلات خطوات: تتفاعل مع أصحاب المصلحة تعرف متطلباتهم، وتصنف المتطلبات وتراجعها، وبعدين ترتبها بالأولوية وتحل التعارض.</p>
+<table class="tb">
+<tr><th>الخطوة</th><th>بيحصل فيها إيه</th></tr>
+<tr><td>١</td><td>التفاعل مع أصحاب المصلحة لاكتشاف متطلباتهم</td></tr>
+<tr><td>٢</td><td>تصنيف المتطلبات وتنظيمها في مجموعات، وتحديد العلاقات بينها، ومراجعتها للتأكد من صحتها</td></tr>
+<tr><td>٣</td><td>ترتيب المتطلبات بالأولوية على حسب احتياجات العميل، وحل تعارضات المتطلبات بالتفاوض على المتطلبات وتكلفة المشروع وجدوله الزمني</td></tr>
+</table>
+<p>وأصحاب المصلحة في <bdi dir="ltr">MHC-PMS</bdi> بالاسم: المرضى اللي معلوماتهم متسجلة، والأطباء المسؤولين عن التقييم والعلاج، والممرضين اللي بينسقوا الاستشارات وبيقدموا بعض العلاجات، وموظفي الاستقبال الطبي اللي بيديروا المواعيد، وفريق الـ <bdi dir="ltr">IT</bdi> اللي بيركب ويصون النظام، ومدير الأخلاقيات الطبية اللي بيتأكد إن النظام مطابق للمبادئ الأخلاقية للرعاية.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s408" data-topic="s408">
+<div class="sub"><span class="num">4.8</span><h3>Four elicitation techniques</h3></div>
+<p class="t-ar" dir="rtl">أربع تقنيات لاستخلاص المتطلبات</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>INTERVIEWS · SCENARIOS · ETHNOGRAPHY · USE CASES</span><span class="pb-src" dir="ltr">his lecture 4 deck · slides 28–30</span></div><div class="pb-b" dir="rtl">
+<p class="hl">أربع تقنيات: المقابلات والسيناريوهات والإثنوجرافيا وحالات الاستخدام.</p>
+<table class="tb">
+<tr><th>التقنية</th><th>تفاصيلها</th></tr>
+<tr><td>المقابلات <bdi dir="ltr">interviewing</bdi></td><td>مقابلات رسمية أو غير رسمية، ومقابلة مغلقة <bdi dir="ltr">closed</bdi> بقايمة أسئلة محددة، ومفتوحة <bdi dir="ltr">open</bdi> من غير أجندة محددة، وعادة بتبقى خليط من الاتنين. والمقابلة الفعالة إنك تكون منفتح وتتجنب الأفكار المسبقة وتسمع</td></tr>
+<tr><td>السيناريوهات <bdi dir="ltr">scenarios</bdi></td><td>أمثلة من الحياة الواقعية لكيفية استخدام النظام، وبتشمل وصف الوضع الابتدائي، والمسار الطبيعي للأحداث، وإيه اللي ممكن يغلط، ومعلومات عن أنشطة متزامنة تانية، ووصف الحالة عند نهاية السيناريو</td></tr>
+<tr><td>الإثنوجرافيا <bdi dir="ltr">ethnography</bdi></td><td>المحلل بينغمس في بيئة العمل اللي النظام هيستخدم فيها، وبيقضي وقت طويل يراقب ويحلل طريقة شغل الناس فعلاً، لأن الناس بتلاقي صعوبة تشرح بوضوح اللي بيعملوه. وبتساعد في اكتشاف متطلبات ضمنية بتعكس طرق الشغل الحقيقية</td></tr>
+<tr><td>حالة الاستخدام <bdi dir="ltr">use case</bdi></td><td>التقنية الرابعة، ومحاضرتها لوحدها</td></tr>
+</table>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٦ · اللي بيتكرر في بنك الأسئلة · المحاضرة الرابعة</span><div class="rf-h"><ul>
+<li>اختيار: إيه تقنية بتستخدم لاكتشاف المتطلبات؟ الجواب المقابلة <bdi dir="ltr">interviewing</bdi>. (س١٦)</li>
+<li>اختيار: التركيز الأساسي في استخلاص المتطلبات إيه؟ الجواب التفاعل مع أصحاب المصلحة لمعرفة متطلبات النظام. (س١٥)</li>
+<li>اختيار: الـ <bdi dir="ltr">use case</bdi> في هندسة المتطلبات إيه؟ الجواب سيناريو من الحياة الواقعية لاستخدام النظام. (س١٧)</li></ul></div></div>
+</article>
+
+<article class="topic" id="topic-s409" data-topic="s409">
+<div class="sub"><span class="num">4.9</span><h3>Specification, validation, and the SRS document</h3></div>
+<p class="t-ar" dir="rtl">المواصفات والتحقق ومستند المتطلبات</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FOUR CHECKS · TWO TECHNIQUES · ONE DOCUMENT</span><span class="pb-src" dir="ltr">his lecture 4 deck · slides 31–35</span></div><div class="pb-b" dir="rtl">
+<p class="hl">المواصفات كتابة متطلبات المستخدم والنظام في مستند، والتحقق مراجعة المستند للعميل والمطورين للبحث عن الأخطاء والغموض والتعارض.</p>
+<table class="tb">
+<tr><th>التحقق بيتأكد من</th><th>السؤال</th></tr>
+<tr><td>الصحة <bdi dir="ltr">validity</bdi></td><td>هل النظام بيوفر الوظايف اللي بتدعم احتياجات العميل أحسن دعم؟</td></tr>
+<tr><td>الاتساق <bdi dir="ltr">consistency</bdi></td><td>هل فيه تعارض بين المتطلبات؟</td></tr>
+<tr><td>الكمال <bdi dir="ltr">completeness</bdi></td><td>هل كل الوظايف اللي العميل محتاجها موجودة؟</td></tr>
+<tr><td>الواقعية <bdi dir="ltr">realism</bdi></td><td>هل المتطلبات ممكن تتنفذ بالميزانية والتقنية المتاحة؟</td></tr>
+</table>
+<p>وتقنيات التحقق: مراجعة المتطلبات <bdi dir="ltr">requirements reviews</bdi> يعني تحليل يدوي منظم للمتطلبات، والنمذجة الأولية <bdi dir="ltr">prototyping</bdi> يعني استخدام موديل قابل للتنفيذ للتحقق من المتطلبات.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE SOFTWARE REQUIREMENTS DOCUMENT</span><span class="pb-src" dir="ltr">his lecture 4 deck · slides 34–35</span></div><div class="pb-b" dir="rtl">
+<p class="hl">مستند متطلبات السوفتوير، أو <bdi dir="ltr">SRS</bdi>، هو البيان الرسمي باللي مطلوب من مطوري النظام.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>محتواه</td><td>تعريف متطلبات المستخدم ومواصفات متطلبات النظام، ولو المتطلبات كتير ممكن المتطلبات التفصيلية تتحط في مستند منفصل</td></tr>
+<tr><td>مستوى التفصيل</td><td>بيعتمد على نوع النظام اللي بيتعمل وعملية التطوير المستخدمة</td></tr>
+<tr><td>مستخدميه</td><td>المستند ليه مجموعة مستخدمين متنوعة، والمحاضرة بتعرضهم في شكل</td></tr>
+</table>
+<p>وفي آخر المحاضرة مثال على مستند <bdi dir="ltr">SRS</bdi> لنظام تجارة إلكترونية <bdi dir="ltr">BECS</bdi>، ولينك ليه على موقع الجامعة.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٧ · اللي بيتكرر في بنك الأسئلة · المحاضرة الرابعة</span><div class="rf-h"><ul>
+<li>اختيار: تركيز مرحلة مواصفات المتطلبات إيه؟ الجواب كتابة متطلبات المستخدم والنظام. (س١٢)</li>
+<li>اختيار: مستند <bdi dir="ltr">SRS</bdi> فيه إيه؟ الجواب بيان رسمي بمتطلبات النظام. (س١٣)</li>
+<li>اختيار: إيه اللي مش تقنية تحقق من المتطلبات؟ الجواب البرمجة <bdi dir="ltr">coding</bdi>. (س١٤)</li>
+<li>اختيار: الهدف الأساسي من التحقق من المتطلبات؟ الجواب التأكد إن المتطلبات واضحة وصحيحة. (س١٩)</li>
+<li>اختيار: النموذج الأولي إيه؟ الجواب موديل شغال بيعرض الميزات الأساسية. (س١٨)</li></ul></div></div>
+</article>
