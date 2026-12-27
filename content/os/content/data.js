@@ -20,5 +20,27 @@ var QUESTIONS = [
 {id:'OS1-19',t:'o107',src:'Book pp.18-21',q:'The storage hierarchy runs:',opts:['from slow and cheap at the top to fast and expensive','from fast and expensive at the top to slow and cheap at the bottom','randomly','by file size'],ans:1,why:'Registers, cache, main memory, disk, tape.'},
 {id:'OS1-20',t:'o107',src:'Book p.18',q:'Main memory is:',opts:['non volatile','volatile','read only','a cache'],ans:1,why:'It loses its content when power goes.'},
 {id:'OS1-21',t:'o107',src:'Book p.20',q:'A cache is used to:',opts:['store files forever','hold recently used data so the gap in speed is bridged','replace the disk','run programs'],ans:1,why:'It absorbs a speed difference.'}
+,
+{id:'OS1-22',t:'o108',src:'Book pp.25-26',q:'A multiprocessor system is:',opts:['loosely coupled','tightly coupled: processors share the clock, memory and bus','a single processor','a network of separate machines'],ans:1,why:'Tightly coupled.'},
+{id:'OS1-23',t:'o108',src:'Book p.25',q:'One advantage of multiprocessors is:',opts:['increased throughput','smaller memory','no need for an OS','simpler code'],ans:0,why:'More processors, more work done.'},
+{id:'OS1-24',t:'o108',src:'Book p.26',q:'In asymmetric multiprocessing:',opts:['every processor is equal','a master processor assigns work to the slaves','there is one processor','processors are not connected'],ans:1,why:'Master and slave.'},
+{id:'OS1-25',t:'o108',src:'Book p.26',q:'Graceful degradation means:',opts:['the system stops on failure','it keeps serving in proportion to the hardware still working','it slows for everyone','it restarts'],ans:1,why:'Fault tolerance.'},
+{id:'OS1-26',t:'o108',src:'Book p.26',q:'A clustered system is:',opts:['one machine','two or more systems linked to work together','a type of memory','a scheduler'],ans:1,why:'Linked over a network.'},
+{id:'OS1-27',t:'o109',src:'Book pp.13-15',q:'The bootstrap program:',opts:['is stored in ROM and loads the kernel','is the kernel itself','is a user program','is a device driver'],ans:0,why:'Firmware that starts the machine.'},
+{id:'OS1-28',t:'o109',src:'Book pp.13-15',q:'Firmware lives in:',opts:['the hard disk','ROM or flash memory on the board','main memory','the cache'],ans:1,why:'It is there before anything is loaded.'},
+{id:'OS1-29',t:'o109',src:'Book p.15',q:'At the end of the bootstrap, the machine:',opts:['turns off','runs the kernel, which waits for an event','loads Windows only','asks the user for input'],ans:1,why:'The kernel then waits for an interrupt or a call.'},
+{id:'OS1-30',t:'o110',src:'Book p.19',q:'Dual mode means the CPU has:',opts:['one mode','two modes: user and kernel','three modes','no mode'],ans:1,why:'The mode bit decides.'},
+{id:'OS1-31',t:'o110',src:'Book p.19',q:'The mode bit value 0 means:',opts:['user mode','kernel mode','power off','error'],ans:1,why:'Zero is kernel.'},
+{id:'OS1-32',t:'o110',src:'Book p.19',q:'Privileged instructions may run:',opts:['in user mode','only in kernel mode','anywhere','only in the bootstrap'],ans:1,why:'That is what protects the system.'},
+{id:'OS1-33',t:'o110',src:'Book p.19',q:'The timer exists to:',opts:['show the time','stop a program that never gives the CPU back','store data','schedule the disk'],ans:1,why:'It interrupts after a set period.'},
+{id:'OS1-34',t:'o111',src:'Book p.32',q:'The OS manages each resource by:',opts:['one manager per resource','one program for everything','the user','the compiler'],ans:0,why:'Process, memory, file and I/O managers.'},
+{id:'OS1-35',t:'o111',src:'Book p.32',q:'Process management includes:',opts:['creating, scheduling and terminating processes','writing files','drawing charts','compiling code'],ans:0,why:'The process manager covers the whole life.'},
+{id:'OS1-36',t:'o111',src:'Book p.34',q:'Memory management decides:',opts:['what goes in memory and what waits','what the user writes','which file to open','the clock speed'],ans:0,why:'Allocation and protection of memory.'},
+{id:'OS1-37',t:'o112',src:'Book pp.39-43',q:'Virtualization means:',opts:['running several operating systems on one machine through a hypervisor','buying more hardware','compressing files','backing up data'],ans:0,why:'A hypervisor shares the hardware.'},
+{id:'OS1-38',t:'o112',src:'Book p.41',q:'The hypervisor runs in:',opts:['user mode only','kernel mode, managing the guest systems','the application','the disk'],ans:1,why:'It sits between hardware and guests.'},
+{id:'OS1-39',t:'o113',src:'Book pp.19-20',q:'The kernel is:',opts:['the program that is always running','a user application','a file','a device'],ans:0,why:'It stays in memory all the time.'},
+{id:'OS1-40',t:'o113',src:'Book p.20',q:'Kernel data structures include:',opts:['lists, queues, trees, maps and bitmaps','only arrays','only files','only strings'],ans:0,why:'The book names the standard set.'},
+{id:'OS1-41',t:'o114',src:'Book pp.38-43',q:'An example of an open source operating system is:',opts:['Linux','Windows','macOS','iOS'],ans:0,why:'Linux is the open source one named in the chapter.'},
+{id:'OS1-42',t:'o114',src:'Book p.38',q:'The computing environments named include:',opts:['traditional, mobile, client-server, peer-to-peer, cloud','only desktop','only servers','only embedded'],ans:0,why:'The chapter lists the family.'}
 ];
 var ESSAYS = [];
