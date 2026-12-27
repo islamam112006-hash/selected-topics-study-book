@@ -865,3 +865,15 @@ table.rb-cmp tr:hover td{background:color-mix(in oklch,var(--c) 13%,transparent)
 .q-reset{border:0;height:28px;padding:0 10px;border-radius:9px;background:var(--card);color:var(--ink2);font:700 12px var(--ar);cursor:pointer;box-shadow:0 2px 0 var(--line)}
 .q-reset:active{transform:translateY(1px);box-shadow:none}
 @media (prefers-reduced-motion: reduce){.q-opt.picked.ok,.q-opt.picked.no{animation:none}.q-burst{display:none}}
+
+/* ---------- red frames: never clip, always grow (fix v1) ---------- */
+.rf{overflow:visible!important;height:auto!important;max-height:none!important;min-height:0!important;margin-top:1.75rem!important}
+.rf .rf-h{height:auto!important;max-height:none!important;overflow:visible!important}
+.rf ul,.rf ol{height:auto!important;max-height:none!important;overflow:visible!important}
+.rf li,.rf p,.rf span,.rf div{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;height:auto!important;max-height:none!important}
+.rf li{overflow-wrap:anywhere!important;word-break:normal!important}
+.rf-b{white-space:normal!important;max-width:calc(100% - 2rem)!important;text-overflow:clip!important;overflow:visible!important}
+/* frame text split: question line, answer line, source line */
+.rf .rq{display:block!important;font-weight:800!important;margin-bottom:6px!important}
+.rf .ra{display:block!important;margin-bottom:5px!important}
+.rf .rs{display:block!important;font-size:.8em!important;opacity:.65!important;font-weight:700!important}
