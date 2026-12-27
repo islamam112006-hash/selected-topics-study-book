@@ -312,3 +312,37 @@ var QUESTIONS7 = [
 ];
 QUESTIONS = QUESTIONS.concat(QUESTIONS7);
 ESSAYS = ESSAYS.concat(ESSAYS6);
+
+/* Phase 0 rebuilt from his book pp.21-24 and his two Drive summaries: four layers only. */
+var QUESTIONS_P0 = [
+{id:'P0-01',t:'t21',src:'Book',q:'The purpose of Phase 0 is to:',opts:['build the analytics platform the rest of the phases run on','train the first model','clean the missing values','visualise churn by contract'],ans:0,why:'Phase 0 builds the platform. Installing tools is only a small part of it.'},
+{id:'P0-02',t:'t21',src:'Book',q:'How many essential technical layers does Phase 0 set up?',opts:['two','four','three','seven'],ans:1,why:'His own summary says it plainly: four layers, exactly.'},
+{id:'P0-03',t:'t21',src:'Book',q:'Which of these is NOT one of the four essential layers?',opts:['Data Storage','Processing Engines','Security and governance','Version Control'],ans:2,why:'Security, governance, monitoring, cost and networking are supporting layers, not the four.'},
+{id:'P0-04',t:'t21',src:'Book',q:'Phase 0 comes before the model because:',opts:['it draws the charts','it cleans the data','it trains the model','it prepares the environment the model needs'],ans:3,why:'No environment, no model: Phase 0 produces the conditions, not the result.'},
+{id:'P0-05',t:'t22',src:'Book',q:'In his kitchen analogy, the storage layer is:',opts:['the refrigerator','the stove','the recipe book','the sealed lab'],ans:0,why:'Data storage is the refrigerator where raw and processed data are kept.'},
+{id:'P0-06',t:'t22',src:'Book',q:'Relational databases such as PostgreSQL and MySQL are best for:',opts:['call recordings','structured tables with explicit relationships','raw JSON dumps','images and audio'],ans:1,why:'Rows and columns with relationships: sales transactions, customer registries, financial logs.'},
+{id:'P0-07',t:'t22',src:'Book',q:'NoSQL databases such as MongoDB are designed for:',opts:['structured sales tables','numeric arrays','unstructured or semi-structured data','dashboards'],ans:2,why:'Social media posts, raw text files and flexible JSON documents do not fit traditional tables.'},
+{id:'P0-08',t:'t22',src:'Book',q:'HDFS and Amazon S3 are used when:',opts:['the data is one small CSV','you need dashboards','you need Git','the data exceeds the capacity of a single machine'],ans:3,why:'Distributed and cloud storage splits massive datasets across servers.'},
+{id:'P0-09',t:'t22',src:'Book',q:'JSON data counts as:',opts:['semi-structured','structured','unstructured','not data'],ans:0,why:'JSON is semi-structured, not unstructured.'},
+{id:'P0-10',t:'t22',src:'Book',q:'Distributed storage on its own:',opts:['is a complete database','needs a query engine on top','replaces SQL','only stores images'],ans:1,why:'Distributed storage is not a database by itself; it needs a query engine above it.'},
+{id:'P0-11',t:'t23',src:'Book',q:'Processing engines provide:',opts:['storage only','dashboards for managers','the frameworks, languages and hardware to query, clean and compute','encryption'],ans:2,why:'They are the stoves, knives and appliances: SQL, Python and R, Spark.'},
+{id:'P0-12',t:'t23',src:'Book',q:'NumPy and pandas are for:',opts:['charts and dashboards','storage and backups','version control','fast numeric arrays and matrix maths, and DataFrames for cleaning'],ans:3,why:'NumPy handles numeric arrays and matrix maths; pandas structures data into DataFrames.'},
+{id:'P0-13',t:'t23',src:'Book',q:'R is used for:',opts:['advanced statistical modelling and visualisation','storing data','version control','containerisation'],ans:0,why:'R is a specialised language for statistical modelling and visualisation.'},
+{id:'P0-14',t:'t23',src:'Book',q:'Apache Spark is required when:',opts:['the data is small','the data is larger than one machine\'s RAM','you need a dashboard','you need Git'],ans:1,why:'Spark distributes the workload across a cluster when the data does not fit in one computer.'},
+{id:'P0-15',t:'t23',src:'Book',q:'Real-time streams are handled by:',opts:['Spark alone','pandas','Kafka + Flink','Docker'],ans:2,why:'Spark is for data larger than one machine; Kafka + Flink are for streaming.'},
+{id:'P0-16',t:'t24',src:'Book',q:'Git is described as:',opts:['the refrigerator','the stove','a database','a time machine that tracks every code change'],ans:3,why:'A system save point: it tracks every code modification over time.'},
+{id:'P0-17',t:'t24',src:'Book',q:'Git gives you:',opts:['change tracking, collaboration and schema evolution','storage and pipelines','dashboards and reports','encryption and access rules'],ans:0,why:'Those are the three things the book lists for version control.'},
+{id:'P0-18',t:'t24',src:'Book',q:'Datasets and credentials should be:',opts:['committed to Git','never stored in Git','stored in the notebook','stored in Docker'],ans:1,why:'Credentials and datasets never go into Git.'},
+{id:'P0-19',t:'t24',src:'Book',q:'Data and model versioning is done with:',opts:['Git alone','pandas','DVC, and MLflow for experiments','Spark'],ans:2,why:'Git is for code; DVC covers data and models, MLflow the experiments.'},
+{id:'P0-20',t:'t25',src:'Book',q:'The problem this layer removes is:',opts:['slow SQL','missing values','high cost','it works on my machine but fails on yours'],ans:3,why:'Differing software versions and library dependencies are the cause.'},
+{id:'P0-21',t:'t25',src:'Book',q:'venv and Conda give you:',opts:['isolated library versions on the same machine','a full operating system','a cloud server','a database'],ans:0,why:'Isolated software spaces holding the exact versions a project needs.'},
+{id:'P0-22',t:'t25',src:'Book',q:'Docker packages:',opts:['libraries only','code + dependencies + lightweight operating system settings','only the data','only the model'],ans:1,why:'That is what makes the result identical on a laptop, a server or the cloud.'},
+{id:'P0-23',t:'t25',src:'Book',q:'venv compared to Docker is:',opts:['exactly the same','slower','library isolation on one machine versus a full container','only for R'],ans:2,why:'venv isolates libraries; Docker isolates the whole environment.'},
+{id:'P0-24',t:'t26',src:'Book',q:'Which is one of the three key questions of the layer?',opts:['how many rows are there?','which cloud provider is cheapest?','how many supporting layers exist?','does the storage scale for current and projected volumes?'],ans:3,why:'The three questions are scaling, reproducibility and version control.'},
+{id:'P0-25',t:'t26',src:'Book',q:'The supporting layers (security, governance, monitoring, cost, networking) are:',opts:['five layers that are not the four','the four essential layers','part of Phase 5','the lifecycle phases'],ans:0,why:'Supporting layers are separate; the essential ones are four.'},
+{id:'P0-26',t:'t26',src:'Book',q:'The four essential layers are:',opts:['Storage, Processing, Security, Cost','Storage, Processing, Git, Reproducibility','Volume, Velocity, Variety, Structure','Train, Test, Validate, Deploy'],ans:1,why:'In that order, with his four nicknames.'}
+];
+var P0_IDS = ['t21','t22','t23','t24','t25','t26','t27','t28'];
+QUESTIONS = QUESTIONS.filter(function(q){ return P0_IDS.indexOf(q.t) < 0; });
+ESSAYS = ESSAYS.filter(function(e){ return P0_IDS.indexOf(e.t) < 0; });
+QUESTIONS = QUESTIONS.concat(QUESTIONS_P0);
