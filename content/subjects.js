@@ -502,6 +502,25 @@ window.STUDY = {
      ]
     }
    ]
+  },
+  {
+   "id": "ld",
+   "title": "Logic Design",
+   "short": "Logic",
+   "ar": "تصميم منطقي",
+   "meta": "بنها · FCAI · د. فاطمة صقر",
+   "accent": "violet",
+   "chapters": [
+    {
+     "id": "ld-01",
+     "num": "01",
+     "ar": "المحاضرة الأولى · المقدمة",
+     "en": "Lecture 1: Introduction to logic design",
+     "file": "content/ld/ld-01.html",
+     "accent": "violet",
+     "topics": ["l101","l102","l103","l104","l105","l106","l107","l108","l109"]
+    }
+   ]
   }
  ]
 };
