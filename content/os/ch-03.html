@@ -20,7 +20,7 @@
         <tr><td data-h="Part"><b>Heap</b></td><td data-h="What sits there">Memory allocated dynamically while the program runs</td></tr>
       </table></div>
       <p>Two more facts the deck states: execution of a single process progresses sequentially — no two instructions of one process run in parallel — and one program can be several processes, for example several users running the same program.</p>
-    <div class="trap"><b>Trap:</b> forgetting that the instructions of <b>one</b> process run in order. Parallel execution is between processes or threads, not inside a single process.</div>
+    
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 التعريف الحرفي</div>
 <p dir="rtl">السلايد:</p>
@@ -39,9 +39,12 @@
         <li>الـ <bdi dir="ltr" class="nw">PC</bdi> والـ <bdi dir="ltr" class="nw">registers</bdi> = النشاط الحالي.</li>
         <li>برنامج واحد ممكن يبقى كذا عملية — نفس البرنامج عند كذا مستخدم.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr"><span class="qen">«no parallel execution of instructions of a single process»</span></span> — العملية الواحدة تعليماتها بتتنفذ بالترتيب؛ التوازي بيبقى بين عمليات أو threads، وده الفرق.</div>
+    
     </div>
   </details>
+  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr"><span class="qen">«no parallel execution of instructions of a single process»</span></span> — العملية الواحدة تعليماتها بتتنفذ بالترتيب؛ التوازي بيبقى بين عمليات أو threads، وده الفرق.</div>
+  <div class="trap"><b>Trap:</b> forgetting that the instructions of <b>one</b> process run in order. Parallel execution is between processes or threads, not inside a single process.</div>
+
 </article>
 
 
@@ -60,7 +63,7 @@
       </table></div>
       <p>The transitions are what earn the points: new → ready → running → terminated, running → waiting when it asks for I/O, waiting → ready when the event happens, and running → ready when the scheduler takes the CPU away. <b>Waiting never goes straight to running.</b></p>
       <p>one set asks it as an MCQ: a blocked process whose I/O completes goes to <b>ready</b>, not to running or terminated. one set asks you to draw the diagram and describe each state.</p>
-    <div class="trap"><b>Trap:</b> <b>running → ready</b> happens when the scheduler takes the CPU away, as when the quantum ends. It is not the process asking for I/O — that is running → waiting.</div>
+    
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 الحالات الخمسة</div>
       <p dir="rtl">السلايد بتسمّي الحالات بنفس الكلمات:</p><p class="qline-ltr" dir="ltr"><span class="qen">«New, Running, Waiting, Ready, Terminated»</span></p><p dir="rtl">، و<bdi dir="ltr" class="nw">Waiting</bdi> معرّفة إنها <span class="qline-ltr" dir="ltr"><span class="qen">«waiting for some event to occur»</span></span> و<bdi dir="ltr" class="nw">Ready</bdi> إنها <span class="qline-ltr" dir="ltr"><span class="qen">«waiting to be assigned to a processor»</span></span>. الفرق بين الاتنين هو نص السؤال.</p>
@@ -75,9 +78,12 @@
         <li><b>مفيش سهم</b> من <bdi dir="ltr" class="nw">waiting</bdi> لـ <bdi dir="ltr" class="nw">running</bdi> — لازم تعدي <span class="nb">على <bdi dir="ltr" class="nw">ready</bdi>الأول.</span></li>
         <li>اكتب تحت كل دايرة سطر واحد بالمعنى — ده اللي بيفرق.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">Running → ready</bdi> بيحصل لما الـ <bdi dir="ltr" class="nw">scheduler</bdi> يسحب الـ <bdi dir="ltr" class="nw">CPU</bdi> (زي ما الـ <bdi dir="ltr" class="nw">quantum</bdi> يخلص)، مش لما العملية <span class="nb">تطلب <bdi dir="ltr" class="nw">I/O</bdi>مش العكس.</span></div>
+    
     </div>
   </details>
+  <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">Running → ready</bdi> بيحصل لما الـ <bdi dir="ltr" class="nw">scheduler</bdi> يسحب الـ <bdi dir="ltr" class="nw">CPU</bdi> (زي ما الـ <bdi dir="ltr" class="nw">quantum</bdi> يخلص)، مش لما العملية <span class="nb">تطلب <bdi dir="ltr" class="nw">I/O</bdi>مش العكس.</span></div>
+  <div class="trap"><b>Trap:</b> <b>running → ready</b> happens when the scheduler takes the CPU away, as when the quantum ends. It is not the process asking for I/O — that is running → waiting.</div>
+
 </article>
 
 
@@ -97,7 +103,7 @@
         <tr><td data-h="Field"><b>I/O status information</b></td><td data-h="Content">Devices allocated to the process, list of open files<span class="tr-ar">يعني هو ماسك أنهي أجهزة، وفاتح أنهي ملفات، عشان محدش ياخدها منه.</span></td></tr>
       </table></div>
       <p>In Linux the PCB is the C structure <b>task_struct</b>: it holds <code>pid</code>, <code>state</code>, <code>time_slice</code>, <code>parent</code>, <code>children</code>, <code>files</code> and <code>mm</code>.</p>
-    <div class="trap"><b>Trap:</b> “a PCB does not contain …” — it holds no code and no file contents. It is management data, not the data itself.</div>
+    
   </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الـ PCB — سبعة حقول</small></span><span class="ar-plus"></span></summary>
@@ -110,9 +116,12 @@
         <li><b>معلومات الحساب</b>: وقت المعالج والوقت الكلي والحدود.</li>
         <li><b>حالة الـ I/O</b>: الأجهزة والملفات المفتوحة.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> سؤال <span class="qline-ltr" dir="ltr"><span class="qen">«a PCB does not contain …»</span></span> — مفيش فيه <b>الكود نفسه</b> ولا محتوى الملفات؛ هو بيانات إدارة، مش الداتا.</div>
+    
     </div>
   </details>
+  <div class="trap"><b>فخ:</b> سؤال <span class="qline-ltr" dir="ltr"><span class="qen">«a PCB does not contain …»</span></span> — مفيش فيه <b>الكود نفسه</b> ولا محتوى الملفات؛ هو بيانات إدارة، مش الداتا.</div>
+  <div class="trap"><b>Trap:</b> “a PCB does not contain …” — it holds no code and no file contents. It is management data, not the data itself.</div>
+
 </article>
 
 
@@ -153,7 +162,7 @@
         <tr><td data-h="Queue"><b>Wait queue</b></td><td data-h="Holds">Processes waiting for an event, such as I/O completion</td></tr>
       </table></div>
       <p>Processes migrate between the queues as their state changes, and the OS keeps the queues as linked lists of PCBs. one set asks exactly that: the PCBs of the current processes are in the <b>ready queue</b>.</p>
-    <div class="trap"><b>Trap:</b> the PCBs of the running processes are in the <b>ready queue</b>, not in the job queue.</div>
+    
   </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الطوابير والهدف</small></span><span class="ar-plus"></span></summary>
@@ -165,9 +174,12 @@
         <li>العمليات بتتنقل بينهم مع تغيّر الحالة، والطوابير معمولة من <span class="nb">الـ <bdi dir="ltr" class="nw">PCBs</bdi>دول.</span></li>
         <li>هدف <span class="nb">الـ <bdi dir="ltr" class="nw">scheduler</bdi>:</span> استخدام أعلى للـ <bdi dir="ltr" class="nw">CPU</bdi> وتبديل سريع.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">PCBs</bdi> بتاعة العمليات الحالية في …»</span> <span class="nb">الإجابة <bdi dir="ltr" class="nw">ready queue</bdi>،</span> مش <span class="nb">الـ <bdi dir="ltr" class="nw">job queue</bdi>خالص.</span></div>
+    
     </div>
   </details>
+  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">PCBs</bdi> بتاعة العمليات الحالية في …»</span> <span class="nb">الإجابة <bdi dir="ltr" class="nw">ready queue</bdi>،</span> مش <span class="nb">الـ <bdi dir="ltr" class="nw">job queue</bdi>خالص.</span></div>
+  <div class="trap"><b>Trap:</b> the PCBs of the running processes are in the <b>ready queue</b>, not in the job queue.</div>
+
 </article>
 
 
@@ -182,7 +194,7 @@
         <li>The time depends on hardware support: some hardware has several sets of registers per CPU, so several contexts load at once.</li>
       </ul>
       <p>This comes up again: One set makes you count the switches in an RR quantum-2 schedule (5 points), Another set asks what context switching is part of, one set Shadia asks what happens when the quantum is small — more context switches.</p>
-    <div class="trap"><b>Trap:</b> in a switch-counting question a switch happens at every change of the running process — including when a process ends or asks for I/O, not only when its quantum ends.</div>
+    
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h"><span class="exref">🔴 الجملة اللي بتتسأل حرفيًا</span></div>
       <p class="qline-ltr" dir="ltr"><span class="qen">«Context-switch time is pure overhead; the system does no useful work while switching»</span></p><p dir="rtl">— الجملة دي هي الإجابة على أي سؤال <span class="qline-ltr" dir="ltr"><span class="qen">«is context switching useful work?»</span></span>. والسلايد بتضيف إن الوقت بيعتمد على دعم الهاردوير.</p>
@@ -197,9 +209,12 @@
         <li>كل ما الـ <bdi dir="ltr" class="nw">OS</bdi> والـ <bdi dir="ltr" class="nw">PCB</bdi> أعقد، التبديل أطول.</li>
         <li><bdi dir="ltr" class="nw">quantum</bdi> صغير في <bdi dir="ltr" class="nw">RR</bdi> = <bdi dir="ltr" class="nw">context switches</bdi> أكتر = وقت ضايع أكتر.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> في سؤال عدّ الـ switches، الـ switch بيحصل عند كل تغيير للعملية اللي شغالة — بما فيها لما العملية تخلص أو <span class="nb">تطلب <bdi dir="ltr" class="nw">I/O</bdi>،</span> مش بس لما الـ <bdi dir="ltr" class="nw">quantum</bdi> يخلص.</div>
+    
     </div>
   </details>
+  <div class="trap"><b>فخ:</b> في سؤال عدّ الـ switches، الـ switch بيحصل عند كل تغيير للعملية اللي شغالة — بما فيها لما العملية تخلص أو <span class="nb">تطلب <bdi dir="ltr" class="nw">I/O</bdi>،</span> مش بس لما الـ <bdi dir="ltr" class="nw">quantum</bdi> يخلص.</div>
+  <div class="trap"><b>Trap:</b> in a switch-counting question a switch happens at every change of the running process — including when a process ends or asks for I/O, not only when its quantum ends.</div>
+
 </article>
 
 
@@ -237,7 +252,7 @@
         <tr><td data-h="Call"><b>wait</b></td><td data-h="What it does">The parent waits for the child to terminate, and collects its status</td></tr>
       </table></div>
       <p>Two sets of options the deck lists: resource sharing (parent and child share everything, share a subset, or share nothing) and execution (they run concurrently, or the parent waits for the children).</p>
-    <div class="trap"><b>Trap:</b> swapping the two answers. “Which system call creates the new process?” is <b>fork</b>; “used by a parent to determine the termination of a child” is <b>wait</b>.</div>
+    
   </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التلاتة اللي بيعملوا العملية</small></span><span class="ar-plus"></span></summary>
@@ -249,9 +264,12 @@
         <li>خيارات الموارد: كل حاجة مشتركة، أو جزء، أو مفيش.</li>
         <li>خيارات التنفيذ: متزامنين، أو الأب يستنى.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr"><span class="qen">«Which system call creates the new process?»</span></span> = <span class="nb"><bdi dir="ltr" class="nw">fork</bdi>،</span> و<span class="qline-ltr" dir="ltr"><span class="qen">«used by a parent to determine the termination of a child»</span></span> = <span class="nb"><bdi dir="ltr" class="nw">wait</bdi>.</span> متبدلهمش.</div>
+    
     </div>
   </details>
+  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr"><span class="qen">«Which system call creates the new process?»</span></span> = <span class="nb"><bdi dir="ltr" class="nw">fork</bdi>،</span> و<span class="qline-ltr" dir="ltr"><span class="qen">«used by a parent to determine the termination of a child»</span></span> = <span class="nb"><bdi dir="ltr" class="nw">wait</bdi>.</span> متبدلهمش.</div>
+  <div class="trap"><b>Trap:</b> swapping the two answers. “Which system call creates the new process?” is <b>fork</b>; “used by a parent to determine the termination of a child” is <b>wait</b>.</div>
+
 </article>
 
 
@@ -265,7 +283,7 @@
         <li><b>abort</b>: the parent terminates a child. Three reasons the deck gives: the child exceeded its allocated resources, the task is no longer required, or the parent is exiting and the OS does not allow a child to outlive its parent.</li>
       </ul>
       <p><span class="exref">The Chrome example: browsers used to run as one process, so one bad website could hang the whole browser.</span> Chrome runs three kinds of process — the <b>browser</b> process (UI, disk, network), a <b>renderer</b> per website (HTML, JavaScript), and a <b>plug-in</b> process per plug-in type.</p>
-    <div class="trap"><b>Trap:</b> a <b>renderer per website</b> and a <b>plug-in process per plug-in type</b>. The two get swapped in the question.</div>
+    
   </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الإنهاء — وليه كروم كذا عملية</small></span><span class="ar-plus"></span></summary>
@@ -277,9 +295,12 @@
         <li><span class="nb"><bdi dir="ltr" class="nw">Chrome</bdi>:</span> <bdi dir="ltr" class="nw">browser</bdi> + <bdi dir="ltr" class="nw">renderer</bdi> لكل موقع + <bdi dir="ltr" class="nw">plug-in</bdi> لكل نوع.</li>
         <li>الفايدة: موقع يهنج ميسحبش المتصفح كله.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">renderer</bdi> لكل <b>موقع</b>، و<bdi dir="ltr" class="nw">plug-in</bdi> لكل <b>نوع إضافة</b> — الاتنين بيتلخبطوا في السؤال.</div>
+    
     </div>
   </details>
+  <div class="trap"><b>فخ:</b> <bdi dir="ltr" class="nw">renderer</bdi> لكل <b>موقع</b>، و<bdi dir="ltr" class="nw">plug-in</bdi> لكل <b>نوع إضافة</b> — الاتنين بيتلخبطوا في السؤال.</div>
+  <div class="trap"><b>Trap:</b> a <b>renderer per website</b> and a <b>plug-in process per plug-in type</b>. The two get swapped in the question.</div>
+
 </article>
 
 
@@ -316,7 +337,7 @@
         <tr><td data-h="Model"><b>Message passing</b></td><td data-h="How it works">Messages exchanged between the processes</td><td data-h="Trade-off">Better for <b>smaller amounts of data</b> (no conflicts to avoid) and <b>easier in a distributed system</b>; slower, because every message is a system call</td></tr>
       </table></div>
       <p>The producer-consumer problem is the paradigm: a producer makes items, a consumer takes them, and they share a buffer. <b>Unbounded buffer</b>: the producer never waits, the consumer waits when the buffer is empty. <b>Bounded buffer</b>: the producer also waits when the buffer is full.</p>
-    <div class="trap"><b>Trap:</b> with shared memory the OS does not place the data or organise it — the processes are responsible. The OS only lifts the protection from the region.</div>
+    
   </div>
   <div class="rf rf-doc"><span class="rf-b">من السلايدات</span><div class="rf-h">🔴 المقارنة الحرفية</div>
       <p class="qline-ltr" dir="ltr"><span class="qen">«Shared memory is faster than message passing, as message-passing systems are typically implemented using system calls and thus require the more time-consuming task of kernel intervention»</span></p><p dir="rtl">. و<span class="qline-ltr" dir="ltr"><span class="qen">«message passing is useful for exchanging smaller amounts of data, because no conflicts need be avoided»</span></span>.</p>
@@ -331,9 +352,12 @@
         <li>ليه بتتعاونوا؟ مشاركة معلومات، تسريع <span class="nb">حساب، <bdi dir="ltr" class="nw">modularity</bdi>وكفاية.</span></li>
         <li><span class="nb"><bdi dir="ltr" class="nw">Unbounded</bdi>:</span> المنتج ما بيستناش. <span class="nb"><bdi dir="ltr" class="nw">Bounded</bdi>:</span> بيستنى لو الـ buffer اتملى.</li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> <span class="nb">في <bdi dir="ltr" class="nw">shared memory</bdi>،</span> الـ <bdi dir="ltr" class="nw">OS</bdi> مش هي اللي بتحدد مكان الداتا ولا بتنظّمها — العمليات هي المسؤولة. الـ <bdi dir="ltr" class="nw">OS</bdi> بس بتسمح بإلغاء الحماية عن المنطقة.</div>
+    
     </div>
   </details>
+  <div class="trap"><b>فخ:</b> <span class="nb">في <bdi dir="ltr" class="nw">shared memory</bdi>،</span> الـ <bdi dir="ltr" class="nw">OS</bdi> مش هي اللي بتحدد مكان الداتا ولا بتنظّمها — العمليات هي المسؤولة. الـ <bdi dir="ltr" class="nw">OS</bdi> بس بتسمح بإلغاء الحماية عن المنطقة.</div>
+  <div class="trap"><b>Trap:</b> with shared memory the OS does not place the data or organise it — the processes are responsible. The OS only lifts the protection from the region.</div>
+
 </article>
 
 
@@ -348,7 +372,7 @@
         <tr><td>Link</td><td data-h="Direct">Established automatically, exactly one link per pair, usually bi-directional</td><td data-h="Indirect">A link exists only if both share the mailbox; one link can serve more than two processes; a pair may share several links</td></tr>
       </table></div>
       <p>Implementation issues the deck lists for a link: how links are established, whether a link can serve more than two processes, how many links per pair, the capacity, whether message size is fixed or variable, and whether the link is unidirectional or bi-directional. Links are physical (bus, network) or logical — direct or indirect, synchronous or asynchronous, automatic or explicit buffering.</p>
-    <div class="trap"><b>Trap:</b> <b>rendezvous</b> means both sides wait for each other, full synchronisation. It does not mean an empty message.</div>
+    
   </div>
   <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الرسايل: مباشر وغير مباشر</small></span><span class="ar-plus"></span></summary>
@@ -360,9 +384,12 @@
         <li>الـ link في المباشر واحد لكل زوج؛ في غير المباشر ممكن يخدم أكتر من عمليتين.</li>
         <li>الخصائص المنطقية: <bdi dir="ltr" class="nw">direct/indirect</bdi> · <bdi dir="ltr" class="nw">sync/async</bdi> · <span class="nb"><bdi dir="ltr" class="wrap nw">automatic/explicit buffering</bdi>.</span></li>
       </ol></div>
-    <div class="trap"><b>فخ:</b> الـ <bdi dir="ltr" class="nw">rendezvous</bdi> معناها إن الاتنين مستنيين بعض (تزامن كامل) — مش معناها رسالة فاضية.</div>
+    
     </div>
   </details>
+  <div class="trap"><b>فخ:</b> الـ <bdi dir="ltr" class="nw">rendezvous</bdi> معناها إن الاتنين مستنيين بعض (تزامن كامل) — مش معناها رسالة فاضية.</div>
+  <div class="trap"><b>Trap:</b> <b>rendezvous</b> means both sides wait for each other, full synchronisation. It does not mean an empty message.</div>
+
 </article>
 
 <section class="quiz" dir="ltr">
