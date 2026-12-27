@@ -1,6 +1,6 @@
 /* Service worker: يحفظ الموقع كله على الجهاز عشان يفتح من غير نت.
    لو غيّرت أي ملف في الموقع، غيّر رقم BUILD تحت (v1 -> v2) عشان الأجهزة تنزّل النسخة الجديدة. */
-const BUILD = 'v112';
+const BUILD = 'v113';
 const CORE = 'sb-core-' + BUILD;
 const MEDIA = 'sb-media-' + BUILD;
 
@@ -76,7 +76,12 @@ const AUDIO = ['audio/01_sheet_structure.ogg',
   'audio/11_phase5_part2.ogg',
   'audio/12_phase5_part3.ogg',
   'audio/13_phase6_part1.ogg',
-  'audio/14_phase6_part2.ogg'];
+  'audio/14_phase6_part2.ogg',
+  'audio/os-ch-01.ogg',
+  'audio/os-ch-02.ogg',
+  'audio/os-ch-03.ogg',
+  'audio/os-ch-04.ogg',
+  'audio/os-ch-05.ogg'];
 
 self.addEventListener('install', function (e) {
   self.skipWaiting();
