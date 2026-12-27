@@ -1,0 +1,194 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.rf{border:2px solid var(--bad);border-radius:16px;background:var(--bad-soft);margin:12px 0;overflow:hidden}
+.rf-b{display:block;background:var(--bad);color:#fff;font:800 11px var(--mono);padding:6px 12px;letter-spacing:.06em}
+.rf-h{padding:10px 14px 12px}
+.rf ul{margin:0;padding-inline-start:18px}
+.rf li{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="sw-03" data-c="teal"><div class="part-num">03</div><div class="part-k"><bdi dir="ltr">LECTURE 3</bdi> · التطوير الرشيق</div><h2>Agile: <em>XP</em>, stories, refactoring, pairs, and Scrum</h2></section>
+
+<section class="listen" dir="rtl"><div class="listen-h"><b>🎧 اسمع المحاضرة كاملة</b></div>
+<div class="listen-row"><span class="listen-n"><bdi dir="ltr" class="nw">03</bdi></span><div class="listen-t"><b>المحاضرة التالتة: التطوير الرشيق</b><small><bdi dir="ltr" class="nw">5:58</bdi></small></div><audio preload="none" controls controlsList="nodownload" data-src="audio/sw-03.ogg"></audio></div></section>
+
+<article class="topic" id="topic-s301" data-topic="s301">
+<div class="sub"><span class="num">3.1</span><h3>The problem that made agile appear</h3></div>
+<p class="t-ar" dir="rtl">المشكلة اللي خلّقت الرشيق</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHY PLAN-DRIVEN HURTS</span><span class="pb-src" dir="ltr">his lecture 3 deck · slides 5–8</span></div><div class="pb-b" dir="rtl">
+<p class="hl">العميل غالباً مش عارف هو عايز إيه بالظبط، والمتطلبات بتتغير على مدار المشروع، فالسؤال بقى: إزاي نبني سوفتوير بيتأقلم مع التغيير المستمر؟</p>
+<table class="tb">
+<tr><th>المشكلة</th><th>التفصيل</th></tr>
+<tr><td>العميل مش عارف</td><td>العميل في العادة مش عارف هو عايز إيه بالظبط</td></tr>
+<tr><td>مش كل المتطلبات تظهر</td><td>مش كل المتطلبات ممكن تتحدد من الأول</td></tr>
+<tr><td>التغيير المستمر</td><td>المتطلبات وأولويات البيزنس بتتغير على مدار المشروع</td></tr>
+<tr><td>إعادة شغل مكلفة</td><td>التغييرات في الطرق المخططة بتعمل إعادة شغل غالية</td></tr>
+<tr><td>التطوير والتسليم السريع</td><td>بقى متطلب أساسي مش رفاهية</td></tr>
+</table>
+<p>والطريقة التقليدية المخططة بتفترض إن المتطلبات تتعرف بدري وتفضل ثابتة، وبتطلب تخطيط وتوثيق كتير قبل التطوير، والتغيير فيها غالي وبياخد وقت، وتعليق العميل بييجي متأخر، والدورة الطويلة بتأخر التسليم والقيمة. والمحاضرة بتقولها صريحة: الرشيق مطلعش لأن المخطط وحش، طلع لأن تطوير السوفتوير نفسه مش متوقع.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s302" data-topic="s302">
+<div class="sub"><span class="num">3.2</span><h3>The six agile principles</h3></div>
+<p class="t-ar" dir="rtl">الست مبادئ الرشيقة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>INVOLVEMENT · INCREMENTS · PEOPLE · CHANGE · SIMPLICITY · IMPROVEMENT</span><span class="pb-src" dir="ltr">his lecture 3 deck · slides 9–11</span></div><div class="pb-b" dir="rtl">
+<p class="hl">ست مبادئ: مشاركة العميل، والتسليم التدريجي، والناس مش العملية، واستيعاب التغيير، والبساطة، والتحسين المستمر.</p>
+<table class="tb">
+<tr><th>المبدأ</th><th>معناه</th></tr>
+<tr><td>مشاركة العميل <bdi dir="ltr">customer involvement</bdi></td><td>العميل متورط مع الفريق طول التطوير، وتعليقه المستمر بيوضح المتطلبات ويساعد الفريق يبني السوفتوير الصح</td></tr>
+<tr><td>التسليم التدريجي <bdi dir="ltr">incremental delivery</bdi></td><td>السوفتوير بيتطور وبيتنشر بزيادات صغيرة شغالة، بدل ما تستنى تسلم كل حاجة مرة واحدة، وعلى حسب أولويات العميل</td></tr>
+<tr><td>الناس مش العملية <bdi dir="ltr">people not process</bdi></td><td>سيب الفريق يستخدم مهاراته ويختار طريقة شغله، والفرق بتتمكن وبتنظم نفسها</td></tr>
+<tr><td>استيعاب التغيير <bdi dir="ltr">embrace change</bdi></td><td>اتوقع إن المتطلبات هتتغير، وصمم النظام بحيث يستوعب التغييرات دي</td></tr>
+<tr><td>البساطة <bdi dir="ltr">maintain simplicity</bdi></td><td>اعمل أبسط حاجة بتحل المشكلة الحالية، في السوفتوير وفي عملية التطوير نفسها</td></tr>
+<tr><td>التحسين المستمر <bdi dir="ltr">continued improvement</bdi></td><td>قيّم ممارسات الفريق بانتظام، وحدد المشاكل، وعدّل العملية مع الوقت</td></tr>
+</table>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الشيت النهائي · المحاضرة التالتة</span><div class="rf-h"><ul>
+<li>اختيار: إيه اللي يناسب بيان الرشيق <bdi dir="ltr">Agile Manifesto</bdi>؟ الجواب كل ما ذُكر: الأفراد والتفاعل، والسوفتوير الشغال، والتعاون مع العميل، والاستجابة للتغيير. (النهائي · س١٣)</li>
+<li>اختيار: التطوير الرشيق مبني على إيه؟ الجواب التطوير التدريجي والتكراري <bdi dir="ltr">iterative</bdi> مع بعض، مش الخطي ولا الشلال. (النهائي · س١٤)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s303" data-topic="s303">
+<div class="sub"><span class="num">3.3</span><h3>Extreme Programming: the most used agile method</h3></div>
+<p class="t-ar" dir="rtl">البرمجة القصوى: أكتر طريقة رشيقة مستخدمة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>XP · SEVERAL BUILDS A DAY, RELEASE EVERY TWO WEEKS</span><span class="pb-src" dir="ltr">his lecture 3 deck · slides 12–15</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الـ <bdi dir="ltr">XP</bdi> أشهر طريقة رشيقة وأكترها استخدام، ظهرت في آخر التسعينات، وبتاخد التطوير التكراري لدرجة متطرفة.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>الظهور</td><td>اتطورت في آخر التسعينات، وهي أشهر وأكتر الطرق الرشيقة استخداماً</td></tr>
+<tr><td>النسخ</td><td>ممكن تتعمل نسخ جديدة كذا مرة في اليوم</td></tr>
+<tr><td>التسليم</td><td>الزيادات بتتسلم للعملاء كل أسبوعين</td></tr>
+<tr><td>الاختبار</td><td>كل الاختبارات لازم تتشغل مع كل بناء، والبناء مبيتقبلش غير لو الاختبارات نجحت</td></tr>
+</table>
+<p>وفي المحاضرة قايمة تقنيات رشيقة: <bdi dir="ltr">Extreme Programming</bdi> و<bdi dir="ltr">Scrum</bdi> و<bdi dir="ltr">Kanban</bdi> وغيرهم كتير.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s304" data-topic="s304">
+<div class="sub"><span class="num">3.4</span><h3>Stories: how XP writes a requirement</h3></div>
+<p class="t-ar" dir="rtl">الـ stories: الـ XP بيكتب المتطلب إزاي</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>AS A … I WANT … SO THAT …</span><span class="pb-src" dir="ltr">his lecture 3 deck · slides 16–18</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الـ <bdi dir="ltr">story</bdi> ميزة أو متطلب واحد العميل عايزه، وبيتكتب بصيغة: بصفتي مستخدم عايز كذا عشان كذا.</p>
+<table class="tb">
+<tr><th>الجزء</th><th>معناه</th></tr>
+<tr><td><bdi dir="ltr">As a</bdi></td><td>المستخدم النهائي للميزة المطلوبة</td></tr>
+<tr><td><bdi dir="ltr">I want</bdi></td><td>الحاجة نفسها اللي المستخدم عايز يعملها بعد ما الميزة تتنزل، فبتكون فيها فعل</td></tr>
+<tr><td><bdi dir="ltr">So that</bdi></td><td>ليه عايز الميزة، يعني الفايدة اللي بتجيبها</td></tr>
+</table>
+<p>وفي الـ <bdi dir="ltr">XP</bdi> العميل أو المستخدم جزء من الفريق ومسؤول عن قرارات المتطلبات، والمتطلبات بتتكتب كـ <bdi dir="ltr">user stories</bdi> أو سيناريوهات. الستوريز بتتكتب على كروت، والفريق بيفككها لمهام تنفيذ، والمهام دي أساس تقديرات الجدول والتكلفة، والعميل بيختار الستوريز اللي تدخل النسخة الجاية على حسب أولوياته وتقديرات الجدول.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٢ · اللي بيتكرر في الشيت النهائي · المحاضرة التالتة</span><div class="rf-h"><ul>
+<li>اختيار: متطلبات المستخدم في الـ <bdi dir="ltr">XP</bdi> بتتعبّر عنها إزاي؟ الجواب سيناريوهات <bdi dir="ltr">scenarios</bdi>. (النهائي · س١٥)</li>
+<li>اختيار: الـ <bdi dir="ltr">XP</bdi> بيعبّر عن متطلبات المستخدم كستوريز على كروت، وميزة الستوريز إيه؟ الجواب إنها سهلة على المستخدم يفهمها وينتقدها. (النهائي · س٤٤)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s305" data-topic="s305">
+<div class="sub"><span class="num">3.5</span><h3>Refactoring: fixing the structure without touching the behaviour</h3></div>
+<p class="t-ar" dir="rtl">إعادة الهيكلة: بتحسّن الشكل الداخلي من غير ما تغير السلوك</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE ANSWER TO DEGRADING STRUCTURE</span><span class="pb-src" dir="ltr">his lecture 3 deck · slides 21–24</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الـ <bdi dir="ltr">refactoring</bdi> تحسين الهيكل الداخلي للكود الموجود من غير تغيير سلوكه الخارجي.</p>
+<table class="tb">
+<tr><th>النقطة</th><th>التفصيل</th></tr>
+<tr><td>المشكلة</td><td>التطوير التدريجي بيعمل تدهور في هيكل السوفتوير، فالتغيير بيبقى أصعب وأصعب</td></tr>
+<tr><td>سبب التدهور</td><td>المطورين بيحلوا المشاكل وهي طالعة، فبيطلع كود مكرر وإعادة استخدام غير مناسبة للكود</td></tr>
+<tr><td>حل الـ <bdi dir="ltr">XP</bdi></td><td>إن السوفتوير يتعمله <bdi dir="ltr">refactoring</bdi> باستمرار، والفريق يدور على تحسينات وينفذها على طول</td></tr>
+<tr><td>أمثلة</td><td>إعادة تنظيم تدرج الكلاسات عشان تشيل الكود المكرر، وتنظيف وإعادة تسمية الخصائص والدوال، واستبدال كود بنداء دوال من مكتبة</td></tr>
+<tr><td>الفايدة</td><td>بيحسن فهم السوفتوير، فبيقلل الحاجة للتوثيق</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s306" data-topic="s306">
+<div class="sub"><span class="num">3.6</span><h3>Pair programming</h3></div>
+<p class="t-ar" dir="rtl">البرمجة الثنائية</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>TWO AT ONE MACHINE · A REVIEW PROCESS</span><span class="pb-src" dir="ltr">his lecture 3 deck · slides 25–28</span></div><div class="pb-b" dir="rtl">
+<p class="hl">اتنين بيشتغلوا مع بعض على جهاز واحد، بيطلعوا نفس كمية الشغل اللي بيعملها اتنين منفصلين بس بجودة أعلى بكتير.</p>
+<table class="tb">
+<tr><th>الفايدة</th><th>معناها</th></tr>
+<tr><td>مراجعة <bdi dir="ltr">review</bdi></td><td>كل سطر كود بيتشاف من أكتر من شخص، فهو عملية مراجعة غير رسمية</td></tr>
+<tr><td>ملكية مشتركة</td><td>بتطور ملكية مشتركة للكود وبتنشر المعرفة على الفريق</td></tr>
+<tr><td>ديناميكية <bdi dir="ltr">dynamicity</bdi></td><td>مش نفس الاتنين بيشتغلوا مع بعض دايماً، الأزواج بتتعمل ديناميكياً فكل الأعضاء بيشتغلوا مع بعض</td></tr>
+<tr><td>مسؤولية <bdi dir="ltr">responsibility</bdi></td><td>بتشجع الـ <bdi dir="ltr">refactoring</bdi> لأن الفريق كله بيستفيد من تحسين كود النظام</td></tr>
+</table>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٣ · اللي بيتكرر في الشيت النهائي · المحاضرة التالتة</span><div class="rf-h"><ul>
+<li>اختيار: مطورين بيشتغلوا في أزواج ويراجعوا شغل بعض ويدعموا بعض إنهم يعملوا شغل كويس، ده اسمه إيه؟ الجواب <bdi dir="ltr">pair programming</bdi>. (النهائي · س٥٠)</li>
+<li>صح أم خطأ: النموذج الأولي نسخة مبدئية من النظام بتعرض أفكار وتجرب بدائل تصميم. صح. (النهائي · س٤٩)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s307" data-topic="s307">
+<div class="sub"><span class="num">3.7</span><h3>Scrum: the management framework around the iteration</h3></div>
+<p class="t-ar" dir="rtl">سكرم: إطار الإدارة حوالين التكرار</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THREE PHASES · IT MANAGES, IT DOES NOT PRESCRIBE PRACTICES</span><span class="pb-src" dir="ltr">his lecture 3 deck · slides 29–31</span></div><div class="pb-b" dir="rtl">
+<p class="hl">سكرم طريقة رشيقة عامة بتركز على إدارة التطوير التكراري، ومش بتفرض ممارسات برمجية زي البرمجة الثنائية، فبتشتغل مع الـ <bdi dir="ltr">XP</bdi> كإطار إدارة.</p>
+<table class="tb">
+<tr><th>المرحلة</th><th>بيحصل فيها إيه</th></tr>
+<tr><td>التخطيط المبدئي</td><td>بتحدد الأهداف العامة للمشروع وتصميم معمارية السوفتوير</td></tr>
+<tr><td>دورات السبرنت <bdi dir="ltr">sprint cycles</bdi></td><td>سلسلة دورات، كل دورة بتطور زيادة <bdi dir="ltr">increment</bdi> من النظام</td></tr>
+<tr><td>إغلاق المشروع</td><td>بتقفل المشروع، وبتكمل التوثيق المطلوب زي أدلة المستخدم، وبتقيّم الدروس المستفادة</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s308" data-topic="s308">
+<div class="sub"><span class="num">3.8</span><h3>The sprint cycle, step by step</h3></div>
+<p class="t-ar" dir="rtl">دورة السبرنت خطوة خطوة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>LENGTH · ADJUST · ASSESS · SELECT · REVIEW · MASTER</span><span class="pb-src" dir="ltr">his lecture 3 deck · slides 32–35</span></div><div class="pb-b" dir="rtl">
+<p class="hl">السبرنت طوله من ٢ لـ ٤ أسابيع، وبيبدأ من الـ <bdi dir="ltr">product backlog</bdi> اللي هو قايمة الشغل المطلوب في المشروع.</p>
+<table class="tb">
+<tr><th>الخطوة</th><th>بيحصل فيها إيه</th></tr>
+<tr><td>الطول <bdi dir="ltr">length</bdi></td><td>عادة ٢ إلى ٤ أسابيع، وبيوازي تكرار تطوير للنسخة</td></tr>
+<tr><td>التعديل <bdi dir="ltr">adjust</bdi></td><td>نقطة البداية الـ <bdi dir="ltr">backlog</bdi>، وهي قايمة الشغل المطلوب في المشروع</td></tr>
+<tr><td>التقييم <bdi dir="ltr">assess</bdi></td><td>الأولويات والمخاطر بتتراجع، والعميل متورط وممكن يضيف متطلبات جديدة</td></tr>
+<tr><td>الاختيار <bdi dir="ltr">select</bdi></td><td>كل الفريق بيشتغل مع العميل عشان يختاروا الميزات اللي هتتطور في السبرنت</td></tr>
+<tr><td>المراجعة <bdi dir="ltr">review</bdi></td><td>الشغل بيتطور وبيتراجع ويتعرض على أصحاب المصلحة، وبعدها الدورة الجديدة تبدأ</td></tr>
+<tr><td>الماستر <bdi dir="ltr">master</bdi></td><td>إدارة كل التواصل وحماية الفريق من التشتيت الخارجي</td></tr>
+</table>
+<p>ووقت التطوير الفريق بيعتزل العميل والمنظمة، وكل التواصل بيمر عن طريق الـ <bdi dir="ltr">Scrum master</bdi>.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٤ · اللي بيتكرر في الشيت النهائي · المحاضرة التالتة</span><div class="rf-h"><ul>
+<li>اختيار: أعمدة إطار سكرم إيه؟ الجواب الشفافية والفحص والتكيّف <bdi dir="ltr">transparency, inspection, adaptation</bdi>، والإجابة كل ما ذُكر. (النهائي · س١٠٧)</li>
+<li>اختيار: مدة السبرنت إيه؟ الشيت بيقول ٣ إلى ٤ أسابيع، والمحاضرة بتقول ٢ إلى ٤، فخد بالك من الاختلاف ده بين المحاضرة والشيت. (النهائي · س١٠٨)</li>
+<li>اختيار: إيه اللي مش حدث من أحداث السبرنت؟ الجواب <bdi dir="ltr">Sprint Closure</bdi>، لأن الأحداث هي التخطيط والمراجعة والوقوف اليومي. (النهائي · س١١٦)</li>
+<li>اختيار: مدة اجتماع الوقوف اليومي <bdi dir="ltr">daily standup</bdi>؟ الجواب ١٥ دقيقة. (النهائي · س١١٥)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s309" data-topic="s309">
+<div class="sub"><span class="num">3.9</span><h3>The Scrum master, and why there is no project manager</h3></div>
+<p class="t-ar" dir="rtl">الـ Scrum master، وليه مفيش مدير مشروع</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>A FACILITATOR, NOT A MANAGER</span><span class="pb-src" dir="ltr">his lecture 3 deck · slide 36</span></div><div class="pb-b" dir="rtl">
+<p class="hl">فكرة سكرم إن الفريق كله متمكن ياخد القرارات، فمصطلح مدير المشروع متجنب بقصد، والـ <bdi dir="ltr">Scrum master</bdi> ميسّر للشغل.</p>
+<table class="tb">
+<tr><th>بيعمل إيه</th><th>التفصيل</th></tr>
+<tr><td>الاجتماعات</td><td>بيرتب الاجتماعات اليومية</td></tr>
+<tr><td>المتابعة</td><td>بيتابع الـ <bdi dir="ltr">backlog</bdi> بتاع الشغل المطلوب</td></tr>
+<tr><td>التسجيل</td><td>بيسجل القرارات</td></tr>
+<tr><td>القياس</td><td>بيقس التقدم بالنسبة للـ <bdi dir="ltr">backlog</bdi></td></tr>
+<tr><td>التواصل</td><td>بيتواصل مع العملاء والإدارة بره الفريق</td></tr>
+</table>
+</div></div>
+</article>

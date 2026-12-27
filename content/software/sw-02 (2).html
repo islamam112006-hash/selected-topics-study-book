@@ -1,0 +1,213 @@
+<style>
+.sub{direction:ltr;display:flex;align-items:center;gap:10px;margin:26px 0 4px}
+.sub .num{flex:0 0 auto;background:var(--c);color:#fff;font:800 11px var(--mono);padding:4px 9px;border-radius:9px;letter-spacing:.03em}
+.sub h3{margin:0;font-family:var(--disp);font-size:1.18rem;line-height:1.35}
+.pb{border:1.5px solid var(--line);border-radius:16px;background:var(--card);margin:10px 0 14px;overflow:hidden}
+.pb-h{direction:ltr;display:flex;align-items:center;gap:9px;padding:9px 14px;background:var(--paper2);border-bottom:1.5px solid var(--line);font:800 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink2)}
+.pb-h .pb-i{width:15px;height:15px;border-radius:4px;background:var(--c);flex:0 0 auto}
+.pb-h .pb-src{margin-inline-start:auto;opacity:.55;font-weight:700;white-space:nowrap}
+.pb-b{padding:14px 16px}
+.pb-b>*:first-child{margin-top:0}
+.pb-b>*:last-child{margin-bottom:0}
+.hl{display:block;border-inline-start:4px solid var(--gold);background:var(--gold-soft);padding:11px 14px;border-radius:10px;font-weight:700;margin:0 0 10px}
+.rf{border:2px solid var(--bad);border-radius:16px;background:var(--bad-soft);margin:12px 0;overflow:hidden}
+.rf-b{display:block;background:var(--bad);color:#fff;font:800 11px var(--mono);padding:6px 12px;letter-spacing:.06em}
+.rf-h{padding:10px 14px 12px}
+.rf ul{margin:0;padding-inline-start:18px}
+.rf li{margin:6px 0}
+.tb{width:100%;border-collapse:collapse;margin:10px 0;font-size:.93rem}
+.tb th,.tb td{border:1px solid var(--line);padding:7px 9px;text-align:start;vertical-align:top}
+.tb th{background:var(--paper2);font-weight:800}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:stretch;margin:12px 0}
+.vs .col{border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--paper)}
+.vs .col:first-child{border-color:var(--c);background:var(--c-soft)}
+.vs .col:last-child{border-color:var(--gold);background:var(--gold-soft)}
+.vs .col b{display:block;margin-bottom:5px}
+.vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
+@media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
+</style>
+<section class="part" id="sw-02" data-c="indigo"><div class="part-num">02</div><div class="part-k"><bdi dir="ltr">LECTURE 2</bdi> · عمليات تطوير السوفتوير</div><h2>Software <em>processes</em>: three models and how to live with change</h2></section>
+
+<section class="listen" dir="rtl"><div class="listen-h"><b>🎧 اسمع المحاضرة كاملة</b></div>
+<div class="listen-row"><span class="listen-n"><bdi dir="ltr" class="nw">02</bdi></span><div class="listen-t"><b>المحاضرة التانية: عمليات التطوير</b><small><bdi dir="ltr" class="nw">7:41</bdi></small></div><audio preload="none" controls controlsList="nodownload" data-src="audio/sw-02.ogg"></audio></div></section>
+
+<article class="topic" id="topic-s201" data-topic="s201">
+<div class="sub"><span class="num">2.1</span><h3>The process and its four activities</h3></div>
+<p class="t-ar" dir="rtl">العملية وأنشطتها الأربعة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE FOUR THAT EVERY PROCESS MUST HAVE</span><span class="pb-src" dir="ltr">his lecture 2 deck · slide 3</span></div><div class="pb-b" dir="rtl">
+<p class="hl">عملية السوفتوير مجموعة أنشطة مترابطة بتوصل لمنتج، وكل العمليات لازم تشمل أربع أنشطة أساسية.</p>
+<table class="tb">
+<tr><th>النشاط</th><th>معناه</th></tr>
+<tr><td><bdi dir="ltr">Specification</bdi></td><td>تحديد وظايف السوفتوير والقيود على تشغيله</td></tr>
+<tr><td><bdi dir="ltr">Design and implementation</bdi></td><td>إنتاج السوفتوير اللي بيحقق المواصفات</td></tr>
+<tr><td><bdi dir="ltr">Validation</bdi></td><td>الاختبار للتأكد إنه بيعمل اللي العميل عايزه</td></tr>
+<tr><td><bdi dir="ltr">Evolution</bdi></td><td>الصيانة، إنه يتطور عشان يلبي احتياجات العميل المتغيرة</td></tr>
+</table>
+<p>وفي المحاضرة تسمية تانية للاتنين الأخيرين: التحقق بيسمى اختبار <bdi dir="ltr">testing</bdi>، والتطور بيسمى صيانة <bdi dir="ltr">maintenance</bdi>.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHAT A PROCESS DESCRIPTION ADDS</span><span class="pb-src" dir="ltr">his lecture 2 deck · slide 4</span></div><div class="pb-b" dir="rtl">
+<p class="hl">وصف العملية مش بس الأنشطة، بيضيف ترتيبها ومنتجاتها والأدوار والشروط اللي قبل وبعد.</p>
+<table class="tb">
+<tr><th>الإضافة</th><th>معناها</th></tr>
+<tr><td>الترتيب <bdi dir="ltr">order</bdi></td><td>ترتيب الأنشطة ورا بعضها</td></tr>
+<tr><td>المنتجات <bdi dir="ltr">products</bdi></td><td>نتيجة كل نشاط، زي إن نتيجة نشاط التصميم المعماري تكون موديل للبنية المعمارية</td></tr>
+<tr><td>الأدوار <bdi dir="ltr">roles</bdi></td><td>مسؤوليات الناس في العملية، زي مدير المشروع ومدير الإعدادات والمبرمج</td></tr>
+<tr><td>شروط قبل وبعد <bdi dir="ltr">pre- and post-conditions</bdi></td><td>جمل بتكون صح قبل النشاط وبعده، أو قبل وبعد إنتاج منتج</td></tr>
+</table>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s202" data-topic="s202">
+<div class="sub"><span class="num">2.2</span><h3>Plan-driven against agile, and the three models</h3></div>
+<p class="t-ar" dir="rtl">العمليات المخططة والرشيقة، والنماذج التلاتة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE TWO CATEGORIES</span><span class="pb-src" dir="ltr">his lecture 2 deck · slide 5</span></div><div class="pb-b" dir="rtl">
+<p class="hl">العمليات المخططة كل أنشطتها متخططة من الأول والتقدم بيتقاس على الخطة، والرشيقة التخطيط فيها تدريجي والتغيير سهل.</p>
+<table class="tb">
+<tr><th>النوع</th><th>خصائصه</th></tr>
+<tr><td><bdi dir="ltr">Plan-driven</bdi></td><td>كل أنشطة العملية متخططة مقدماً، والتقدم بيتقاس بالنسبة للخطة</td></tr>
+<tr><td><bdi dir="ltr">Agile</bdi></td><td>التخطيط تدريجي، وتغيير العملية عشان يعكس متطلبات العميل المتغيرة أسهل</td></tr>
+</table>
+<p>وفي الواقع كل أسلوب يناسب نوع مختلف من السوفتوير، ولازم توازن بين المخطط والرشيق، ومفيش عملية صح وعملية غلط.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE THREE MODELS IN ONE SLIDE</span><span class="pb-src" dir="ltr">his lecture 2 deck · slide 6</span></div><div class="pb-b" dir="rtl">
+<p class="hl">تلات نماذج: الشلال، والتطوير التدريجي، وإعادة الاستخدام، وأغلب الأنظمة الكبيرة بتخلط التلاتة.</p>
+<table class="tb">
+<tr><th>النموذج</th><th>خصائصه</th></tr>
+<tr><td><bdi dir="ltr">Waterfall</bdi></td><td>نموذج مخطط، مراحل منفصلة وواضحة للتحديد والتطوير</td></tr>
+<tr><td><bdi dir="ltr">Incremental development</bdi></td><td>التحديد والتطوير والتحقق متداخلين، وممكن يكون مخطط أو رشيق لكنه في الغالب رشيق</td></tr>
+<tr><td><bdi dir="ltr">Reuse-oriented</bdi></td><td>النظام بيتجمع من مكونات موجودة قابلة للتهيئة، وممكن يكون مخطط أو رشيق</td></tr>
+</table>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في بنك الأسئلة · المحاضرة التانية</span><div class="rf-h"><ul>
+<li>اختيار: إيه اللي مش من أنشطة عملية السوفتوير؟ الجواب <bdi dir="ltr">Deployment</bdi>، لأن الأربعة هم التحديد والتحقق والتطوير والتطور. (س١)</li>
+<li>اختيار: خاصية العملية المخططة إيه؟ الجواب إن كل الأنشطة متخططة مقدماً. (س٢)</li>
+<li>اختيار: النموذج المناسب للأنظمة ذات المتطلبات الثابتة؟ الجواب <bdi dir="ltr">Waterfall</bdi>. (س٣)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s203" data-topic="s203">
+<div class="sub"><span class="num">2.3</span><h3>The waterfall model: when it wins and when it hurts</h3></div>
+<p class="t-ar" dir="rtl">نموذج الشلال: بيكسب امتى وبيوجع امتى</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ADVANTAGES · DISADVANTAGES · WHEN TO USE</span><span class="pb-src" dir="ltr">his lecture 2 deck · slides 7–11</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الشلال بسيط وسهل الإدارة لأن كل مرحلة ليها مستند بيوضح التقدم، بس مفيش سوفتوير شغال غير في آخر المشروع.</p>
+<table class="tb">
+<tr><th>المزايا</th><th>العيوب</th></tr>
+<tr><td>بسيط وسهل الفهم والتنفيذ</td><td>تكلفة إنتاج واعتماد المستندات</td></tr>
+<tr><td>سهل الإدارة، لأن مستندات كل مرحلة بتخلي العملية واضحة والمدير يتابع التقدم على الخطة</td><td>مفيش سوفتوير شغال بيتنتج غير في المراحل الأخيرة</td></tr>
+<tr><td>المراحل واضحة ومكتملة واحدة ورا التانية</td><td>بياخد وقت طويل لحد ما المنتج النهائي يطلع</td></tr>
+<tr><td>—</td><td>مفيش فرصة لتغيير متطلبات العميل بعد العقد</td></tr>
+<tr><td>—</td><td>نسبة المخاطرة عالية</td></tr>
+</table>
+<p>وبيتستخدم في مشاريع هندسة النظم الكبيرة اللي بتتطور في أكتر من موقع، لأن طبيعة الخطة بتساعد على تنسيق الشغل. وبيتستخدم بس لما المتطلبات مفهومة جداً من الأول، ومحتمل متتغيرش، والوقت مش مشكلة.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٢ · اللي بيتكرر في بنك الأسئلة · المحاضرة التانية</span><div class="rf-h"><ul>
+<li>اختيار: عيب أساسي في نموذج الشلال إيه؟ الجواب إن مفيش سوفتوير شغال بيتنتج غير في المراحل المتأخرة. (س٤)</li>
+<li>اختيار: النموذج اللي بيطلب تعريف المواصفات الكاملة قبل بدء التطوير؟ الجواب <bdi dir="ltr">Waterfall</bdi>. (س١١)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s204" data-topic="s204">
+<div class="sub"><span class="num">2.4</span><h3>Incremental development: three benefits, two problems</h3></div>
+<p class="t-ar" dir="rtl">التطوير التدريجي: تلات مكاسب ومشكلتين</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>VERSIONS THAT ADD FUNCTIONALITY</span><span class="pb-src" dir="ltr">his lecture 2 deck · slides 12–17</span></div><div class="pb-b" dir="rtl">
+<p class="hl">النظام بيتطور على نسخ، كل نسخة بتضيف وظايف على اللي قبلها، وبتتعرض لتعليق المستخدم لحد ما نوصل لنظام مناسب.</p>
+<table class="tb">
+<tr><th>المكاسب التلاتة</th><th>معناها</th></tr>
+<tr><td>تكلفة أقل لاستيعاب المتطلبات المتغيرة</td><td>كمية التحليل والتوثيق اللي بتتعاد أقل بكتير من الشلال</td></tr>
+<tr><td>تسليم واستخدام أسرع</td><td>العميل يستخدم السوفتوير ويستفيد منه بدري حتى لو مش كل الوظايف موجودة</td></tr>
+<tr><td>تعليق العميل أسهل</td><td>العميل بيقيّم النظام بدري، ولو مش مظبوط بيتغير الجزء الحالي بس</td></tr>
+</table>
+<table class="tb">
+<tr><th>المشكلتين</th><th>معناها</th></tr>
+<tr><td>العملية مش ظاهرة</td><td>المديرين محتاجين مخرجات منتظمة لقياس التقدم، والتطوير السريع مش بيكلف يعمل مستندات لكل نسخة</td></tr>
+<tr><td>هيكل النظام بيتدهور</td><td>مع إضافة نسخ جديدة، ولو مفيش وقت وفلوس للـ <bdi dir="ltr">refactoring</bdi>، التغيير المستمر بيفسد الهيكل ويصعّب التعديل</td></tr>
+</table>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٣ · اللي بيتكرر في بنك الأسئلة · المحاضرة التانية</span><div class="rf-h"><ul>
+<li>اختيار: ميزة التطوير التدريجي على الشلال؟ الجواب تسليم أسرع لسوفتوير شغال. (س٦)</li>
+<li>اختيار: إيه اللي مش من مكاسب التطوير التدريجي؟ الجواب إن هيكل النظام بيفضل محافظ على حاله، لأن الحقيقة العكس. (س١٠)</li>
+<li>اختيار: المشكلة الأساسية في إضافة نسخ جديدة؟ الجواب تدهور هيكل النظام مع الوقت. (س١٢)</li>
+<li>اختيار: النموذج اللي بيقدم النظام على هيئة نسخ؟ الجواب <bdi dir="ltr">Incremental development</bdi>. (س٥)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s205" data-topic="s205">
+<div class="sub"><span class="num">2.5</span><h3>Reuse-oriented software engineering</h3></div>
+<p class="t-ar" dir="rtl">هندسة السوفتوير القائمة على إعادة الاستخدام</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>COTS · THREE KINDS OF COMPONENT</span><span class="pb-src" dir="ltr">his lecture 2 deck · slides 19–23</span></div><div class="pb-b" dir="rtl">
+<p class="hl">الأسلوب ده مبني على وجود مكونات قابلة لإعادة الاستخدام، والتطوير بيركز على دمجها في النظام بدل بناء كل حاجة من الصفر.</p>
+<table class="tb">
+<tr><th>نوع المكوّن</th><th>معناه</th></tr>
+<tr><td>تطبيقات مستقلة <bdi dir="ltr">COTS</bdi></td><td>أنظمة جاهزة تجارياً بتتهيأ للاستخدام في بيئة معينة</td></tr>
+<tr><td>مجموعات كائنات <bdi dir="ltr">objects</bdi></td><td>بتتطور كحزمة عشان تتدمج مع إطار مكونات زي <bdi dir="ltr">.NET</bdi> أو <bdi dir="ltr">J2EE</bdi></td></tr>
+<tr><td><bdi dir="ltr">Web services</bdi></td><td>بتتطور على معايير الخدمات وبتتاح للاستدعاء عن بعد</td></tr>
+</table>
+<table class="tb">
+<tr><th>المزايا</th><th>العيوب</th></tr>
+<tr><td>بتقلل كمية السوفتوير المطلوب تطويره، فبتقلل التكلفة والمخاطرة</td><td>فقدان التحكم في تطور المكونات المعاد استخدامها</td></tr>
+<tr><td>بتوصل لتسليم أسرع للسوفتوير</td><td>تنازلات في المتطلبات حتمية، وممكن النظام ميوفيش احتياجات المستخدم الحقيقية</td></tr>
+</table>
+<p>واسم المكونات دي <bdi dir="ltr">COTS</bdi>، يعني أنظمة جاهزة تجارياً <bdi dir="ltr">commercial off-the-shelf</bdi>.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٤ · اللي بيتكرر في بنك الأسئلة · المحاضرة التانية</span><div class="rf-h"><ul>
+<li>اختيار: النموذج اللي بيتم فيه دمج مكونات قابلة لإعادة الاستخدام؟ الجواب <bdi dir="ltr">Reuse-Oriented Software Engineering</bdi>. (س٧)</li>
+<li>اختيار: إيه نوع من المكونات القابلة لإعادة الاستخدام؟ الجواب <bdi dir="ltr">Web services</bdi>. (س٨)</li>
+<li>اختيار: الهدف الأساسي من إعادة الاستخدام؟ الجواب تقليل وقت وتكلفة التطوير. (س٩)</li>
+<li>اختيار: عيب في إعادة الاستخدام؟ الجواب فقدان التحكم في تطور المكونات المعاد استخدامها. (س١٣)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s206" data-topic="s206">
+<div class="sub"><span class="num">2.6</span><h3>Coping with change: avoidance against tolerance</h3></div>
+<p class="t-ar" dir="rtl">التعامل مع التغيير: تجنّبه ولا استيعابه</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>TWO APPROACHES TO REDUCING REWORK</span><span class="pb-src" dir="ltr">his lecture 2 deck · slides 24–27</span></div><div class="pb-b" dir="rtl">
+<p class="hl">التغيير حتمي في كل المشاريع الكبيرة، وعلشان تقلل تكلفة إعادة الشغل عندك أسلوبين: تتجنب التغيير أو تستوعبه.</p>
+<table class="tb">
+<tr><th>الأسلوب</th><th>معناه</th></tr>
+<tr><td><bdi dir="ltr">Change avoidance</bdi></td><td>أنشطة بتتوقع التغييرات المحتملة قبل ما تحتاج إعادة شغل كبيرة، زي إنك تعمل نموذج أولي يعرض ميزات أساسية للعميل</td></tr>
+<tr><td><bdi dir="ltr">Change tolerance</bdi></td><td>العملية مصممة تستوعب التغييرات بتكلفة قليلة، وده عادة بيتم بالتطوير التدريجي، فالتغيير بيتنفذ في نسخة لسه ما اتعملتش</td></tr>
+</table>
+<p>والطريقتين اللي بيتعاملوا بيها مع تغير المتطلبات: النمذجة الأولية <bdi dir="ltr">system prototyping</bdi> اللي بتدعم تجنب التغيير، والتسليم التدريجي <bdi dir="ltr">incremental delivery</bdi> اللي بيدعم الاتنين مع بعض. والتغيير بيعمل إعادة شغل، فتكلفته بتشمل إعادة الشغل نفسها وتكلفة تنفيذ الوظايف الجديدة.</p>
+</div></div>
+</article>
+
+<article class="topic" id="topic-s207" data-topic="s207">
+<div class="sub"><span class="num">2.7</span><h3>Prototyping, and why it is thrown away</h3></div>
+<p class="t-ar" dir="rtl">النموذج الأولي، وليه بيتشال بعد الشغل</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHAT A PROTOTYPE IS FOR · WHY IT IS DISCARDED</span><span class="pb-src" dir="ltr">his lecture 2 deck · slides 28–31</span></div><div class="pb-b" dir="rtl">
+<p class="hl">النموذج الأولي نسخة مبدئية بتعرض أفكار وتجرب بدائل تصميم وتفهم المشكلة أكتر، وبيتشال بعد التطوير لأنه مش أساس كويس للنظام النهائي.</p>
+<table class="tb">
+<tr><th>بيتستخدم فين</th><th>بيعمل إيه</th></tr>
+<tr><td>هندسة المتطلبات</td><td>بيجمع المتطلبات ويتحقق منها، وبيخلي المستخدم يطلع أفكار ومتطلبات جديدة</td></tr>
+<tr><td>التصميم</td><td>بيستكشف البدائل ويدعم تصميم واجهة المستخدم، زي تصميم داتابيز يتجرب للتأكد إنه بيدعم الاستعلامات المتكررة بكفاءة</td></tr>
+</table>
+<table class="tb">
+<tr><th>سبب الاستبعاد</th><th>التفصيل</th></tr>
+<tr><td>المتطلبات غير الوظيفية</td><td>صعب تعدل النموذج عشان يحقق متطلبات زي الاعتمادية والأمان</td></tr>
+<tr><td>مفيش توثيق</td><td>النماذج الأولية عادة مش موثقة</td></tr>
+<tr><td>هيكل ضعيف</td><td>هيكله بيتدهور بسبب التغيير السريع</td></tr>
+<tr><td>الجودة</td><td>غالباً مش بيحقق معايير الجودة المعتادة في المنظمة</td></tr>
+</table>
+<p>وفي تطويره ممكن تسيب وظايف بره لتقليل التكلفة وتسريع التسليم، ويركز على الأجزاء اللي مش مفهومة كويس، وممكن ميضمنش فحص الأخطاء والاسترجاع، ويركز على المتطلبات الوظيفية مش غير الوظيفية.</p>
+</div></div>
+<div class="rf" dir="rtl"><span class="rf-b">٥ · اللي بيتكرر في بنك الأسئلة · المحاضرة التانية</span><div class="rf-h"><ul>
+<li>اختيار: الهدف من النمذجة الأولية؟ الجواب عرض الميزات غير الواضحة للعميل. (س١٥)</li>
+<li>اختيار: النموذج اللي بيتشال بعد الاستخدام اسمه إيه؟ الجواب <bdi dir="ltr">throw-away prototype</bdi>. (س١٦)</li>
+<li>اختيار: إيه اللي بيدعم التغيير من غير ما تبدأ من الأول؟ الجواب النمذجة الأولية والتسليم التدريجي. (س١٤)</li>
+</ul></div></div>
+</article>
+
+<article class="topic" id="topic-s208" data-topic="s208">
+<div class="sub"><span class="num">2.8</span><h3>Incremental delivery, and how it differs from incremental development</h3></div>
+<p class="t-ar" dir="rtl">التسليم التدريجي والفرق بينه وبين التطوير التدريجي</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEPLOY IT, OR JUST SHOW IT</span><span class="pb-src" dir="ltr">his lecture 2 deck · slides 32–34</span></div><div class="pb-b" dir="rtl">
+<p class="hl">في التسليم التدريجي النسخة بتتنشر للاستخدام الفعلي، وفي التطوير التدريجي النسخة بتتعرض للعميل للتعليق من غير ما تتنشر عنده.</p>
+<table class="tb">
+<tr><th>وجه المقارنة</th><th><bdi dir="ltr">Incremental development</bdi></th><th><bdi dir="ltr">Incremental delivery</bdi></th></tr>
+<tr><td>النسخة</td><td>بتتطور وبتتقيّم قبل ما تكمل، وبتتعرض للعميل للتعليق</td><td>بتتنشر للاستخدام عند المستخدمين النهائيين</td></tr>
+<tr><td>التقييم</td><td>تعليق على الشغل</td><td>تقييم واقعي للاستخدام العملي للسوفتوير</td></tr>
+<tr><td>المشكلة</td><td>العملية مش ظاهرة</td><td>صعب تطبيقه في الأنظمة البديلة، لأن النسخة بتطلع بوظايف أقل من النظام اللي بيستبدله</td></tr>
+</table>
+<p>وقبل التسليم، متطلبات المستخدم بتترتب بالأولوية، وأهم المتطلبات بتدخل في النسخ الأولى، وكل نسخة جديدة بتتدمج مع اللي قبلها فالنظام بيتحسن مع كل تسليم.</p>
+</div></div>
+</article>
