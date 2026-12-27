@@ -794,3 +794,30 @@ body.dark .rf-rep{background:color-mix(in oklch,var(--bad) 14%,var(--card))}
 body.dark .ar-lesson .ar-deep{background:color-mix(in oklch,var(--ink) 55%,#000);color:#F6F1E8}
 body.dark .ar-lesson .ar-t b{color:var(--ink)}
 body.dark .ar-lesson .ar-t small{color:var(--ink2)}
+
+/* card-bottom treatment: tables, arabic panel, two traps, questions */
+:root{
+  --t1:oklch(0.55 0.17 22); --t1s:oklch(0.95 0.045 22);
+  --t2:oklch(0.50 0.15 285); --t2s:oklch(0.95 0.035 285);
+  --stripe:oklch(0.965 0.022 180);
+}
+body.dark,html[data-theme="dark"],.night{
+  --t1s:oklch(0.33 0.075 22); --t2s:oklch(0.31 0.07 285);
+  --stripe:oklch(0.235 0.02 190);
+}
+table.rb-cmp tr:nth-child(odd) td{background:transparent!important}
+table.rb-cmp tr:nth-child(even) td{background:var(--stripe)!important}
+table.rb-cmp td:first-child{font-weight:800;color:var(--c-deep);background:color-mix(in oklch,var(--c) 10%,transparent)!important}
+table.rb-cmp tr:hover td{background:color-mix(in oklch,var(--c) 13%,transparent)!important}
+.ar-lesson{background:color-mix(in oklch,var(--gold) 10%,var(--paper2))!important;border:1.5px solid color-mix(in oklch,var(--gold) 38%,transparent)!important;border-inline-start:5px solid var(--gold)!important}
+.ar-lesson summary{border-bottom:1px solid color-mix(in oklch,var(--gold) 26%,transparent)}
+.topic .trap,.topic .note,.topic .tip{background:var(--t1s)!important;border:1.5px solid color-mix(in oklch,var(--t1) 42%,transparent)!important;border-inline-start:5px solid var(--t1)!important;padding-bottom:0!important;overflow:hidden;border-radius:14px!important}
+.topic .trap b:first-child{color:var(--t1)!important}
+.topic .trap+.trap,.topic .trap+.note,.topic .trap+.tip{background:var(--t2s)!important;border-color:color-mix(in oklch,var(--t2) 42%,transparent)!important;border-inline-start-color:var(--t2)!important}
+.topic .trap+.trap b:first-child,.topic .trap+.note b:first-child,.topic .trap+.tip b:first-child{color:var(--t2)!important}
+.topic .trap span[style]{display:block!important;margin:10px -16px 0!important;padding:6px 16px!important;background:color-mix(in oklch,var(--t1) 14%,transparent)!important;border-top:1px solid color-mix(in oklch,var(--t1) 26%,transparent)!important;opacity:.9!important;font-size:10px!important;letter-spacing:.05em!important}
+.topic .trap+.trap span[style]{background:color-mix(in oklch,var(--t2) 14%,transparent)!important;border-top-color:color-mix(in oklch,var(--t2) 26%,transparent)!important}
+.quiz{background:color-mix(in oklch,var(--c) 9%,var(--paper2))!important;border:1.5px solid color-mix(in oklch,var(--c) 30%,transparent);border-radius:20px!important}
+.q-opt{background:var(--card)!important;border:1px solid color-mix(in oklch,var(--c) 22%,transparent)!important;border-radius:12px!important}
+.q-opt:hover{background:color-mix(in oklch,var(--c) 14%,var(--card))!important;border-color:color-mix(in oklch,var(--c) 45%,transparent)!important}
+.pb-b .tw-scroll{border:1.5px solid color-mix(in oklch,var(--c) 22%,transparent);border-radius:14px;overflow:hidden}
