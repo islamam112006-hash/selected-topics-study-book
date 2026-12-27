@@ -25,7 +25,7 @@
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span></span><span class="pb-src" dir="ltr"></span></div><div class="pb-b" dir="ltr">
     <p class="hl">These two chapters are vocabulary plus one diagram: the process state diagram.</p>
 <p>There is no arithmetic. The most important idea across both is the context switch — when it happens and what it costs. After that come system calls, process states and the PCB, each a short definition with a difference that gets confused. The plan: the six services and the six kinds of system call, the five states and the seven fields of the PCB, and drawing the states without missing the waiting → ready arrow.</p>
-    <p class="hl">Two chapters, one shape</p>
+    <p>Two chapters, one shape</p>
 <p>: Chapter 2 gives the services an OS offers and the call that reaches them; Chapter 3 gives the process — its states, its PCB, its scheduling and how it is created and how processes talk to each other.</p>
       <p class="small">The MCQ block asks definitions; the long question asks the state diagram. Nothing in Ch.2 or Ch.3 needs a calculation — the arithmetic belongs to Ch.5 scheduling.</p>
     
@@ -107,7 +107,7 @@
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SERVICES FOR SYSTEM EFFICIENCY</span><span class="pb-src" dir="ltr">§2.2.2 · p.46</span></div><div class="pb-b" dir="ltr">
     <p class="hl">Resource allocation decides who gets the CPU, memory and I/O when more than one job wants them.</p>
 <p>Logging records who used what and for how long, and accounting comes out of it. Protection controls access to resources from inside, keeping processes out of each other. Security is the defence from outside: authentication and external devices.</p>
-    <p class="hl">A second set of services exists for the system, not for the user.</p>
+    <p>A second set of services exists for the system, not for the user.</p>
 <p>They matter because they explain why the OS must sit between programs and hardware at all.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Service</th><th>What it does</th><th>Example</th></tr>
@@ -142,7 +142,7 @@
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE INTERFACE</span><span class="pb-src" dir="ltr">§2.3 · p.46</span></div><div class="pb-b" dir="ltr">
     <p class="hl">The CLI may sit inside the kernel or be a system program, and there is more than one shell.</p>
 <p>If a command is simply the name of a program, adding a new feature needs no change to the shell — that point is worth holding. GUI is icons, a mouse and a desktop; touch is gestures and a virtual keyboard; voice is spoken commands. Many systems carry the CLI and the GUI side by side.</p>
-    <p class="hl">The user interface is one of the six services, but the deck gives each kind its own slide.</p>
+    <p>The user interface is one of the six services, but the deck gives each kind its own slide.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Interface</th><th>What defines it</th></tr>
         <tr><td data-h="Interface"><b>CLI</b> (command line)</td><td data-h="What defines it">Direct command entry. Sometimes implemented in the kernel, sometimes as a system program. Multiple flavours exist (the shells). It fetches a command and executes it; commands are either built in or just the names of programs — which is why adding a feature needs no change to the shell<span class="tr-ar">يعني تكتب الأوامر بإيدك سطر ورا سطر، وأي أمر جديد بيتضاف كبرنامج لوحده من غير ما تعدل القشرة نفسها.</span></td></tr>
@@ -203,7 +203,7 @@
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SYSTEM CALLS AND THE API</span><span class="pb-src" dir="ltr">§2.4 · p.47</span></div><div class="pb-b" dir="ltr">
     <p class="hl">Programs reach it through an API: Win32 on Windows, the Java API for Java.</p>
 <p>Every system call has a number, and the interface holds a table indexed by those numbers. The caller need not know the implementation — the API and the run-time support library hide it.</p>
-    <p class="hl">A system call is the programming interface to the services provided by the OS.</p>
+    <p>A system call is the programming interface to the services provided by the OS.</p>
 <p>Programs almost never call it directly: they go through a high-level API.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Point</th><th>Detail</th></tr>
@@ -243,7 +243,7 @@
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>HOW PARAMETERS ARRIVE</span><span class="pb-src" dir="ltr">§2.4 · p.48</span></div><div class="pb-b" dir="ltr">
     <p class="hl">Three ways to pass the parameters.</p>
 <p>Registers: fastest and simplest, but limited by how many registers there are. Block or table: the parameters sit in a block in memory and a register holds the block's address — the way Linux and Solaris do it. Stack: the program pushes and the OS pops. Block and stack put no limit on the number or length of the parameters.</p>
-    <p class="hl">Three methods are used to pass parameters to the OS.</p>
+    <p>Three methods are used to pass parameters to the OS.</p>
 <p><span class="exref"> The exam asks which one Linux and Solaris use.</span></p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Method</th><th>How</th><th>Limit</th></tr>
@@ -278,7 +278,7 @@
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE SIX TYPES</span><span class="pb-src" dir="ltr">§2.5 · p.48</span></div><div class="pb-b" dir="ltr">
     <p class="hl">Telling them apart: anything about a process being created, ending, or calling another process is process control.</p>
 <p>Files are file management; devices are device management. Messages or shared memory are communications. Time, date and attributes are information maintenance. Permissions, denying and allowing are protection.</p>
-    <p class="hl">The deck groups system calls into six families.</p>
+    <p>The deck groups system calls into six families.</p>
 <p>An MCQ gives you a call and asks which family it belongs to.</p>
       <div class="tw-scroll"><table class="rb-cmp rbc-h">
         <tr><th>Type</th><th>Calls in it</th></tr>
