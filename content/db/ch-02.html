@@ -26,215 +26,358 @@
 .vs .mid{align-self:center;width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font:800 10px var(--mono)}
 @media (max-width:640px){.vs{grid-template-columns:1fr}.vs .mid{margin:0 auto}}
 </style>
-<section class="part" id="ch-02" data-c="teal"><div class="part-num">02</div><div class="part-k"><bdi dir="ltr">CHAPTER 2</bdi> · الموديل العلائقي والقيود و SQL</div><h2>The <em>relational</em> model: tables, keys, and the rules that hold them</h2></section>
-
-<section class="listen" dir="rtl"><div class="listen-h"><b>🎧 اسمع الشابتر كله</b></div>
-<div class="listen-row"><span class="listen-n"><bdi dir="ltr" class="nw">02</bdi></span><div class="listen-t"><b>الشابتر التاني: الموديل العلائقي والقيود و SQL</b><small><bdi dir="ltr" class="nw">7:10</bdi></small></div><audio preload="none" controls controlsList="nodownload" data-src="audio/db-ch-02.ogg"></audio></div></section>
-
 <article class="topic" id="topic-b201" data-topic="b201">
-<div class="sub"><span class="num">2.1</span><h3>The relational model, the relation, the schema, the instance</h3></div>
+<header class="t-head"><span class="t-num"><bdi dir="ltr">2.1</bdi></span><div><h3>The relational model, the relation, the schema, the instance</h3></div></header>
 <p class="t-ar" dir="rtl">الموديل العلائقي والـ relation والـ schema والـ instance</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE FOUR WORDS THE CHAPTER OPENS WITH</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.1</span></div><div class="pb-b" dir="rtl">
-<p class="hl">الموديل العلائقي هو أكتر موديل مستخدم في المعالجة التجارية، والـ <bdi dir="ltr">relation</bdi> مش أكتر من جدول.</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE FOUR WORDS THE CHAPTER OPENS WITH</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.1</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The relational model is the primary model for commercial data processing, and its central construct is the relation, which is a table of records.</p>
+<p>A relation has two parts: the schema, which is the template, and the instance, which is the set of records in it at a moment. He uses one example all chapter: Students(sid, name, login, age, gpa).</p>
 <table class="tb">
-<tr><th>المصطلح</th><th>معناه</th></tr>
-<tr><td><bdi dir="ltr">Relational model</bdi></td><td>أكتر موديل مستخدم في المعالجة التجارية للبيانات <bdi dir="ltr">commercial data processing</bdi></td></tr>
-<tr><td><bdi dir="ltr">Relation</bdi></td><td>زي الجدول في الداتابيز، يعني علاقة ليها أعمدة وصفوف</td></tr>
-<tr><td><bdi dir="ltr">Schema</bdi></td><td>بتحدد التركيب: الأعمدة وأنواع البيانات، يعني هيكل الجدول مش الداتا اللي جواه</td></tr>
-<tr><td><bdi dir="ltr">Instance</bdi></td><td>الداتا الفعلية اللي متخزنة في الجدول في لحظة معينة</td></tr>
+<tr><th>Term</th><th>What it means</th></tr>
+<tr><td>Relational model</td><td>The primary data model for commercial data processing applications</td></tr>
+<tr><td>Relation</td><td>Informally a table of records, called tuples; it consists of a schema and an instance</td></tr>
+<tr><td>Relation schema</td><td>The name of the relation plus the name, type and domain of each field</td></tr>
+<tr><td>Relation instance</td><td>The set of tuples stored at a given moment; in the figure, six tuples and five fields</td></tr>
+<tr><td>Tuple / record</td><td>One row; no two rows are identical and their order does not matter</td></tr>
+<tr><td>Relational database schema</td><td>The collection of schemas of all relations in the database</td></tr>
+<tr><td>Relational database</td><td>The collection of relation instances with distinct names</td></tr>
 </table>
-<div class="vs">
-<div class="col"><b><bdi dir="ltr">Relational database schema</bdi></b>مجموعة الإسكيمات بتاعة الجداول اللي في الداتابيز، يعني مجرد رسم أو وصف للجداول اللي هعملها.</div>
-<div class="mid">VS</div>
-<div class="col"><b><bdi dir="ltr">Relational database</bdi></b>مجموعة من الـ <bdi dir="ltr">relation instances</bdi> بأسماء مختلفة، يعني بكريت الجدول حتى لو مش هحط فيه داتا.</div>
-</div>
-<p>وخد بالك من الفرق ده، لأنه بيتسأل: الإسكيمات مجموعة أوصاف، والداتابيز مجموعة جداول موجودة فعلاً بأسمائها.</p>
+<p>The university database he models: Students, Faculties, Departments, Courses and Rooms as entities, and Enrolled, Teaches and Meets_In as relationships, all of them relations.</p>
 </div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">الموديل العلائقي هو الأساس في المعالجة التجارية، والـ relation جدول سجلات بيتكون من schema و instance.</span></li>
+<li><span class="ar-line">الإسكيما هي القالب اللي بيوصف اسم الجدول واسم كل عمود ونوعه ودومينه.</span></li>
+<li><span class="ar-line">مفيش صفين متطابقين، وترتيب الصفوف مش مهم، وقاعدة البيانات العلائقية مجموعة relations بأسماء مختلفة.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي «إيه الفرق بين relation schema و relation instance؟» والجواب القالب مقابل السجلات اللي فيه دلوقتي.</p>
+</div>
+<div class="trap"><b>فخ:</b> تخلط بين الـ schema والـ instance. الأول القالب الثابت، والتاني البيانات اللي فيه في لحظة معينة. <small dir="ltr" class="nw">p.1</small></div>
+<div class="trap"><b>فخ:</b> تفتكر إن ترتيب الصفوف بيفرق. العلاقة مجموعة من الصفوف، والترتيب مش جزء من التعريف. <small dir="ltr" class="nw">p.1</small></div>
+</div></details>
 <div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">س: عندك جدولين من داتابيز بنك، استخرج الـ <bdi dir="ltr">relation schema</bdi> لكل جدول والـ <bdi dir="ltr">database schema</bdi>.</span><span class="ra">إسكيما الجدول هي اسمه وأسماء أعمدته وأنواعها، وإسكيما الداتابيز هي كل إسكيمات الجداول مجتمعة.</span><span class="rs">(س٣-٤، س٣-٥)</span></li>
-<li><span class="rq">اختيار: كلمة <bdi dir="ltr">schema</bdi> بتوصف إيه؟</span><span class="ra">التركيب، الأعمدة وأنواعها، مش الداتا نفسها.</span><span class="rs">(س٣-٤)</span></li></ul></div></div>
+<li>س: عندك جدولين من داتابيز بنك، استخرج الـ <bdi dir="ltr">relation schema</bdi> لكل جدول والـ <bdi dir="ltr">database schema</bdi>. ج: إسكيما الجدول هي اسمه وأسماء أعمدته وأنواعها، وإسكيما الداتابيز هي كل إسكيمات الجداول مجتمعة. (س٣-٤، س٣-٥)</li>
+<li>اختيار: كلمة <bdi dir="ltr">schema</bdi> بتوصف إيه؟ ج: التركيب، الأعمدة وأنواعها، مش الداتا نفسها. (س٣-٤)</li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b202" data-topic="b202">
-<div class="sub"><span class="num">2.2</span><h3>Degree and cardinality: the two counts that get mixed up</h3></div>
+<header class="t-head"><span class="t-num"><bdi dir="ltr">2.2</bdi></span><div><h3>Degree and cardinality: the two counts that get mixed up</h3></div></header>
 <p class="t-ar" dir="rtl">الدرجة والكارديناليتي: عدد الأعمدة وعدد الصفوف</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEGREE VS CARDINALITY · COUNT THE RIGHT THING</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.1</span></div><div class="pb-b" dir="rtl">
-<p class="hl">الـ <bdi dir="ltr">degree</bdi> عدد الأعمدة، والـ <bdi dir="ltr">cardinality</bdi> عدد الصفوف، وأكتر غلطة في الامتحان إنك تعكسهم.</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEGREE VS CARDINALITY · COUNT THE RIGHT THING</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.1</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Degree is the number of fields, cardinality is the number of tuples, and swapping them is the most common mistake in the paper.</p>
 <table class="tb">
-<tr><th>المصطلح</th><th>تعريفه</th><th>على جدول <bdi dir="ltr">students</bdi> اللي فوق</th></tr>
-<tr><td><bdi dir="ltr">Degree</bdi></td><td>عدد الحقول أو الأعمدة <bdi dir="ltr">fields</bdi> اللي في العلاقة</td><td>تلاتة: <bdi dir="ltr">id</bdi> و<bdi dir="ltr">name</bdi> و<bdi dir="ltr">age</bdi></td></tr>
-<tr><td><bdi dir="ltr">Cardinality</bdi></td><td>عدد الصفوف أو السجلات <bdi dir="ltr">tuples</bdi> اللي في العلاقة</td><td>اتنين: <bdi dir="ltr">Ahmed</bdi> و<bdi dir="ltr">Sara</bdi></td></tr>
+<tr><th>Term</th><th>What it counts</th><th>On the Students table</th></tr>
+<tr><td>Degree</td><td>The number of fields, that is columns, in the relation</td><td>Five: sid, name, login, age, gpa</td></tr>
+<tr><td>Cardinality</td><td>The number of tuples, that is rows, in the instance</td><td>Six, as the figure shows</td></tr>
 </table>
-<p>وقاعدة سريعة معاهم: مفيش صفين في نفس الجدول يبقوا متطابقين تماماً، يعني كل صف مختلف عن التاني في حاجة.</p>
+<p>Degree belongs to the schema and never changes while the schema is fixed; cardinality belongs to the instance and changes with every insert or delete.</p>
 </div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">الـ degree عدد الأعمدة، والـ cardinality عدد الصفوف.</span></li>
+<li><span class="ar-line">الـ degree بيتعلق بالإسكيما، فمش بيتغير طول ما الإسكيما ثابتة.</span></li>
+<li><span class="ar-line">الـ cardinality بيتعلق بالـ instance، فبيزيد وينقص مع كل إدخال أو حذف.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي «إيه الـ degree بتاع الجدول ده؟» أو «الـ cardinality؟»، والجواب رقم واحد، فلو عكستهم خسرت الدرجة.</p>
+</div>
+<div class="trap"><b>فخ:</b> تعكس الاتنين: الـ degree عدد الصفوف والـ cardinality عدد الأعمدة. العكس هو الصح. <small dir="ltr" class="nw">p.1</small></div>
+<div class="trap"><b>فخ:</b> تحسب الـ cardinality من الإسكيما. الإسكيما مفيهاش صفوف، الصفوف في الـ instance. <small dir="ltr" class="nw">p.1</small></div>
+</div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٢ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">اختيار: ……… الجدول هي عدد الصفوف فيه؟</span><span class="ra">الجواب <bdi dir="ltr">cardinality</bdi>، والـ <bdi dir="ltr">degree</bdi> هي عدد الأعمدة.</span><span class="rs">(س٦-٥)</span></li>
-<li><span class="rq">لو الجدول فيه ٥ أعمدة و١٢ صف، يبقى الـ <bdi dir="ltr">degree</bdi> خمسة والـ <bdi dir="ltr">cardinality</bdi> اتناشر.</span><span class="rs">(س٦-٥)</span></li></ul></div></div>
+<li>اختيار: ……… الجدول هي عدد الصفوف فيه؟ الجواب <bdi dir="ltr">cardinality</bdi>، والـ <bdi dir="ltr">degree</bdi> هي عدد الأعمدة. (س٦-٥)</li>
+<li>لو الجدول فيه ٥ أعمدة و١٢ صف، يبقى الـ <bdi dir="ltr">degree</bdi> خمسة والـ <bdi dir="ltr">cardinality</bdi> اتناشر. (س٦-٥)</li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b203" data-topic="b203">
-<div class="sub"><span class="num">2.3</span><h3>What the schema specifies, and what a domain is</h3></div>
+<header class="t-head"><span class="t-num"><bdi dir="ltr">2.3</bdi></span><div><h3>What the schema specifies, and what a domain is</h3></div></header>
 <p class="t-ar" dir="rtl">الإسكيما بتحدد إيه بالظبط، وإيه هو الـ domain</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FOUR THINGS THE SCHEMA FIXES</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.1</span></div><div class="pb-b" dir="rtl">
-<p class="hl">الإسكيما بتحدد أربع حاجات: اسم الجدول، وأسماء الأعمدة، ونوع كل عمود، والـ <bdi dir="ltr">domain</bdi>.</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FOUR THINGS THE SCHEMA FIXES</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.1</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The schema fixes four things: the name of the relation, the name of each field, the type of each field, and the domain it draws from.</p>
 <table class="tb">
-<tr><th>اللي الإسكيما بتحدده</th><th>معناه</th></tr>
-<tr><td>اسم الجدول <bdi dir="ltr">table name</bdi></td><td>الاسم اللي الجدول بيتنادى بيه في الداتابيز</td></tr>
-<tr><td>أسماء الحقول <bdi dir="ltr">fields / columns / attributes</bdi></td><td>أسماء الأعمدة، والاسم ده له تلات تسميات في المادة</td></tr>
-<tr><td>نوع بيانات كل حقل <bdi dir="ltr">data type</bdi></td><td>نص، أو رقم صحيح، أو تاريخ، وهكذا</td></tr>
-<tr><td><bdi dir="ltr">Domain</bdi></td><td>مجموعة القيم المسموح بها للحقل، وبتتعرف باسمها، زي <bdi dir="ltr">Age</bdi> من ١٨ لـ ٦٠</td></tr>
+<tr><th>What the schema fixes</th><th>What it means</th></tr>
+<tr><td>Table name</td><td>The name the relation is called by in the database</td></tr>
+<tr><td>Field names</td><td>The name of every column, in a fixed order</td></tr>
+<tr><td>Field types</td><td>The data type of each column: string, integer, real</td></tr>
+<tr><td>Domain</td><td>The set of values the column may draw from; for the domain string, the set of all character strings</td></tr>
 </table>
-<p>والـ <bdi dir="ltr">domain</bdi> هي أساس أول نوع من القيود، لأن القيمة اللي بره الدومين بترفض.</p>
+<p>The schema is the template that describes each record, so every tuple in the instance has exactly those five fields in that order.</p>
 </div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">الإسكيما بتحدد اسم الجدول، وأسماء الأعمدة، ونوع كل عمود، والدومين.</span></li>
+<li><span class="ar-line">الدومين هو مجموعة القيم المسموح بيها للعمود، مش نوعه بس.</span></li>
+<li><span class="ar-line">الإسكيما قالب لكل سجل، فكل صف لازم يطابقها.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي «إيه اللي الإسكيما بتحدده؟» والجواب الأربعة، أو «إيه هو الـ domain؟» والجواب مجموعة القيم.</p>
+</div>
+<div class="trap"><b>فخ:</b> تفتكر إن الدومين هو النوع. النوع integer مثلاً، والدومين مجموعة القيم اللي العمود بياخدها. <small dir="ltr" class="nw">p.1</small></div>
+<div class="trap"><b>فخ:</b> تنسى اسم الجدول من الأربعة، وهو أول حاجة الإسكيما بتحددها. <small dir="ltr" class="nw">p.1</small></div>
+</div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٣ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">س: اقترح <bdi dir="ltr">domain</bdi> مناسب لكل عمود في جدولين داتابيز بنك.</span><span class="ra">زي رقم الحساب أرقام صحيحة، والاسم نصوص، والرصيد أرقام عشرية، والتاريخ تاريخ، وكل واحد باسمه.</span><span class="rs">(س٣-٦)</span></li></ul></div></div>
+<li>س: اقترح <bdi dir="ltr">domain</bdi> مناسب لكل عمود في جدولين داتابيز بنك. ج: زي رقم الحساب أرقام صحيحة، والاسم نصوص، والرصيد أرقام عشرية، والتاريخ تاريخ، وكل واحد باسمه. (س٣-٦)</li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b204" data-topic="b204">
-<div class="sub"><span class="num">2.4</span><h3>File organization: where the table actually lives</h3></div>
+<header class="t-head"><span class="t-num"><bdi dir="ltr">2.4</bdi></span><div><h3>File organization: where the table actually lives</h3></div></header>
 <p class="t-ar" dir="rtl">الجدول بيتخزن فين فعلاً، وإيه هو الـ file organization</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE PHYSICAL SCHEMA · HIDDEN FROM THE USER</span><span class="pb-src" dir="ltr">his chapter 2 deck · pp.1–2</span></div><div class="pb-b" dir="rtl">
-<p class="hl">الجداول بتتخزن في ملفات على الديسك، والقرارات دي بتتاخد على أساس فهمنا للداتا بتتقرأ إزاي، ومخفية عن المستخدم.</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE PHYSICAL SCHEMA · HIDDEN FROM THE USER</span><span class="pb-src" dir="ltr">his chapter 2 deck · pp.1–2</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Tables are stored in files on disk, and those decisions are made from how the data is read in practice, then hidden from the user.</p>
 <table class="tb">
-<tr><th>النقطة</th><th>معناها</th></tr>
-<tr><td><bdi dir="ltr">File organization</bdi></td><td>لازم نقرر ننظم بيه الجداول إزاي، يعني العلاقات بتتخزن في الملفات بأي ترتيب</td></tr>
-<tr><td><bdi dir="ltr">File in a DBMS</bdi></td><td>يا إما مجموعة سجلات <bdi dir="ltr">records</bdi>، يا إما مجموعة صفحات <bdi dir="ltr">pages</bdi></td></tr>
-<tr><td><bdi dir="ltr">Physical schema</bdi></td><td>القرارات بتاعته بتتبني على فهم طريقة الوصول المعتادة للداتا</td></tr>
-<tr><td>مخفي عن المستخدم</td><td>الجداول متخزنة في ملفات، لكن طريقة التخزين دي تفاصيل منخفضة <bdi dir="ltr">low-level</bdi> المستخدم مش شايفها</td></tr>
+<tr><th>Point</th><th>What it means</th></tr>
+<tr><td>File organization</td><td>How the relations are laid out in files: for example, unsorted files of records with a separator between attributes and another between records</td></tr>
+<tr><td>Index</td><td>An auxiliary data structure that speeds up retrieval</td></tr>
+<tr><td>Index design</td><td>Decided from how the data is typically accessed</td></tr>
+<tr><td>Sample physical schema</td><td>Indexes on the first column of Students, Faculties and Courses, on sal of Faculties, and on capacity of Rooms</td></tr>
 </table>
-<p>وممكن يكون التخزين بسيط بالشكل ده: كل سجل <bdi dir="ltr">record</bdi> سطر في الملف، وكل عمود مفصول بعلامة زي الفاصلة، وكل سجل مفصول بسطر جديد. يعني صف الطالب <bdi dir="ltr">Ahmed</bdi> يتحول لسطر فيه رقمه واسمه وسنه ورا بعض.</p>
+<p>This is the physical schema, and the relational model deliberately hides these details from the person writing queries.</p>
 </div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">الجداول بتتخزن في ملفات على الديسك، والقرارات دي بتتاخد من طريقة قراءة الداتا.</span></li>
+<li><span class="ar-line">الفهرس index هيكل مساعد بيسرّع الاسترجاع، وتصميمه بيعتمد على طريقة الوصول للداتا.</span></li>
+<li><span class="ar-line">الإسكيما الفيزيائية مخفية عن المستخدم، والموديل العلائقي بيخبي التفاصيل دي.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي «إيه اللي بيحدد تصميم الفهارس؟» والجواب طريقة الوصول للداتا في الاستخدام الفعلي.</p>
+</div>
+<div class="trap"><b>فخ:</b> تفتكر إن الفهرس جزء من الإسكيما المنطقية. الفهرس في الإسكيما الفيزيائية. <small dir="ltr" class="nw">p.2</small></div>
+<div class="trap"><b>فخ:</b> تفتكر إن ترتيب التخزين بيفرق في الاستعلام. الموديل بيخبي التفاصيل دي، والنتيجة واحدة. <small dir="ltr" class="nw">p.2</small></div>
+</div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٤ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">س: في جدولين داتابيز بنك، حدد الـ <bdi dir="ltr">attributes</bdi> والـ <bdi dir="ltr">tuples</bdi> ومكونات صف واحد من كل جدول.</span><span class="ra">الأعمدة هي الحقول، والصفوف هي السجلات، ومكونات الصف هي قيم الأعمدة في نفس السطر.</span><span class="rs">(س٣-١، س٣-٢، س٣-٣)</span></li></ul></div></div>
+<li>س: في جدولين داتابيز بنك، حدد الـ <bdi dir="ltr">attributes</bdi> والـ <bdi dir="ltr">tuples</bdi> ومكونات صف واحد من كل جدول. ج: الأعمدة هي الحقول، والصفوف هي السجلات، ومكونات الصف هي قيم الأعمدة في نفس السطر. (س٣-١، س٣-٢، س٣-٣)</li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b205" data-topic="b205">
-<div class="sub"><span class="num">2.5</span><h3>The external schema: views are virtual tables</h3></div>
+<header class="t-head"><span class="t-num"><bdi dir="ltr">2.5</bdi></span><div><h3>The external schema: views are virtual tables</h3></div></header>
 <p class="t-ar" dir="rtl">الـ view: جدول وهمي مش متخزن</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>A VIEW IS COMPUTED, NOT STORED</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.2</span></div><div class="pb-b" dir="rtl">
-<p class="hl">الـ <bdi dir="ltr">view</bdi> علاقة من ناحية المفهوم، بس سجلاتها مش متخزنة في الداتابيز، بتتحسب من تعريف مكتوب على جداول متخزنة.</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>A VIEW IS COMPUTED, NOT STORED</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.2</span></div><div class="pb-b" dir="ltr">
+<p class="hl">A view is a relation conceptually, but its records are not stored in the database; they are computed from a definition written over stored relations.</p>
 <table class="tb">
-<tr><th>النقطة</th><th>معناها</th></tr>
-<tr><td><bdi dir="ltr">View</bdi></td><td>علاقة من ناحية المفهوم، لكن سجلاتها مش متخزنة في الـ <bdi dir="ltr">RDBMS</bdi></td></tr>
-<tr><td>بتتحسب إزاي</td><td>بتتحسب من تعريف <bdi dir="ltr">definition</bdi> على جداول متخزنة فعلاً في الداتابيز</td></tr>
-<tr><td><bdi dir="ltr">External schema</bdi></td><td>المستوى اللي المستخدم بيشوف منه، والـ <bdi dir="ltr">view</bdi> هي أداته</td></tr>
+<tr><th>Point</th><th>What it means</th></tr>
+<tr><td>View</td><td>A relation conceptually, whose records are not stored in the RDBMS</td></tr>
+<tr><td>How it works</td><td>Computed from its definition in terms of stored relations, whenever it is needed</td></tr>
+<tr><td>External schema</td><td>One or more views and relations, tailored to one group of users</td></tr>
+<tr><td>Why not store it</td><td>It would be redundant: wasted space, and possible inconsistency, such as a row added to Enrolled without updating enrollment in Courseinfo</td></tr>
 </table>
-<p>والمثال اللي فاكره من السكاشن: لما بنكتب استعلام بيجمع الراتب مع ٥٠٠، النظام بيحسب القيمة دي ويعرضها للمستخدم، لكنه مش بيخزنها، مجرد عرض. فالـ <bdi dir="ltr">view</bdi> جدول وهمي جاي من جداول حقيقية متخزنة في الـ <bdi dir="ltr">physical schema</bdi>.</p>
+<p>One database has exactly one conceptual schema and one physical schema, but several external schemas. Courseinfo(cid, fname, enrollment) is the example: a user treats it as a relation, but it is not in the conceptual schema because it can be computed.</p>
 </div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">الـ view علاقة من ناحية المفهوم، لكن سجلاتها مش متخزنة، بتتحسب من تعريف على جداول متخزنة.</span></li>
+<li><span class="ar-line">الإسكيما الخارجية عبارة عن views وعلاقات مخصصة لمجموعة مستخدمين.</span></li>
+<li><span class="ar-line">متخزنهاش، لأن التخزين تكرار: مساحة ضايعة واحتمال تعارض.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي «ليه الـ view مش موجود في الإسكيما المنطقية؟» والجواب لأنه بيتحسب، وتخزينه تكرار وتعارض.</p>
+</div>
+<div class="trap"><b>فخ:</b> تفتكر إن الـ view جدول متخزن. هو تعريف بيتحسب وقت الحاجة. <small dir="ltr" class="nw">p.2</small></div>
+<div class="trap"><b>فخ:</b> تفتكر إن الداتابيز فيها أكتر من إسكيما فيزيائية. واحدة بس، اللي بيتكرر هو الـ external. <small dir="ltr" class="nw">p.2</small></div>
+</div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٥ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">اختيار: الـ <bdi dir="ltr">view</bdi> في الـ <bdi dir="ltr">RDBMS</bdi> هي إيه؟</span><span class="ra">الجواب: علاقة مبنية من جداول أساسية ومش متخزنة على الديسك.</span><span class="rs">(س٦-٢)</span></li>
-<li><span class="rq">الغلطة الشائعة: تقول إنها متخزنة على الديسك، أو إنها <bdi dir="ltr">base relation</bdi>. الاتنين غلط.</span><span class="rs">(س٦-٢)</span></li></ul></div></div>
+<li>اختيار: الـ <bdi dir="ltr">view</bdi> في الـ <bdi dir="ltr">RDBMS</bdi> هي إيه؟ الجواب: علاقة مبنية من جداول أساسية ومش متخزنة على الديسك. (س٦-٢)</li>
+<li>الغلطة الشائعة: تقول إنها متخزنة على الديسك، أو إنها <bdi dir="ltr">base relation</bdi>. الاتنين غلط. (س٦-٢)</li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b206" data-topic="b206">
-<div class="sub"><span class="num">2.6</span><h3>Integrity constraints: the three types</h3></div>
+<header class="t-head"><span class="t-num"><bdi dir="ltr">2.6</bdi></span><div><h3>Integrity constraints: the three types</h3></div></header>
 <p class="t-ar" dir="rtl">القيود: الدومين والمفتاح الأساسي والتكامل المرجعي</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THREE TYPES · THE EXACT EXAM ANSWER</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.3</span></div><div class="pb-b" dir="rtl">
-<p class="hl">الـ <bdi dir="ltr">integrity constraints</bdi> قواعد بتحافظ على الداتا متسقة وصحيحة، وتلات أنواع في الموديل العلائقي.</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THREE TYPES · THE EXACT EXAM ANSWER</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.3</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Integrity constraints are conditions on the schema that restrict what may be stored, and the relational model has three kinds.</p>
+<p>A database instance that satisfies all of them is a legal instance, and the DBMS stores only legal instances.</p>
 <table class="tb">
-<tr><th>النوع</th><th>القاعدة</th><th>مثال</th></tr>
-<tr><td><bdi dir="ltr">Domain constraint</bdi></td><td>قيمة العمود لازم تطابق نوع بياناته، وبتتنفذ بـ <bdi dir="ltr">check</bdi> و<bdi dir="ltr">not null</bdi></td><td>السن لازم يكون رقم صحيح</td></tr>
-<tr><td><bdi dir="ltr">Primary key constraint</bdi></td><td>أقل مجموعة حقول بتميز كل صف بشكل فريد، وبيختارها المصمم من المفاتيح المرشحة، وبتتنفذ بـ <bdi dir="ltr">unique</bdi> و<bdi dir="ltr">not null</bdi></td><td>رقم الطالب في جدول الطلبة</td></tr>
-<tr><td><bdi dir="ltr">Referential integrity</bdi></td><td>القيم في جدول لازم تكون موجودة في جدول تاني، وبتحافظ على الاتساق بين الجدولين</td><td>الكورس لازم يكون تابع لقسم موجود فعلاً</td></tr>
+<tr><th>Constraint</th><th>The rule</th><th>Example</th></tr>
+<tr><td>Domain constraint</td><td>A column value must come from the domain associated with that column</td><td>gpa must be a real between 0 and 4</td></tr>
+<tr><td>Primary key constraint</td><td>A minimal subset of fields uniquely identifies a tuple</td><td>sid identifies a student</td></tr>
+<tr><td>Referential integrity (foreign key)</td><td>A value in one relation must exist as a key in another</td><td>Every studid in Enrolled exists in Students</td></tr>
 </table>
-<p>والقيود دي بتتحدد وقت إنشاء العلاقة، وبتتنفذ كل ما الداتا تتغير، والجزء ده هو اللي بيتسأل عليه في التمارين بالنص.</p>
 </div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">التلات أنواع: domain و primary key و referential integrity.</span></li>
+<li><span class="ar-line">أي instance بيحقق كل القيود اسمه legal instance، والـ DBMS بيخزن الشرعي بس.</span></li>
+<li><span class="ar-line">قيد المفتاح الأساسي شرطين: مفيش صفين بنفس القيم، ومفيش مجموعة أصغر بتميز.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي «إيه أنواع الـ integrity constraints؟» والجواب التلاتة بأسمائهم، مش تعريف عام.</p>
+</div>
+<div class="trap"><b>فخ:</b> تعدّ القيود أربعة وتضيف authorization. في الموديل العلائقي تلاتة، والـ authorization بند تاني. <small dir="ltr" class="nw">p.3</small></div>
+<div class="trap"><b>فخ:</b> تفتكر إن أي مجموعة حقول بتميز الصف تعتبر مفتاح. لازم تكون أصغر مجموعة ممكنة. <small dir="ltr" class="nw">p.3</small></div>
+</div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٦ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">س: اذكر واشرح أنواع الـ <bdi dir="ltr">relational integrity constraints</bdi> المختلفة.</span><span class="ra">تلات أنواع: قيد الدومين <bdi dir="ltr">domain constraint</bdi>، وقيد المفتاح الأساسي <bdi dir="ltr">primary key constraint</bdi>، والتكامل المرجعي <bdi dir="ltr">referential integrity constraint</bdi>، وكل واحد شرحه في الجدول فوق.</span><span class="rs">(س١)</span></li>
-<li><span class="rq">سؤال ده بييجي بصيغة «اذكر واشرح»، يعني لازم التلاتة بأسمائهم ومعنى كل واحد، مش تعريف عام.</span><span class="rs">(س١)</span></li></ul></div></div>
+<li>س: اذكر واشرح أنواع الـ <bdi dir="ltr">relational integrity constraints</bdi> المختلفة. ج: تلات أنواع: قيد الدومين <bdi dir="ltr">domain constraint</bdi>، وقيد المفتاح الأساسي <bdi dir="ltr">primary key constraint</bdi>، والتكامل المرجعي <bdi dir="ltr">referential integrity constraint</bdi>، وكل واحد شرحه في الجدول فوق. (س١)</li>
+<li>سؤال ده بييجي بصيغة «اذكر واشرح»، يعني لازم التلاتة بأسمائهم ومعنى كل واحد، مش تعريف عام. (س١)</li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b207" data-topic="b207">
-<div class="sub"><span class="num">2.7</span><h3>Keys: candidate, super, and the one the designer picks</h3></div>
+<header class="t-head"><span class="t-num"><bdi dir="ltr">2.7</bdi></span><div><h3>Keys: candidate, super, and the one the designer picks</h3></div></header>
 <p class="t-ar" dir="rtl">المفاتيح: المرشح والـ super والمفتاح الأساسي</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CANDIDATE · SUPER · PRIMARY</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.3</span></div><div class="pb-b" dir="rtl">
-<p class="hl">الـ <bdi dir="ltr">candidate keys</bdi> هي المفاتيح اللي تنفع تكون أساسية، والـ <bdi dir="ltr">super key</bdi> أي مجموعة حقول بتحتوي واحد منهم، والمصمم بيختار من المرشحين المفتاح الأساسي.</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CANDIDATE · SUPER · PRIMARY</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.3</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Candidate keys are the minimal sets that could identify a tuple, a super key is any set containing one of them, and the designer picks one candidate as the primary key.</p>
 <table class="tb">
-<tr><th>المفتاح</th><th>تعريفه</th><th>مثال</th></tr>
-<tr><td><bdi dir="ltr">Candidate key</bdi></td><td>مجموعة حقول تنفع تكون مفتاح أساسي، لأنها بتميز كل صف</td><td>التليفون، والإيميل، والرقم، كل واحد لوحده مرشح</td></tr>
-<tr><td><bdi dir="ltr">Super key</bdi></td><td>مجموعة حقول بتحتوي مفتاح مرشح واحد أو أكتر، يعني أي زيادة عليه بتفضل <bdi dir="ltr">super key</bdi></td><td>الرقم مع الاسم، أو الإيميل مع السن</td></tr>
-<tr><td><bdi dir="ltr">Primary key</bdi></td><td>أقل مجموعة حقول بتميز كل صف، والمصمم بيختارها من المرشحين</td><td>الرقم القومي، لأنه ثابت ونادراً بيتغير</td></tr>
+<tr><th>Key</th><th>Definition</th><th>Example</th></tr>
+<tr><td>Candidate key</td><td>A minimal set of fields that uniquely identifies a tuple</td><td>sid in Students</td></tr>
+<tr><td>Super key</td><td>Any set of fields that contains a candidate key</td><td>(sid, name)</td></tr>
+<tr><td>Primary key</td><td>The candidate key the designer chooses</td><td>sid</td></tr>
 </table>
-<p>وخد القواعد دي معاك: كل علاقة لازم يكون ليها مفتاح أساسي واحد على الأقل، والمفتاح الأساسي مش ممكن يحتوي على <bdi dir="ltr">NULL</bdi>، وقيمه ثابتة ونادراً بتتغير زي الرقم القومي، وده اللي بيخليه الاختيار المفضل.</p>
+<p>Properties he lists: every relation has at least one primary key; a primary key cannot be null; it is dataless, meaning its values are never or very rarely changed, so an address should not be a key but a social-security number is fine.</p>
 </div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">الـ candidate keys هي المفاتيح اللي تنفع أساسية، والـ super key أي مجموعة بتحتوي واحد منهم.</span></li>
+<li><span class="ar-line">المصمم بيختار من المرشحين مفتاح أساسي واحد.</span></li>
+<li><span class="ar-line">المفتاح الأساسي ما ينفعش يكون null، ولازم يكون ثابت نسبياً، فالعنوان ما ينفعش مفتاح.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي «إيه الفرق بين candidate و super key؟» والجواب إن المرشح أصغر مجموعة، والـ super أي مجموعة بتحتويه.</p>
+</div>
+<div class="trap"><b>فخ:</b> تفتكر إن المفتاح الأساسي ممكن يكون null. ممنوع، وده بييجي صح أم خطأ كتير. <small dir="ltr" class="nw">p.3</small></div>
+<div class="trap"><b>فخ:</b> تحسب الـ super key هو المفتاح الأساسي. الـ super أوسع، والمفتاح الأساسي مرشح واحد مختار. <small dir="ltr" class="nw">p.3</small></div>
+</div></details>
+<div class="rf" dir="rtl"><span class="rf-b">٧ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
+<li>س: إيه معنى <bdi dir="ltr">PRIMARY KEY</bdi> و<bdi dir="ltr">FOREIGN KEY</bdi> في أمر إنشاء جدول الكورسات؟ ج: الـ <bdi dir="ltr">PRIMARY KEY</bdi> على رقم الكورس بيميز كل صف، والـ <bdi dir="ltr">FOREIGN KEY</bdi> على المصحح بيشاور على رقم الطالب في جدول الطلبة، فأي مصحح مش موجود عندنا الأمر بيترفض. (س٥)</li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b208" data-topic="b208">
-<div class="sub"><span class="num">2.8</span><h3>Referential integrity and the foreign key</h3></div>
+<header class="t-head"><span class="t-num"><bdi dir="ltr">2.8</bdi></span><div><h3>Referential integrity and the foreign key</h3></div></header>
 <p class="t-ar" dir="rtl">التكامل المرجعي والمفتاح الأجنبي</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE FOREIGN KEY HOLDS TWO TABLES TOGETHER</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.3</span></div><div class="pb-b" dir="rtl">
-<p class="hl">المفتاح الأجنبي بيضمن إن القيمة اللي في جدول موجودة فعلاً في الجدول التاني، يعني مفيش كورس تابع لقسم مش موجود.</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE FOREIGN KEY HOLDS TWO TABLES TOGETHER</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.3</span></div><div class="pb-b" dir="ltr">
+<p class="hl">A foreign key guarantees that a value in one table really exists in another, so there is no course belonging to a department that does not exist.</p>
 <table class="tb">
-<tr><th>النقطة</th><th>معناها</th></tr>
-<tr><td><bdi dir="ltr">Referential integrity</bdi></td><td>القيم في جدول لازم تكون موجودة في جدول تاني، زي كورس لازم يكون تابع لقسم موجود</td></tr>
-<tr><td><bdi dir="ltr">Foreign key constraint</bdi></td><td>بيضمن الاتساق بين جدولين، والمفتاح الأجنبي في جدول لازم يطابق المفتاح الأساسي في الجدول التاني</td></tr>
-<tr><td>الجدول اللي فيه المفتاح</td><td>اسمه <bdi dir="ltr">referencing relation</bdi>، واللي بيتشاور عليه اسمه <bdi dir="ltr">referenced relation</bdi></td></tr>
+<tr><th>Point</th><th>What it means</th></tr>
+<tr><td>Referential integrity</td><td>Values in one relation must exist as key values in another</td></tr>
+<tr><td>Foreign key</td><td>The field in the referencing relation that points to the referenced relation, for example studid in Enrolled pointing to sid in Students</td></tr>
+<tr><td>Matching rule</td><td>Same number of columns and compatible types; the column names may differ</td></tr>
+<tr><td>Direction</td><td>Some students may never be referenced, but every studid in Enrolled must exist in Students</td></tr>
+<tr><td>Special case</td><td>A foreign key may reference the same relation, and a relation can be both referencing and referenced</td></tr>
 </table>
-<p>ونفس الجدول ممكن يبقى الحالتين مع بعض، يعني بيشاور على جدول تاني وفي نفس الوقت جدول تالت بيشاور عليه.</p>
 </div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">المفتاح الأجنبي بيضمن إن القيمة في جدول موجودة في الجدول التاني.</span></li>
+<li><span class="ar-line">الشروط: نفس عدد الأعمدة وأنواع متوافقة، والأسماء ممكن تختلف.</span></li>
+<li><span class="ar-line">مش كل طالب لازم يكون متكرر في Enrolled، لكن كل studid في Enrolled لازم يكون موجود في Students.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي صح أم خطأ زي «الـ null ممكن في المفتاح الأجنبي»، أو على اتجاه المرجع.</p>
+</div>
+<div class="trap"><b>فخ:</b> تعكس الاتجاه: تفتكر كل طالب لازم يكون له سجل في Enrolled. العكس هو الصحيح. <small dir="ltr" class="nw">p.3</small></div>
+<div class="trap"><b>فخ:</b> تفتكر إن العلاقة ينفع تكون referencing بس. ينفع الاتنين في نفس الوقت، والمفتاح الأجنبي ينفع يشاور على نفس الجدول. <small dir="ltr" class="nw">p.3</small></div>
+</div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٧ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">س: إيه معنى <bdi dir="ltr">PRIMARY KEY</bdi> و<bdi dir="ltr">FOREIGN KEY</bdi> في أمر إنشاء جدول الكورسات؟</span><span class="ra">الـ <bdi dir="ltr">PRIMARY KEY</bdi> على رقم الكورس بيميز كل صف، والـ <bdi dir="ltr">FOREIGN KEY</bdi> على المصحح بيشاور على رقم الطالب في جدول الطلبة، فأي مصحح مش موجود عندنا الأمر بيترفض.</span><span class="rs">(س٥)</span></li></ul></div></div>
+<li>س: إيه معنى <bdi dir="ltr">PRIMARY KEY</bdi> و<bdi dir="ltr">FOREIGN KEY</bdi> في أمر إنشاء جدول الكورسات؟ ج: الـ <bdi dir="ltr">PRIMARY KEY</bdi> على رقم الكورس بيميز كل صف، والـ <bdi dir="ltr">FOREIGN KEY</bdi> على المصحح بيشاور على رقم الطالب في جدول الطلبة، فأي مصحح مش موجود عندنا الأمر بيترفض. (س٥)</li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b209" data-topic="b209">
-<div class="sub"><span class="num">2.9</span><h3>Defining a relation schema in SQL</h3></div>
+<header class="t-head"><span class="t-num"><bdi dir="ltr">2.9</bdi></span><div><h3>Defining a relation schema in SQL</h3></div></header>
 <p class="t-ar" dir="rtl">تعريف الجدول بـ SQL: الإنشاء والقيود والتعديل والحذف</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DDL · THE FOUR COMMANDS</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.3</span></div><div class="pb-b" dir="rtl">
-<p class="hl">الـ <bdi dir="ltr">CREATE TABLE</bdi> بتعرّف الجدول، والقيود بتتكتب جواها، والـ <bdi dir="ltr">ALTER</bdi> و<bdi dir="ltr">DROP</bdi> بيعدلوا ويحذفوا.</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DDL · THE FOUR COMMANDS</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.3</span></div><div class="pb-b" dir="ltr">
+<p class="hl">CREATE TABLE defines the table and its constraints, ALTER changes the schema afterwards, and DROP removes the table and its tuples.</p>
 <table class="tb">
-<tr><th>الأمر</th><th>بيعمل إيه</th></tr>
-<tr><td><bdi dir="ltr">CREATE TABLE</bdi></td><td>بيعرف الجدول بأعمدته وأنواعها وقيوده</td></tr>
-<tr><td><bdi dir="ltr">DEFAULT / NOT NULL / CHECK</bdi></td><td>تلات قيود بتتكتب جوه التعريف: قيمة افتراضية، ومنع الفراغ، وشرط على القيمة</td></tr>
-<tr><td><bdi dir="ltr">ALTER TABLE</bdi></td><td>بيعدل الجدول بعد ما اتعمل، زي إضافة عمود أو قيد</td></tr>
-<tr><td><bdi dir="ltr">DROP TABLE</bdi></td><td>بيحذف الجدول وتعريفه خالص من الداتابيز</td></tr>
+<tr><th>Command</th><th>What it does</th></tr>
+<tr><td>CREATE TABLE</td><td>Defines the table with its attributes, their types and its constraints</td></tr>
+<tr><td>DEFAULT</td><td>The value used when a new tuple gives none; if there is no default clause and no NOT NULL, the default is NULL</td></tr>
+<tr><td>NOT NULL</td><td>The attribute may not be null</td></tr>
+<tr><td>CHECK</td><td>Restricts the values of an attribute or a domain, for example gpa between 0 and 4</td></tr>
+<tr><td>ALTER TABLE</td><td>Adds or drops an attribute after the table is in use; dropping an attribute deletes its values from every tuple</td></tr>
+<tr><td>DROP TABLE</td><td>Removes the relation: it is no longer part of the schema and its tuples cannot be accessed</td></tr>
 </table>
-<p>والفرق المهم: الـ <bdi dir="ltr">DROP</bdi> بيمسح الجدول وتعريفه، مش بيفضي الداتا بس. ده سؤال اختيار متكرر.</p>
+<p>His example: CREATE TABLE Students (sid CHAR(20), name CHAR(30), login CHAR(20) NOT NULL DEFAULT 0000, age INT, gpa REAL NOT NULL CHECK (gpa &gt;= 0 AND gpa &lt;= 4)).</p>
 </div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">CREATE TABLE بتعرّف الجدول، والقيود بتتكتب جواها، والـ ALTER و DROP بيعدلوا ويحذفوا.</span></li>
+<li><span class="ar-line">DEFAULT بتدّي قيمة لما المستخدم ما يديهاش، و CHECK بتمنع القيم اللي بره المدى.</span></li>
+<li><span class="ar-line">حذف عمود بالـ ALTER DROP بيشيل قيمه من كل الصفوف، مش من التعريف بس.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على البند اللي بيحدد المفتاح أو على اللي بيغير الإسكيما بعد الإنشاء.</p>
+</div>
+<div class="trap"><b>فخ:</b> تفتكر إن DROP attribute بتخلي القيم موجودة. بتشيل القيم من كل الصفوف. <small dir="ltr" class="nw">p.3</small></div>
+<div class="trap"><b>فخ:</b> تخلط بين DROP TABLE و DELETE. الأول بيشيل الجدول من الإسكيما، والتاني بيشيل صفوف بس. <small dir="ltr" class="nw">p.3</small></div>
+</div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٨ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">س: إيه معنى <bdi dir="ltr">login</bdi> و<bdi dir="ltr">UNIQUE</bdi> و<bdi dir="ltr">CONSTRAINT</bdi> في أمر إنشاء جدول الطلبة؟</span><span class="ra"><bdi dir="ltr">login</bdi> عمود نصي بطول ٢٠ ومش مسموح يكون فاضي وله قيمة افتراضية، و<bdi dir="ltr">UNIQUE (name, age)</bdi> بيمنع تكرار التركيبة دي مع بعض، و<bdi dir="ltr">CONSTRAINT StudentsKey</bdi> اسم للقيد اللي بعده وهو المفتاح الأساسي على رقم الطالب.</span><span class="rs">(س٤)</span></li>
-<li><span class="rq">اختيار: في <bdi dir="ltr">SQL</bdi> إيه اللي بيحذف العلاقة وتعريفها؟</span><span class="ra">الجواب <bdi dir="ltr">DROP TABLE</bdi>، مش <bdi dir="ltr">DELETE TABLE</bdi>.</span><span class="rs">(س٦-١)</span></li></ul></div></div>
+<li>س: إيه معنى <bdi dir="ltr">login</bdi> و<bdi dir="ltr">UNIQUE</bdi> و<bdi dir="ltr">CONSTRAINT</bdi> في أمر إنشاء جدول الطلبة؟ ج: <bdi dir="ltr">login</bdi> عمود نصي بطول ٢٠ ومش مسموح يكون فاضي وله قيمة افتراضية، و<bdi dir="ltr">UNIQUE (name, age)</bdi> بيمنع تكرار التركيبة دي مع بعض، و<bdi dir="ltr">CONSTRAINT StudentsKey</bdi> اسم للقيد اللي بعده وهو المفتاح الأساسي على رقم الطالب. (س٤)</li>
+<li>اختيار: في <bdi dir="ltr">SQL</bdi> إيه اللي بيحذف العلاقة وتعريفها؟ الجواب <bdi dir="ltr">DROP TABLE</bdi>، مش <bdi dir="ltr">DELETE TABLE</bdi>. (س٦-١)</li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b210" data-topic="b210">
-<div class="sub"><span class="num">2.10</span><h3>Declaring keys, and the three DML commands</h3></div>
+<header class="t-head"><span class="t-num"><bdi dir="ltr">2.10</bdi></span><div><h3>Declaring keys, and the three DML commands</h3></div></header>
 <p class="t-ar" dir="rtl">إعلان المفاتيح في SQL، وأوامر التعديل على الداتا</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>KEY CLAUSES + INSERT / DELETE / UPDATE</span><span class="pb-src" dir="ltr">his chapter 2 deck · pp.3–4</span></div><div class="pb-b" dir="rtl">
-<p class="hl">تلات بنود بتعلن المفاتيح: <bdi dir="ltr">PRIMARY KEY</bdi> و<bdi dir="ltr">UNIQUE</bdi> و<bdi dir="ltr">FOREIGN KEY</bdi>، وتلات أوامر بتغير الداتا: <bdi dir="ltr">INSERT</bdi> و<bdi dir="ltr">DELETE</bdi> و<bdi dir="ltr">UPDATE</bdi>.</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>KEY CLAUSES + INSERT / DELETE / UPDATE</span><span class="pb-src" dir="ltr">his chapter 2 deck · pp.3–4</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Three clauses declare the keys, PRIMARY KEY, UNIQUE and FOREIGN KEY, and three commands change the data: INSERT, DELETE and UPDATE.</p>
 <table class="tb">
-<tr><th>البند أو الأمر</th><th>بيعمل إيه</th></tr>
-<tr><td><bdi dir="ltr">PRIMARY KEY</bdi></td><td>بيميز كل صف بشكل فريد</td></tr>
-<tr><td><bdi dir="ltr">UNIQUE</bdi></td><td>بيعرف مفاتيح مرشحة تانية غير الأساسي، وده اللي بيمنع تكرار قيمها</td></tr>
-<tr><td><bdi dir="ltr">FOREIGN KEY</bdi></td><td>بيفرض الاتساق بين جدولين مرتبطين</td></tr>
-<tr><td><bdi dir="ltr">INSERT</bdi></td><td>بيضيف صفوف جديدة</td></tr>
-<tr><td><bdi dir="ltr">DELETE</bdi></td><td>بيشيل صفوف على حسب شرط</td></tr>
-<tr><td><bdi dir="ltr">UPDATE</bdi></td><td>بيعدل صفوف موجودة، والـ <bdi dir="ltr">WHERE</bdi> بتحدد الصفوف المستهدفة والـ <bdi dir="ltr">SET</bdi> بتحدد التغيير</td></tr>
+<tr><th>Clause or command</th><th>What it does</th></tr>
+<tr><td>PRIMARY KEY</td><td>Makes a column or a set of columns the unique identifier of the row</td></tr>
+<tr><td>UNIQUE</td><td>Declares another candidate key; a table may have several</td></tr>
+<tr><td>FOREIGN KEY ... REFERENCES</td><td>Points to the primary key of another table</td></tr>
+<tr><td>CONSTRAINT name</td><td>Names a constraint, so a violation returns that name and identifies the error</td></tr>
+<tr><td>INSERT</td><td>Adds a tuple</td></tr>
+<tr><td>DELETE</td><td>Removes tuples that match the WHERE clause</td></tr>
+<tr><td>UPDATE</td><td>Changes column values in existing rows; WHERE picks the rows first, then SET says how</td></tr>
 </table>
-<p>والـ <bdi dir="ltr">DML</bdi> بيأثر في محتوى الداتابيز، مش في الإسكيما. ده الفرق اللي بينه وبين الـ <bdi dir="ltr">DDL</bdi>، وبيتسأل عنه كتير.</p>
+<p>In UPDATE the right side of the equals sign uses the old value, before the change, which is why age = age + 1 works.</p>
 </div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">تلات بنود بتعلن المفاتيح: PRIMARY KEY و UNIQUE و FOREIGN KEY.</span></li>
+<li><span class="ar-line">تلات أوامر بتغير الداتا: INSERT و DELETE و UPDATE.</span></li>
+<li><span class="ar-line">في UPDATE الـ WHERE بيتطبق الأول وبعدين الـ SET، واليمين بياخد القيمة القديمة.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على الفرق بين UNIQUE و PRIMARY KEY، أو على اللي بيحصل في UPDATE.</p>
+</div>
+<div class="trap"><b>فخ:</b> تفتكر إن الجدول له أكتر من PRIMARY KEY. واحد بس، والـ UNIQUE هو اللي بيتكرر. <small dir="ltr" class="nw">p.3</small></div>
+<div class="trap"><b>فخ:</b> تنسى إن الـ WHERE بيتطبق قبل الـ SET، فتحسب كل الصفوف هتتعدل. <small dir="ltr" class="nw">p.4</small></div>
+</div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٩ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">اختيار: أمر <bdi dir="ltr">UPDATE</bdi> بيستخدم لتغيير إيه؟</span><span class="ra">الجواب قيم الأعمدة في جدول، مش إسكيما الداتابيز.</span><span class="rs">(س٦-٣)</span></li>
-<li><span class="rq">اختيار: <bdi dir="ltr">SQL-DML</bdi> بيأثر في إيه؟</span><span class="ra">الجواب المحتوى <bdi dir="ltr">content</bdi> بس.</span><span class="rs">(س٦-٦)</span></li>
-<li><span class="rq">أكمل: في <bdi dir="ltr">SQL</bdi> الأمر ……… بيستخدم لحذف علاقة وتعريفها، والأمر ……… بيستخدم لتغيير ………، والجملة الأساسية لاسترجاع المعلومات هي ……… .</span><span class="rs">(س٦-أكمل)</span></li>
-<li><span class="rq">س: اكتب استعلام يرجع الطالب صاحب أكبر فرق بين أعلى وأقل درجة عنده.</span><span class="ra">بتجيب لكل طالب الفرق بين أعلى درجة وأقل درجة، وتختار الطالب اللي فرقه أكبر من فروق كل الباقيين، وترجعه مرة واحدة.</span><span class="rs">(س٢)</span></li></ul></div></div>
+<li>اختيار: أمر <bdi dir="ltr">UPDATE</bdi> بيستخدم لتغيير إيه؟ الجواب قيم الأعمدة في جدول، مش إسكيما الداتابيز. (س٦-٣)</li>
+<li>اختيار: <bdi dir="ltr">SQL-DML</bdi> بيأثر في إيه؟ الجواب المحتوى <bdi dir="ltr">content</bdi> بس. (س٦-٦)</li>
+<li>أكمل: في <bdi dir="ltr">SQL</bdi> الأمر ……… بيستخدم لحذف علاقة وتعريفها، والأمر ……… بيستخدم لتغيير ………، والجملة الأساسية لاسترجاع المعلومات هي ……… . (س٦-أكمل)</li>
+<li>س: اكتب استعلام يرجع الطالب صاحب أكبر فرق بين أعلى وأقل درجة عنده. ج: بتجيب لكل طالب الفرق بين أعلى درجة وأقل درجة، وتختار الطالب اللي فرقه أكبر من فروق كل الباقيين، وترجعه مرة واحدة. (س٢)</li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b211" data-topic="b211">
-<div class="sub"><span class="num">2.11</span><h3>When a constraint is violated: the four foreign-key actions</h3></div>
+<header class="t-head"><span class="t-num"><bdi dir="ltr">2.11</bdi></span><div><h3>When a constraint is violated: the four foreign-key actions</h3></div></header>
 <p class="t-ar" dir="rtl">لما قيد بيتكسر: الأمر بيترفض، وأربع تصرفات للمفتاح الأجنبي</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>REJECTED · CASCADE · NO ACTION · SET DEFAULT · SET NULL</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.4</span></div><div class="pb-b" dir="rtl">
-<p class="hl">أي مخالفة لقيد المفتاح الأساسي أو الـ <bdi dir="ltr">UNIQUE</bdi> أو الدومين بترفض الأمر كله، والـ <bdi dir="ltr">CASCADE</bdi> بيمسح أو يعدل التابع مع الأصل أوتوماتيك.</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>REJECTED · CASCADE · NO ACTION · SET DEFAULT · SET NULL</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.4</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Any violation of a primary key, unique or domain constraint rejects the whole statement, and CASCADE deletes or updates the dependent rows automatically.</p>
 <table class="tb">
-<tr><th>الحالة</th><th>اللي بيحصل</th></tr>
-<tr><td>مخالفة <bdi dir="ltr">PRIMARY KEY</bdi> أو <bdi dir="ltr">UNIQUE</bdi> أو الدومين</td><td>الأمر بيترفض <bdi dir="ltr">rejected</bdi> ومفيش حاجة بتتغير</td></tr>
-<tr><td>قيمة مش موجودة في الجدول الأب</td><td>الأمر بيترفض، لأن المفتاح الأجنبي مش لاقي مرجعه</td></tr>
-<tr><td><bdi dir="ltr">CASCADE</bdi></td><td>بيحذف أو يعدل الصفوف المرتبطة أوتوماتيك مع الأصل</td></tr>
-<tr><td><bdi dir="ltr">NO ACTION</bdi></td><td>بيرفض العملية على الأصل خالص</td></tr>
-<tr><td><bdi dir="ltr">SET DEFAULT</bdi></td><td>بيحط القيمة الافتراضية مكان القيمة المربوطة</td></tr>
-<tr><td><bdi dir="ltr">SET NULL</bdi></td><td>بيحط <bdi dir="ltr">NULL</bdi>، ومش مسموح لو العمود جزء من المفتاح الأساسي</td></tr>
+<tr><th>Case</th><th>What happens</th></tr>
+<tr><td>Primary key or unique violation</td><td>The statement is rejected</td></tr>
+<tr><td>CASCADE</td><td>Deleting or updating the referenced row deletes or updates the referencing rows too</td></tr>
+<tr><td>NO ACTION</td><td>The change is rejected while dependent rows exist</td></tr>
+<tr><td>SET DEFAULT</td><td>The referencing rows are set to the default value</td></tr>
+<tr><td>SET NULL</td><td>The referencing rows are set to null</td></tr>
 </table>
-<p>وآخر نقطة في الشابتر: القيود بتتفحص بعد كل أمر <bdi dir="ltr">SQL</bdi> افتراضياً، وممكن نأجل الفحص لحد الـ <bdi dir="ltr">commit</bdi> في الوضع المؤجل <bdi dir="ltr">deferred</bdi>، وساعتها بيسمح بعدم اتساق مؤقت لحد ما المعاملة تخلص.</p>
+<p>The question that comes with it: when a referenced row is deleted and the dependent rows should go with it, the action is CASCADE.</p>
 </div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+<h5>📌 الفكرة الأساسية</h5>
+<ol>
+<li><span class="ar-line">مخالفة المفتاح الأساسي أو الـ UNIQUE أو الدومين بترفض الأمر كله.</span></li>
+<li><span class="ar-line">CASCADE بيمسح أو يعدل التابع مع الأصل أوتوماتيك.</span></li>
+<li><span class="ar-line">NO ACTION بترفض، و SET NULL بتحط null، و SET DEFAULT بتحط القيمة الافتراضية.</span></li>
+</ol>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي «إيه التصرف اللي بيمسح السجلات المرتبطة أوتوماتيك؟» والجواب CASCADE.</p>
+</div>
+<div class="trap"><b>فخ:</b> تخلط بين CASCADE و SET NULL. الأول بيمسح أو يعدل، والتاني بيحط null. <small dir="ltr" class="nw">p.4</small></div>
+<div class="trap"><b>فخ:</b> تفتكر إن NO ACTION معناها إن العملية بتعدي. معناها إنها بتترفض طول ما فيه صفوف تابعة. <small dir="ltr" class="nw">p.4</small></div>
+</div></details>
 <div class="rf" dir="rtl"><span class="rf-b">١٠ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">أكمل: الـ <bdi dir="ltr">integrity constraints</bdi> بتتحدد لما العلاقة ……… وبتتنفذ لما نسخة العلاقة ……… .</span><span class="ra">بتتحدد لما العلاقة تتعمل <bdi dir="ltr">created</bdi>، وبتتنفذ لما النسخة تتعدل <bdi dir="ltr">updated</bdi>.</span><span class="rs">(س٦-أكمل)</span></li>
-<li><span class="rq">اختيار: قيمة <bdi dir="ltr">NULL</bdi> معناها إيه؟</span><span class="ra">الجواب الاتنين: غير منطبقة <bdi dir="ltr">inapplicable</bdi> وغير معروفة <bdi dir="ltr">unknown</bdi>.</span><span class="rs">(س٦-٤)</span></li></ul></div></div>
+<li>أكمل: الـ <bdi dir="ltr">integrity constraints</bdi> بتتحدد لما العلاقة ……… وبتتنفذ لما نسخة العلاقة ……… . ج: بتتحدد لما العلاقة تتعمل <bdi dir="ltr">created</bdi>، وبتتنفذ لما النسخة تتعدل <bdi dir="ltr">updated</bdi>. (س٦-أكمل)</li>
+<li>اختيار: قيمة <bdi dir="ltr">NULL</bdi> معناها إيه؟ الجواب الاتنين: غير منطبقة <bdi dir="ltr">inapplicable</bdi> وغير معروفة <bdi dir="ltr">unknown</bdi>. (س٦-٤)</li></ul></div></div>
 </article>
