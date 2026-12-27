@@ -24,10 +24,9 @@
     <div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
     <ol> <li>الشابتر ده هو قاموس المادة: تعريف الـ <bdi dir="ltr" class="nw">OS</bdi>، والـ <bdi dir="ltr" class="nw">interrupt</bdi>، والـ <bdi dir="ltr" class="nw">DMA</bdi>، والـ <bdi dir="ltr" class="nw">bootstrap</bdi>، والتخزين، والحماية.</li> <li>كل اللي بعده في المادة مبني عليه: الـ <bdi dir="ltr" class="nw">process</bdi> والـ <bdi dir="ltr" class="nw">scheduling</bdi> والذاكرة — كلهم بيفترضوا إنك عارف المصطلحات دي.</li> <li>مفيش حسابات هنا. اللي مطلوب: <b>تفهم</b> ٨ أفكار، و<b>تثبّت</b> ١٠ تعريفات صغيرة.</li> </ol></div>
     
-    
+    <div class="trap"><b>فخ:</b> تحفظ <span class="qen"><span class="qline-ltr" dir="ltr">«OS = Windows/Linux»</span></span> بس. السؤال بيجي <span class="qline-ltr" dir="ltr">«إيه اللي بيعمله الـ <bdi dir="ltr" class="nw">OS</bdi>»</span> مش «اذكر أمثلة».</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> تحفظ <span class="qen"><span class="qline-ltr" dir="ltr">«OS = Windows/Linux»</span></span> بس. السؤال بيجي <span class="qline-ltr" dir="ltr">«إيه اللي بيعمله الـ <bdi dir="ltr" class="nw">OS</bdi>»</span> مش «اذكر أمثلة».</div>
   <div class="trap"><b>Trap:</b> reducing the operating system to <b>Windows or Linux</b>. The question asks <b>what the OS does</b><span class="exref">, not for examples of it.</span></div>
 
 </article>
@@ -90,10 +89,9 @@
       <li>مكونات أي نظام ٤: <b>هاردوير</b> → <b>OS</b> → <b>برامج</b> → <b>مستخدمين</b>. بالترتيب ده من تحت لفوق.</li>
     </ol></div>
     
-    
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">OS</bdi> هو الـ <bdi dir="ltr" class="nw">hardware</bdi>»</span> أو «هو التطبيقات» ← غلط. الـ <bdi dir="ltr" class="nw">OS</bdi> طبقة في النص.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">OS</bdi> هو الـ <bdi dir="ltr" class="nw">hardware</bdi>»</span> أو «هو التطبيقات» ← غلط. الـ <bdi dir="ltr" class="nw">OS</bdi> طبقة في النص.</div>
   <div class="trap"><b>Trap:</b> calling the operating system <b>the hardware</b>, or <b>the applications</b>. It is a layer in between the two.</div>
 
 </article>
@@ -120,10 +118,9 @@
       <li>أي سؤال «مين المسؤول عن …» الإجابة واحدة من الستة دول.</li>
       <li><span class="exref">الحاجة اللي اتسألت في تلات ورقات: الفرق بين </span><b>protection</b> (حماية العمليات من بعض جوه الجهاز) و<b>security</b> (حماية النظام من حد بره).</li>
     </ul>
-    
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">compiler</bdi> جزء من الـ <bdi dir="ltr" class="nw">OS</bdi>»</span> ← لأ، ده <bdi dir="ltr" class="nw">system program</bdi> مش جزء من الـ <bdi dir="ltr" class="nw">kernel</bdi> على طول.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">compiler</bdi> جزء من الـ <bdi dir="ltr" class="nw">OS</bdi>»</span> ← لأ، ده <bdi dir="ltr" class="nw">system program</bdi> مش جزء من الـ <bdi dir="ltr" class="nw">kernel</bdi> على طول.</div>
   <div class="trap"><b>Trap:</b> calling the <b>compiler</b> part of the operating system. It is a system program, not part of the kernel.</div>
 
 </article>
@@ -184,12 +181,10 @@
     </ol></div>
     
     
-    
-    
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">DMA</bdi> بيلغي الـ <bdi dir="ltr" class="nw">interrupt</bdi>»</span> ← لأ، بيقلله: <b>واحد لكل بلوك</b> مش لكل بايت.</div>
+    <div class="trap"><b>فخ:</b> تخلط بين <bdi dir="ltr" class="nw">interrupt vector</bdi> و<bdi dir="ltr" class="nw">page table</bdi>، وكل واحد فيهم ليه شغل مختلف. الأول عناوين <span class="nb">الـ <bdi dir="ltr" class="nw">service routines</bdi>،</span> التاني عناوين صفحات الميموري.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">DMA</bdi> بيلغي الـ <bdi dir="ltr" class="nw">interrupt</bdi>»</span> ← لأ، بيقلله: <b>واحد لكل بلوك</b> مش لكل بايت.</div>
-  <div class="trap"><b>فخ:</b> تخلط بين <bdi dir="ltr" class="nw">interrupt vector</bdi> و<bdi dir="ltr" class="nw">page table</bdi>، وكل واحد فيهم ليه شغل مختلف. الأول عناوين <span class="nb">الـ <bdi dir="ltr" class="nw">service routines</bdi>،</span> التاني عناوين صفحات الميموري.</div>
   <div class="trap"><b>Trap:</b> thinking DMA <b>cancels</b> interrupts. It reduces them: one per block instead of one per byte.</div>
   <div class="trap"><b>Trap:</b> mixing up the <b>interrupt vector</b> and the <b>page table</b>. The first holds the addresses of the service routines, the second the addresses of memory pages.</div>
 
@@ -211,10 +206,9 @@
       <li>الـ <bdi dir="ltr" class="nw">controller</bdi> فيه <b>buffer</b> محلي، وبيشتغل في نفس الوقت مع الـ <bdi dir="ltr" class="nw">CPU</bdi> — والاتنين بيتنافسوا على الميموري.</li>
       <li>الـ <bdi dir="ltr" class="nw">bus</bdi> هو الطريق المشترك: عنوان + بيانات + تحكم.</li>
     </ul>
-    
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">CPU</bdi> بيعمل <bdi dir="ltr" class="nw">polling</bdi> للـ <bdi dir="ltr" class="nw">I/O</bdi>»</span> ← النظام <span class="nb">الحديث <bdi dir="ltr" class="nw">interrupt-driven</bdi>،</span> والـ <bdi dir="ltr" class="nw">polling</bdi> طريقة قديمة/بديلة.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">CPU</bdi> بيعمل <bdi dir="ltr" class="nw">polling</bdi> للـ <bdi dir="ltr" class="nw">I/O</bdi>»</span> ← النظام <span class="nb">الحديث <bdi dir="ltr" class="nw">interrupt-driven</bdi>،</span> والـ <bdi dir="ltr" class="nw">polling</bdi> طريقة قديمة/بديلة.</div>
   <div class="trap"><b>Trap:</b> saying the CPU <b>polls</b> the I/O devices. Modern systems are interrupt driven; polling is the older alternative.</div>
 
 </article>
@@ -275,12 +269,10 @@
       <li>الـ <bdi dir="ltr" class="nw">caching</bdi> موجودة عشان الفرق الرهيب في السرعة بين المستويات — وبتشتغل بسبب <bdi dir="ltr" class="nw">locality</bdi>، ودي الحكاية كلها.</li>
     </ol></div>
     
-    
-    
+    <div class="trap"><b>فخ:</b> تعتبر الـ <bdi dir="ltr" class="nw">cache</bdi> أسرع من الـ <bdi dir="ltr" class="nw">register</bdi>، وده غلط. الريجستر جوه الـ <bdi dir="ltr" class="nw">CPU</bdi> وهو الأسرع على الإطلاق.</div>
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">SSD</bdi> <bdi dir="ltr" class="nw">volatile</bdi>»</span> ← لأ، الـ <bdi dir="ltr" class="nw">SSD</bdi> بيحفظ بعد الكهرباء.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> تعتبر الـ <bdi dir="ltr" class="nw">cache</bdi> أسرع من الـ <bdi dir="ltr" class="nw">register</bdi>، وده غلط. الريجستر جوه الـ <bdi dir="ltr" class="nw">CPU</bdi> وهو الأسرع على الإطلاق.</div>
-  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">SSD</bdi> <bdi dir="ltr" class="nw">volatile</bdi>»</span> ← لأ، الـ <bdi dir="ltr" class="nw">SSD</bdi> بيحفظ بعد الكهرباء.</div>
   <div class="trap"><b>Trap:</b> treating the <b>cache</b> as faster than the <b>register</b>. The register sits inside the CPU and is the fastest thing there is.</div>
   <div class="trap"><b>Trap:</b> calling the <b>SSD volatile</b>. It keeps its data after the power is cut.</div>
 
@@ -338,10 +330,9 @@
       <li><b>Clustered:</b> أجهزة منفصلة بتشترك في التخزين — بتديك <bdi dir="ltr" class="nw">high availability</bdi> مش سرعة معالجة.</li>
     </ul>
     
-    
+    <div class="trap"><b>فخ:</b> تقول «المعالجات المتعددة بتزوّد سرعة كل برنامج». لأ — بتزوّد <b>عدد</b> البرامج اللي بتشتغل في نفس الوقت، مش سرعة البرنامج الواحد.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> تقول «المعالجات المتعددة بتزوّد سرعة كل برنامج». لأ — بتزوّد <b>عدد</b> البرامج اللي بتشتغل في نفس الوقت، مش سرعة البرنامج الواحد.</div>
   <div class="trap"><b>Trap:</b> saying multiprocessors <b>make each program faster</b>. They raise the number of programs running at the same time, not the speed of one program.</div>
 
 </article>
@@ -382,10 +373,9 @@
       <li>وظيفته: يظبط الجهاز، وبعدين <b>يحمّل الـ <bdi dir="ltr" class="nw">kernel</bdi></b> ويشغله.</li>
     </ul>
     
-    
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">bootstrap</bdi> في الـ <bdi dir="ltr" class="nw">RAM</bdi>»</span> ← غلط، الرام بتفضى مع الكهرباء.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«الـ <bdi dir="ltr" class="nw">bootstrap</bdi> في الـ <bdi dir="ltr" class="nw">RAM</bdi>»</span> ← غلط، الرام بتفضى مع الكهرباء.</div>
   <div class="trap"><b>Trap:</b> placing the bootstrap <b>in RAM</b>. RAM is emptied when the power goes.</div>
 
 </article>
@@ -416,10 +406,9 @@
     </ol></div>
     
     
-    
+    <div class="trap"><b>فخ:</b> تعكس <span class="nb">الـ <bdi dir="ltr" class="nw">mode bit</bdi>:</span> <b>0 = kernel</b> و<b>1 = user</b>. في الاختيارات بيلعبوا على العكس ده.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> تعكس <span class="nb">الـ <bdi dir="ltr" class="nw">mode bit</bdi>:</span> <b>0 = kernel</b> و<b>1 = user</b>. في الاختيارات بيلعبوا على العكس ده.</div>
   <div class="trap"><b>Trap:</b> reversing the bit, reading <b>0 as user</b> and <b>1 as kernel</b>. The options play on exactly that reversal.</div>
 
 </article>
@@ -467,10 +456,9 @@
       <li><b>Security</b> من بره: حد غريب يحاول يدخل النظام. بتبدأ بـ <bdi dir="ltr" class="nw">user identification</bdi> (اسم/باسورد).</li>
       <li><span class="exref">الفرق ده بيتسأل كتير في MCQ بصيغة </span><span class="qen"><span class="qline-ltr" dir="ltr">«protection is …»</span></span>.</li>
     </ul>
-    
+    <div class="trap"><b>فخ:</b> تستخدم الكلمتين بالتبادل. الاتنين مش حاجة واحدة.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> تستخدم الكلمتين بالتبادل. الاتنين مش حاجة واحدة.</div>
   <div class="trap"><b>Trap:</b> using the two words interchangeably. They are not the same thing.</div>
 
 </article>
@@ -540,10 +528,9 @@
       <li><b>Bitmap</b> = بت واحد لكل بلوك، عشان تعرف الفاضي من المشغول بسرعة.</li>
     </ul>
     
-    
+    <div class="trap"><b>فخ:</b> تخلط بين <bdi dir="ltr" class="nw">text section</bdi> (الكود) و<bdi dir="ltr" class="nw">data section</bdi> (المتغيرات العامة) و<bdi dir="ltr" class="nw">heap</bdi> (المخصص وقت التشغيل) و<bdi dir="ltr" class="nw">stack</bdi> (الاستدعاءات).</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> تخلط بين <bdi dir="ltr" class="nw">text section</bdi> (الكود) و<bdi dir="ltr" class="nw">data section</bdi> (المتغيرات العامة) و<bdi dir="ltr" class="nw">heap</bdi> (المخصص وقت التشغيل) و<bdi dir="ltr" class="nw">stack</bdi> (الاستدعاءات).</div>
   <div class="trap"><b>Trap:</b> mixing the <b>text section</b> (the code), the <b>data section</b> (globals), the <b>heap</b> (allocated at run time) and the <b>stack</b> (the calls).</div>
 
 </article>
@@ -570,10 +557,9 @@
       <li><b>Real-time</b>: <bdi dir="ltr" class="wrap nw">interrupt latency should be minimal</bdi> — سؤال <bdi dir="ltr" class="nw">MCQ</bdi> في 2024.</li>
       <li><b>P2P</b>: كل جهاز ممكن يكون عميل وسيرفر في نفس الوقت.</li>
     </ul>
-    
+    <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«<bdi dir="ltr" class="nw">PaaS</bdi> = برنامج جاهز»</span> ← ده <bdi dir="ltr" class="nw">SaaS</bdi> مش <bdi dir="ltr" class="nw">PaaS</bdi>، خد بالك من الفرق. الـ <bdi dir="ltr" class="nw">PaaS</bdi> منصة.</div>
     </div>
   </details>
-  <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«<bdi dir="ltr" class="nw">PaaS</bdi> = برنامج جاهز»</span> ← ده <bdi dir="ltr" class="nw">SaaS</bdi> مش <bdi dir="ltr" class="nw">PaaS</bdi>، خد بالك من الفرق. الـ <bdi dir="ltr" class="nw">PaaS</bdi> منصة.</div>
   <div class="trap"><b>Trap:</b> calling <b>PaaS</b> a finished program. That is SaaS; PaaS is the platform.</div>
 
 </article>
