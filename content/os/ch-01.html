@@ -50,7 +50,8 @@
 <div class="sub"><span class="num">1.2</span><h3>The two red frames, and how to read them</h3></div>
 <p class="t-ar" dir="rtl">الدليل: الإطارين الأحمر معناهم إيه</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE TWO RED FRAMES</span><span class="pb-src" dir="ltr">§1.1 · p.7</span></div><div class="pb-b" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> The first frame comes from the lecture: something the doctor said, repeated or wrote, and it tells you what counts as important to the person marking. The second frame is the summary of the part: the points to hold from it. When both apply you will find two frames side by side. They are the highest priority on the page. Anything without a red frame is ordinary content: understand it once and move on. The rule: a red frame is not to be skimmed; the rest is enough to read once.</p>
+    <p class="hl">The first frame comes from the lecture: something the doctor said, repeated or wrote, and it tells you what counts as important to the person marking.</p>
+<p>. The second frame is the summary of the part: the points to hold from it. When both apply you will find two frames side by side. They are the highest priority on the page. Anything without a red frame is ordinary content: understand it once and move on. The rule: a red frame is not to be skimmed; the rest is enough to read once.</p>
     <p>This page carries two kinds of red frame, and they are not the same thing:</p>
     <div class="legend">
       <div class="lg"><b>🔴 الدكتور شدد عليه</b><br>Something the doctor stressed in the lecture itself — repeated on the slide, said out loud, or written as a note. Comes from the lecture, not from the questions.</div>
@@ -118,7 +119,8 @@
 <div class="sub"><span class="num">2.2</span><h3>What the OS is responsible for</h3></div>
 <p class="t-ar" dir="rtl">الـ OS مسؤول عن إيه بالظبط</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHAT THE OS IS RESPONSIBLE FOR</span><span class="pb-src" dir="ltr">§1.2 · p.8</span></div><div class="pb-b" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> Hold them as six words: <b>process, memory, files, I/O, protection, network</b>. Any “who is responsible for …” question is answered by one of the six. The pair that gets confused: <b>protection</b> keeps processes from each other inside the machine, <b>security</b> keeps the system safe from someone outside it.</p>
+    <p class="hl">Hold them as six words: <b>process, memory, files, I/O, protection, network</b>.</p>
+<p>. Any “who is responsible for …” question is answered by one of the six. The pair that gets confused: <b>protection</b> keeps processes from each other inside the machine, <b>security</b> keeps the system safe from someone outside it.</p>
     <ul class="en-list">
       <li><b>Process management</b> — creating, scheduling, and terminating processes.</li>
       <li><b>Memory management</b> — deciding who gets memory and where.</li>
@@ -214,7 +216,8 @@
 <div class="sub"><span class="num">3.2</span><h3>The four hardware pieces and the bus</h3></div>
 <p class="t-ar" dir="rtl">مكونات الجهاز الأربعة والـ bus</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE FOUR HARDWARE PIECES AND THE BUS</span><span class="pb-src" dir="ltr">§1.3 · pp.10–16</span></div><div class="pb-b" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> The four pieces are the CPU, the device controllers, the bus, and shared memory — that is the answer to “a computer system can be divided into”. Each controller has a local buffer and runs at the same time as the CPU, and the two compete for memory cycles. The bus is the shared road carrying address, data and control.</p>
+    <p class="hl">The four pieces are the CPU, the device controllers, the bus, and shared memory — that is the answer to “a computer system can be divided into”.</p>
+<p>. Each controller has a local buffer and runs at the same time as the CPU, and the two compete for memory cycles. The bus is the shared road carrying address, data and control.</p>
     <p>A computer system has <b>one or more CPUs</b> and a number of <b>device controllers</b> connected through a <b>common bus</b> that gives access to <b>shared memory</b>. Each controller is in charge of one type of device and has a local buffer.</p>
     <p class="small">The CPU and the controllers run <b>concurrently</b>, competing for memory cycles. The controller tells the CPU it finished by raising an interrupt.</p>
     
@@ -326,7 +329,8 @@
 <div class="sub"><span class="num">5.1</span><h3>Multiprocessor systems and their benefits</h3></div>
 <p class="t-ar" dir="rtl">الأنظمة متعددة المعالجات وفوايدها</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>MULTIPROCESSOR SYSTEMS</span><span class="pb-src" dir="ltr">§1.3 · pp.25–26</span></div><div class="pb-b" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> The three benefits are <b>increased throughput</b>, <b>economy of scale</b> and <b>increased reliability</b> — any essay question on multiprocessors is those three plus one line of explanation each. <b>SMP</b>: every processor is equal and can run anything. <b>Asymmetric</b>: one master hands out the work. <b>Clustered</b>: separate machines sharing storage, which buys high availability rather than processing speed.</p>
+    <p class="hl">The three benefits are <b>increased throughput</b>, <b>economy of scale</b> and <b>increased reliability</b> — any essay question on multiprocessors is those three plus one line of explanation each.</p>
+<p>. <b>SMP</b>: every processor is equal and can run anything. <b>Asymmetric</b>: one master hands out the work. <b>Clustered</b>: separate machines sharing storage, which buys high availability rather than processing speed.</p>
     <p>A <b>multiprocessor</b> system has two or more processors sharing the bus, the clock, and memory. Two flavours:</p>
     <ul class="en-list">
       <li><b>Symmetric multiprocessing (SMP)</b> — every processor is a peer; each runs all tasks, including OS code.</li>
@@ -408,7 +412,8 @@
 <div class="sub"><span class="num">6.2</span><h3>Dual-mode and the timer</h3></div>
 <p class="t-ar" dir="rtl">الوضعين والـ timer — حماية الـ OS من البرامج</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DUAL-MODE AND THE TIMER</span><span class="pb-src" dir="ltr">§1.8 · p.19</span></div><div class="pb-b" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> The <b>mode bit</b> says which mode the CPU is in: <b>0 = kernel mode</b>, where everything is allowed, and <b>1 = user mode</b>, where the dangerous instructions are refused. When your program needs something, such as reading a file, it makes a system call: the trap flips the bit to kernel mode, the OS does the work, and control returns to user mode. The <b>timer</b> is what stops a program sitting on the CPU forever — the OS sets it before handing over control, and when it expires an interrupt takes control back. The two together are the protection: no program can run a dangerous instruction, and none can monopolise the processor.</p>
+    <p class="hl">The <b>mode bit</b> says which mode the CPU is in: <b>0 = kernel mode</b>, where everything is allowed, and <b>1 = user mode</b>, where the dangerous instructions are refused.</p>
+<p>. When your program needs something, such as reading a file, it makes a system call: the trap flips the bit to kernel mode, the OS does the work, and control returns to user mode. The <b>timer</b> is what stops a program sitting on the CPU forever — the OS sets it before handing over control, and when it expires an interrupt takes control back. The two together are the protection: no program can run a dangerous instruction, and none can monopolise the processor.</p>
     <p><b>Dual-mode operation</b> lets the OS protect itself and the hardware. A <b>mode bit</b> in the hardware says which mode the CPU is in: <b>0 = kernel mode</b>, <b>1 = user mode</b>. Privileged instructions (I/O, setting the timer, disabling interrupts) run only in kernel mode.</p>
     <p><b>The timer</b> prevents a user program from keeping the CPU forever: the OS sets it before handing over control, and when it expires, an interrupt returns control to the OS.</p>
     
@@ -463,7 +468,8 @@
 <div class="sub"><span class="num">7.1</span><h3>One manager per resource</h3></div>
 <p class="t-ar" dir="rtl">كل مورد وليه مدير</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ONE MANAGER PER RESOURCE</span><span class="pb-src" dir="ltr">§1.9 · p.32</span></div><div class="pb-b" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> <b>Protection</b> works inside the machine: one process cannot read another process's memory. <b>Security</b> works from outside: someone trying to get into the system, which starts with user identification. That difference is what the “protection is …” wording is testing.</p>
+    <p class="hl"><b>Protection</b> works inside the machine: one process cannot read another process's memory.</p>
+<p>. <b>Security</b> works from outside: someone trying to get into the system, which starts with user identification. That difference is what the “protection is …” wording is testing.</p>
     <div class="tw-scroll"><table class="rb-cmp rbc-h">
       <tr><th>Resource</th><th>Managed by</th><th>What it decides</th></tr>
       <tr><td data-h="Resource"><b>Process</b></td><td data-h="Managed by">Process management</td><td data-h="What it decides">Create, suspend, resume, synchronise, communicate, terminate<span class="tr-ar">يعني كل حاجة ليها علاقة بالبرامج اللي شغالة: يعملها ويوقفها ويكملها ويخليها تتكلم مع بعض وتقفل في الآخر.</span></td></tr>
@@ -532,7 +538,8 @@
 <div class="sub"><span class="num">8.1</span><h3>Kernel data structures</h3></div>
 <p class="t-ar" dir="rtl">الهياكل اللي الـ kernel بيستخدمها</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>KERNEL DATA STRUCTURES</span><span class="pb-src" dir="ltr">§1.8 · pp.19–20</span></div><div class="pb-b" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> <b>Stack</b> is last in, first out, and it is where function parameters and return addresses live. <b>Queue</b> is first in, first out, exactly like the ready queue. <b>Bitmap</b> is one bit per block, so free and used are visible at a glance.</p>
+    <p class="hl"><b>Stack</b> is last in, first out, and it is where function parameters and return addresses live.</p>
+<p>. <b>Queue</b> is first in, first out, exactly like the ready queue. <b>Bitmap</b> is one bit per block, so free and used are visible at a glance.</p>
     <div class="tw-scroll"><table class="rb-cmp rbc-h">
       <tr><th>Structure</th><th>Use in the kernel</th></tr>
       <tr><td data-h="Structure"><b>Singly / doubly linked list</b></td><td data-h="Use in the kernel">Lists of processes, devices, free memory blocks</td></tr>
@@ -567,7 +574,8 @@
 <div class="sub"><span class="num">8.2</span><h3>Computing environments and open source</h3></div>
 <p class="t-ar" dir="rtl">بيئات الحوسبة والـ open source</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>COMPUTING ENVIRONMENTS</span><span class="pb-src" dir="ltr">§1.8 · pp.38–43</span></div><div class="pb-b" dir="ltr">
-    <p class="en-core"><b>Core idea.</b> <b>SaaS</b> is a finished program you use, like webmail. <b>PaaS</b> is a platform you upload your code onto. <b>IaaS</b> is servers, storage and network. <b>Real-time</b> means deadlines matter, so interrupt latency must be minimal. In <b>P2P</b> every machine can be client and server at the same time.</p>
+    <p class="hl"><b>SaaS</b> is a finished program you use, like webmail.</p>
+<p>. <b>PaaS</b> is a platform you upload your code onto. <b>IaaS</b> is servers, storage and network. <b>Real-time</b> means deadlines matter, so interrupt latency must be minimal. In <b>P2P</b> every machine can be client and server at the same time.</p>
     <ul class="en-list">
       <li><b>Traditional</b> — a standalone machine.</li>
       <li><b>Mobile</b> — phones and tablets: fewer resources, touch interface, iOS and Android.</li>
