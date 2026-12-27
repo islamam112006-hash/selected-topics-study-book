@@ -501,6 +501,25 @@ window.STUDY = {
       "b409"
      ]
     }
+,
+    {
+     "id": "ch-05",
+     "num": "05",
+     "ar": "الشابتر الخامس · قاموس التعريفات",
+     "en": "Chapter 5: the dictionary of definitions",
+     "file": "content/db/ch-05.html",
+     "accent": "indigo",
+     "topics": ["b501","b502","b503","b504"]
+    },
+    {
+     "id": "ch-06",
+     "num": "06",
+     "ar": "الشابتر السادس · موديل ER · للمعرفة فقط",
+     "en": "Chapter 6: ER models (knowledge only)",
+     "file": "content/db/ch-06.html",
+     "accent": "amber",
+     "topics": ["b601","b602","b603"]
+    }
    ]
   }
  ]
