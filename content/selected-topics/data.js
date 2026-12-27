@@ -522,3 +522,36 @@ var P5_IDS = ['t71','t72','t73','t74','t75','t76'];
 QUESTIONS = QUESTIONS.filter(function(q){ return P5_IDS.indexOf(q.t) < 0; });
 ESSAYS = ESSAYS.filter(function(e){ return P5_IDS.indexOf(e.t) < 0; });
 QUESTIONS = QUESTIONS.concat(QUESTIONS_P5);
+
+
+/* Phase 6 rebuilt from his book pp.42-46. */
+var QUESTIONS_P6 = [
+{id:'P6-01',t:'t81',src:'Book',q:'Phase 6 is:',opts:['the modelling step','the delivery and execution stage of the lifecycle','the cleaning step','the storage step'],ans:1,why:'Delivery and execution, not building.'},
+{id:'P6-02',t:'t81',src:'Book',q:'His picture for Phase 6 is:',opts:['delivering a newly built car to its owner, with a driver trained and a maintenance schedule','a chef plating food','a doctor writing a prescription','a student sitting an exam'],ans:0,why:'Factory tests are not enough.'},
+{id:'P6-03',t:'t81',src:'Book',q:'A sophisticated model left on a local machine:',opts:['still creates value','yields zero organizational value','is illegal','is a prototype'],ans:1,why:'Value needs deployment, understanding and maintenance.'},
+{id:'P6-04',t:'t81',src:'Book',q:'The technical goal of Phase 6 is to:',opts:['train the model','translate outputs into actionable insight, tell the story, and embed the model in production','clean the data','collect the data'],ans:1,why:'Insight, story, production.'},
+{id:'P6-05',t:'t82',src:'Book',q:'The explainability question is:',opts:['how fast is the model','why did the model make this specific prediction','how many rows','which cloud'],ans:1,why:'Reasons behind a single decision.'},
+{id:'P6-06',t:'t82',src:'Book',q:'XGBoost and deep neural networks are called black boxes because:',opts:['they are slow','they give accurate outputs without revealing internal calculations','they need no data','they cannot be deployed'],ans:1,why:'Accurate but opaque.'},
+{id:'P6-07',t:'t82',src:'Book',q:'SHAP and LIME are:',opts:['training libraries','model-agnostic explainability frameworks','databases','metrics'],ans:1,why:'They quantify each variable contribution.'},
+{id:'P6-08',t:'t82',src:'Book',q:'Feature importance plots are used to:',opts:['scale data','show how much each variable contributed to a decision','split the data','deploy the model'],ans:1,why:'Contribution, not scaling.'},
+{id:'P6-09',t:'t82',src:'Book',q:'His credit-scoring example explained a rejection as:',opts:['50% random','60% debt-to-income and 30% recent credit inquiries','100% income','10% age'],ans:1,why:'SHAP values made the decision explainable to regulators.'},
+{id:'P6-10',t:'t83',src:'Book',q:'Data storytelling means:',opts:['telling jokes in the meeting','turning complex findings into clear strategic recommendations','writing code','drawing charts only'],ans:1,why:'Findings become recommendations.'},
+{id:'P6-11',t:'t83',src:'Book',q:'Executive reports should:',opts:['use dense technical jargon','avoid jargon and focus on impact, risk and financial return','include every metric','be written in SQL'],ans:1,why:'The audience is non-technical.'},
+{id:'P6-12',t:'t83',src:'Book',q:'The dashboards in this pillar are built in:',opts:['Matplotlib and Seaborn','Tableau or Power BI','Excel only','Figma'],ans:1,why:'BI tools for the business audience.'},
+{id:'P6-13',t:'t84',src:'Book',q:'Batch deployment runs:',opts:['on demand in milliseconds','on a schedule, such as nightly or monthly ETL jobs','only once','only in the cloud'],ans:1,why:'Periodic scoring of bulk records.'},
+{id:'P6-14',t:'t84',src:'Book',q:'Real-time deployment exposes the model as:',opts:['a spreadsheet','a microservice behind a REST API built with FastAPI or Flask','a PDF','a notebook'],ans:1,why:'Apps query it and get instant predictions.'},
+{id:'P6-15',t:'t84',src:'Book',q:'Real-time deployment fits when:',opts:['a nightly report is enough','an instant prediction is needed, such as fraud at checkout','the data is small','the model is simple'],ans:1,why:'Milliseconds matter at the point of sale.'},
+{id:'P6-16',t:'t85',src:'Book',q:'The core threat to a deployed model is:',opts:['model drift','slow code','a large database','too many features'],ans:0,why:'The world changes and accuracy decays.'},
+{id:'P6-17',t:'t85',src:'Book',q:'Data drift means:',opts:['the target relationship changes','the input data itself shifts','the model is deleted','the API is down'],ans:1,why:'Behaviour, economy and feeds move.'},
+{id:'P6-18',t:'t85',src:'Book',q:'Concept drift means:',opts:['the inputs shift','the relationship between inputs and target shifts','the server restarts','the data grows'],ans:1,why:'The concept itself changes.'},
+{id:'P6-19',t:'t85',src:'Book',q:'The mitigation for drift is:',opts:['ignore it','automated monitoring of degradation metrics plus retraining on new data','delete the model','use more features'],ans:1,why:'Watch precision and recall, retrain automatically.'},
+{id:'P6-20',t:'t86',src:'Book',q:'Phase 6 is described as:',opts:['the bridge between technical data science and enterprise operations','the start of the lifecycle','a modelling phase','an optional phase'],ans:0,why:'Equations become daily business actions.'},
+{id:'P6-21',t:'t86',src:'Book',q:'From an engineer perspective the workflow is:',opts:['a cycle with loops','a Directed Acyclic Graph','a straight line with no stages','a spreadsheet'],ans:1,why:'Unidirectional, no circular loops.'},
+{id:'P6-22',t:'t86',src:'Book',q:'The seven pipeline stages begin with:',opts:['Load','raw data from source systems','monitoring','prediction API'],ans:1,why:'Raw data first.'},
+{id:'P6-23',t:'t86',src:'Book',q:'In the pipeline, the stage after Transform is:',opts:['Monitoring','Load','Model training','Prediction API'],ans:1,why:'Extract, transform, load.'},
+{id:'P6-24',t:'t86',src:'Book',q:'The four pillars of Phase 6 are:',opts:['collect, clean, model, report','interpretability, reporting, deployment, monitoring','storage, processing, git, reproducibility','volume, velocity, variety, veracity'],ans:1,why:'The four named pillars.'}
+];
+var P6_IDS = ['t81','t82','t83','t84','t85','t86'];
+QUESTIONS = QUESTIONS.filter(function(q){ return P6_IDS.indexOf(q.t) < 0; });
+ESSAYS = ESSAYS.filter(function(e){ return P6_IDS.indexOf(e.t) < 0; });
+QUESTIONS = QUESTIONS.concat(QUESTIONS_P6);
