@@ -49,6 +49,18 @@
 <article class="topic" id="topic-t22" data-topic="t22">
 <div class="sub"><span class="num">3.2.1</span><h3>Layer 1 — Data Storage: the refrigerator</h3></div>
 <p class="t-ar" dir="rtl">الطبقة الأولى: التخزين — التلاجة</p>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>STRUCTURED DATA</span><span class="pb-src" dir="ltr">your slide · structure (data organization) · structured</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Data that already fits a fixed schema: every record has the same fields, in the same order, with the same types.</p>
+<p>Rows and columns in a relational table. Example: a <b>university student database</b>, where every student row carries the same columns, stored in a relational database (RDBMS) and queried with SQL.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SEMI-STRUCTURED DATA</span><span class="pb-src" dir="ltr">your slide · structure (data organization) · semi-structured</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Data that carries its own tags, but has no fixed schema shared by every record.</p>
+<p><b>JSON</b> or <b>XML</b> payloads from a web service: the tags name the fields, and two records in the same file can hold different fields. It is not unstructured, because the tags still give it a shape.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>UNSTRUCTURED DATA</span><span class="pb-src" dir="ltr">your slide · structure (data organization) · unstructured</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Data with no predefined model: the meaning sits inside the file, not in columns.</p>
+<p><b>CCTV video footage</b>, <b>raw PDF documents</b>, <b>WhatsApp voice notes</b>. There is nothing to put in a column, so it is kept in NoSQL databases or data lakes.</p>
+</div></div>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>LAYER 1 · DATA STORAGE</span><span class="pb-src" dir="ltr">§1.4.1.2 · layer 1 · pp.21–22</span></div><div class="pb-b" dir="ltr">
 <p class="hl">Deploying reliable data repositories designed to match the specific volume, structure, and velocity of incoming data.</p>
 <p>It is the refrigerator where raw and processed data are kept securely until they are needed.</p>
@@ -59,6 +71,12 @@
 <li>تلات عائلات بس: <b>Relational</b> (PostgreSQL, MySQL) للجداول المنظمة، <b>NoSQL</b> (MongoDB) لغير المنظم ونصف المنظم، و<b>Distributed &amp; Cloud</b> (HDFS, S3) لما الداتا تكبر عن جهاز واحد.</li>
 <li>الملف اللي زي JSON بيتحسب <b>semi-structured</b> مش unstructured.</li>
 </ol>
+<div class="ar-deep"><h5>🧩 تلات أنواع للداتا</h5>
+<ul>
+<li><b>Structured</b>: صفوف وأعمدة، وشيما ثابتة لكل السجلات — زي قاعدة بيانات طلبة الجامعة، في RDBMS وبتتسأل بـ SQL.</li>
+<li><b>Semi-structured</b>: JSON أو XML، معاه تاجز بتوصف الحقول، لكن مفيش شيما ثابتة — سجلين في نفس الملف ممكن يكون ليهم حقول مختلفة.</li>
+<li><b>Unstructured</b>: فيديو الـ CCTV، وPDF خام، وفويس نوتس واتساب — مفيش أعمدة تحطها فيها، فبتتخزن في NoSQL أو data lake.</li>
+</ul></div>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
 <p>قبل ما تختار تخزين، لازم تعرف داتاك: حجمها، سرعتها، شكلها. التخزين بيتظبط على مقاس الداتا، مش العكس.</p></div></div></div></details>
 <div class="trap" dir="ltr"><b>Trap:</b> A distributed store is a database on its own. No: distributed storage is <b>not a database by itself</b> — it needs a query engine on top.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · خلاصة المواصلات · p.3 · فخ امتحان</span></div>
