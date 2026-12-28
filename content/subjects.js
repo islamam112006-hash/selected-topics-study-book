@@ -198,47 +198,8 @@ window.STUDY = {
      "accent": "gold",
      "topics": []
     },
-    {
-     "id": "psummary",
-     "num": "SUM",
-     "ar": "ملخص المنهج كله",
-     "en": "The whole subject, summarised",
-     "file": "content/selected-topics/ch-11.html",
-     "accent": "teal",
-     "topics": [
-      "sum1",
-      "sum2",
-      "sum3",
-      "sum4",
-      "sum5",
-      "sum6",
-      "sum7",
-      "sum8",
-      "sum9",
-      "sum10",
-      "sum11"
-     ]
-    },
-    {
-     "id": "qbank",
-     "num": "Q",
-     "ar": "\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0645\u0646\u0647\u062c \u0643\u0644\u0647",
-     "en": "The question file",
-     "file": "content/selected-topics/ch-12.html",
-     "accent": "rose",
-     "topics": [
-      "q1",
-      "q2",
-      "q3",
-      "q4",
-      "q5",
-      "q6",
-      "q7",
-      "q8",
-      "q9",
-      "q10"
-     ]
-    },
+    
+    
     {
      "id": "contents",
      "num": "·",
