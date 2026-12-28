@@ -181,7 +181,7 @@
     <div class="tw-scroll"><table class="rb-cmp rbc-h">
       <tr><th>Term</th><th>Meaning</th></tr>
       <tr><td data-h="Term"><b>Interrupt</b></td><td data-h="Meaning">A hardware signal that something needs attention (I/O finished, a key was pressed, a timer fired)<span class="tr-ar">يعني إشارة جاية من جهاز بتقاطع المعالج وتقوله بص، فيه حاجة محتاجة منك دلوقتي، فسيب اللي في إيدك وروح شوفها.</span></td></tr>
-      <tr><td data-h="Term"><b>Interrupt vector</b></td><td data-h="Meaning">A table that holds <b>the addresses of all the service routines</b> — indexed by interrupt number<span class="tr-ar">يعني جدول جواه عنوان كل روتين خدمة، بتوصل للروتين اللي عايزه من رقم المقاطعة على طول، من غير ما تلف على الكود كله.</span></td></tr>
+      <tr><td data-h="Term"><b>Interrupt vector</b></td><td data-h="Meaning">A table that holds <b>the addresses of all the service routines</b> — indexed by interrupt number<span class="tr-ar">يعني جدول جواه عنوان كل روتين خدمة، بتوصل للروتين اللي عايزه من رقم المقاطعة على طول، من غير ما تلف على الـ <bdi dir="ltr">code</bdi> كله.</span></td></tr>
       <tr><td data-h="Term"><b>Trap / exception</b></td><td data-h="Meaning">A <b>software-generated</b> interrupt: a system call, a divide by zero, an invalid memory access<span class="tr-ar">يعني مقاطعة بس من جوه البرنامج نفسه مش من جهاز، زي ما تطلب من النظام حاجة، أو تقسم على صفر، أو تلمس ذاكرة مش بتاعتك.</span></td></tr>
       <tr><td data-h="Term"><b>DMA</b></td><td data-h="Meaning">Direct Memory Access: the controller moves a <b>whole block</b> to memory <b>without involving the CPU</b>, and interrupts <b>once per block</b> instead of once per byte<span class="tr-ar">يعني الهارد ينقل بلوك كبير للذاكرة لوحده من غير ما يشغل المعالج معاه، ويقاطعه مرة واحدة في آخر البلوك بدل مرة مع كل بايت، فالوقت بيتوفر كتير.</span></td></tr>
     </table></div>
@@ -260,7 +260,7 @@
 
 <section class="part" id="p4" data-c="violet">
   <div class="part-num">04</div>
-  <div class="part-k">PART 04 · التخزين · الهرم والكاش</div>
+  <div class="part-k">PART 04 · التخزين · الهرم والـ <bdi dir="ltr">cache</bdi></div>
   <h2>Storage <em>hierarchy</em></h2>
   <p class="part-en">Registers, cache, main memory, SSD, magnetic disk, optical, tape — and the two ideas that explain the order: speed/cost/size, and caching.</p>
   <p class="part-ar" dir="rtl">سؤال «أسرع/أبطأ وسيط تخزين» بييجي كل سنة تقريبًا. الجزء ده بيخليه أسهل حاجة.</p>
@@ -294,8 +294,8 @@
     <div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
     <ol>
       <li>كل ما تطلع لفوق في الهرم: <b>أسرع + أغلى + أصغر</b>. وكل ما تنزل: <b>أبطأ + أرخص + أكبر</b>.</li>
-      <li><span class="exref">فيه حاجتين بيتسألوا: </span><b>الـ <bdi dir="ltr" class="nw">volatile</bdi></b> (بيضيع مع الكهرباء) و<b>الـ <bdi dir="ltr" class="nw">non-volatile</bdi></b> (بيفضل). الرام والكاش <span class="nb">والريجستر <bdi dir="ltr" class="nw">volatile</bdi>،</span> والقرص والـ <bdi dir="ltr" class="nw">SSD</bdi> والتاب <bdi dir="ltr" class="nw">non-volatile</bdi>، وده الفرق كله.</li>
-      <li>الـ <bdi dir="ltr" class="nw">main memory</bdi> هي <b>الوحيدة</b> اللي الـ <bdi dir="ltr" class="nw">CPU</bdi> يقدر يقرا منها مباشرة (باقي الأجهزة بتحتاج <bdi dir="ltr" class="nw">I/O</bdi>).</li>
+      <li><span class="exref">فيه حاجتين بيتسألوا: </span><b>الـ <bdi dir="ltr" class="nw">volatile</bdi></b> (بيضيع مع الكهرباء) و<b>الـ <bdi dir="ltr" class="nw">non-volatile</bdi></b> (بيفضل). الرام والـ <bdi dir="ltr">cache</bdi> <span class="nb">والريجستر <bdi dir="ltr" class="nw">volatile</bdi>،</span> والقرص والـ <bdi dir="ltr" class="nw">SSD</bdi> والتاب <bdi dir="ltr" class="nw">non-volatile</bdi>، وده الفرق كله.</li>
+      <li>الـ <bdi dir="ltr" class="nw">main memory</bdi> هي <b>الوحيدة</b> اللي الـ <bdi dir="ltr" class="nw">CPU</bdi> يقدر يقرا منها مباشرة (باقي الأجهزة بتح<bdi dir="ltr">tag</bdi> <bdi dir="ltr" class="nw">I/O</bdi>).</li>
       <li>الـ <bdi dir="ltr" class="nw">caching</bdi> موجودة عشان الفرق الرهيب في السرعة بين المستويات — وبتشتغل بسبب <bdi dir="ltr" class="nw">locality</bdi>، ودي الحكاية كلها.</li>
     </ol></div>
     
@@ -570,7 +570,7 @@
       <li><b>Bitmap</b> = بت واحد لكل بلوك، عشان تعرف الفاضي من المشغول بسرعة.</li>
     </ul>
     
-    <div class="trap"><b>فخ:</b> تخلط بين <bdi dir="ltr" class="nw">text section</bdi> (الكود) و<bdi dir="ltr" class="nw">data section</bdi> (المتغيرات العامة) و<bdi dir="ltr" class="nw">heap</bdi> (المخصص وقت التشغيل) و<bdi dir="ltr" class="nw">stack</bdi> (الاستدعاءات).</div>
+    <div class="trap"><b>فخ:</b> تخلط بين <bdi dir="ltr" class="nw">text section</bdi> (الـ <bdi dir="ltr">code</bdi>) و<bdi dir="ltr" class="nw">data section</bdi> (المتغيرات العامة) و<bdi dir="ltr" class="nw">heap</bdi> (المخصص وقت التشغيل) و<bdi dir="ltr" class="nw">stack</bdi> (الاستدعاءات).</div>
     </div>
   </details>
   <div class="trap"><b>Trap:</b> mixing the <b>text section</b> (the code), the <b>data section</b> (globals), the <b>heap</b> (allocated at run time) and the <b>stack</b> (the calls).</div>
@@ -594,12 +594,12 @@
     
   </div></div>
 <details class="ar-lesson" dir="rtl">
-    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>٣ خدمات كلاود + بيئات</small></span><span class="ar-plus"></span></summary>
+    <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>٣ خدمات <bdi dir="ltr">cloud</bdi> + بيئات</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
     <ul>
-      <li><b>SaaS</b> = برنامج جاهز تستخدمه (زي بريد ويب). <b>PaaS</b> = منصة ترفع عليها كودك. <b>IaaS</b> = سيرفرات وتخزين وشبكة.</li>
+      <li><b>SaaS</b> = برنامج جاهز تستخدمه (زي بريد ويب). <b>PaaS</b> = منصة ترفع عليها كودك. <b>IaaS</b> = <bdi dir="ltr">servers</bdi> وتخزين وشبكة.</li>
       <li><b>Real-time</b>: <bdi dir="ltr" class="wrap nw">interrupt latency should be minimal</bdi> — سؤال <bdi dir="ltr" class="nw">MCQ</bdi> في 2024.</li>
-      <li><b>P2P</b>: كل جهاز ممكن يكون عميل وسيرفر في نفس الوقت.</li>
+      <li><b>P2P</b>: كل جهاز ممكن يكون عميل و<bdi dir="ltr">server</bdi> في نفس الوقت.</li>
     </ul>
     <div class="trap"><b>فخ:</b> <span class="qline-ltr" dir="ltr">«<bdi dir="ltr" class="nw">PaaS</bdi> = برنامج جاهز»</span> ← ده <bdi dir="ltr" class="nw">SaaS</bdi> مش <bdi dir="ltr" class="nw">PaaS</bdi>، خد بالك من الفرق. الـ <bdi dir="ltr" class="nw">PaaS</bdi> منصة.</div>
     </div>
@@ -687,17 +687,16 @@
       <ul class="kx-pts ar">
         <li><b>SMP</b> = كل المعالجات متساوية · <b>asymmetric</b> = ماستر بيوزع · <b>clustered</b> = أجهزة منفصلة بتشترك في التخزين.</li>
         <li>فوايد المعالجات المتعددة: <b>increased throughput · economy of scale · increased reliability</b>.</li>
-        <li>الكلاود: <b>SaaS · PaaS · IaaS</b>. والـ <b>virtualization</b> = نظام جوه نظام عن طريق <b>VMM</b>.</li>
+        <li>الـ <bdi dir="ltr">cloud</bdi>: <b>SaaS · PaaS · IaaS</b>. والـ <b>virtualization</b> = نظام جوه نظام عن طريق <b>VMM</b>.</li>
       </ul></div></section>
 
     <section class="kx-ch" id="kx-6" style="--kc:oklch(0.6 0.18 10)"><header><i>🔢</i><div><b>الأرقام والتعريفات</b><small>آخر ٥ دقايق</small></div></header><div class="kx-body" dir="rtl">
       <ul class="kx-pts ar">
-        <li><b>stack</b> = function parameters + return addresses · <b>heap</b> = تخصيص وقت التشغيل · <b>text</b> = الكود.</li>
+        <li><b>stack</b> = function parameters + return addresses · <b>heap</b> = تخصيص وقت التشغيل · <b>text</b> = الـ <bdi dir="ltr">code</bdi>.</li>
         <li><b>queue</b> FIFO (ready queue) · <b>bitmap</b> بت لكل بلوك · <b>hash</b> بحث سريع.</li>
         <li>شكل الأسئلة: ساعتين · 20–25 MCQ.</li>
         <li>الـ MCQs بتدور على: bootstrap في ROM · interrupt vector · DMA · stack · mode bit · aging · RR لو q كبيرة = FCFS · blocked → ready، احفظهم بالترتيب.</li>
       </ul></div></section>
   </div>
 </section>
-
 
