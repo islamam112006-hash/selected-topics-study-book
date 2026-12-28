@@ -20,38 +20,38 @@
 </style>
 <section class="part" id="p8" data-c="indigo"><div class="part-num">09</div><div class="part-k">PART 09 · PHASE 6 · DELIVERY</div><h2>Phase 6: the <em>car</em> reaches the owner</h2></section><article class="topic" id="topic-t81" data-topic="t81">
 <div class="sub"><span class="num">9.1.1</span><h3>Phase 6: delivering the model, not just building it</h3></div>
-<p class="t-ar" dir="rtl">المرحلة 6: تسليم الموديل، مش بناؤه وبس</p>
+<p class="t-ar" dir="rtl">المرحلة 6: تسليم الـ <bdi dir="ltr">model</bdi>، مش بناؤه وبس</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DELIVERY · THE CAR LEAVES THE FACTORY</span><span class="pb-src" dir="ltr">§1.4.7 · §1.4.7.1 · p.42</span></div><div class="pb-b" dir="ltr">
 <p class="hl">Translating complex algorithmic outputs into actionable business insights, conveying data stories clearly to stakeholders, and embedding the model into production to automate decisions.</p>
 <p>A sophisticated model is worth nothing if it stays on a local machine, if executives cannot follow its logic, or if its performance decays over time.</p>
 <p>Think of Phase 6 as delivering a newly built car to its owner: passing the factory tests is not enough, the car has to be assembled, the driver trained on it, and a maintenance schedule set.</p>
 <div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Side</th><th>What it settles</th></tr><tr><td data-h="Side">His picture</td><td data-h="What it settles">delivering the car to the owner, with a driver trained and a maintenance schedule</td></tr><tr><td data-h="Side">The goal</td><td data-h="What it settles">translate outputs into insight, tell the story, embed the model in production</td></tr><tr><td data-h="Side">What kills value</td><td data-h="What it settles">a model left on a laptop, an unexplainable decision, performance that decays</td></tr><tr><td data-h="Side">What it is</td><td data-h="What it settles">the delivery and execution stage of the lifecycle</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.7.1 · p.42</p>
 </div></div>
-<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>المرحلة 6: تسليم الموديل، مش بناؤه وبس</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>المرحلة 6: تسليم الـ <bdi dir="ltr">model</bdi>، مش بناؤه وبس</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <ol>
 <li>المرحلة 6 هي التسليم والتشغيل، مش البناء.</li>
 <li>التشبيه: تسليم عربية جديدة لصاحبها — مش كفاية الموتور يعدي اختبار المصنع.</li>
-<li>موديل قاعد على لابتوب = قيمة صفر للمؤسسة.</li>
+<li><bdi dir="ltr">model</bdi> قاعد على لابتوب = قيمة صفر للمؤسسة.</li>
 <li>والأداء اللي بيقل مع الوقت بيكسر القيمة برضه.</li>
 </ol>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
-<p>موديل شغال ومحدش فاهمه ولا مستلمه = مفيش قيمة.</p></div></div></div></details>
+<p><bdi dir="ltr">model</bdi> شغال ومحدش فاهمه ولا مستلمه = مفيش قيمة.</p></div></div></div></details>
 <div class="trap" dir="ltr"><b>Trap:</b> Phase 6 is the modelling step. No: modelling is Phase 5; Phase 6 delivers, explains and runs the model.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.7 · p.42</span></div>
 <div class="trap" dir="ltr"><b>Trap:</b> A model that passes its tests is already delivering value. No: it must be deployed, understood and maintained.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.7.1 · p.42</span></div>
 </article>
 <article class="topic" id="topic-t82" data-topic="t82">
 <div class="sub"><span class="num">9.2.1</span><h3>Interpretability: answering why the model said that</h3></div>
-<p class="t-ar" dir="rtl">التفسير: ليه الموديل قال كده؟</p>
+<p class="t-ar" dir="rtl">التفسير: ليه الـ <bdi dir="ltr">model</bdi> قال كده؟</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>EXPLAINABILITY · SHAP AND LIME</span><span class="pb-src" dir="ltr">§1.4.7.2 · p.43</span></div><div class="pb-b" dir="ltr">
 <p class="hl">Answering the critical question: why did the model make this specific prediction?</p>
 <p>High-performing models such as XGBoost or deep neural networks often work as black boxes: accurate outputs with no visible internal calculation.</p>
 <p>The book's answer is model-agnostic explainability: SHAP, LIME and feature importance plots, which quantify how much each variable contributed to a given decision.</p>
 <div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Pillar</th><th>What it is</th><th>His example</th></tr><tr><td data-h="Pillar">The problem</td><td data-h="What it is">black box models: XGBoost and deep networks give answers without reasons</td><td data-h="His example">an accurate score with no explanation</td></tr><tr><td data-h="Pillar">The tools</td><td data-h="What it is">SHAP (Shapley Additive exPlanations), LIME (Local Interpretable Model-agnostic Explanations), feature importance plots</td><td data-h="His example">quantifying each variable's contribution</td></tr><tr><td data-h="Pillar">The outcome</td><td data-h="What it is">a decision that can be defended</td><td data-h="His example">a rejected loan explained as 60% debt-to-income and 30% recent credit inquiries</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.7.2 · p.43</p>
 </div></div>
-<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التفسير: ليه الموديل قال كده؟</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>التفسير: ليه الـ <bdi dir="ltr">model</bdi> قال كده؟</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <ol>
-<li>السؤال: ليه الموديل خد القرار ده بالذات؟</li>
-<li>المشكلة: موديلات زي XGBoost والشبكات العصبية بتشتغل كأنها Black Box.</li>
+<li>السؤال: ليه الـ <bdi dir="ltr">model</bdi> خد القرار ده بالذات؟</li>
+<li>المشكلة: <bdi dir="ltr">models</bdi> زي XGBoost والشبكات العصبية بتشتغل كأنها Black Box.</li>
 <li>الحل: <b>SHAP</b> و <b>LIME</b> و Feature Importance لتحديد مساهمة كل متغير.</li>
 <li>المثال: رفض قرض 60% بسبب نسبة الدين للدخل و 30% بسبب استفسارات حديثة.</li>
 </ol>
@@ -90,9 +90,9 @@
 </div></div>
 <details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>النشر: دفعات مجدولة أو خدمة لحطية</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <ol>
-<li>النشر يعني الموديل يخرج من بيئة التطوير لسيرفرات الإنتاج.</li>
+<li>النشر يعني الـ <bdi dir="ltr">model</bdi> يخرج من بيئة التطوير ل<bdi dir="ltr">servers</bdi> الإن<bdi dir="ltr">tag</bdi>.</li>
 <li><b>Batch</b>: شغل مجدول ليلي أو شهري لتقييم دفعة سجلات وتحديث التقارير.</li>
-<li><b>Real-time</b>: الموديل كـ microservice وراء REST API بـ FastAPI أو Flask.</li>
+<li><b>Real-time</b>: الـ <bdi dir="ltr">model</bdi> كـ microservice وراء REST API بـ FastAPI أو Flask.</li>
 <li>مثال اللحطي: فحص احتيال كرت الدفع في ملي ثواني أثناء الشرا.</li>
 </ol>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
@@ -116,7 +116,7 @@
 <li>الحل: مراقبة آلية للـ precision و recall، وإعادة تدريب تلقائية على داتا جديدة.</li>
 </ol>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
-<p>الموديل مش حاجة تسلمها وتمشي — لازم حد يراقبه.</p></div></div></div></details>
+<p>الـ <bdi dir="ltr">model</bdi> مش حاجة تسلمها وتمشي — لازم حد يراقبه.</p></div></div></div></details>
 <div class="trap" dir="ltr"><b>Trap:</b> Once deployed, the model keeps its accuracy. No: accuracy decays as the world changes.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.7.2 · p.45</span></div>
 <div class="trap" dir="ltr"><b>Trap:</b> Data drift and concept drift are the same thing. No: data drift moves the inputs, concept drift moves the input-to-target relationship.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.7.2 · p.45</span></div>
 </article>
