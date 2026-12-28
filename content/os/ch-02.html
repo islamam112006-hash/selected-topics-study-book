@@ -213,7 +213,7 @@
         <tr><td data-h="Point">Accessed through</td><td data-h="Detail">An API, not the raw call: <b>Win32 API</b> on Windows, the <b>Java API</b> for the JVM<span class="tr-ar">يعني البرامج بتكلمه من خلال واجهة جاهزة مش بالنداء الخام، وكل نظام عنده واجهته.</span></td></tr>
         <tr><td data-h="Point">How it is found</td><td data-h="Detail">Each system call has a <b>number</b>; the system-call interface keeps a <b>table indexed by those numbers</b><span class="tr-ar">يعني كل نداء له رقم، والواجهة عندها جدول بالأرقام دي بتوصل بيه للنداء اللي عايزه.</span></td></tr>
         <tr><td data-h="Point">What it returns</td><td data-h="Detail">The status of the call and any return values<span class="tr-ar">يعني بيرجعلك حالة النداء نجح ولا فشل، وأي قيمة راجعة معاه.</span></td></tr>
-        <tr><td data-h="Point">What the caller must know</td><td data-h="Detail">Only what the OS will do — not how it is implemented. The details are hidden by the API, managed by a run-time support library linked in by the compiler<span class="tr-ar">يعني انت محتاج تعرف هو هيعمل إيه بس، مش إزاي اتعمل من جوه، والتفاصيل مخبية عنك في مكتبة بتتربط وقت الترجمة.</span></td></tr>
+        <tr><td data-h="Point">What the caller must know</td><td data-h="Detail">Only what the OS will do — not how it is implemented. The details are hidden by the API, managed by a run-time support library linked in by the compiler<span class="tr-ar">يعني انت مح<bdi dir="ltr">tag</bdi> تعرف هو هيعمل إيه بس، مش إزاي اتعمل من جوه، والتفاصيل مخبية عنك في مكتبة بتتربط وقت الترجمة.</span></td></tr>
       </table></div>
       <p><span class="exref">That last row is the exam sentence: the programmer is shielded from the implementation by the API and its library.</span></p>
     
@@ -229,7 +229,7 @@
         <li>الـ <bdi dir="ltr" class="nw">system call</bdi> = الواجهة البرمجية لخدمات <span class="nb">الـ <bdi dir="ltr" class="nw">OS</bdi>،</span> ومكتوبة عادة <span class="nb">بـ <bdi dir="ltr" class="nw">C/C++</bdi>أغلب الوقت.</span></li>
         <li>البرامج بتوصلها عن <span class="nb">طريق <bdi dir="ltr" class="nw">API</bdi>:</span> <bdi dir="ltr" class="nw">Win32</bdi> على ويندوز، و<bdi dir="ltr" class="nw">Java API</bdi> للجافا.</li>
         <li>كل <bdi dir="ltr" class="nw">system call</bdi> ليها <b>رقم</b>، والواجهة عندها <b>جدول</b> بالفهارس دي.</li>
-        <li>اللي بينادي مش محتاج يعرف التنفيذ — الـ <bdi dir="ltr" class="nw">API</bdi> ومكتبة الدعم بيخفوا التفاصيل.</li>
+        <li>اللي بينادي مش مح<bdi dir="ltr">tag</bdi> يعرف التنفيذ — الـ <bdi dir="ltr" class="nw">API</bdi> ومكتبة الدعم بيخفوا التفاصيل.</li>
       </ol></div>
     <div class="trap"><b>فخ:</b> سؤال <span class="qline-ltr" dir="ltr"><span class="qen">«the interface to the services of the OS is provided by …»</span></span> الإجابة <bdi dir="ltr" class="nw">system calls</bdi> — مش <bdi dir="ltr" class="nw">API</bdi> <span class="nb">ومش <bdi dir="ltr" class="nw">library</bdi>ولا حاجة.</span> الـ <bdi dir="ltr" class="nw">API</bdi> هي اللي البرنامج بيكتبها، بس الواجهة نفسها هي <span class="nb">الـ <bdi dir="ltr" class="nw">system call</bdi>نفسها.</span></div>
     </div>
@@ -324,4 +324,3 @@
     </details>
   </div>
 </section>
-
