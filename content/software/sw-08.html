@@ -27,7 +27,9 @@
 <article class="topic" id="topic-s801" data-topic="s801">
 <div class="sub"><span class="num">8.1</span><h3>What testing is, and who should do it</h3></div>
 <p class="t-ar" dir="rtl">الاختبار إيه، ومين اللي يعمله</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>VERIFICATION AGAINST VALIDATION</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 5–6</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>VERIFICATION AGAINST VALIDATION</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 5–6</span></div><div class="pb-b" dir="ltr"><p class="hl">Testing is the process of establishing the completeness, correctness and quality of the software, running the program to find defects, and the most effective testing is done by an independent third party.</p><table class="tb">
+<tr><td>Verification</td><td>are we building the product right? During development, it includes checking documents written by people, it is process-oriented, and it needs no code execution, so it counts as static testing</td></tr><tr><td>Validation</td><td>are we building the right product? After development and before release, it runs the program on a computer, it is product-oriented, and it needs the code to run</td></tr>
+</table><p>Testing has two aims: to show the developer and the customer that the software meets its requirements, and to find the situations where the behaviour is wrong, unwanted or does not conform.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">الاختبار عملية تحديد اكتمال وصحة وجودة السوفتوير، وتنفيذ البرنامج بهدف اكتشاف الأخطاء، وأكتر اختبار فاعلية بيعمله طرف تالت مستقل.</p>
 <table class="tb">
 <tr><th>الوجه</th><th>السؤال</th><th>تفاصيله</th></tr>
@@ -35,13 +37,16 @@
 <tr><td>التحقق من الصحة <bdi dir="ltr">validation</bdi></td><td>هل بنبني المنتج الصح؟</td><td>بعد التطوير وقبل الإصدار، بيشمل تنفيذ البرنامج على الكمبيوتر، وموجه للمنتج، وبيطلب تشغيل الـ <bdi dir="ltr">code</bdi></td></tr>
 </table>
 <p>والاختبار هدفه حاجتين: يوضح للمطور والعميل إن السوفتوير بيحقق متطلباته، ويكتشف المواقف اللي السلوك فيها غلط أو غير مرغوب أو مش مطابق.</p>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s802" data-topic="s802">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين التحقق والتحقق من الصحة: الأول بنبني المنتج صح، والتاني بنبني المنتج الصح.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 5–6</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تحسب التحقق بيشغّل الـ code. هو ساكن ومش بينفذ حاجة.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 5–6</span></div>
+</article><article class="topic" id="topic-s802" data-topic="s802">
 <div class="sub"><span class="num">8.2</span><h3>The three stages of testing</h3></div>
 <p class="t-ar" dir="rtl">مراحل الاختبار التلاتة</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEVELOPMENT · RELEASE · USER</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 7–9</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEVELOPMENT · RELEASE · USER</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 7–9</span></div><div class="pb-b" dir="ltr"><p class="hl">Every commercial system passes three stages: development testing, release testing and user testing.</p><table class="tb">
+<tr><td>Development testing</td><td>the system is tested during development to find defects; done by the designers and programmers</td></tr><tr><td>Release testing</td><td>a separate test team tests a complete version before it is released to users; done by an independent team</td></tr><tr><td>User testing</td><td>the users test the system in their own environment; done by the users</td></tr>
+</table><p>Under development testing sit three levels: unit testing, integration testing and system testing.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">أي نظام تجاري لازم يعدي تلات مراحل: اختبار التطوير، واختبار الإصدار، واختبار المستخدم.</p>
 <table class="tb">
 <tr><th>المرحلة</th><th>بيحصل فيها إيه</th><th>مين بيعملها</th></tr>
@@ -50,13 +55,16 @@
 <tr><td>اختبار المستخدم <bdi dir="ltr">user</bdi></td><td>المستخدمين بيختبروا النظام في بيئتهم</td><td>المستخدمين</td></tr>
 </table>
 <p>وتحت اختبار التطوير تلات مستويات: اختبار الوحدة <bdi dir="ltr">unit</bdi>، واختبار التكامل <bdi dir="ltr">integration</bdi>، واختبار النظام <bdi dir="ltr">system</bdi>.</p>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s803" data-topic="s803">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين مراحل الاختبار ومستويات اختبار التطوير. المستويات تلاتة جوه مرحلة واحدة.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 7–9</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن المبرمج بيعمل اختبار الإصدار. ده فريق مستقل.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 7–9</span></div>
+</article><article class="topic" id="topic-s803" data-topic="s803">
 <div class="sub"><span class="num">8.3</span><h3>Unit testing: interfaces, computation, boundaries</h3></div>
 <p class="t-ar" dir="rtl">اختبار الوحدة: الواجهات والحسابات والحدود</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHERE THE COMMON ERRORS LIVE</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 10–11</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHERE THE COMMON ERRORS LIVE</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 10–11</span></div><div class="pb-b" dir="ltr"><p class="hl">Unit testing tests the units or classes of the program, concentrating on the behaviour of objects and functions, and the first thing to test is the module interface.</p><table class="tb">
+<tr><td>The module interface</td><td>that information enters and leaves the unit correctly, including checking the inputs and outputs</td></tr><tr><td>Data flow</td><td>it must be tested before any other test</td></tr><tr><td>Computation</td><td>common errors: a misunderstood arithmetic precedence, wrong initialisation, a wrong symbolic representation of an expression</td></tr><tr><td>Boundary</td><td>the comparison at which the execution path changes, so the test cases must expose errors such as comparing different data types, wrong logical operators or precedence, and a wrong loop termination</td></tr>
+</table></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">اختبار الوحدة بيختبر وحدات البرنامج أو الكلاسات، وتركيزه على وظايف الكائنات والدوال، وأول حاجة تختبرها واجهة الموديول.</p>
 <table class="tb">
 <tr><th>الاختبار</th><th>بيتأكد من إيه</th></tr>
@@ -65,26 +73,32 @@
 <tr><td>الحسابات</td><td>أخطاء شائعة: أولوية حسابية مفهومة غلط، وتهيئة غلط، وتمثيل رمزي غلط للتعبير</td></tr>
 <tr><td>الحدود <bdi dir="ltr">boundary</bdi></td><td>المقارنة نقطة بيتغير عندها مسار التنفيذ، فحالات الاختبار لازم تكشف أخطاء زي مقارنة أنواع بيانات مختلفة، ومعاملات منطقية أو أولويات غلط، وإنهاء حلقة غلط</td></tr>
 </table>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s804" data-topic="s804">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تبدأ الاختبار بالحسابات. الأول الواجهة، وبعدها تدفق البيانات، وبعدين الحساب والحدود.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 10–11</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى الحدود، وهي أكتر مكان بتتولد فيه المقارنات الغلط.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 10–11</span></div>
+</article><article class="topic" id="topic-s804" data-topic="s804">
 <div class="sub"><span class="num">8.4</span><h3>Full knowledge against zero knowledge</h3></div>
 <p class="t-ar" dir="rtl">معرفة كاملة ومعرفة صفر</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>TEST AS A DEVELOPER, TEST AS A USER</span><span class="pb-src" dir="ltr">his lecture 8 deck · slide 12</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>TEST AS A DEVELOPER, TEST AS A USER</span><span class="pb-src" dir="ltr">his lecture 8 deck · slide 12</span></div><div class="pb-b" dir="ltr"><p class="hl">Full-knowledge testing is done by the developer to confirm the implementation details, and zero-knowledge testing is done by the user to confirm every requirement is handled correctly.</p><table class="tb">
+<tr><td>Full knowledge</td><td>the developer checks that the implementation details are right</td></tr><tr><td>Zero knowledge</td><td>the user checks that every one of the customer's requirements is handled correctly</td></tr>
+</table></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">اختبار المعرفة الكاملة بيتعمل من المطور للتأكد من تفاصيل التنفيذ، واختبار المعرفة الصفر بيتعمل من المستخدم للتأكد إن كل متطلب بيتعامل صح.</p>
 <table class="tb">
 <tr><th>النوع</th><th>مين بيعمله</th><th>بيتأكد من إيه</th></tr>
 <tr><td><bdi dir="ltr">Full knowledge</bdi></td><td>المطور</td><td>إن تفاصيل التنفيذ صح</td></tr>
 <tr><td><bdi dir="ltr">Zero knowledge</bdi></td><td>المستخدم</td><td>إن كل متطلب من متطلبات العميل بيتعامل معاه صح</td></tr>
 </table>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s805" data-topic="s805">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين الاتنين. المطور بيعرف التفاصيل، والمستخدم بيعرف المتطلبات بس.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slide 12</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن معرفة المستخدم صفر معناها إنه مش بيفهم حاجة. معناها إنه مش عارف التنفيذ.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slide 12</span></div>
+</article><article class="topic" id="topic-s805" data-topic="s805">
 <div class="sub"><span class="num">8.5</span><h3>Basis path testing: the four steps</h3></div>
 <p class="t-ar" dir="rtl">اختبار المسارات الأساسية: الأربع خطوات</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CFG · CCM · PATHS · CASES</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 13–15</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CFG · CCM · PATHS · CASES</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 13–15</span></div><div class="pb-b" dir="ltr"><p class="hl">Basis path testing is a white-box technique based on the control structure, and all the independent paths are run so that every statement is executed at least once.</p><table class="tb">
+<tr><td>Step 1</td><td>build the control flow graph</td></tr><tr><td>Step 2</td><td>compute the cyclomatic complexity metric of the graph</td></tr><tr><td>Step 3</td><td>determine the independent paths</td></tr><tr><td>Step 4</td><td>design the test cases from the independent paths</td></tr>
+</table></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">اختبار المسارات الأساسية تقنية صندوق أبيض مبنية على تركيب التحكم، وكل المسارات المستقلة بتتنفذ عشان كل جملة تتشغل مرة على الأقل.</p>
 <table class="tb">
 <tr><th>الخطوة</th><th>بيتعمل فيها إيه</th></tr>
@@ -93,13 +107,16 @@
 <tr><td>٣</td><td>تحديد المسارات المستقلة</td></tr>
 <tr><td>٤</td><td>تصميم حالات الاختبار من المسارات المستقلة</td></tr>
 </table>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s806" data-topic="s806">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إنها تقنية صندوق أبيض. هي مبنية على تركيب التحكم.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 13–15</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تعكس ترتيب الخطوات. الرسم الأول، وبعده التعقيد، وبعده المسارات، وبعدها الحالات.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 13–15</span></div>
+</article><article class="topic" id="topic-s806" data-topic="s806">
 <div class="sub"><span class="num">8.6</span><h3>Reading a flow graph</h3></div>
 <p class="t-ar" dir="rtl">إزاي تقرا رسم التدفق</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>NODES · EDGES · REGIONS · PREDICATE</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 16–22</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>NODES · EDGES · REGIONS · PREDICATE</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 16–22</span></div><div class="pb-b" dir="ltr"><p class="hl">Each circle is a node representing one or more statements, the arrows are edges representing control flow, the areas between them are regions, and the area outside the graph counts as a region.</p><table class="tb">
+<tr><td>Node</td><td>a circle representing one or more procedural statements; a sequence of boxes and a decision diamond can be collected into one node</td></tr><tr><td>Edge</td><td>an arrow representing the flow of control</td></tr><tr><td>Region</td><td>an area bounded by edges and nodes, and the area outside the graph counts as a region too</td></tr><tr><td>Predicate node</td><td>a node that contains a condition</td></tr>
+</table><p>The graph changes with the kind of statement: sequence, while loop, do-while loop, if condition, and case.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">كل دايرة عقدة بتمثل جملة أو أكتر، والأسهم حواف بتمثل تدفق التحكم، والمناطق المحصورة بينهم مناطق، والمنطقة اللي بره الرسم بتتحسب منطقة.</p>
 <table class="tb">
 <tr><th>العنصر</th><th>معناه</th></tr>
@@ -109,13 +126,16 @@
 <tr><td>عقدة الشرط <bdi dir="ltr">predicate node</bdi></td><td>العقدة اللي فيها شرط</td></tr>
 </table>
 <p>والرسم بيتغير حسب نوع الجملة: التسلسل، وحلقة <bdi dir="ltr">while</bdi>، وحلقة <bdi dir="ltr">do-while</bdi>، والشرط <bdi dir="ltr">if</bdi>، وحالة <bdi dir="ltr">case</bdi>.</p>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s807" data-topic="s807">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن المنطقة اللي بره الرسم بتتحسب. من غيرها الرقم بيطلع غلط.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 16–22</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تحسب كل جملة عقدة. ممكن أكتر من جملة تتجمع في عقدة واحدة.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 16–22</span></div>
+</article><article class="topic" id="topic-s807" data-topic="s807">
 <div class="sub"><span class="num">8.7</span><h3>Cyclomatic complexity: three ways, one number</h3></div>
 <p class="t-ar" dir="rtl">التعقيد الدوري: تلات طرق لنفس الرقم</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>V(G) = R = E − N + 2 = P + 1</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 24–30</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>V(G) = R = E − N + 2 = P + 1</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 24–30</span></div><div class="pb-b" dir="ltr"><p class="hl">Cyclomatic complexity measures the number of independent paths in the graph, and it has three methods that give the same number.</p><table class="tb">
+<tr><td>Regions</td><td>V(G) = R, the number of regions including the one outside</td></tr><tr><td>Edges and nodes</td><td>V(G) = E − N + 2, the edges minus the nodes plus two</td></tr><tr><td>Predicate nodes</td><td>V(G) = P + 1, the predicate nodes plus one</td></tr>
+</table><p>The lecture works examples all three ways and gets the same number: a graph with two regions gives 2, one with three regions gives 3, and a large graph with 19 edges, 14 nodes and 6 predicate nodes gives 7 by all three methods.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">التعقيد الدوري مقياس بيحسب عدد المسارات المستقلة في الرسم، وله تلات طرق بتدي نفس النتيجة.</p>
 <table class="tb">
 <tr><th>الطريقة</th><th>القانون</th><th>معناه</th></tr>
@@ -124,11 +144,14 @@
 <tr><td>عُقد الشرط</td><td><bdi dir="ltr">V(G) = P + 1</bdi></td><td>عدد عُقد الشرط زائد واحد</td></tr>
 </table>
 <p>وفي المحاضرة أمثلة محلولة بالطرق التلاتة وبتطلع نفس الرقم: رسم فيه منطقتين يبقى التعقيد ٢، ورسم فيه تلات مناطق يبقى ٣، ورسم كبير فيه ١٩ حافة و١٤ عقدة و٦ عُقد شرط يبقى ٧ بالطرق التلاتة.</p>
-</div></div>
-<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الشيت النهائي · المحاضرة التامنة</span><div class="rf-h"><ul>
+
+</div></div></details><div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الشيت النهائي · المحاضرة التامنة</span><div class="rf-h"><ul>
 <li><span class="rq">صح أم خطأ: الاختبار الساكن بيتلاحظ فيه الخصائص السلوكية والأداء للبرنامج. خطأ، لأنه مش بينفذ الـ <bdi dir="ltr">code</bdi>. (النهائي · س١٦٤)</span></li>
 <li><span class="rq">اختيار: إيه اللي استراتيجية صندوق أسود؟</span><span class="ra">الجواب: رسوم السبب والنتيجة <bdi dir="ltr">cause-effect graphs</bdi>. (النهائي · س١٦٧)</span></li>
 <li><span class="rq">صح أم خطأ: اختبار الصندوق الأبيض بيتوسع كويس على مستويات تفصيل مختلفة. خطأ. (النهائي · س١٧٠)</span></li>
 <li><span class="rq">اختيار: مجموعة مدخلات وشروط تنفيذ مسبقة ومخرجات متوقعة تسمى إيه؟</span><span class="ra">الجواب: حالة اختبار <bdi dir="ltr">test case</bdi>. (النهائي · س١٦٨)</span></li>
 </ul></div></div>
+
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى +2 أو +1 في القانون. E − N لوحدها مش التعقيد.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 24–30</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن التلات طرق بتدي أرقام مختلفة. لازم يدوا نفس الرقم.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 8 deck · slides 24–30</span></div>
 </article>
