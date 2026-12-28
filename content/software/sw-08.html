@@ -46,7 +46,8 @@
 <p class="t-ar" dir="rtl">مراحل الاختبار التلاتة</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEVELOPMENT · RELEASE · USER</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 7–9</span></div><div class="pb-b" dir="ltr"><p class="hl">Every commercial system passes three stages: development testing, release testing and user testing.</p><table class="tb">
 <tr><td>Development testing</td><td>the system is tested during development to find defects; done by the designers and programmers</td></tr><tr><td>Release testing</td><td>a separate test team tests a complete version before it is released to users; done by an independent team</td></tr><tr><td>User testing</td><td>the users test the system in their own environment; done by the users</td></tr>
-</table><p>Under development testing sit three levels: unit testing, integration testing and system testing.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+</table>
+<p>Regression testing re-runs the unit, integration and system tests after a change, to confirm the change introduced no new errors.</p><p>Under development testing sit three levels: unit testing, integration testing and system testing.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">أي نظام تجاري لازم يعدي تلات مراحل: اختبار التطوير، واختبار الإصدار، واختبار المستخدم.</p>
 <table class="tb">
 <tr><th>المرحلة</th><th>بيحصل فيها إيه</th><th>مين بيعملها</th></tr>
@@ -64,7 +65,8 @@
 <p class="t-ar" dir="rtl">اختبار الوحدة: الواجهات والحسابات والحدود</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHERE THE COMMON ERRORS LIVE</span><span class="pb-src" dir="ltr">his lecture 8 deck · slides 10–11</span></div><div class="pb-b" dir="ltr"><p class="hl">Unit testing tests the units or classes of the program, concentrating on the behaviour of objects and functions, and the first thing to test is the module interface.</p><table class="tb">
 <tr><td>The module interface</td><td>that information enters and leaves the unit correctly, including checking the inputs and outputs</td></tr><tr><td>Data flow</td><td>it must be tested before any other test</td></tr><tr><td>Computation</td><td>common errors: a misunderstood arithmetic precedence, wrong initialisation, a wrong symbolic representation of an expression</td></tr><tr><td>Boundary</td><td>the comparison at which the execution path changes, so the test cases must expose errors such as comparing different data types, wrong logical operators or precedence, and a wrong loop termination</td></tr>
-</table></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
+</table>
+<p>Boundary value testing is a black-box technique: each input is tested at both ends of its valid range and just outside it.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">اختبار الوحدة بيختبر وحدات البرنامج أو الكلاسات، وتركيزه على وظايف الكائنات والدوال، وأول حاجة تختبرها واجهة الموديول.</p>
 <table class="tb">
 <tr><th>الاختبار</th><th>بيتأكد من إيه</th></tr>
