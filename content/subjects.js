@@ -199,6 +199,27 @@ window.STUDY = {
      "topics": []
     },
     {
+     "id": "psummary",
+     "num": "SUM",
+     "ar": "ملخص المنهج كله",
+     "en": "The whole subject, summarised",
+     "file": "content/selected-topics/ch-11.html",
+     "accent": "teal",
+     "topics": [
+      "sum1",
+      "sum2",
+      "sum3",
+      "sum4",
+      "sum5",
+      "sum6",
+      "sum7",
+      "sum8",
+      "sum9",
+      "sum10",
+      "sum11"
+     ]
+    },
+    {
      "id": "contents",
      "num": "·",
      "ar": "كل التوبيكس",
