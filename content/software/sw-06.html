@@ -34,7 +34,9 @@
 <article class="topic" id="topic-s601" data-topic="s601">
 <div class="sub"><span class="num">6.1</span><h3>Activity diagrams: a flowchart of the process</h3></div>
 <p class="t-ar" dir="rtl">رسم الأنشطة: فلوشارت للعملية</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>STEP BY STEP · PARALLEL · WHO DOES WHAT</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 4–5</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>STEP BY STEP · PARALLEL · WHO DOES WHAT</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 4–5</span></div><div class="pb-b" dir="ltr"><p class="hl">An activity diagram gives a simplified step-by-step view of the system during a process, showing the steps, their order, what runs in parallel and the decision points.</p><table class="tb">
+<tr><td>Its view</td><td>the process perspective, similar to a flowchart</td></tr><tr><td>What it shows</td><td>steps called activities, their sequence, what can run in parallel, and decision points and branches</td></tr><tr><td>Extra</td><td>it can be extended to show who is responsible for each activity</td></tr>
+</table><p>An activity is a task that a person or a computer can do.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">رسم الأنشطة بيدي نظرة مبسطة خطوة خطوة للنظام أثناء عملية، وبيبين الخطوات وترتيبها واللي بيتعمل بالتوازي ونقاط القرار.</p>
 <table class="tb">
 <tr><th>النقطة</th><th>التفصيل</th></tr>
@@ -43,13 +45,16 @@
 <tr><td>ممكن يمتد</td><td>يوضح مين المسؤول عن كل نشاط</td></tr>
 <tr><td>النشاط</td><td>مهمة ممكن يعملها شخص أو كمبيوتر</td></tr>
 </table>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s602" data-topic="s602">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين رسم الأنشطة ورسم الحالة. الأنشطة للعملية، والحالة لحالات النظام.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 4–5</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن النشاط ممكن يعمله كمبيوتر كمان، مش شخص بس.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 4–5</span></div>
+</article><article class="topic" id="topic-s602" data-topic="s602">
 <div class="sub"><span class="num">6.2</span><h3>The elements: start, stop, fork, join, note</h3></div>
 <p class="t-ar" dir="rtl">العناصر: البداية والنهاية والتفريع والدمج والملاحظة</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE COFFEE EXAMPLE, STEP BY STEP</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 6–11</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE COFFEE EXAMPLE, STEP BY STEP</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 6–11</span></div><div class="pb-b" dir="ltr"><p class="hl">The basic elements are activities and transitions; finishing an activity triggers the transition leaving it, and start and stop are drawn as filled circles.</p><table class="tb">
+<tr><td>Activity and transition</td><td>the basic elements: finishing an activity triggers the outgoing transition, and when the incoming transition fires the activity starts</td></tr><tr><td>Start and stop</td><td>predefined activities start and stop, drawn as filled circles, and there can be more than one end node if that shows the case better</td></tr><tr><td>Synchronization bars</td><td>wide horizontal bars: the top one forks, the lower one joins, and what lies between runs in parallel</td></tr><tr><td>Note</td><td>a rectangle with its top right corner folded, attached to the element by a dashed line</td></tr>
+</table><p>The lecture example is making a hot drink: fill the kettle with water, boil the water, then the coffee, and finally the cup. The exercise after it is to redraw so the cup is checked, and washed if it is not clean.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">العناصر الأساسية أنشطة وانتقالات، وأول نشاط يخلص بيفعّل الانتقال اللي بعده، والبداية والنهاية دايرتين مليانين.</p>
 <table class="tb">
 <tr><th>العنصر</th><th>شكله ومعناه</th></tr>
@@ -59,13 +64,16 @@
 <tr><td>الملاحظة <bdi dir="ltr">note</bdi></td><td>مستطيل طرفه الأعلى اليمين مطوي، وبيتعلق بالعنصر بخط متقطع</td></tr>
 </table>
 <p>ومثال المحاضرة عملية تحضير مشروب ساخن: املأ الكاتيل بماية، واغلي الماية، وبعدها القهوة، وأخيراً الكوباية. والمطلوب بعدها تعيد رسم الرسم بحيث تتأكد إن الكوباية نضيفة، ولو مش نضيفة تغسلها.</p>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s603" data-topic="s603">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين تفريع ودمج. العمود الأفقي العالي fork والتحتاني join.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 6–11</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن البداية والنهاية نشاطين معرّفين مسبقاً، وممكن يكون فيه أكتر من نهاية.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 6–11</span></div>
+</article><article class="topic" id="topic-s603" data-topic="s603">
 <div class="sub"><span class="num">6.3</span><h3>Decisions, guards, and merge nodes</h3></div>
 <p class="t-ar" dir="rtl">القرارات والشروط وعُقد الدمج</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ONE GUARD MUST BE TRUE</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 12–13</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ONE GUARD MUST BE TRUE</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 12–13</span></div><div class="pb-b" dir="ltr"><p class="hl">Every transition leaving a decision node has a guard that determines the path, and exactly one of the conditions must be true.</p><table class="tb">
+<tr><td>Decision node</td><td>a diamond, and every transition leaving it has a condition that determines the path taken</td></tr><tr><td>The rule</td><td>exactly one condition must hold, so one transition is always taken</td></tr><tr><td>Merge node</td><td>the same diamond shape, joining alternative paths back together, with a single outgoing path</td></tr>
+</table><p>The difference is carried by the diamonds for alternative transitions and by the synchronization bars for the fork and join of parallel flows.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">كل انتقال خارج من معيّن القرار له شرط <bdi dir="ltr">guard</bdi> بيحدد المسار، ولازم واحد بس من الشروط يتحقق.</p>
 <table class="tb">
 <tr><th>العنصر</th><th>معناه</th></tr>
@@ -74,13 +82,16 @@
 <tr><td>عقدة الدمج <bdi dir="ltr">merge</bdi></td><td>نفس شكل المعيّن، بتجمع المسارات البديلة المتعارضة، وبيوصلها مسار واحد بس للخارج</td></tr>
 </table>
 <p>والفرق بيتفرض بالمعيّنات للانتقالات البديلة، وأعمدة التزامن للتفريع <bdi dir="ltr">fork</bdi> والدمج <bdi dir="ltr">join</bdi> المتوازي.</p>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s604" data-topic="s604">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلي أكتر من شرط يتحقق في نفس الوقت. لازم شرط واحد بالظبط.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 12–13</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين معيّن القرار وعقدة الدمج: نفس الشكل، وظيفة مختلفة.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 12–13</span></div>
+</article><article class="topic" id="topic-s604" data-topic="s604">
 <div class="sub"><span class="num">6.4</span><h3>Swim-lanes: who is responsible</h3></div>
 <p class="t-ar" dir="rtl">الـ swim-lanes: مين المسؤول</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE LIBRARY LENDING EXAMPLE</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 14–17</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE LIBRARY LENDING EXAMPLE</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 14–17</span></div><div class="pb-b" dir="ltr"><p class="hl">Swim-lanes divide the diagram into parallel sections, each with a role name and its own activities, and transitions move from one lane to another.</p><table class="tb">
+<tr><td>What it does</td><td>groups the activities belonging to different roles, and shows which role is responsible for each activity</td></tr><tr><td>When to use it</td><td>when the model has more than one role, so you can say who is responsible for an activity and at which stage each role takes part</td></tr>
+</table><p>The library example: the left lane holds the member's activities during the loan, and the right lane holds the library self-service system for the same process, issuing the book copy. The story: the member looks at the shelves and picks a copy, takes a limited number of books, and after a while the library expects the books back; at the counter they wait in the queue and hand the books to the librarian, who records each new loan before handing the books over, then prepares for the next member.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">الـ <bdi dir="ltr">swim-lanes</bdi> بتقسم الرسم لمقاطع متوازية، كل مقطع فيه اسم دور وفي أنشطته، والانتقالات بتتنقل من مقطع لمقطع.</p>
 <table class="tb">
 <tr><th>النقطة</th><th>التفصيل</th></tr>
@@ -89,13 +100,16 @@
 <tr><td>مثال المكتبة</td><td>المقطع الشمال فيه أنشطة عضو المكتبة وقت الاستعارة، والمقطع اليمين فيه نظام الخدمة الذاتية للمكتبة لنفس العملية، يعني إصدار نسخة الكتاب</td></tr>
 </table>
 <p>وقصة الاستعارة في المحاضرة: العضو بيبص على الرفوف ويختار نسخة، وياخد عدد كتب في حدود معينة، وبعد مدة المكتبة بتتوقع إرجاع الكتب. ووقت الاستعارة بيستنى في الطابور ويسلم الكتب لأمين المكتبة، والأمين بيسجل كل استعارة جديدة قبل ما يسلم الكتب، وبعدها بيستعد للعضو اللي بعده.</p>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s605" data-topic="s605">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى اسم الدور في المقطع. الـ swim-lane من غير اسم دور مش بتوضح مسؤولية.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 14–17</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تستخدم swim-lanes في model فيه دور واحد. بتتستخدم لما فيه أكتر من دور.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 14–17</span></div>
+</article><article class="topic" id="topic-s605" data-topic="s605">
 <div class="sub"><span class="num">6.5</span><h3>Multiple initial and final nodes</h3></div>
 <p class="t-ar" dir="rtl">أكتر من نقطة بداية ونهاية</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CONCURRENCY · END ALL · END ONE PATH</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 21–23</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CONCURRENCY · END ALL · END ONE PATH</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 21–23</span></div><div class="pb-b" dir="ltr"><p class="hl">More than one initial node represents concurrency; with more than one final node the first one reached ends the whole activity, and a flow final ends one path only.</p><table class="tb">
+<tr><td>More than one start</td><td>concurrency: more than one execution path can be running at the same time. The lecture example: when the "lecture" activity fires, both start nodes fire and both paths run, one for the students' activities and one for the lecturer's, and at "writing the exam" the two paths join</td></tr><tr><td>More than one end</td><td>the first end node reached ends the whole activity. Example: taking part in the course ends if the assignment is failed or the exam is taken</td></tr><tr><td>Flow final</td><td>to end one execution path only and leave the others running, use a flow final node</td></tr>
+</table></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">أكتر من نقطة بداية بتمثل التوازي، وأكتر من نقطة نهاية الرسم أول واحدة توصل بتقفل النشاط كله، ونقطة نهاية المسار بتقفل مسار واحد بس.</p>
 <table class="tb">
 <tr><th>الحالة</th><th>معناها</th></tr>
@@ -103,13 +117,16 @@
 <tr><td>أكتر من نهاية</td><td>أول نقطة نهاية توصلها التنفيذ بتنهي النشاط كله. مثال: المشاركة في الكورس بتنتهي لو الواجب منتجحش أو الامتحان اتاخد</td></tr>
 <tr><td>نهاية المسار <bdi dir="ltr">flow final</bdi></td><td>لو عايز تنهي مسار تنفيذ واحد بس وتسيب المسارات التانية شغالة، بتستخدم نقطة نهاية المسار</td></tr>
 </table>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s606" data-topic="s606">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين نهاية النشاط كله ونهاية المسار. أول نهاية توصل بتقفل الكل.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 21–23</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن أكتر من بداية غلط. هي اللي بتمثل التوازي.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 21–23</span></div>
+</article><article class="topic" id="topic-s606" data-topic="s606">
 <div class="sub"><span class="num">6.6</span><h3>Event-driven modelling and state diagrams</h3></div>
 <p class="t-ar" dir="rtl">النمذجة بالاحداث ورسم الحالة</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FINITE STATES · EVENTS CAUSE TRANSITIONS</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 25–27</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FINITE STATES · EVENTS CAUSE TRANSITIONS</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 25–27</span></div><div class="pb-b" dir="ltr"><p class="hl">A state diagram shows the states of the system and the events that cause a transition from one state to another, and it does not show data flow inside the system.</p><table class="tb">
+<tr><td>Event-driven modelling</td><td>shows how the system responds to external and internal events; the system has a finite number of states, and events can cause transitions</td></tr><tr><td>The UML diagram</td><td>UML supports event-driven modelling with the State Machine Diagram, or state diagram</td></tr><tr><td>What it shows</td><td>the states and the events that cause transitions, not the data flow</td></tr>
+</table><p>A simple example is a lecture room with two states: empty or occupied. When a lecture starts the state becomes occupied, and when it ends and the room is released it goes back to empty.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">رسم الحالة بيوضح حالات النظام والأحداث اللي بتعمل انتقال من حالة لحالة، ومش بيوضح تدفق الداتا جوه النظام.</p>
 <table class="tb">
 <tr><th>النقطة</th><th>التفصيل</th></tr>
@@ -118,17 +135,20 @@
 <tr><td>بيعرض إيه</td><td>حالات النظام والأحداث اللي بتسبب الانتقال، ومش بيعرض تدفق الداتا</td></tr>
 <tr><td>مثال بسيط</td><td>قاعة محاضرات ليها حالتين: فاضية أو مشغولة، ولما محاضرة تبدأ الحالة تبقى مشغولة، ولما تخلص وتتحرر ترجع فاضية</td></tr>
 </table>
-</div></div>
-<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الشيت النهائي · المحاضرة السادسة</span><div class="rf-h"><ul>
+
+</div></div></details><div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الشيت النهائي · المحاضرة السادسة</span><div class="rf-h"><ul>
 <li><span class="rq">اختيار: الـ <bdi dir="ltr">UML</bdi> بيدعم النمذجة بالأحداث باستخدام ……… ؟</span><span class="ra">الجواب: رسم الآلة الحالة <bdi dir="ltr">State Machine Diagram</bdi>. (النهائي · س٦٨)</span></li>
 <li><span class="rq">اختيار: إيه اللي مش مدعوم في الـ <bdi dir="ltr">UML</bdi> من ناحية النمذجة المعتمدة على الداتا؟</span><span class="ra">الجواب: الرسومات اللي مش من التلاتاشر نوع. (النهائي · س٦٩)</span></li>
 </ul></div></div>
-</article>
 
-<article class="topic" id="topic-s607" data-topic="s607">
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن رسم الحالة بيوضح تدفق الداتا. مش بيوضحه.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 25–27</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن عدد الحالات محدود في النمذجة بالأحداث.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 25–27</span></div>
+</article><article class="topic" id="topic-s607" data-topic="s607">
 <div class="sub"><span class="num">6.7</span><h3>Drawing a state: entry, exit, do</h3></div>
 <p class="t-ar" dir="rtl">رسم الحالة: الدخول والخروج والأثناء</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE ROUNDED RECTANGLE AND ITS TWO SECTIONS</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 28–31</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE ROUNDED RECTANGLE AND ITS TWO SECTIONS</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 28–31</span></div><div class="pb-b" dir="ltr"><p class="hl">A state is a rounded rectangle containing its name, and if it has internal activities it is split into two sections: the name above and the activities below.</p><table class="tb">
+<tr><td>Entry</td><td>what happens when the system enters the state</td></tr><tr><td>Exit</td><td>what happens when the system leaves the state</td></tr><tr><td>Do</td><td>what happens while the system is in the state</td></tr>
+</table><p>Those three are the most used categories, and others can be added when needed. The lecture example is a fax machine with two states: sending, and idle.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">الحالة مستطيل بحواف مدورة فيه اسمها، ولو ليها أنشطة داخلية بيتقسم لقسمين: فوق الاسم وتحت الأنشطة.</p>
 <table class="tb">
 <tr><th>النشاط الداخلي</th><th>معناه</th></tr>
@@ -137,13 +157,16 @@
 <tr><td><bdi dir="ltr">Do</bdi></td><td>اللي بيحصل والنظام جوه الحالة</td></tr>
 </table>
 <p>والتلاتة دول أكتر الفئات استخداماً، وممكن تضيف غيرهم لو مح<bdi dir="ltr">tag</bdi>. ومثال المحاضرة جهاز الفاكس وليه حالتين: في الإرسال، وخامل.</p>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s608" data-topic="s608">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين entry و do. الدخول لحظة الدخول، والـ do طول الوقت جوه الحالة.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 28–31</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن الحالة ليها قسمين لو فيها أنشطة داخلية.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 28–31</span></div>
+</article><article class="topic" id="topic-s608" data-topic="s608">
 <div class="sub"><span class="num">6.8</span><h3>Adding details to a transition</h3></div>
 <p class="t-ar" dir="rtl">تفاصيل الانتقال</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>EVENT AND GUARD</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 32–34</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>EVENT AND GUARD</span><span class="pb-src" dir="ltr">his lecture 6 deck · slides 32–34</span></div><div class="pb-b" dir="ltr"><p class="hl">A transition has two properties: the event that triggers it and the condition that allows it to run.</p><table class="tb">
+<tr><td>Event</td><td>the event, or trigger, that causes the state transition</td></tr><tr><td>Guard</td><td>the condition that enables the transition to run</td></tr>
+</table><p>The lecture example for the details is the fax machine and the lift, and the last slide hints that the lift is the example.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">الانتقال ليه خاصيتين: الحدث اللي بيفعّله والشرط اللي بيسمح بتنفيذه.</p>
 <table class="tb">
 <tr><th>الخاصية</th><th>معناها</th></tr>
@@ -151,5 +174,8 @@
 <tr><td><bdi dir="ltr">Guard</bdi></td><td>الشرط، أو الحالة <bdi dir="ltr">condition</bdi>، اللي بتمكّن تنفيذ الانتقال</td></tr>
 </table>
 <p>ومثال المحاضرة على التفاصيل جهاز الفاكس والأسانسير، والتلميح في آخر سلايد إن العربية هي الأسانسير في المثال.</p>
-</div></div>
+
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين الحدث والشرط. الحدث بيفعّل، والشرط بيسمح.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 32–34</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن الانتقال ممكن يبقى ليه الاتنين مع بعض.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 6 deck · slides 32–34</span></div>
 </article>
