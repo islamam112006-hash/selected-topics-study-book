@@ -34,7 +34,11 @@
 <article class="topic" id="topic-b301" data-topic="b301">
 <div class="sub"><span class="num">3.1</span><h3>Relational algebra: operands, operators, and the two groups</h3></div>
 <p class="t-ar" dir="rtl">الجبر العلائقي: العمليات والمشغلات والمجموعتين</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ALGEBRA = OPERANDS + OPERATORS</span><span class="pb-src" dir="ltr">his chapter 3 deck · p.1</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>ALGEBRA = OPERANDS + OPERATORS</span><span class="pb-src" dir="ltr">his chapter 3 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Relational algebra is ordinary algebra over tables: operands are relations, operators act on them, and the result is a new relation.</p>
+<p>Atomic operands are variables standing for tables, such as E for Employees, and constants, which are relations with a fixed number of rows. The operators split into the mathematical set operations (union, intersection, difference, Cartesian product) and the relational-unary ones (selection, projection, join).</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">الجبر العلائقي زي الجبر العادي: عندك معطيات <bdi dir="ltr">operands</bdi> وعمليات <bdi dir="ltr">operators</bdi>، وبتركب منهم تعبيرات معقدة.</p>
 <table class="tb">
 <tr><th>المفهوم</th><th>معناه في الجبر العلائقي</th></tr>
@@ -44,13 +48,21 @@
 <tr><td>النتيجة</td><td>تعبير علائقي <bdi dir="ltr">relation expression</bdi> بينتج علاقة جديدة</td></tr>
 </table>
 <p>والعمليات بتتقسم مجموعتين: مجموعة رياضية <bdi dir="ltr">mathematical</bdi> فيها الاتحاد والتقاطع والفرق والضرب الديكارتي، ومجموعة علائقية أحادية <bdi dir="ltr">relational-unary</bdi> فيها الاختيار والإسقاط والربط.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على تقسيم العمليات لمجموعتين، وعلى الفرق بين الـ variable والـ constant.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين الـ operands والـ operators: الأول الجداول، والتاني العمليات اللي بتتطبق عليها.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · p.1</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن النتيجة جدول مخزّن. النتيجة تعبير علائقي بيرجع علاقة جديدة، مش جدول متسجل.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · p.1</span></div>
+
 </article>
 
 <article class="topic" id="topic-b302" data-topic="b302">
 <div class="sub"><span class="num">3.2</span><h3>Projection: keep columns, drop duplicates</h3></div>
 <p class="t-ar" dir="rtl">الإسقاط: بتاخد أعمدة بس وبتشيل التكرار</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>π · A UNARY OPERATION ON COLUMNS</span><span class="pb-src" dir="ltr">his chapter 3 deck · pp.1–2</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>PROJECTION · π</span><span class="pb-src" dir="ltr">his chapter 3 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Projection keeps chosen columns and removes duplicate rows: π is a unary operation on the schema.</p>
+<p>It returns a new relation holding only the listed attributes, and because a relation is a set, duplicate tuples disappear from the result.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">الإسقاط <bdi dir="ltr">projection</bdi> عملية أحادية بتختار أعمدة معينة وتعمل علاقة جديدة، والصفوف المكررة بتتشال.</p>
 <table class="tb">
 <tr><th>النقطة</th><th>التفصيل</th></tr>
@@ -61,7 +73,11 @@
 <tr><td>ملاحظة الامتحان</td><td>الإسقاط <bdi dir="ltr">not commutative</bdi>، يعني الترتيب واختيار الأعمدة بيفرقوا</td></tr>
 </table>
 <p>ومثال من المحاضرة: <bdi dir="ltr">π title, year, length (Movies)</bdi> بيطلعلك تلات أعمدة بس من جدول الأفلام.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على إن الإسقاط بيشيل التكرار، وإنه بيغير الـ schema مش الصفوف.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن الإسقاط بيختار صفوف. ده الاختيار؛ الإسقاط بيختار أعمدة.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · pp.1–2</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن التكرار بيتشال، فتحسب عدد الصفوف زي ما هو.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · pp.1–2</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التالت</span><div class="rf-h"><ul>
 <li><span class="rq">صح أم خطأ: الإسقاط في الجبر العلائقي عملية أحادية.</span><span class="ra">صح.</span><span class="rs">(س٥-٢)</span></li>
 <li><span class="rq">صح أم خطأ: الإسقاط عملية تبديلية <bdi dir="ltr">commutative</bdi>. خطأ، هي مش تبديلية.</span><span class="rs">(س٥-٢)</span></li>
@@ -73,7 +89,11 @@
 <article class="topic" id="topic-b303" data-topic="b303">
 <div class="sub"><span class="num">3.3</span><h3>Selection: keep rows that satisfy a condition</h3></div>
 <p class="t-ar" dir="rtl">الاختيار: بتاخد الصفوف اللي تحقق شرط</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>σ · A UNARY OPERATION ON ROWS</span><span class="pb-src" dir="ltr">his chapter 3 deck · p.2</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SELECTION · σ</span><span class="pb-src" dir="ltr">his chapter 3 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Selection keeps the rows that satisfy a condition: σ is a unary operation on rows and leaves the schema unchanged.</p>
+<p>The condition is written over the attributes, and the result keeps the same columns as the input with fewer tuples.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">الاختيار <bdi dir="ltr">selection</bdi> عملية أحادية بتختار صفوف على حسب شرط، والـ <bdi dir="ltr">schema</bdi> بتفضل زي ما هي.</p>
 <table class="tb">
 <tr><th>النقطة</th><th>التفصيل</th></tr>
@@ -84,7 +104,11 @@
 <tr><td>ملاحظة الامتحان</td><td>الاختيار <bdi dir="ltr">commutative</bdi>، يعني ترتيب الشروط مش بيفرق، وممكن تدمج أكتر من شرط بـ <bdi dir="ltr">AND</bdi></td></tr>
 </table>
 <p>والفرق اللي لازم تمسكه: الإسقاط بيشتغل على الأعمدة، والاختيار بيشتغل على الصفوف.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على الفرق بين σ و π: واحد بيختار صفوف والتاني أعمدة.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين σ و π: σ للصفوف وπ للأعمدة.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · p.2</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن الـ schema بيتغير بعد الاختيار. بتفضل زي ما هي.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · p.2</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٢ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التالت</span><div class="rf-h"><ul>
 <li><span class="rq">صح أم خطأ: الاختيار في الجبر العلائقي عملية ثنائية <bdi dir="ltr">binary</bdi>. خطأ، هو أحادي.</span><span class="rs">(س٥-١)</span></li>
 <li><span class="rq">صح أم خطأ: الاختيار على <bdi dir="ltr">R</bdi> بينتج علاقة فيها مجموعة جزئية من صفوف <bdi dir="ltr">R</bdi>.</span><span class="ra">صح.</span><span class="rs">(س٥-٣)</span></li>
@@ -95,7 +119,11 @@
 <article class="topic" id="topic-b304" data-topic="b304">
 <div class="sub"><span class="num">3.4</span><h3>Cartesian product: every row with every row</h3></div>
 <p class="t-ar" dir="rtl">الضرب الديكارتي: كل صف مع كل صف</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>R × S · THE FOUR STEPS HE WRITES</span><span class="pb-src" dir="ltr">his chapter 3 deck · pp.3–4</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CARTESIAN PRODUCT · R × S</span><span class="pb-src" dir="ltr">his chapter 3 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The Cartesian product pairs every row of R with every row of S, so the row count is the product of the two counts.</p>
+<p>He writes it in four steps: pair the rows, concatenate the schemas, keep every combination, and the degree of the result is the sum of the two degrees.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">الضرب الديكارتي بيجيب كل صف من <bdi dir="ltr">R</bdi> مع كل صف من <bdi dir="ltr">S</bdi>، فعدد الصفوف بيبقى حاصل ضرب العددين.</p>
 <table class="tb">
 <tr><th>الخطوة</th><th>اللي بيتعمل</th></tr>
@@ -105,7 +133,11 @@
 <tr><td>٤ · تعبئة الداتا</td><td>بتاخد كل صف في الجدول <bdi dir="ltr">a</bdi> مع كل الصفوف في الجدول <bdi dir="ltr">b</bdi></td></tr>
 </table>
 <p>والرمز <bdi dir="ltr">R × S</bdi>، والنتيجة علاقة بكل أعمدة الطرفين. وخد بالك إنه لو الجدول الأول فيه ٣ صفوف والتاني ٣ صفوف، الناتج ٩ صفوف، وده اللي بيطلع في مسائل التمارين.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على عدد الصفوف الناتجة، وإنها حاصل ضرب العددين.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تجمع عدد الصفوف بدل ما تضربها.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · pp.3–4</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن عدد الأعمدة الناتج هو مجموع العددين.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · pp.3–4</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٣ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التالت</span><div class="rf-h"><ul>
 <li><span class="rq">س: عندك <bdi dir="ltr">R1(A, B)</bdi> و<bdi dir="ltr">R2(B, C)</bdi>، اطلع <bdi dir="ltr">R3 = R1 × R2</bdi>.</span><span class="ra">كل صف من <bdi dir="ltr">R1</bdi> مع كل صف من <bdi dir="ltr">R2</bdi>، والأعمدة <bdi dir="ltr">A, R1.B, R2.B, C</bdi>، وعدد الصفوف ٤ × ٢ = ٨.</span><span class="rs">(س١)</span></li></ul></div></div>
 </article>
@@ -113,7 +145,11 @@
 <article class="topic" id="topic-b305" data-topic="b305">
 <div class="sub"><span class="num">3.5</span><h3>Natural join: match on the common attributes only</h3></div>
 <p class="t-ar" dir="rtl">الربط الطبيعي: بيوصل الصفوف اللي بتتفق في الأعمدة المشتركة</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>⋈ · PRODUCT + SELECTION + PROJECTION</span><span class="pb-src" dir="ltr">his chapter 3 deck · p.4</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>NATURAL JOIN · ⋈</span><span class="pb-src" dir="ltr">his chapter 3 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The natural join matches rows only on the attributes the two relations share, and keeps one copy of each shared column.</p>
+<p>It is the product followed by a selection on equality of the common attributes, then a projection that removes the duplicated column.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">الربط الطبيعي بيدمج صفوف <bdi dir="ltr">R</bdi> و<bdi dir="ltr">S</bdi> بس لما يتفقوا في كل الأعمدة المشتركة، وبيحتفظ بنسخة واحدة من العمود المشترك.</p>
 <table class="tb">
 <tr><th>العملية</th><th>بتعمل إيه</th></tr>
@@ -124,7 +160,11 @@
 <tr><td>إعادة التسمية <bdi dir="ltr">ρ</bdi></td><td>بتغير أسماء الأعمدة أو العلاقة، مش الداتا</td></tr>
 </table>
 <p>والقاعدة الذهبية: الربط الطبيعي = ضرب ديكارتي + اختيار على تساوي الأعمدة المشتركة + إسقاط عشان نشيل العمود المكرر. وبالنسبة للدرجة، الناتج أقل من مجموع الدرجتين، لأن الأعمدة المشتركة بتتحسب مرة واحدة.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على إن الربط الطبيعي بيشتغل على الأعمدة المشتركة بس، وإنه product ثم selection ثم projection.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إنه بيربط على أي شرط. ده الـ theta join.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · p.4</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن العمود المشترك بيتكرر مرة واحدة بس في الناتج.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · p.4</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٤ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التالت</span><div class="rf-h"><ul>
 <li><span class="rq">س: عندك <bdi dir="ltr">R1</bdi> و<bdi dir="ltr">R2</bdi>، احسب الربط الطبيعي <bdi dir="ltr">R1 ⋈ R2</bdi>.</span><span class="ra">الصفوف اللي قيم <bdi dir="ltr">B</bdi> فيها متساوية بس، والعمود <bdi dir="ltr">B</bdi> مرة واحدة.</span><span class="rs">(س٢)</span></li>
 <li><span class="rq">صح أم خطأ: الربط الطبيعي لعلاقتين درجتهم <bdi dir="ltr">m</bdi> و<bdi dir="ltr">n</bdi> بينتج علاقة درجتها <bdi dir="ltr">m + n</bdi>. خطأ، لأن الأعمدة المشتركة بتتحسب مرة واحدة.</span><span class="rs">(س٥-٦)</span></li>
@@ -135,7 +175,11 @@
 <article class="topic" id="topic-b306" data-topic="b306">
 <div class="sub"><span class="num">3.6</span><h3>Theta join, and the four outer joins</h3></div>
 <p class="t-ar" dir="rtl">الـ theta join والـ outer joins الأربعة</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>JOIN UNDER ANY CONDITION · NULL-FILLED OUTER ROWS</span><span class="pb-src" dir="ltr">his chapter 3 deck · pp.4–5</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THETA JOIN AND THE OUTER JOINS</span><span class="pb-src" dir="ltr">his chapter 3 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The theta join joins under any condition, and the outer joins keep the unmatched rows and fill the missing side with nulls.</p>
+<p>Left, right and full outer joins differ only in which side's unmatched rows survive the join.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">الـ <bdi dir="ltr">theta join</bdi> بيربط بشرط أي حاجة، مش بس التساوي، والـ <bdi dir="ltr">outer join</bdi> بيحتفظ بالصفوف اللي ملقتش لها قرين.</p>
 <table class="tb">
 <tr><th>نوع الربط</th><th>القاعدة</th></tr>
@@ -146,13 +190,21 @@
 <tr><td><bdi dir="ltr">Full outer join</bdi></td><td>بيحتفظ بكل صفوف الطرفين، وأي ناحية ناقصة بتتحط <bdi dir="ltr">NULL</bdi></td></tr>
 </table>
 <p>والفرق بينه وبين الربط الطبيعي إن الطبيعي محصور في التساوي على الأعمدة المشتركة، والـ <bdi dir="ltr">theta</bdi> أوسع منه لأنه بيسمح بأي شرط.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على مين بيحتفظ بالصفوف غير المتطابقة، وإن الفراغ بيتملى null.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين natural وtheta: الطبيعي على الأعمدة المشتركة، والثيتا على أي شرط.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · pp.4–5</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن الـ outer join بيشيل الصفوف غير المتطابقة. هو بيحتفظ بيها ويملاها null.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · pp.4–5</span></div>
+
 </article>
 
 <article class="topic" id="topic-b307" data-topic="b307">
 <div class="sub"><span class="num">3.7</span><h3>Set operations: union, intersection, difference</h3></div>
 <p class="t-ar" dir="rtl">عمليات المجموعات: الاتحاد والتقاطع والفرق</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>UNION-COMPATIBLE IS THE CONDITION</span><span class="pb-src" dir="ltr">his chapter 3 deck · p.5</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SET OPERATIONS · UNION · INTERSECTION · DIFFERENCE</span><span class="pb-src" dir="ltr">his chapter 3 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Union, intersection and difference require union-compatible relations: the same schema, with the attributes in the same order.</p>
+<p>Without that condition the operation is not defined, whatever the data itself looks like.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">عمليات المجموعات ليها شرطين: الـ <bdi dir="ltr">schema</bdi> متطابقة، والأعمدة بنفس الترتيب في العلاقتين.</p>
 <table class="tb">
 <tr><th>العملية</th><th>معناها</th><th>مثال</th></tr>
@@ -161,7 +213,11 @@
 <tr><td><bdi dir="ltr">Difference</bdi> <bdi dir="ltr">R − S</bdi></td><td>الصفوف اللي في <bdi dir="ltr">R</bdi> ومش في <bdi dir="ltr">S</bdi></td><td>الناتج <bdi dir="ltr">{1}</bdi></td></tr>
 </table>
 <p>والشرطين دول اسمهم <bdi dir="ltr">union compatible</bdi>، ولو الأعمدة مش بنفس الترتيب لازم ترتبها الأول قبل العملية.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على شرط الـ union-compatible، وإن نفس الترتيب مطلوب مش الأسماء بس.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن تطابق الأسماء كفاية. لازم نفس الترتيب كمان.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · p.5</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تحسب إن الفرق عملية تبديلية. مش هي: R − S مش زي S − R.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · p.5</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٥ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التالت</span><div class="rf-h"><ul>
 <li><span class="rq">اختيار: العلاقتين يكونوا <bdi dir="ltr">union compatible</bdi> لو ………؟</span><span class="ra">الجواب لازم يكون عدد الأعمدة واحد ومتوافقين، مش مختلف.</span><span class="rs">(س٧)</span></li>
 <li><span class="rq">اختيار: نتيجة تعبير الجبر العلائقي هي إيه؟</span><span class="ra">الجواب علاقة <bdi dir="ltr">relation</bdi>، مش أمر <bdi dir="ltr">SQL</bdi>.</span><span class="rs">(س٧)</span></li></ul></div></div>
@@ -170,7 +226,11 @@
 <article class="topic" id="topic-b308" data-topic="b308">
 <div class="sub"><span class="num">3.8</span><h3>Combining operations, expression trees, and the equivalences</h3></div>
 <p class="t-ar" dir="rtl">تركيب العمليات وشجرة التعبير والعلاقات بين العمليات</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE MOVIES EXAMPLE · EVALUATED BOTTOM-UP</span><span class="pb-src" dir="ltr">his chapter 3 deck · pp.6–7</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>EXPRESSION TREES · EVALUATED BOTTOM-UP</span><span class="pb-src" dir="ltr">his chapter 3 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">An expression tree is evaluated bottom-up: the leaves are the input relations and the root is the final result.</p>
+<p>He walks the movies example that way, and the equivalences between operations let you rewrite a tree into one that computes the same relation more cheaply.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">الشجرة بتتقيّم من تحت لفوق: المدخلات أوراق <bdi dir="ltr">leaves</bdi> والعمليات عُقد داخلية <bdi dir="ltr">internal nodes</bdi>.</p>
 <table class="tb">
 <tr><th>الخطوة</th><th>اللي بيتعمل في مثال الأفلام</th></tr>
@@ -180,7 +240,11 @@
 <tr><td>٤</td><td>إسقاط العنوان والسنة بس</td></tr>
 </table>
 <p>والعلاقتين اللي بيتسألوا في التمارين: الـ <bdi dir="ltr">theta join</bdi> ممكن يتكتب ضرب ديكارتي ثم اختيار بالشرط، والربط الطبيعي ممكن يتكتب ضرب ديكارتي ثم اختيار على تساوي الأعمدة المشتركة ثم إسقاط عشان نشيل التكرار.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على اتجاه التقييم، وعلى إن العلاقات بين العمليات بتستخدم لتحسين التعبير.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تقيّم الشجرة من فوق لتحت. الصح من تحت لفوق.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · pp.6–7</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن إعادة كتابة التعبير بتغير النتيجة. هي بتغير التكلفة بس.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · pp.6–7</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٦ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التالت</span><div class="rf-h"><ul>
 <li><span class="rq">اختيار: شجرة التعبير بتتقيّم ………؟</span><span class="ra">الجواب من تحت لفوق <bdi dir="ltr">bottom up</bdi>.</span><span class="rs">(س٧)</span></li>
 <li><span class="rq">اختيار: ……… بتمثل أوراق الشجرة و……… بتمثل العُقد الداخلية؟</span><span class="ra">الجواب علاقات المدخلات، وعمليات الجبر العلائقي.</span><span class="rs">(س٧)</span></li>
@@ -191,7 +255,11 @@
 <article class="topic" id="topic-b309" data-topic="b309">
 <div class="sub"><span class="num">3.9</span><h3>SQL retrieval, and how it maps to the algebra</h3></div>
 <p class="t-ar" dir="rtl">الاستعلام بـ SQL وإزاي بيقابل الجبر العلائقي</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SELECT · FROM · WHERE · AND THE VIEW</span><span class="pb-src" dir="ltr">his chapter 3 deck · pp.7–9</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SQL RETRIEVAL · SELECT · FROM · WHERE</span><span class="pb-src" dir="ltr">his chapter 3 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">In SQL, SELECT corresponds to projection, WHERE to selection, and FROM to the Cartesian product.</p>
+<p>A view is a query saved under a name: it maps to the same algebra and it is computed when needed, not stored as a table.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">جملة <bdi dir="ltr">SELECT</bdi> بتقابل الإسقاط، والـ <bdi dir="ltr">WHERE</bdi> بيقابل الاختيار، والـ <bdi dir="ltr">FROM</bdi> بيقابل الضرب الديكارتي.</p>
 <table class="tb">
 <tr><th>الجزء</th><th>وظيفته</th><th>يقابله في الجبر</th></tr>
@@ -200,7 +268,11 @@
 <tr><td><bdi dir="ltr">WHERE</bdi></td><td>شرط بيفلتر الصفوف</td><td>الاختيار <bdi dir="ltr">σ</bdi></td></tr>
 </table>
 <p>ولما تقرأ من أكتر من جدول، الربط بينهم بيتكتب في الـ <bdi dir="ltr">WHERE</bdi> كشرط ربط وشرط اختيار مع بعض. ولو شلت الـ <bdi dir="ltr">WHERE</bdi> خالص، النتيجة بتبقى كل الصفوف أو ضرب ديكارتي كامل. والاستعلامات المتداخلة <bdi dir="ltr">nested queries</bdi> بتسمح بشرط جوه شرط.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على المقابلة بين جملة SQL وعمليات الجبر، وعلى إن الـ view استعلام مش جدول.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تقابل SELECT بالاختيار. الصح: SELECT إسقاط، وWHERE اختيار.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · pp.7–9</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن الـ view جدول متخزن. هو استعلام بيتحسب وقت الحاجة.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 3 deck · pp.7–9</span></div>
+
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE VIEW IN SQL · WHY IT EXISTS</span><span class="pb-src" dir="ltr">his chapter 3 deck · p.9</span></div><div class="pb-b" dir="rtl">
 <p class="hl">الـ <bdi dir="ltr">view</bdi> جدول وهمي بيتعمل من جداول أساسية، ومش بيخزن داتا بنفسه.</p>
 <table class="tb">
