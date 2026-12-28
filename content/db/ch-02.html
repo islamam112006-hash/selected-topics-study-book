@@ -28,7 +28,7 @@
 </style>
 <article class="topic" id="topic-b201" data-topic="b201">
 <header class="t-head"><span class="t-num"><bdi dir="ltr">2.1</bdi></span><div><h3>The relational model, the relation, the schema, the instance</h3></div></header>
-<p class="t-ar" dir="rtl">الموديل العلائقي والـ relation والـ schema والـ instance</p>
+<p class="t-ar" dir="rtl">الـ <bdi dir="ltr">model</bdi> العلائقي والـ relation والـ schema والـ instance</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE FOUR WORDS THE CHAPTER OPENS WITH</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.1</span></div><div class="pb-b" dir="ltr">
 <p class="hl">The relational model is the primary model for commercial data processing, and its central construct is the relation, which is a table of records.</p>
 <p>A relation has two parts: the schema, which is the template, and the instance, which is the set of records in it at a moment. He uses one example all chapter: Students(sid, name, login, age, gpa).</p>
@@ -47,8 +47,8 @@
 <details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <h5>📌 الفكرة الأساسية</h5>
 <ol>
-<li><span class="ar-line">الموديل العلائقي هو الأساس في المعالجة التجارية، والـ relation جدول سجلات بيتكون من schema و instance.</span></li>
-<li><span class="ar-line">الإسكيما هي القالب اللي بيوصف اسم الجدول واسم كل عمود ونوعه ودومينه.</span></li>
+<li><span class="ar-line">الـ <bdi dir="ltr">model</bdi> العلائقي هو الأساس في المعالجة التجارية، والـ relation جدول سجلات بيتكون من schema و instance.</span></li>
+<li><span class="ar-line">الـ <bdi dir="ltr">schema</bdi> هي القالب اللي بيوصف اسم الجدول واسم كل عمود ونوعه ودومينه.</span></li>
 <li><span class="ar-line">مفيش صفين متطابقين، وترتيب الصفوف مش مهم، وقاعدة البيانات العلائقية مجموعة relations بأسماء مختلفة.</span></li>
 </ol>
 <h5>🧠 إزاي بيتسأل</h5>
@@ -58,13 +58,13 @@
 <div class="trap"><b>فخ:</b> تفتكر إن ترتيب الصفوف بيفرق. العلاقة مجموعة من الصفوف، والترتيب مش جزء من التعريف. <small dir="ltr" class="nw">p.1</small></div>
 </div></details>
 <div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">س: عندك جدولين من داتابيز بنك، استخرج الـ <bdi dir="ltr">relation schema</bdi> لكل جدول والـ <bdi dir="ltr">database schema</bdi>.</span><span class="ra">إسكيما الجدول هي اسمه وأسماء أعمدته وأنواعها، وإسكيما الداتابيز هي كل إسكيمات الجداول مجتمعة.</span><span class="rs">(س٣-٤، س٣-٥)</span></li>
+<li><span class="rq">س: عندك جدولين من <bdi dir="ltr">database</bdi> بنك، استخرج الـ <bdi dir="ltr">relation schema</bdi> لكل جدول والـ <bdi dir="ltr">database schema</bdi>.</span><span class="ra">إ<bdi dir="ltr">schema</bdi> الجدول هي اسمه وأسماء أعمدته وأنواعها، وإ<bdi dir="ltr">schema</bdi> الـ <bdi dir="ltr">database</bdi> هي كل إسكيمات الجداول مجتمعة.</span><span class="rs">(س٣-٤، س٣-٥)</span></li>
 <li><span class="rq">اختيار: كلمة <bdi dir="ltr">schema</bdi> بتوصف إيه؟</span><span class="ra">التركيب، الأعمدة وأنواعها، مش الداتا نفسها.</span><span class="rs">(س٣-٤)</span></li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b202" data-topic="b202">
 <header class="t-head"><span class="t-num"><bdi dir="ltr">2.2</bdi></span><div><h3>Degree and cardinality: the two counts that get mixed up</h3></div></header>
-<p class="t-ar" dir="rtl">الدرجة والكارديناليتي: عدد الأعمدة وعدد الصفوف</p>
+<p class="t-ar" dir="rtl">الدرجة والـ <bdi dir="ltr">cardinality</bdi>: عدد الأعمدة وعدد الصفوف</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEGREE VS CARDINALITY · COUNT THE RIGHT THING</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.1</span></div><div class="pb-b" dir="ltr">
 <p class="hl">Degree is the number of fields, cardinality is the number of tuples, and swapping them is the most common mistake in the paper.</p>
 <table class="tb">
@@ -78,14 +78,14 @@
 <h5>📌 الفكرة الأساسية</h5>
 <ol>
 <li><span class="ar-line">الـ degree عدد الأعمدة، والـ cardinality عدد الصفوف.</span></li>
-<li><span class="ar-line">الـ degree بيتعلق بالإسكيما، فمش بيتغير طول ما الإسكيما ثابتة.</span></li>
+<li><span class="ar-line">الـ degree بيتعلق بالـ <bdi dir="ltr">schema</bdi>، فمش بيتغير طول ما الـ <bdi dir="ltr">schema</bdi> ثابتة.</span></li>
 <li><span class="ar-line">الـ cardinality بيتعلق بالـ instance، فبيزيد وينقص مع كل إدخال أو حذف.</span></li>
 </ol>
 <h5>🧠 إزاي بيتسأل</h5>
-<p>السؤال بييجي «إيه الـ degree بتاع الجدول ده؟» أو «الـ cardinality؟»، والجواب رقم واحد، فلو عكستهم خسرت الدرجة.</p>
+<p>السؤال بييجي «إيه الـ degree بتاع الجدول ده؟» أو «الـ cardinality؟»، والجواب رقم واحد، <bdi dir="ltr">flow</bdi> عكستهم خسرت الدرجة.</p>
 </div>
 <div class="trap"><b>فخ:</b> تعكس الاتنين: الـ degree عدد الصفوف والـ cardinality عدد الأعمدة. العكس هو الصح. <small dir="ltr" class="nw">p.1</small></div>
-<div class="trap"><b>فخ:</b> تحسب الـ cardinality من الإسكيما. الإسكيما مفيهاش صفوف، الصفوف في الـ instance. <small dir="ltr" class="nw">p.1</small></div>
+<div class="trap"><b>فخ:</b> تحسب الـ cardinality من الـ <bdi dir="ltr">schema</bdi>. الـ <bdi dir="ltr">schema</bdi> مفيهاش صفوف، الصفوف في الـ instance. <small dir="ltr" class="nw">p.1</small></div>
 </div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٢ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
 <li><span class="rq">اختيار: ……… الجدول هي عدد الصفوف فيه؟</span><span class="ra">الجواب <bdi dir="ltr">cardinality</bdi>، والـ <bdi dir="ltr">degree</bdi> هي عدد الأعمدة.</span><span class="rs">(س٦-٥)</span></li>
@@ -94,7 +94,7 @@
 
 <article class="topic" id="topic-b203" data-topic="b203">
 <header class="t-head"><span class="t-num"><bdi dir="ltr">2.3</bdi></span><div><h3>What the schema specifies, and what a domain is</h3></div></header>
-<p class="t-ar" dir="rtl">الإسكيما بتحدد إيه بالظبط، وإيه هو الـ domain</p>
+<p class="t-ar" dir="rtl">الـ <bdi dir="ltr">schema</bdi> بتحدد إيه بالظبط، وإيه هو الـ domain</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FOUR THINGS THE SCHEMA FIXES</span><span class="pb-src" dir="ltr">his chapter 2 deck · p.1</span></div><div class="pb-b" dir="ltr">
 <p class="hl">The schema fixes four things: the name of the relation, the name of each field, the type of each field, and the domain it draws from.</p>
 <table class="tb">
@@ -109,18 +109,18 @@
 <details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <h5>📌 الفكرة الأساسية</h5>
 <ol>
-<li><span class="ar-line">الإسكيما بتحدد اسم الجدول، وأسماء الأعمدة، ونوع كل عمود، والدومين.</span></li>
+<li><span class="ar-line">الـ <bdi dir="ltr">schema</bdi> بتحدد اسم الجدول، وأسماء الأعمدة، ونوع كل عمود، والدومين.</span></li>
 <li><span class="ar-line">الدومين هو مجموعة القيم المسموح بيها للعمود، مش نوعه بس.</span></li>
-<li><span class="ar-line">الإسكيما قالب لكل سجل، فكل صف لازم يطابقها.</span></li>
+<li><span class="ar-line">الـ <bdi dir="ltr">schema</bdi> قالب لكل سجل، فكل صف لازم يطابقها.</span></li>
 </ol>
 <h5>🧠 إزاي بيتسأل</h5>
-<p>السؤال بييجي «إيه اللي الإسكيما بتحدده؟» والجواب الأربعة، أو «إيه هو الـ domain؟» والجواب مجموعة القيم.</p>
+<p>السؤال بييجي «إيه اللي الـ <bdi dir="ltr">schema</bdi> بتحدده؟» والجواب الأربعة، أو «إيه هو الـ domain؟» والجواب مجموعة القيم.</p>
 </div>
 <div class="trap"><b>فخ:</b> تفتكر إن الدومين هو النوع. النوع integer مثلاً، والدومين مجموعة القيم اللي العمود بياخدها. <small dir="ltr" class="nw">p.1</small></div>
-<div class="trap"><b>فخ:</b> تنسى اسم الجدول من الأربعة، وهو أول حاجة الإسكيما بتحددها. <small dir="ltr" class="nw">p.1</small></div>
+<div class="trap"><b>فخ:</b> تنسى اسم الجدول من الأربعة، وهو أول حاجة الـ <bdi dir="ltr">schema</bdi> بتحددها. <small dir="ltr" class="nw">p.1</small></div>
 </div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٣ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">س: اقترح <bdi dir="ltr">domain</bdi> مناسب لكل عمود في جدولين داتابيز بنك.</span><span class="ra">زي رقم الحساب أرقام صحيحة، والاسم نصوص، والرصيد أرقام عشرية، والتاريخ تاريخ، وكل واحد باسمه.</span><span class="rs">(س٣-٦)</span></li></ul></div></div>
+<li><span class="rq">س: اقترح <bdi dir="ltr">domain</bdi> مناسب لكل عمود في جدولين <bdi dir="ltr">database</bdi> بنك.</span><span class="ra">زي رقم الحساب أرقام صحيحة، والاسم نصوص، والرصيد أرقام عشرية، والتاريخ تاريخ، وكل واحد باسمه.</span><span class="rs">(س٣-٦)</span></li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b204" data-topic="b204">
@@ -142,16 +142,16 @@
 <ol>
 <li><span class="ar-line">الجداول بتتخزن في ملفات على الديسك، والقرارات دي بتتاخد من طريقة قراءة الداتا.</span></li>
 <li><span class="ar-line">الفهرس index هيكل مساعد بيسرّع الاسترجاع، وتصميمه بيعتمد على طريقة الوصول للداتا.</span></li>
-<li><span class="ar-line">الإسكيما الفيزيائية مخفية عن المستخدم، والموديل العلائقي بيخبي التفاصيل دي.</span></li>
+<li><span class="ar-line">الـ <bdi dir="ltr">schema</bdi> الفيزيائية مخفية عن المستخدم، والـ <bdi dir="ltr">model</bdi> العلائقي بيخبي التفاصيل دي.</span></li>
 </ol>
 <h5>🧠 إزاي بيتسأل</h5>
 <p>السؤال بييجي «إيه اللي بيحدد تصميم الفهارس؟» والجواب طريقة الوصول للداتا في الاستخدام الفعلي.</p>
 </div>
-<div class="trap"><b>فخ:</b> تفتكر إن الفهرس جزء من الإسكيما المنطقية. الفهرس في الإسكيما الفيزيائية. <small dir="ltr" class="nw">p.2</small></div>
-<div class="trap"><b>فخ:</b> تفتكر إن ترتيب التخزين بيفرق في الاستعلام. الموديل بيخبي التفاصيل دي، والنتيجة واحدة. <small dir="ltr" class="nw">p.2</small></div>
+<div class="trap"><b>فخ:</b> تفتكر إن الفهرس جزء من الـ <bdi dir="ltr">schema</bdi> المنطقية. الفهرس في الـ <bdi dir="ltr">schema</bdi> الفيزيائية. <small dir="ltr" class="nw">p.2</small></div>
+<div class="trap"><b>فخ:</b> تفتكر إن ترتيب التخزين بيفرق في الاستعلام. الـ <bdi dir="ltr">model</bdi> بيخبي التفاصيل دي، والنتيجة واحدة. <small dir="ltr" class="nw">p.2</small></div>
 </div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٤ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">س: في جدولين داتابيز بنك، حدد الـ <bdi dir="ltr">attributes</bdi> والـ <bdi dir="ltr">tuples</bdi> ومكونات صف واحد من كل جدول.</span><span class="ra">الأعمدة هي الحقول، والصفوف هي السجلات، ومكونات الصف هي قيم الأعمدة في نفس السطر.</span><span class="rs">(س٣-١، س٣-٢، س٣-٣)</span></li></ul></div></div>
+<li><span class="rq">س: في جدولين <bdi dir="ltr">database</bdi> بنك، حدد الـ <bdi dir="ltr">attributes</bdi> والـ <bdi dir="ltr">tuples</bdi> ومكونات صف واحد من كل جدول.</span><span class="ra">الأعمدة هي الحقول، والصفوف هي السجلات، ومكونات الصف هي قيم الأعمدة في نفس السطر.</span><span class="rs">(س٣-١، س٣-٢، س٣-٣)</span></li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b205" data-topic="b205">
@@ -172,14 +172,14 @@
 <h5>📌 الفكرة الأساسية</h5>
 <ol>
 <li><span class="ar-line">الـ view علاقة من ناحية المفهوم، لكن سجلاتها مش متخزنة، بتتحسب من تعريف على جداول متخزنة.</span></li>
-<li><span class="ar-line">الإسكيما الخارجية عبارة عن views وعلاقات مخصصة لمجموعة مستخدمين.</span></li>
+<li><span class="ar-line">الـ <bdi dir="ltr">schema</bdi> الخارجية عبارة عن views وعلاقات مخصصة لمجموعة مستخدمين.</span></li>
 <li><span class="ar-line">متخزنهاش، لأن التخزين تكرار: مساحة ضايعة واحتمال تعارض.</span></li>
 </ol>
 <h5>🧠 إزاي بيتسأل</h5>
-<p>السؤال بييجي «ليه الـ view مش موجود في الإسكيما المنطقية؟» والجواب لأنه بيتحسب، وتخزينه تكرار وتعارض.</p>
+<p>السؤال بييجي «ليه الـ view مش موجود في الـ <bdi dir="ltr">schema</bdi> المنطقية؟» والجواب لأنه بيتحسب، وتخزينه تكرار وتعارض.</p>
 </div>
 <div class="trap"><b>فخ:</b> تفتكر إن الـ view جدول متخزن. هو تعريف بيتحسب وقت الحاجة. <small dir="ltr" class="nw">p.2</small></div>
-<div class="trap"><b>فخ:</b> تفتكر إن الداتابيز فيها أكتر من إسكيما فيزيائية. واحدة بس، اللي بيتكرر هو الـ external. <small dir="ltr" class="nw">p.2</small></div>
+<div class="trap"><b>فخ:</b> تفتكر إن الـ <bdi dir="ltr">database</bdi> فيها أكتر من إ<bdi dir="ltr">schema</bdi> فيزيائية. واحدة بس، اللي بيتكرر هو الـ external. <small dir="ltr" class="nw">p.2</small></div>
 </div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٥ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
 <li><span class="rq">اختيار: الـ <bdi dir="ltr">view</bdi> في الـ <bdi dir="ltr">RDBMS</bdi> هي إيه؟</span><span class="ra">الجواب: علاقة مبنية من جداول أساسية ومش متخزنة على الديسك.</span><span class="rs">(س٦-٢)</span></li>
@@ -209,7 +209,7 @@
 <h5>🧠 إزاي بيتسأل</h5>
 <p>السؤال بييجي «إيه أنواع الـ integrity constraints؟» والجواب التلاتة بأسمائهم، مش تعريف عام.</p>
 </div>
-<div class="trap"><b>فخ:</b> تعدّ القيود أربعة وتضيف authorization. في الموديل العلائقي تلاتة، والـ authorization بند تاني. <small dir="ltr" class="nw">p.3</small></div>
+<div class="trap"><b>فخ:</b> تعدّ القيود أربعة وتضيف authorization. في الـ <bdi dir="ltr">model</bdi> العلائقي تلاتة، والـ authorization بند تاني. <small dir="ltr" class="nw">p.3</small></div>
 <div class="trap"><b>فخ:</b> تفتكر إن أي مجموعة حقول بتميز الصف تعتبر مفتاح. لازم تكون أصغر مجموعة ممكنة. <small dir="ltr" class="nw">p.3</small></div>
 </div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٦ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
@@ -302,10 +302,10 @@
 <li><span class="ar-line">حذف عمود بالـ ALTER DROP بيشيل قيمه من كل الصفوف، مش من التعريف بس.</span></li>
 </ol>
 <h5>🧠 إزاي بيتسأل</h5>
-<p>السؤال بييجي على البند اللي بيحدد المفتاح أو على اللي بيغير الإسكيما بعد الإنشاء.</p>
+<p>السؤال بييجي على البند اللي بيحدد المفتاح أو على اللي بيغير الـ <bdi dir="ltr">schema</bdi> بعد الإنشاء.</p>
 </div>
 <div class="trap"><b>فخ:</b> تفتكر إن DROP attribute بتخلي القيم موجودة. بتشيل القيم من كل الصفوف. <small dir="ltr" class="nw">p.3</small></div>
-<div class="trap"><b>فخ:</b> تخلط بين DROP TABLE و DELETE. الأول بيشيل الجدول من الإسكيما، والتاني بيشيل صفوف بس. <small dir="ltr" class="nw">p.3</small></div>
+<div class="trap"><b>فخ:</b> تخلط بين DROP TABLE و DELETE. الأول بيشيل الجدول من الـ <bdi dir="ltr">schema</bdi>، والتاني بيشيل صفوف بس. <small dir="ltr" class="nw">p.3</small></div>
 </div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٨ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
 <li><span class="rq">س: إيه معنى <bdi dir="ltr">login</bdi> و<bdi dir="ltr">UNIQUE</bdi> و<bdi dir="ltr">CONSTRAINT</bdi> في أمر إنشاء جدول الطلبة؟</span><span class="ra"><bdi dir="ltr">login</bdi> عمود نصي بطول ٢٠ ومش مسموح يكون فاضي وله قيمة افتراضية، و<bdi dir="ltr">UNIQUE (name, age)</bdi> بيمنع تكرار التركيبة دي مع بعض، و<bdi dir="ltr">CONSTRAINT StudentsKey</bdi> اسم للقيد اللي بعده وهو المفتاح الأساسي على رقم الطالب.</span><span class="rs">(س٤)</span></li>
@@ -332,7 +332,7 @@
 <details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <h5>📌 الفكرة الأساسية</h5>
 <ol>
-<li><span class="ar-line">تلات بنود بتعلن المفاتيح: PRIMARY KEY و UNIQUE و FOREIGN KEY.</span></li>
+<li><span class="ar-line">تلات ب<bdi dir="ltr">node</bdi> بتعلن المفاتيح: PRIMARY KEY و UNIQUE و FOREIGN KEY.</span></li>
 <li><span class="ar-line">تلات أوامر بتغير الداتا: INSERT و DELETE و UPDATE.</span></li>
 <li><span class="ar-line">في UPDATE الـ WHERE بيتطبق الأول وبعدين الـ SET، واليمين بياخد القيمة القديمة.</span></li>
 </ol>
@@ -343,7 +343,7 @@
 <div class="trap"><b>فخ:</b> تنسى إن الـ WHERE بيتطبق قبل الـ SET، فتحسب كل الصفوف هتتعدل. <small dir="ltr" class="nw">p.4</small></div>
 </div></details>
 <div class="rf" dir="rtl"><span class="rf-b">٩ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر التاني</span><div class="rf-h"><ul>
-<li><span class="rq">اختيار: أمر <bdi dir="ltr">UPDATE</bdi> بيستخدم لتغيير إيه؟</span><span class="ra">الجواب قيم الأعمدة في جدول، مش إسكيما الداتابيز.</span><span class="rs">(س٦-٣)</span></li>
+<li><span class="rq">اختيار: أمر <bdi dir="ltr">UPDATE</bdi> بيستخدم لتغيير إيه؟</span><span class="ra">الجواب قيم الأعمدة في جدول، مش إ<bdi dir="ltr">schema</bdi> الـ <bdi dir="ltr">database</bdi>.</span><span class="rs">(س٦-٣)</span></li>
 <li><span class="rq">اختيار: <bdi dir="ltr">SQL-DML</bdi> بيأثر في إيه؟</span><span class="ra">الجواب المحتوى <bdi dir="ltr">content</bdi> بس.</span><span class="rs">(س٦-٦)</span></li>
 <li><span class="rq">أكمل: في <bdi dir="ltr">SQL</bdi> الأمر ……… بيستخدم لحذف علاقة وتعريفها، والأمر ……… بيستخدم لتغيير ………، والجملة الأساسية لاسترجاع المعلومات هي ……… .</span><span class="rs">(س٦-أكمل)</span></li>
 <li><span class="rq">س: اكتب استعلام يرجع الطالب صاحب أكبر فرق بين أعلى وأقل درجة عنده.</span><span class="ra">بتجيب لكل طالب الفرق بين أعلى درجة وأقل درجة، وتختار الطالب اللي فرقه أكبر من فروق كل الباقيين، وترجعه مرة واحدة.</span><span class="rs">(س٢)</span></li></ul></div></div>
