@@ -64,6 +64,14 @@
 <p class="hl">Data with no predefined model: the meaning sits inside the file, not in columns.</p>
 <p><b>CCTV video footage</b>, <b>raw PDF documents</b>, <b>WhatsApp voice notes</b>. There is nothing to put in a column, so it is kept in NoSQL databases or data lakes.</p>
 </div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHEN TO CHOOSE SQL</span><span class="pb-src" dir="ltr">§1.4.1.2 · pp.21–22 · when to choose · sql</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Choose SQL when the data is tabular, the relationships between records matter, and you need joins, transactions and accuracy.</p>
+<p>Rows and columns under a fixed schema, <b>joins</b> across tables, and a transaction that either commits whole or rolls back. The fit: <b>financial double-entry ledgers</b>, customer registries, and <b>rigid tabular reporting</b> where a half-written or double-counted number is unacceptable.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHEN TO CHOOSE NOSQL</span><span class="pb-src" dir="ltr">§1.4.1.2 · pp.21–22 · when to choose · nosql</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Choose NoSQL when the schema keeps changing, the data does not fit tables, and you need high speed at scale.</p>
+<p><b>Flexible or unstructured data</b> that would fight a table: social posts, event and click streams, raw text, JSON documents whose fields differ record to record. It scales by adding servers, and it gives up joins and strict transactions to get there.</p>
+</div></div>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>LAYER 1 · DATA STORAGE</span><span class="pb-src" dir="ltr">§1.4.1.2 · layer 1 · pp.21–22</span></div><div class="pb-b" dir="ltr">
 <p class="hl">Deploying reliable data repositories designed to match the specific volume, structure, and velocity of incoming data.</p>
 <p>It is the refrigerator where raw and processed data are kept securely until they are needed.</p>
@@ -79,6 +87,12 @@
 <li><b>Structured</b>: صفوف وأعمدة، وشيما ثابتة لكل السجلات — زي قاعدة بيانات طلبة الجامعة، في RDBMS وبتتسأل بـ SQL.</li>
 <li><b>Semi-structured</b>: JSON أو XML، معاه تاجز بتوصف الحقول، لكن مفيش شيما ثابتة — سجلين في نفس الملف ممكن يكون ليهم حقول مختلفة.</li>
 <li><b>Unstructured</b>: فيديو الـ CCTV، وPDF خام، وفويس نوتس واتساب — مفيش أعمدة تحطها فيها، فبتتخزن في NoSQL أو data lake.</li>
+</ul></div>
+<div class="ar-deep"><h5>🧭 إمتى SQL وإمتى NoSQL</h5>
+<ul>
+<li><b>SQL</b>: لما الداتا جدولية والعلاقات بينها مهمة، ومحتاج <b>joins</b> ومعاملات ودقة — زي القيود المالية والتقارير الثابتة. أي رقم نصه يتكتب أو يتعد مرتين مرفوض.</li>
+<li><b>NoSQL</b>: لما الشيما بتتغير كتير، والداتا مش بتدخل في جداول، ومحتاج <b>سرعة وتوسع</b> على سيرفرات كتير — زي البوستات، والأحداث، والنصوص، وملفات JSON اللي حقولها مختلفة من سجل لسجل.</li>
+<li>مفيش واحد أحسن في المطلق: NoSQL بتكسب السرعة والتوسع، وبتخسر الـ joins والمعاملات الصارمة.</li>
 </ul></div>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
 <p>قبل ما تختار تخزين، لازم تعرف داتاك: حجمها، سرعتها، شكلها. التخزين بيتظبط على مقاس الداتا، مش العكس.</p></div></div></div></details>
