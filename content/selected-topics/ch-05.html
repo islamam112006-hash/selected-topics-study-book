@@ -29,10 +29,10 @@
 </div></div>
 <details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>المرحلة 3: قاعدة ٨٠٪ والهدف</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <ol>
-<li><b>80%</b> من وقت المشروع في التنضيف والتجهيز، و<b>20%</b> للموديل والتقييم.</li>
-<li>الهدف: تحويل داتا فوضوية غير متسقة لشكل نضيف وموحّد ومنظم، جاهز للتحليل أو للموديل.</li>
+<li><b>80%</b> من وقت المشروع في التنضيف والتجهيز، و<b>20%</b> لل<bdi dir="ltr">model</bdi> والتقييم.</li>
+<li>الهدف: تحويل داتا فوضوية غير متسقة لشكل نضيف وموحّد ومنظم، جاهز للتحليل أو لل<bdi dir="ltr">model</bdi>.</li>
 <li>الداتا الخام مش plug-and-play — زي محصول طازة لسه محتاجة غسيل.</li>
-<li><b>Garbage In, Garbage Out</b>: جودة المدخلات تحدد قدرة الموديل.</li>
+<li><b>Garbage In, Garbage Out</b>: جودة المدخلات تحدد قدرة الـ <bdi dir="ltr">model</bdi>.</li>
 </ol>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
 <p>المرحلة دي أطول مرحلة في المشروع، وهي اللي محدش بيشوفها.</p></div></div></div></details>
@@ -52,7 +52,7 @@
 <li>القيم الناقصة (Null/NaN) ليها تلات حلول: حذف، تعويض (Imputation)، وتعليم (Flagging).</li>
 <li>الحذف لما النسبة الناقصة بسيطة جدًا.</li>
 <li>التعويض بـ Mean أو Median أو Mode.</li>
-<li>التعليم بيعمل متغير إشارة يقول للموديل إن القيمة كانت غايبة.</li>
+<li>التعليم بيعمل متغير إشارة يقول لل<bdi dir="ltr">model</bdi> إن القيمة كانت غايبة.</li>
 </ol>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
 <p>السؤال دايمًا: النقص ده يتشال ولا يتعوّض ولا يتعلّم؟</p></div></div></div></details>
@@ -114,7 +114,7 @@
 <li>علامة الويكند أحيانًا أقوى تنبؤًا من التاريخ نفسه.</li>
 </ol>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
-<p>مش بنجيب داتا جديدة — بنطلّع من القديم حاجة الموديل يفهمها أحسن.</p></div></div></div></details>
+<p>مش بنجيب داتا جديدة — بنطلّع من القديم حاجة الـ <bdi dir="ltr">model</bdi> يفهمها أحسن.</p></div></div></div></details>
 <div class="trap" dir="ltr"><b>Trap:</b> Feature engineering means collecting more data. No: it derives new indicators from the variables you already have.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.4.2 · p.33</span></div>
 <div class="trap" dir="ltr"><b>Trap:</b> The raw timestamp is always the most predictive column. No: the derived Is_Weekend flag often beats it.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.4.2 · p.33</span></div>
 </article>
@@ -135,7 +135,7 @@
 <li>الخط الكامل: من Raw Bytes لحد Structured Knowledge.</li>
 </ol>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
-<p>كل مرحلة ليها شغل واحد: التنضيف بيصلّح، والتحويل بيخلي الموديل يقراها، وهندسة الخصائص بتخليها تتنبأ.</p></div></div></div></details>
+<p>كل مرحلة ليها شغل واحد: التنضيف بيصلّح، والتحويل بيخلي الـ <bdi dir="ltr">model</bdi> يقراها، وهندسة الخصائص بتخليها تتنبأ.</p></div></div></div></details>
 <div class="trap" dir="ltr"><b>Trap:</b> Phase 3 tools are only Python. No: pandas, dplyr, SQL and Spark each cover a different scale.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.4.2 · p.33</span></div>
 <div class="trap" dir="ltr"><b>Trap:</b> The pipeline ends with cleaning. No: cleaning, then transformation, then feature engineering.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.4.2 · p.33</span></div>
 </article>
