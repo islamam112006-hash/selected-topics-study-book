@@ -173,7 +173,7 @@
 </ol>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
 <p>Git بيحفظ الـ <bdi dir="ltr">code</bdi> مش الداتا. الداتا والـ <bdi dir="ltr">models</bdi> ليهم أدواتهم: DVC للداتا والـ <bdi dir="ltr">model</bdi>، وMLflow للتجارب.</p></div></div></div></details>
-<div class="trap" dir="ltr"><b>Trap:</b> Datasets and credentials belong in Git. No: they are <b>never</b> stored in Git.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · خلاصة المواصلات · p.7 · الصح/الخطأ</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> Datasets and credentials belong in Git. No: they are <b>never</b> stored in Git; they live in <b>environment variables</b> or a <b>secrets manager</b>, never hardcoded in a script.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · خلاصة المواصلات · p.7 · الصح/الخطأ</span></div>
 <div class="trap" dir="ltr"><b>Trap:</b> Git covers data and models too. No: Git is for code; data and models go to <b>DVC</b>, and experiments to <b>MLflow</b>.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · خلاصة المواصلات · p.7 · الصح/الخطأ</span></div>
 </article>
 <article class="topic" id="topic-t25" data-topic="t25">
@@ -192,7 +192,7 @@
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
 <p>venv مش Docker. venv بيعزل المكتبات بس. Docker بياخد الـ <bdi dir="ltr">code</bdi> والاعتماديات وإعدادات النظام كلها في حاوية واحدة.</p></div></div></div></details>
 <div class="trap" dir="ltr"><b>Trap:</b> venv and Docker are the same thing. No: venv isolates <b>libraries</b> on one machine; Docker is a <b>full container</b> with code, dependencies and system settings.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">your summary · خلاصة المواصلات · p.7 · الصح/الخطأ</span></div>
-<div class="trap" dir="ltr"><b>Trap:</b> This layer is only a comfort. No: without it the same code gives different results on different machines.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.1.2 · p.23 · «it works on my machine»</span></div>
+<div class="trap" dir="ltr"><b>Trap:</b> This layer is only a comfort. No: without it the same code gives different results on different machines. Clashing library versions across projects is <b>Dependency Hell</b>, and with an isolated environment a new team member installs one environment instead of rebuilding the stack by hand.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.1.2 · p.23 · «it works on my machine»</span></div>
 </article>
 <article class="topic" id="topic-t26" data-topic="t26">
 <div class="sub"><span class="num">3.6.1</span><h3>The four layers in one card, and the three questions</h3></div>
