@@ -34,7 +34,11 @@
 <article class="topic" id="topic-b401" data-topic="b401">
 <div class="sub"><span class="num">4.1</span><h3>The map of the chapter, in his own words</h3></div>
 <p class="t-ar" dir="rtl">خريطة الشابتر بكلامه هو: من التكرار للمفاتيح للصور الطبيعية</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>HIS OWN SUMMARY NOTE AT THE TOP OF THE DECK</span><span class="pb-src" dir="ltr">his chapter 4 deck · p.1</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE MAP · FDs → KEYS → NORMAL FORMS</span><span class="pb-src" dir="ltr">his chapter 4 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The chapter runs in one line: the functional dependencies give you the keys, and normalization uses those keys to reach a table free of the four problems.</p>
+<p>His own note at the top of the deck: take every column and every FD, find the smallest left side that determines the rest, and that is the key; normalization is then the stages a table passes through until each table has one primary key and no redundancy.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">الـ <bdi dir="ltr">FD</bdi> هي الطريق اللي بتجيب بيه المفاتيح، والـ <bdi dir="ltr">normalization</bdi> مراحل بتوصل إن كل جدول عنده مفتاح أساسي واحد.</p>
 <table class="tb">
 <tr><th>المرحلة</th><th>هدفها بكلامه</th></tr>
@@ -44,7 +48,11 @@
 <tr><td>الشكل التالت <bdi dir="ltr">3NF</bdi></td><td>مفيش قيمة في الداتا بتعتمد على عمود غير المفتاح الأساسي</td></tr>
 </table>
 <p>ومثال المفاتيح اللي هو كاتبه: لو الطرف الشمال <bdi dir="ltr">D</bdi> لوحده مش جاب كل الأعمدة، و<bdi dir="ltr">A</bdi> و<bdi dir="ltr">B</bdi> برضه مش جابوها، فاللي جاب كل الأعمدة هو <bdi dir="ltr">(C, F)</bdi>، فيبقى <bdi dir="ltr">(C, F)</bdi> <bdi dir="ltr">super key</bdi>. وبعدين بترجع تجرب كل واحد لوحده، <bdi dir="ltr">flow</bdi> <bdi dir="ltr">C</bdi> أو <bdi dir="ltr">F</bdi> مش جابوا كل الأعمدة، يبقى <bdi dir="ltr">(C, F)</bdi> هي الـ <bdi dir="ltr">candidate key</bdi>.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على ترتيب الشابتر: FDs ثم المفاتيح ثم الصور الطبيعية.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تبدأ بالصور الطبيعية قبل ما تطلع المفاتيح. الترتيب: FDs ثم المفاتيح ثم التطبيع.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · p.1</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن التطبيع هدفه شكل الجدول. هدفه تقليل التكرار ومشاكل التعديل.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · p.1</span></div>
+
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHAT HIS CHAPTER 4 PAPER ACTUALLY ASKS</span><span class="pb-src" dir="ltr">ورقة التمارين · تمارين الشابتر الرابع</span></div><div class="pb-b" dir="rtl">
 <p class="hl">ورقة الشابتر الرابع بتسأل ست أسئلة، وخمسة منهم على المفاتيح والصور الطبيعية، والسادس استعلام <bdi dir="ltr">SQL</bdi> مكرر من ورقة الشابتر التاني.</p>
 <table class="tb">
@@ -62,7 +70,11 @@
 <article class="topic" id="topic-b402" data-topic="b402">
 <div class="sub"><span class="num">4.2</span><h3>Redundancy and the four problems it causes</h3></div>
 <p class="t-ar" dir="rtl">التكرار والمشاكل الأربعة اللي بيسببها</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>STORAGE · UPDATE · INSERT · DELETE</span><span class="pb-src" dir="ltr">his chapter 4 deck · p.2</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>REDUNDANCY AND ITS FOUR PROBLEMS</span><span class="pb-src" dir="ltr">his chapter 4 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Redundancy is the same fact stored more than once, and it opens the door to four problems whose cure is a redesign of the schema.</p>
+<p>The four are redundant storage, the update anomaly, the insert anomaly and the delete anomaly.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">التكرار لما نفس المعلومة تتخزن أكتر من مرة، وده بيفتح باب أربع مشاكل، والعلاج هو إعادة تصميم الـ <bdi dir="ltr">schema</bdi>.</p>
 <table class="tb">
 <tr><th>المشكلة</th><th>معناها</th></tr>
@@ -73,7 +85,11 @@
 </table>
 <p>والمثال اللي في المحاضرة جدول <bdi dir="ltr">Inst_dept(ID, name, salary, dept_name, building, budget)</bdi>، ومعلومة القسم فيه مكررة مع كل مدرس. والـ <bdi dir="ltr">NULL</bdi> بيساعد في مشاكل الإدخال والحذف بس، ومش بيحل التكرار ولا مشكلة التعديل، فهو مش حل كامل.</p>
 <p>وإزاي تعرف إن فيه تكرار؟ بتحلل الـ <bdi dir="ltr">FDs</bdi>، <bdi dir="ltr">flow</bdi> <bdi dir="ltr">dept_name → budget</bdi> و<bdi dir="ltr">dept_name → building</bdi>، يبقى معلومة القسم بتعتمد على اسم القسم بس، فهتتكرر مع كل صف.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على تسمية المشاكل الأربعة، وإن العلاج إعادة تصميم الـ schema.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تعدّ المشاكل تلاتة. هما أربعة: تخزين مكرر، وتعديل، وإدخال، وحذف.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · p.2</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن الحل حذف الصفوف المكررة. الحل إعادة تصميم الـ schema.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · p.2</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
 <li><span class="rq">أكمل: التكرار <bdi dir="ltr">data redundancy</bdi> في قواعد البيانات هو السبب الجذري لمشاكل ……… .</span><span class="ra">تخزين مكرر ومشاكل التعديل والإدخال والحذف.</span><span class="rs">(س٦)</span></li>
 <li><span class="rq">صح أم خطأ: قيم <bdi dir="ltr">NULL</bdi> بتساعد في منع التخزين المكرر ومشاكل التعديل. خطأ، بتساعد في الإدخال والحذف بس.</span><span class="rs">(س٧ في ورقة الشابتر التالت)</span></li></ul></div></div>
@@ -82,7 +98,11 @@
 <article class="topic" id="topic-b403" data-topic="b403">
 <div class="sub"><span class="num">4.3</span><h3>Functional dependency: the one definition to keep</h3></div>
 <p class="t-ar" dir="rtl">الاعتماد الوظيفي: التعريف الوحيد اللي لازم تحفظه</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>A → B · SAME A MEANS SAME B</span><span class="pb-src" dir="ltr">his chapter 4 deck · p.3</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FUNCTIONAL DEPENDENCY · A → B</span><span class="pb-src" dir="ltr">his chapter 4 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">A → B means any two rows with the same value in A must have the same value in B.</p>
+<p>His movies example: title, year → length, genre, studioName holds, because a film identified by its title and year has one length, one genre and one studio.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">الـ <bdi dir="ltr">A → B</bdi> معناها: لو صفين عندهم نفس القيمة في <bdi dir="ltr">A</bdi>، لازم يكون عندهم نفس القيمة في <bdi dir="ltr">B</bdi>.</p>
 <table class="tb">
 <tr><th>الحالة</th><th>مثال من جدول الأفلام</th><th>صح ولا خطأ</th></tr>
@@ -90,7 +110,11 @@
 <tr><td>اعتماد غلط</td><td><bdi dir="ltr">title, year → starName</bdi></td><td>خطأ، لأن الفيلم ممكن يكون فيه أكتر من نجم، فالنجم مش بيتحدد بالفيلم</td></tr>
 </table>
 <p>وخد بالك من التقسيمة: الاعتماد التافه <bdi dir="ltr">trivial FD</bdi> صح دايماً ومش مفيد، زي إن العنوان والسنة بيحددوا العنوان. والاعتماد غير التافه <bdi dir="ltr">non-trivial</bdi> هو المفيد، لأنه هو اللي بيكشف التكرار وبيوجه التطبيع.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على معنى A → B، وعلى الحكم صح أو خطأ على اعتماد في جدول الأفلام.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تقرا السهم بالعكس. A → B يعني A بيحدد B، مش B بيحدد A.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · p.3</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تحسب الاعتماد صح لمجرد إن العمودين موجودين. لازم نفس A يدّي نفس B في كل الصفوف.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · p.3</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٢ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
 <li><span class="rq">أكمل: الاعتماد <bdi dir="ltr">X → A1, A2, …, An</bdi> بيتحقق في العلاقة <bdi dir="ltr">R</bdi> بالظبط لما كل واحد من ……… .</span><span class="ra">كل واحد من <bdi dir="ltr">X → A1</bdi> و<bdi dir="ltr">X → A2</bdi> لحد <bdi dir="ltr">X → An</bdi> بيتحقق، يعني بتقسم الطرف اليمين.</span><span class="rs">(س٦)</span></li>
 <li><span class="rq">س: من نسخة جدول <bdi dir="ltr">Drinkers(name, addr, beersLiked, manf, favBeer)</bdi>، استنتج الـ <bdi dir="ltr">FDs</bdi> اللي بتتحقق.</span><span class="ra">الاسم بيحدد العنوان والبيرة المفضلة، والبيرة بتحدد المصنع، والاسم مع البيرة المفضلة بيحددوا المصنع.</span><span class="rs">(س٤)</span></li></ul></div></div>
@@ -99,7 +123,11 @@
 <article class="topic" id="topic-b404" data-topic="b404">
 <div class="sub"><span class="num">4.4</span><h3>The six rules for reasoning about FDs, with his worked example</h3></div>
 <p class="t-ar" dir="rtl">قواعد الاستن<bdi dir="ltr">tag</bdi> الستة، والمثال المشروح بتاعه</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>TRANSITIVITY · DECOMPOSITION · UNION · COMPOSITION · AUGMENTATION · TRIVIAL</span><span class="pb-src" dir="ltr">his chapter 4 deck · pp.3–4</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE SIX RULES</span><span class="pb-src" dir="ltr">his chapter 4 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Six rules derive new FDs from the ones you already hold: transitivity, decomposition, union, composition, augmentation and the trivial rule.</p>
+<p>Transitivity: if A → B and B → C then A → C. Decomposition: if X → YZ then X → Y and X → Z.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">ست قواعد بتطلع منهم اعتمادات جديدة من اللي عندك، وكلهم بيتسألوا في مسألة واحدة طويلة.</p>
 <table class="tb">
 <tr><th>القاعدة</th><th>الشكل</th></tr>
@@ -111,7 +139,11 @@
 <tr><td>قاعدة التافه <bdi dir="ltr">trivial rule</bdi></td><td>لو الطرف اليمين فيه حاجة من الشمال، بتتشال، زي <bdi dir="ltr">title, year → title</bdi></td></tr>
 </table>
 <p>والمثال المشروح بتاعه: عندك <bdi dir="ltr">F = {A → BC, CD → F, BE → D}</bdi> على <bdi dir="ltr">R(A, B, C, D, E, F)</bdi>، والسؤال هل <bdi dir="ltr">AE → CDF</bdi> صح؟ الطريق: من <bdi dir="ltr">A → BC</bdi> بتوسّع لـ <bdi dir="ltr">AE → BCE</bdi>، ومن <bdi dir="ltr">BE → D</bdi> تطلع <bdi dir="ltr">AE → D</bdi>، وتجمعهم يبقى <bdi dir="ltr">AE → BCDE</bdi>، وتفكك تطلع <bdi dir="ltr">AE → CD</bdi>، وأخيراً من <bdi dir="ltr">CD → F</bdi> بالتعدي تطلع <bdi dir="ltr">AE → F</bdi>، فتجمع النتيجة <bdi dir="ltr">AE → CDF</bdi> صح.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي في مسألة طويلة بتستخدم القواعد الستة واحدة ورا التانية.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين التفكيك والاتحاد. التفكيك بيفصل الطرف اليمين، والاتحاد بيجمعهم.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · pp.3–4</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى قاعدة التعدي، وهي أشهر واحدة بتتسأل.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · pp.3–4</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٣ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
 <li><span class="rq">س: من نسخة الجدول، استنتج الاعتمادات اللي بتتحقق وارجع مفتاح و<bdi dir="ltr">superkey</bdi>.</span><span class="ra">الاعتمادات اللي بتتحقق بتطلع من الأعمدة اللي بتتكرر مع بعض، وأول مفتاح بيطلع هو أقل مجموعة بتحدد باقي الأعمدة، وأي مجموعة أكبر منه بتبقى <bdi dir="ltr">superkey</bdi>.</span><span class="rs">(س٤)</span></li>
 <li><span class="rq">القاعدة اللي بتستخدمها في المسألة دي هي التوسيع ثم التعدي، وبتكتبهم خطوة خطوة زي المثال فوق.</span><span class="rs">(س٤)</span></li></ul></div></div>
@@ -120,7 +152,11 @@
 <article class="topic" id="topic-b405" data-topic="b405">
 <div class="sub"><span class="num">4.5</span><h3>Closure of attributes: what A can reach</h3></div>
 <p class="t-ar" dir="rtl">غلق الأعمدة: المجموعة بتوصل لإيه</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>A+ · THE FOUR STEPS</span><span class="pb-src" dir="ltr">his chapter 4 deck · pp.4–5</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>CLOSURE · A+</span><span class="pb-src" dir="ltr">his chapter 4 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">The closure A+ is every attribute you can determine from the starting set using the FDs, and it is the tool that produces the keys.</p>
+<p>Four steps: split the FDs so every right side is a single attribute, start with the set itself, loop over the FDs adding each right side whose left side is already inside, and stop when nothing new is added.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">الغلق <bdi dir="ltr">A+</bdi> هو كل الأعمدة اللي بتقدر تحددها من مجموعة البداية باستخدام الـ <bdi dir="ltr">FDs</bdi>، وهو الأداة اللي بتطلع بيها المفاتيح.</p>
 <table class="tb">
 <tr><th>الخطوة</th><th>اللي بيتعمل</th></tr>
@@ -130,7 +166,11 @@
 <tr><td>٤</td><td>اقف لما مفيش عمود جديد يتضاف، والمجموعة النهائية هي الغلق</td></tr>
 </table>
 <p>ومثال المحاضرة على <bdi dir="ltr">R(A, B, C, D, E, F)</bdi> بالاعتمادات <bdi dir="ltr">AB → C</bdi> و<bdi dir="ltr">BC → AD</bdi> و<bdi dir="ltr">D → E</bdi> و<bdi dir="ltr">CF → B</bdi>: نبدأ بـ <bdi dir="ltr">{A, B}</bdi>، ومن <bdi dir="ltr">AB → C</bdi> نضيف <bdi dir="ltr">C</bdi>، ومن <bdi dir="ltr">BC → AD</bdi> نضيف <bdi dir="ltr">D</bdi>، ومن <bdi dir="ltr">D → E</bdi> نضيف <bdi dir="ltr">E</bdi>، والاعتماد <bdi dir="ltr">CF → B</bdi> مش بينفع لأن <bdi dir="ltr">F</bdi> مش موجودة، فالغلق النهائي <bdi dir="ltr">{A, B, C, D, E}</bdi>.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على حساب A+ خطوة بخطوة، وعلى إن الغلق هو اللي بيطلع المفاتيح.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> توقف قبل ما تضيف كل حاجة ممكنة. لف لحد ما مفيش جديد.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · pp.4–5</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى تفكيك الطرف اليمين قبل ما تبدأ.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · pp.4–5</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٤ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
 <li><span class="rq">س: اطلع أعلى صورة طبيعية للعلاقة <bdi dir="ltr">R(A, B, C, D, E)</bdi> بالاعتمادات <bdi dir="ltr">BC → D</bdi> و<bdi dir="ltr">AC → BE</bdi> و<bdi dir="ltr">B → E</bdi>.</span><span class="ra">بتطلع غلق <bdi dir="ltr">{A, C}</bdi> بيجيب كل الأعمدة، ومفيش مجموعة أصغر بتجيبهم، فيبقى <bdi dir="ltr">AC</bdi> هي المفتاح المرشح الوحيد.</span><span class="rs">(س٣)</span></li>
 <li><span class="rq">ملاحظة السؤال نفسه: <bdi dir="ltr">A</bdi> و<bdi dir="ltr">C</bdi> مش بيتجابوا من أي عمود تاني، وده اللي بيخليهم في كل مفتاح.</span><span class="rs">(س٣)</span></li></ul></div></div>
@@ -139,7 +179,11 @@
 <article class="topic" id="topic-b406" data-topic="b406">
 <div class="sub"><span class="num">4.6</span><h3>From closure to the five key words</h3></div>
 <p class="t-ar" dir="rtl">من الغلق للخمس مصطلحات: super و candidate و primary و prime و nonprime</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SUPERKEY · CANDIDATE · PRIMARY · PRIME · NONPRIME</span><span class="pb-src" dir="ltr">his chapter 4 deck · p.5</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FROM CLOSURE TO THE FIVE WORDS</span><span class="pb-src" dir="ltr">his chapter 4 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Any set whose closure covers every attribute is a superkey, the smallest of them is a candidate key, and the designer picks one of those as the primary key.</p>
+<p>A prime attribute belongs to some candidate key; a nonprime attribute belongs to none of them.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">أي مجموعة غلقها بيجيب كل أعمدة العلاقة تبقى <bdi dir="ltr">superkey</bdi>، وأصغر واحدة منهم تبقى <bdi dir="ltr">candidate key</bdi>، والمصمم بيختار منها المفتاح الأساسي.</p>
 <table class="tb">
 <tr><th>المصطلح</th><th>تعريفه</th></tr>
@@ -150,7 +194,11 @@
 <tr><td>عمود غير أولي <bdi dir="ltr">nonprime attribute</bdi></td><td>عمود مش داخل في أي مفتاح مرشح</td></tr>
 </table>
 <p>والمصطلحين الأخيرين هما اللي بيتسألوا في الشكل التاني والتالت، فخد بالك منهم.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على الترتيب: superkey ثم candidate ثم primary، وعلى prime وnonprime.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين superkey وcandidate: كل candidate superkey، مش العكس.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · p.5</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن prime معناه المفتاح الأساسي. prime أي عمود داخل أي candidate key.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · p.5</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٥ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
 <li><span class="rq">س: في <bdi dir="ltr">R(A, B, C, D)</bdi> بالاعتمادات <bdi dir="ltr">A → B</bdi> و<bdi dir="ltr">B → C</bdi> و<bdi dir="ltr">C → A</bdi>، اطلع كل المفاتيح المرشحة.</span><span class="ra"><bdi dir="ltr">A</bdi> و<bdi dir="ltr">B</bdi> و<bdi dir="ltr">C</bdi>، كل واحد لوحده بيحدد الباقي، فيبقى في تلات مفاتيح مرشحة.</span><span class="rs">(س٢)</span></li></ul></div></div>
 </article>
@@ -158,7 +206,11 @@
 <article class="topic" id="topic-b407" data-topic="b407">
 <div class="sub"><span class="num">4.7</span><h3>Normalization and the first normal form</h3></div>
 <p class="t-ar" dir="rtl">التطبيع والشكل الأول: قيمة واحدة في كل خانة</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE OBJECTIVE · ATOMIC VALUES ONLY</span><span class="pb-src" dir="ltr">his chapter 4 deck · pp.5–6</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>NORMALIZATION AND 1NF</span><span class="pb-src" dir="ltr">his chapter 4 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Normalization aims at less redundancy and fewer insert, delete and update problems, and the first normal form forbids multivalued and composite values.</p>
+<p>1NF means one atomic value in every cell: no repeating groups and no composite attributes.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">هدف التطبيع حاجتين: تقليل التكرار، وتقليل مشاكل الإدخال والحذف والتعديل، والشكل الأول بيمنع القيم المتعددة والمركبة.</p>
 <table class="tb">
 <tr><th>النقطة</th><th>التفصيل</th></tr>
@@ -167,7 +219,11 @@
 <tr><td>القاعدة</td><td>دومين كل عمود لازم يحتوي قيم ذرية <bdi dir="ltr">atomic</bdi>، وكل صف فيه قيمة واحدة لكل عمود</td></tr>
 </table>
 <p>ولو العلاقة مش في الشكل الأول، عندك تقنيتين: تفكك العمود المخالف لعلاقة منفصلة مع ترحيل المفتاح الأساسي، أو توسّع المفتاح الأساسي بحيث كل قيمة متعددة تبقى صف لوحدها. والمحاضرة بتفضل الأولى لأنها بتتجنب التكرار وهي أعم، والتانية بتعمل تكرار وبتتفكك تاني في المراحل اللي بعدها.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على هدف التطبيع، وعلى إن 1NF قيم ذرية بس.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن 1NF بيمنع التكرار بين الصفوف. بيمنع القيم المتعددة والمركبة جوه الخانة.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · pp.5–6</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن هدف التطبيع مش الشكل، هو تقليل التكرار ومشاكله.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · pp.5–6</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٦ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
 <li><span class="rq">س: عرّف التطبيع <bdi dir="ltr">data normalization</bdi> في قواعد البيانات العلائقية.</span><span class="ra">مراحل بتمشي فيها الـ <bdi dir="ltr">schema</bdi> عشان تقلل التكرار ومشاكل الإدخال والحذف والتعديل، وبتنتهي بإن كل جدول عنده مفتاح أساسي والقيم فيه ذرية.</span><span class="rs">(س١)</span></li></ul></div></div>
 </article>
@@ -175,7 +231,11 @@
 <article class="topic" id="topic-b408" data-topic="b408">
 <div class="sub"><span class="num">4.8</span><h3>Second normal form: no partial dependency</h3></div>
 <p class="t-ar" dir="rtl">الشكل التاني: مفيش اعتماد جزئي على جزء من المفتاح</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>FULL VS PARTIAL DEPENDENCY</span><span class="pb-src" dir="ltr">his chapter 4 deck · pp.6–7</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>SECOND NORMAL FORM</span><span class="pb-src" dir="ltr">his chapter 4 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">A relation is in second normal form when every nonprime attribute depends on the whole primary key, not on a part of it.</p>
+<p>A full dependency breaks if you remove any attribute from the left side; a partial dependency survives removing one, and that is what 2NF removes.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">العلاقة في الشكل التاني لو كل عمود غير أولي بيعتمد اعتماد كامل على المفتاح الأساسي، مش على جزء منه.</p>
 <table class="tb">
 <tr><th>المفهوم</th><th>معناه</th></tr>
@@ -186,7 +246,11 @@
 <tr><td>مفتاح مركب</td><td>لازم تتأكد إن مفيش عمود غير أولي بيعتمد على جزء منه بس</td></tr>
 </table>
 <p>ولو لقيت اعتماد جزئي، الحل تفكك العلاقة لعلاقات أصغر، بحيث كل عمود غير أولي يرتبط بالجزء اللي بيعتمد عليه اعتماد كامل. والنتيجة كل العلاقات في الشكل التاني ومفيش اعتماد جزئي.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على التفريق بين الاعتماد الكامل والجزئي، وعلى تحويل جدول لـ 2NF.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن 2NF بيتكلم عن اعتماد على عمود مش مفتاح. ده 3NF؛ 2NF عن الاعتماد الجزئي.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · pp.6–7</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تحسب الجدول في 2NF من غير ما تشوف المفتاح المركب.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · pp.6–7</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٧ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
 <li><span class="rq">س: عندك <bdi dir="ltr">R(A, B, C, D, E, F, G, H)</bdi> والاعتمادات <bdi dir="ltr">A → BD</bdi> و<bdi dir="ltr">B → C</bdi> و<bdi dir="ltr">E → FG</bdi> و<bdi dir="ltr">AE → H</bdi>، حوّلها للشكل التاني.</span><span class="ra">المفتاح <bdi dir="ltr">AE</bdi>، والاعتماد <bdi dir="ltr">A → BD</bdi> اعتماد جزئي، فتفكك لعلاقة <bdi dir="ltr">(A, B, C, D)</bdi> وعلاقة <bdi dir="ltr">(A, E, F, G, H)</bdi>.</span><span class="rs">(س١)</span></li>
 <li><span class="rq">س: العلاقة اللي فيها <bdi dir="ltr">A → B</bdi> و<bdi dir="ltr">B → C</bdi> و<bdi dir="ltr">C → A</bdi>، هل هي في الشكل التاني؟</span><span class="ra">أيوه، لأن كل المفاتيح المرشحة عمود واحد، فمفيش اعتماد جزئي أصلاً.</span><span class="rs">(س٢)</span></li>
@@ -196,7 +260,11 @@
 <article class="topic" id="topic-b409" data-topic="b409">
 <div class="sub"><span class="num">4.9</span><h3>Third normal form: no transitive dependency</h3></div>
 <p class="t-ar" dir="rtl">الشكل التالت: مفيش اعتماد متعدي</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>IN 2NF · AND NO NONPRIME DEPENDS THROUGH ANOTHER NON-KEY</span><span class="pb-src" dir="ltr">his chapter 4 deck · p.7</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THIRD NORMAL FORM</span><span class="pb-src" dir="ltr">his chapter 4 deck</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Third normal form removes the transitive dependency: a nonprime attribute that depends on the key through another non-key attribute.</p>
+<p>It requires 2NF first, then forbids a nonprime attribute that depends on another nonprime one.</p>
+</div></div>
+<details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <p class="hl">الشكل التالت بيشيل الحالة اللي فيها عمود غير أولي بيعتمد على المفتاح عن طريق عمود تاني مش مفتاح، وده اسمه اعتماد متعدي.</p>
 <table class="tb">
 <tr><th>النقطة</th><th>التفصيل</th></tr>
@@ -206,7 +274,11 @@
 <tr><td>الفايدة</td><td>بتقلل التكرار وتمنع مشاكل الإدخال والحذف والتعديل</td></tr>
 </table>
 <p>والفرق بين التاني والتالت في سطر: التاني بيمنع الاعتماد على جزء من المفتاح، والتالت بيمنع الاعتماد على عمود مش مفتاح. والاتنين بيتسألوا في نفس المسألة، فالأول تشوف المفتاح، وبعدين الاعتماد الجزئي، وبعدين المتعدي.</p>
-</div></div>
+<h5>🧠 إزاي بيتسأل</h5>
+<p>السؤال بييجي على تعريف الاعتماد المتعدي، وعلى تحويل جدول من 2NF لـ 3NF.</p></div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين 2NF و3NF: التاني عن الاعتماد الجزئي، والتالت عن المتعدي.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · p.7</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن 3NF شرطها إن الجدول في 2NF الأول.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his chapter 4 deck · p.7</span></div>
+
 <div class="rf" dir="rtl"><span class="rf-b">٨ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
 <li><span class="rq">س: اطلع أعلى صورة طبيعية للعلاقة بالاعتمادات <bdi dir="ltr">BC → D</bdi> و<bdi dir="ltr">AC → BE</bdi> و<bdi dir="ltr">B → E</bdi>.</span><span class="ra">المفتاح <bdi dir="ltr">AC</bdi>، والاعتماد <bdi dir="ltr">B → E</bdi> بيخلي <bdi dir="ltr">E</bdi> يعتمد على جزء من المفتاح وهو <bdi dir="ltr">C</bdi> مش لوحده، فبعد التفكيك العلاقة بتوصل للشكل التالت لأن مفيش اعتماد متعدي على عمود غير مفتاح.</span><span class="rs">(س٣)</span></li>
 <li><span class="rq">ترتيب الشغل في أي مسألة من النوع ده: المفتاح من الغلق، وبعده الاعتماد الجزئي، وبعده المتعدي، وبعده تحكم على أعلى صورة.</span><span class="rs">(س٣)</span></li></ul></div></div>
