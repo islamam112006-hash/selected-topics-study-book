@@ -86,7 +86,7 @@
 </div></div>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>NOSQL FAMILIES</span><span class="pb-src" dir="ltr">§1.4.1.2 · pp.21–22</span></div><div class="pb-b" dir="ltr">
 <p class="hl">NoSQL is not one model: it is four families, each shaped for a different kind of data.</p>
-<p><b>Document</b> stores keep records as documents in JSON or BSON - MongoDB is the example, and it is the family for semi-structured data. <b>Wide-column</b> stores keep rows with flexible columns across many servers - Cassandra, built for very high write throughput. <b>Key-value</b> stores keep one value per key. <b>Graph</b> stores keep nodes and edges.</p>
+<p><b>Document</b> stores keep records as documents in JSON or BSON - MongoDB is the example, and it is the family for semi-structured data. <b>Wide-column</b> stores keep rows with flexible columns spread across many nodes with no single point of failure, so they stay available while taking very large, write-heavy datasets - Big Data and IoT streams. Cassandra is the example, and it gives up part of ACID to get that. <b>Key-value</b> stores keep one value per key. <b>Graph</b> stores keep nodes and edges.</p>
 </div></div>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>LAYER 1 · DATA STORAGE</span><span class="pb-src" dir="ltr">§1.4.1.2 · layer 1 · pp.21–22</span></div><div class="pb-b" dir="ltr">
 <p class="hl">Deploying reliable data repositories designed to match the specific volume, structure, and velocity of incoming data.</p>
@@ -119,7 +119,7 @@
 <div class="ar-deep"><h5>🔐 ACID وعائلات NoSQL</h5>
 <ul>
 <li><b>ACID</b> هي ضمانات الجداول العلائقية: <b>Atomicity</b> (المعاملة كلها أو ولا حاجة)، <b>Consistency</b> (من حالة صحيحة لحالة صحيحة)، <b>Isolation</b> (المعاملات المتزامنة مش بتشوف بعض ناقصة)، <b>Durability</b> (بعد الـ commit النتيجة بتفضل).</li>
-<li><b>NoSQL</b> مش <bdi dir="ltr">model</bdi> واحد: <b>Document</b> زي MongoDB بيخزن JSON أو BSON (وهو بيتاعة الداتا نصف المنظمة)، و<b>Wide-column</b> زي Cassandra بيوزع صفوف بأعمدة مرنة على <bdi dir="ltr">servers</bdi> كتير، و<b>Key-value</b>، و<b>Graph</b>.</li>
+<li><b>NoSQL</b> مش <bdi dir="ltr">model</bdi> واحد: <b>Document</b> زي MongoDB بيخزن JSON أو BSON (وهو بيتاعة الداتا نصف المنظمة)، و<b>Wide-column</b> زي Cassandra بيوزع صفوف بأعمدة مرنة على <bdi dir="ltr">nodes</bdi> كتير من غير نقطة فشل واحدة، فبيفضل متاح وهو شايل داتا ضخمة وكتابة كتيرة زي Big Data و IoT، وبيتنازل عن جزء من ACID مقابل كده، و<b>Key-value</b>، و<b>Graph</b>.</li>
 <li>عشان كده لما السؤال يقول «مين الأنسب لكتابة كتير جداً؟» الجواب عائلة زي Cassandra، ولما يقول «JSON أو BSON؟» الجواب Document.</li>
 </ul></div>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
