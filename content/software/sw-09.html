@@ -27,7 +27,9 @@
 <article class="topic" id="topic-s901" data-topic="s901">
 <div class="sub"><span class="num">9.1</span><h3>Independent paths and the basis set</h3></div>
 <p class="t-ar" dir="rtl">المسارات المستقلة والمجموعة الأساسية</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>AT LEAST ONE NEW EDGE EACH TIME</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 5–10</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>AT LEAST ONE NEW EDGE EACH TIME</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 5–10</span></div><div class="pb-b" dir="ltr"><p class="hl">An independent path is any path that introduces a new set of statements or a new condition, and in the graph it must cross at least one edge not walked before.</p><table class="tb">
+<tr><td>Definition</td><td>any path that enters a new processing set or a new condition, and it must pass through at least one edge not traversed before</td></tr><tr><td>Linear independence</td><td>if a path contains a new node compared with all the other linearly independent paths, it is linearly independent too</td></tr><tr><td>The basis set</td><td>the number of paths in it equals the cyclomatic complexity, and each new path in it adds a new edge</td></tr>
+</table><p>The lecture examples: complexity 2 gives two paths, complexity 3 gives three, complexity 4 gives four, and any extra path that repeats edges already walked is not independent.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">المسار المستقل أي مسار في البرنامج بيدخل مجموعة جديدة من الجمل أو شرط جديد، وفي الرسم لازم يمر بحافة ما اتمشيش عليها قبل كده.</p>
 <table class="tb">
 <tr><th>النقطة</th><th>التفصيل</th></tr>
@@ -36,13 +38,16 @@
 <tr><td>المجموعة الأساسية <bdi dir="ltr">basis set</bdi></td><td>عدد المسارات فيها بيساوي التعقيد الدوري، وكل مسار جديد فيها بيضيف حافة جديدة</td></tr>
 </table>
 <p>وفي المحاضرة أمثلة: تعقيد ٢ يبقى مسارين، وتعقيد ٣ يبقى تلات مسارات، وتعقيد ٤ يبقى أربع مسارات، وأي مسار زيادة بيكرر حواف اتمشيت يبقى مش مستقل.</p>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s902" data-topic="s902">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تحسب مسار مستقل وهو بيكرر حواف اتمشيت. لازم حافة جديدة على الأقل.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 5–10</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن عدد المسارات في المجموعة الأساسية بيساوي التعقيد الدوري.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 5–10</span></div>
+</article><article class="topic" id="topic-s902" data-topic="s902">
 <div class="sub"><span class="num">9.2</span><h3>Deriving the test cases</h3></div>
 <p class="t-ar" dir="rtl">استخراج حالات الاختبار</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>PATH · INPUT · EXPECTED OUTPUT</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 11–16</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>PATH · INPUT · EXPECTED OUTPUT</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 11–16</span></div><div class="pb-b" dir="ltr"><p class="hl">Test cases are designed to force the independent paths of the basis set to execute, and each case has a path, an input and expected outcomes.</p><table class="tb">
+<tr><td>Case number</td><td>the numbering of the test cases</td></tr><tr><td>Path</td><td>the independent path the case forces to run, such as 1-2-3-2-4-5</td></tr><tr><td>Input</td><td>the value that goes in, such as the variable being zero or ten</td></tr><tr><td>Expected outcomes</td><td>what should come out, such as printing zero or a particular value of the variable</td></tr>
+</table><p>The lecture example is a function with a loop and a print: path 1-2-4-5 with input ten gives certain outputs, and path 1-2-3-2-4-5 with input zero gives different ones, and the large table represents seven cases for complexity 7.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">حالات الاختبار بتتصمم عشان تجبر تنفيذ المسارات المستقلة في المجموعة الأساسية، وكل حالة ليها مسار ومدخل ومخرجات متوقعة.</p>
 <table class="tb">
 <tr><th>العمود</th><th>معناه</th></tr>
@@ -52,26 +57,32 @@
 <tr><td>المخرجات المتوقعة <bdi dir="ltr">expected outcomes</bdi></td><td>اللي المفروض يطلع، زي طباعة الصفر أو قيمة معينة للمتغير</td></tr>
 </table>
 <p>ومثال المحاضرة على دالة فيها حلقة وطباعة: المسار ١-٢-٤-٥ مع مدخل عشرة بيطلع مخرجات معينة، والمسار ١-٢-٣-٢-٤-٥ مع مدخل صفر بيطلع مخرجات تانية، والجدول الكبير بيمثل ٧ حالات لتعقيد ٧.</p>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s903" data-topic="s903">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى عمود المخرجات المتوقعة. الحالة من غيرها مش حالة اختبار.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 11–16</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين المسار والمدخل. المسار بيتجبر بالمدخل، بس هما عمودين مختلفين.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 11–16</span></div>
+</article><article class="topic" id="topic-s903" data-topic="s903">
 <div class="sub"><span class="num">9.3</span><h3>Integration testing: two ways to look at it</h3></div>
 <p class="t-ar" dir="rtl">اختبار التكامل: وجهين للنظر</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>BLACK BOX AGAINST WHITE BOX</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 17–18</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>BLACK BOX AGAINST WHITE BOX</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 17–18</span></div><div class="pb-b" dir="ltr"><p class="hl">When different modules are put together you have to confirm they interact correctly, and that can be approached from two sides: black box or white box.</p><table class="tb">
+<tr><td>Black box</td><td>checks the interfaces and the external behaviour, with no need to know the internal code: the user's view, where given inputs must produce the expected outputs</td></tr><tr><td>White box</td><td>tests how the modules connect internally: the data flow and the interactions at code level, the developer's view</td></tr>
+</table></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">لما موديولات مختلفة تتجمع، لازم تتأكد إنها بتتفاعل صح، وده ممكن تتعامل معاه من وجهين: صندوق أسود أو صندوق أبيض.</p>
 <table class="tb">
 <tr><th>الوجه</th><th>تركيزه</th><th>تفاصيله</th></tr>
 <tr><td>صندوق أسود <bdi dir="ltr">black box</bdi></td><td>التحقق من الواجهات والسلوك الخارجي</td><td>مش مح<bdi dir="ltr">tag</bdi> تعرف الـ <bdi dir="ltr">code</bdi> الداخلي، وده وجهة نظر المستخدم: بيهمنا إن مدخلات معينة تطلع مخرجات متوقعة</td></tr>
 <tr><td>صندوق أبيض <bdi dir="ltr">white box</bdi></td><td>الموديولات بتتوصل من جوه إزاي</td><td>بيختبر تدفق البيانات والتفاعلات على مستوى الـ <bdi dir="ltr">code</bdi>، وده وجهة نظر المطور</td></tr>
 </table>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s904" data-topic="s904">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين الوجهين. الأسود للواجهات والسلوك الخارجي، والأبيض للتدفق الداخلي.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 17–18</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن اختبار التكامل هو اللي بيختبر تعاون الموديولات.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 17–18</span></div>
+</article><article class="topic" id="topic-s904" data-topic="s904">
 <div class="sub"><span class="num">9.4</span><h3>System testing</h3></div>
 <p class="t-ar" dir="rtl">اختبار النظام</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE WHOLE SYSTEM, WITH EVERYTHING AROUND IT</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 19–20</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>THE WHOLE SYSTEM, WITH EVERYTHING AROUND IT</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 19–20</span></div><div class="pb-b" dir="ltr"><p class="hl">System testing confirms that the components are compatible, interact correctly and pass the right data at the right time, and the whole system is tested as one unit.</p><table class="tb">
+<tr><td>What it confirms</td><td>component compatibility, correct interaction, and the right data passed at the right time across the interfaces</td></tr><tr><td>What happens</td><td>all the components are assembled and the system is tested as a whole</td></tr><tr><td>What it meets</td><td>the software is integrated with the other system elements such as hardware, people and information, and a series of integration and validation tests is run</td></tr>
+</table></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">اختبار النظام بيتأكد إن المكونات متوافقة وبتتفاعل صح وبتنقل الداتا الصح في الوقت الصح، وفيه النظام كله بيتختبر كوحدة واحدة.</p>
 <table class="tb">
 <tr><th>النقطة</th><th>التفصيل</th></tr>
@@ -79,13 +90,16 @@
 <tr><td>بيحصل فيه إيه</td><td>كل مكونات النظام بتتجمع والنظام بيتختبر ككل</td></tr>
 <tr><td>مع إيه</td><td>السوفتوير بيتدمج مع عناصر النظام التانية زي الهاردوير والناس والمعلومات، وبتتعمل سلسلة اختبارات تكامل وتحقق للنظام</td></tr>
 </table>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s905" data-topic="s905">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تخلط بين اختبار النظام واختبار التكامل. التكامل بيدمج موديولات، والنظام بيختبر الكل مع عناصره.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 19–20</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن الهاردوير والناس والمعلومات جزء من اختبار النظام.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 19–20</span></div>
+</article><article class="topic" id="topic-s905" data-topic="s905">
 <div class="sub"><span class="num">9.5</span><h3>Release testing</h3></div>
 <p class="t-ar" dir="rtl">اختبار الإصدار</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>BLACK BOX · A SEPARATE TEAM</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 21–24</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>BLACK BOX · A SEPARATE TEAM</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 21–24</span></div><div class="pb-b" dir="ltr"><p class="hl">Release testing is done on a complete version of the system by a separate team, and its aim is to verify that the system meets its requirements and is fit for use.</p><table class="tb">
+<tr><td>Who</td><td>a test team separate from the development team</td></tr><tr><td>On what</td><td>a complete version of the system before it is released to users</td></tr><tr><td>The aim</td><td>to verify that the system meets its requirements and is sound for use</td></tr>
+</table><p>The lecture stresses two points that separate release testing from other kinds, and the examples show testing done on the whole system rather than on units.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">اختبار الإصدار بيتعمل على نسخة كاملة من النظام بفريق منفصل، والهدف منه إنه يتحقق إن النظام بيحقق متطلباته ويصلح للاستخدام.</p>
 <table class="tb">
 <tr><th>النقطة</th><th>التفصيل</th></tr>
@@ -94,13 +108,16 @@
 <tr><td>الهدف</td><td>التحقق من إن النظام بيحقق متطلباته وسليم للاستخدام</td></tr>
 </table>
 <p>وفي المحاضرة نقطتين مهمين للتفريق بين اختبار الإصدار وأنواع تانية، وأمثلة على الاختبار بيتعمل على النظام كله مش على وحدات.</p>
-</div></div>
-</article>
 
-<article class="topic" id="topic-s906" data-topic="s906">
+</div></div></details>
+<div class="trap" dir="rtl"><b>فخ:</b> تفتكر إن فريق التطوير بيعمل اختبار الإصدار. هو فريق منفصل.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 21–24</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تحسب اختبار الإصدار بيتعمل على وحدات. بيتعمل على نسخة كاملة.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 21–24</span></div>
+</article><article class="topic" id="topic-s906" data-topic="s906">
 <div class="sub"><span class="num">9.6</span><h3>Alpha and beta testing</h3></div>
 <p class="t-ar" dir="rtl">اختبار ألفا وبيتا</p>
-<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEVELOPER'S SITE AGAINST CUSTOMER'S SITE</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 25–26</span></div><div class="pb-b" dir="rtl">
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEVELOPER'S SITE AGAINST CUSTOMER'S SITE</span><span class="pb-src" dir="ltr">his lecture 9 deck · slides 25–26</span></div><div class="pb-b" dir="ltr"><p class="hl">Alpha testing is done at the developer's site with a group of users, and beta testing is done at the customers' sites with the users themselves.</p><table class="tb">
+<tr><td>Alpha</td><td>at the developer's site, a group of users together with the development team</td></tr><tr><td>Beta</td><td>at the customers' sites, the end users in their real environment</td></tr>
+</table><p>Both sit under user testing, the third stage after development testing and release testing.</p></div></div><details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep">
 <p class="hl">اختبار ألفا بيتعمل في مكان المطور بمجموعة من المستخدمين، واختبار بيتا بيتعمل في أماكن العملاء بالمستخدمين نفسهم.</p>
 <table class="tb">
 <tr><th>النوع</th><th>فين</th><th>مين</th></tr>
@@ -108,10 +125,13 @@
 <tr><td><bdi dir="ltr">Beta</bdi></td><td>في أماكن العملاء</td><td>المستخدمين النهائيين في بيئتهم الحقيقية</td></tr>
 </table>
 <p>والاتنين تحت اختبار المستخدم <bdi dir="ltr">user testing</bdi>، يعني المرحلة التالتة بعد اختبار التطوير واختبار الإصدار.</p>
-</div></div>
-<div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الشيت النهائي · المحاضرة التاسعة</span><div class="rf-h"><ul>
+
+</div></div></details><div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الشيت النهائي · المحاضرة التاسعة</span><div class="rf-h"><ul>
 <li><span class="rq">اختيار: أي مستوى تفصيل بيختبر تعاون الموديولات؟</span><span class="ra">الجواب: اختبار التكامل <bdi dir="ltr">integration testing</bdi>. (النهائي · س١٦٥)</span></li>
 <li><span class="rq">اختيار: الاختبار اللي بيعيد اختبار الوحدة والتكامل والنظام بعد التعديل للتأكد إن التغيير مدخلش أخطاء جديدة؟</span><span class="ra">الجواب: اختبار الانحدار <bdi dir="ltr">regression test</bdi>. (النهائي · س١٦٦)</span></li>
 <li><span class="rq">اختيار: الاختبار اللي بيتعمل في مكان العميل هو بيتا، وألفا في مكان المطور. (النهائي · س١٦٦)</span></li>
 </ul></div></div>
+
+<div class="trap" dir="rtl"><b>فخ:</b> تعكس المكانين. ألفا عند المطور، وبيتا عند العميل.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 25–26</span></div>
+<div class="trap" dir="rtl"><b>فخ:</b> تنسى إن الاتنين تحت اختبار المستخدم، المرحلة التالتة.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">his lecture 9 deck · slides 25–26</span></div>
 </article>
