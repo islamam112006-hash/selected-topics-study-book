@@ -145,7 +145,7 @@ window.STUDY = {
     {
      "id": "p7",
      "num": "08",
-     "ar": "المرحلة 5 · الـ <bdi dir="ltr">model</bdi>",
+     "ar": "المرحلة 5 · الـ model",
      "en": "Phase 5 · Modeling",
      "file": "content/selected-topics/ch-07.html",
      "accent": "indigo",
@@ -445,7 +445,7 @@ window.STUDY = {
     {
      "id": "ch-02",
      "num": "02",
-     "ar": "الشابتر التاني · الـ <bdi dir="ltr">model</bdi> العلائقي والقيود و SQL",
+     "ar": "الشابتر التاني · الـ model العلائقي والقيود و SQL",
      "en": "Chapter 2: relational model, constraints, SQL",
      "file": "content/db/ch-02.html",
      "accent": "teal",
@@ -514,7 +514,7 @@ window.STUDY = {
     {
      "id": "ch-06",
      "num": "06",
-     "ar": "الشابتر السادس · <bdi dir="ltr">model</bdi> الكيانات والعلاقات · للمعرفة فقط",
+     "ar": "الشابتر السادس · model الكيانات والعلاقات · للمعرفة فقط",
      "en": "Chapter 6: ER models (knowledge only)",
      "file": "content/db/ch-06.html",
      "accent": "amber",
