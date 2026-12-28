@@ -43,7 +43,7 @@
 <tr><td>الشكل التاني <bdi dir="ltr">2NF</bdi></td><td>مفيش عمودين فريدين في نفس الجدول، يعني مفيش اعتماد جزئي</td></tr>
 <tr><td>الشكل التالت <bdi dir="ltr">3NF</bdi></td><td>مفيش قيمة في الداتا بتعتمد على عمود غير المفتاح الأساسي</td></tr>
 </table>
-<p>ومثال المفاتيح اللي هو كاتبه: لو الطرف الشمال <bdi dir="ltr">D</bdi> لوحده مش جاب كل الأعمدة، و<bdi dir="ltr">A</bdi> و<bdi dir="ltr">B</bdi> برضه مش جابوها، فاللي جاب كل الأعمدة هو <bdi dir="ltr">(C, F)</bdi>، فيبقى <bdi dir="ltr">(C, F)</bdi> <bdi dir="ltr">super key</bdi>. وبعدين بترجع تجرب كل واحد لوحده، فلو <bdi dir="ltr">C</bdi> أو <bdi dir="ltr">F</bdi> مش جابوا كل الأعمدة، يبقى <bdi dir="ltr">(C, F)</bdi> هي الـ <bdi dir="ltr">candidate key</bdi>.</p>
+<p>ومثال المفاتيح اللي هو كاتبه: لو الطرف الشمال <bdi dir="ltr">D</bdi> لوحده مش جاب كل الأعمدة، و<bdi dir="ltr">A</bdi> و<bdi dir="ltr">B</bdi> برضه مش جابوها، فاللي جاب كل الأعمدة هو <bdi dir="ltr">(C, F)</bdi>، فيبقى <bdi dir="ltr">(C, F)</bdi> <bdi dir="ltr">super key</bdi>. وبعدين بترجع تجرب كل واحد لوحده، <bdi dir="ltr">flow</bdi> <bdi dir="ltr">C</bdi> أو <bdi dir="ltr">F</bdi> مش جابوا كل الأعمدة، يبقى <bdi dir="ltr">(C, F)</bdi> هي الـ <bdi dir="ltr">candidate key</bdi>.</p>
 </div></div>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>WHAT HIS CHAPTER 4 PAPER ACTUALLY ASKS</span><span class="pb-src" dir="ltr">ورقة التمارين · تمارين الشابتر الرابع</span></div><div class="pb-b" dir="rtl">
 <p class="hl">ورقة الشابتر الرابع بتسأل ست أسئلة، وخمسة منهم على المفاتيح والصور الطبيعية، والسادس استعلام <bdi dir="ltr">SQL</bdi> مكرر من ورقة الشابتر التاني.</p>
@@ -52,7 +52,7 @@
 <tr><td>س١</td><td>تعريف التطبيع، وبعدها تحويل علاقة لـ <bdi dir="ltr">2NF</bdi></td><td>٤.٧ و٤.٨</td></tr>
 <tr><td>س٢</td><td>كل المفاتيح المرشحة، وهل العلاقة في <bdi dir="ltr">2NF</bdi></td><td>٤.٦ و٤.٨</td></tr>
 <tr><td>س٣</td><td>أعلى صورة طبيعية لعلاقة مع مجموعة <bdi dir="ltr">FDs</bdi></td><td>٤.٥ و٤.٩</td></tr>
-<tr><td>س٤</td><td>استنتاج الـ <bdi dir="ltr">FDs</bdi> من نسخة جدول، ومفتاح و<bdi dir="ltr">superkey</bdi>، وهل في <bdi dir="ltr">2NF</bdi></td><td>٤.٣ و٤.٤ و٤.٨</td></tr>
+<tr><td>س٤</td><td>استن<bdi dir="ltr">tag</bdi> الـ <bdi dir="ltr">FDs</bdi> من نسخة جدول، ومفتاح و<bdi dir="ltr">superkey</bdi>، وهل في <bdi dir="ltr">2NF</bdi></td><td>٤.٣ و٤.٤ و٤.٨</td></tr>
 <tr><td>س٥</td><td>استعلام <bdi dir="ltr">SQL</bdi> لأكبر فرق درجات، ونصه زي سؤال ورقة الشابتر التاني بالحرف</td><td>زي س٢ في الشابتر التاني</td></tr>
 <tr><td>س٦</td><td>أكمل: متى يتحقق الـ <bdi dir="ltr">FD</bdi>، والتكرار سبب إيه</td><td>٤.٢ و٤.٣</td></tr>
 </table>
@@ -63,7 +63,7 @@
 <div class="sub"><span class="num">4.2</span><h3>Redundancy and the four problems it causes</h3></div>
 <p class="t-ar" dir="rtl">التكرار والمشاكل الأربعة اللي بيسببها</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>STORAGE · UPDATE · INSERT · DELETE</span><span class="pb-src" dir="ltr">his chapter 4 deck · p.2</span></div><div class="pb-b" dir="rtl">
-<p class="hl">التكرار لما نفس المعلومة تتخزن أكتر من مرة، وده بيفتح باب أربع مشاكل، والعلاج هو إعادة تصميم الإسكيما.</p>
+<p class="hl">التكرار لما نفس المعلومة تتخزن أكتر من مرة، وده بيفتح باب أربع مشاكل، والعلاج هو إعادة تصميم الـ <bdi dir="ltr">schema</bdi>.</p>
 <table class="tb">
 <tr><th>المشكلة</th><th>معناها</th></tr>
 <tr><td>تخزين مكرر <bdi dir="ltr">redundant storage</bdi></td><td>نفس الداتا متخزنة ورا بعضها أكتر من مرة</td></tr>
@@ -72,7 +72,7 @@
 <tr><td>مشكلة حذف <bdi dir="ltr">deletion anomaly</bdi></td><td>لو مسحت كل مدرسين قسم، معلومة القسم نفسه بتتمسح معاهم</td></tr>
 </table>
 <p>والمثال اللي في المحاضرة جدول <bdi dir="ltr">Inst_dept(ID, name, salary, dept_name, building, budget)</bdi>، ومعلومة القسم فيه مكررة مع كل مدرس. والـ <bdi dir="ltr">NULL</bdi> بيساعد في مشاكل الإدخال والحذف بس، ومش بيحل التكرار ولا مشكلة التعديل، فهو مش حل كامل.</p>
-<p>وإزاي تعرف إن فيه تكرار؟ بتحلل الـ <bdi dir="ltr">FDs</bdi>، فلو <bdi dir="ltr">dept_name → budget</bdi> و<bdi dir="ltr">dept_name → building</bdi>، يبقى معلومة القسم بتعتمد على اسم القسم بس، فهتتكرر مع كل صف.</p>
+<p>وإزاي تعرف إن فيه تكرار؟ بتحلل الـ <bdi dir="ltr">FDs</bdi>، <bdi dir="ltr">flow</bdi> <bdi dir="ltr">dept_name → budget</bdi> و<bdi dir="ltr">dept_name → building</bdi>، يبقى معلومة القسم بتعتمد على اسم القسم بس، فهتتكرر مع كل صف.</p>
 </div></div>
 <div class="rf" dir="rtl"><span class="rf-b">١ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
 <li><span class="rq">أكمل: التكرار <bdi dir="ltr">data redundancy</bdi> في قواعد البيانات هو السبب الجذري لمشاكل ……… .</span><span class="ra">تخزين مكرر ومشاكل التعديل والإدخال والحذف.</span><span class="rs">(س٦)</span></li>
@@ -98,7 +98,7 @@
 
 <article class="topic" id="topic-b404" data-topic="b404">
 <div class="sub"><span class="num">4.4</span><h3>The six rules for reasoning about FDs, with his worked example</h3></div>
-<p class="t-ar" dir="rtl">قواعد الاستنتاج الستة، والمثال المشروح بتاعه</p>
+<p class="t-ar" dir="rtl">قواعد الاستن<bdi dir="ltr">tag</bdi> الستة، والمثال المشروح بتاعه</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>TRANSITIVITY · DECOMPOSITION · UNION · COMPOSITION · AUGMENTATION · TRIVIAL</span><span class="pb-src" dir="ltr">his chapter 4 deck · pp.3–4</span></div><div class="pb-b" dir="rtl">
 <p class="hl">ست قواعد بتطلع منهم اعتمادات جديدة من اللي عندك، وكلهم بيتسألوا في مسألة واحدة طويلة.</p>
 <table class="tb">
@@ -169,7 +169,7 @@
 <p>ولو العلاقة مش في الشكل الأول، عندك تقنيتين: تفكك العمود المخالف لعلاقة منفصلة مع ترحيل المفتاح الأساسي، أو توسّع المفتاح الأساسي بحيث كل قيمة متعددة تبقى صف لوحدها. والمحاضرة بتفضل الأولى لأنها بتتجنب التكرار وهي أعم، والتانية بتعمل تكرار وبتتفكك تاني في المراحل اللي بعدها.</p>
 </div></div>
 <div class="rf" dir="rtl"><span class="rf-b">٦ · اللي بيتكرر في الامتحانات السابقة · ورقة تمارين الشابتر الرابع</span><div class="rf-h"><ul>
-<li><span class="rq">س: عرّف التطبيع <bdi dir="ltr">data normalization</bdi> في قواعد البيانات العلائقية.</span><span class="ra">مراحل بتمشي فيها الإسكيما عشان تقلل التكرار ومشاكل الإدخال والحذف والتعديل، وبتنتهي بإن كل جدول عنده مفتاح أساسي والقيم فيه ذرية.</span><span class="rs">(س١)</span></li></ul></div></div>
+<li><span class="rq">س: عرّف التطبيع <bdi dir="ltr">data normalization</bdi> في قواعد البيانات العلائقية.</span><span class="ra">مراحل بتمشي فيها الـ <bdi dir="ltr">schema</bdi> عشان تقلل التكرار ومشاكل الإدخال والحذف والتعديل، وبتنتهي بإن كل جدول عنده مفتاح أساسي والقيم فيه ذرية.</span><span class="rs">(س١)</span></li></ul></div></div>
 </article>
 
 <article class="topic" id="topic-b408" data-topic="b408">
