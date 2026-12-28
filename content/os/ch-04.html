@@ -95,7 +95,7 @@
 <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small><bdi dir="ltr">models</bdi> الـ multithreading ومكتباتها</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
-    <p>الـ <bdi dir="ltr">model</bdi> بيوصف إزاي الـ <bdi dir="ltr">threads</bdi> بتاعة المستخدم بتتربط بالـ <bdi dir="ltr">threads</bdi> بتاعة النواة. التلاتة: متعدد لواحد، وكثير من <bdi dir="ltr">threads</bdi> المستخدم بتتربط بـ <bdi dir="ltr">thread</bdi> واحد في النواة، فهو فعّال بس نداء واحد بيحجب الكل وما يقدرش يشتغل على أكتر من نواة.</p><p>وواحد لواحد، وكل <bdi dir="ltr">thread</bdi> مستخدم بياخد <bdi dir="ltr">thread</bdi> خاص في النواة، فالتوازي حقيقي، وهو اللي بيستخدمه لينكس وويندوز، بس كل <bdi dir="ltr">thread</bdi> بيكلّف <bdi dir="ltr">thread</bdi> في النواة.</p><p>ومتعدد لمتعدد، وكثير من <bdi dir="ltr">threads</bdi> المستخدم بتتربط بعدد أقل أو مساوي من <bdi dir="ltr">threads</bdi> النواة، فهو مرن بس تنفيذه معقّد.</p><p>والمكتبات اللي بتتسمّى: <bdi dir="ltr">pthreads</bdi> وهي معيار بوزيكس وبتشتغل على لينكس وماك، وويندوز ثريدز، وجافا ثريدز.</p><p>وصيغة السؤال اختيار من متعدد: أنهي <bdi dir="ltr">model</bdi> بيدي توازي حقيقي، أو أنهي واحد بيستخدمه لينكس. الإجابة واحدة في الحالتين وهي واحد لواحد.</p>
+    <p>الـ <bdi dir="ltr">model</bdi> بيوصف إزاي الـ <bdi dir="ltr">threads</bdi> بتاعة المستخدم بتتربط بالـ <bdi dir="ltr">threads</bdi> بتاعة النواة. التلاتة: متعدد لواحد، وكثير من <bdi dir="ltr">threads</bdi> المستخدم بتتربط بـ <bdi dir="ltr">thread</bdi> واحد في النواة، فهو فعّال بس نداء واحد بيحجب الكل وما يقدرش يشتغل على أكتر من نواة.</p><p>وواحد لواحد، وكل <bdi dir="ltr">thread</bdi> مستخدم بياخد <bdi dir="ltr">thread</bdi> خاص في النواة، فالتوازي حقيقي، وهو اللي بيستخدمه لينكس وويندوز، بس كل <bdi dir="ltr">thread</bdi> بيكلّف <bdi dir="ltr">thread</bdi> في النواة.</p><p>ومتعدد لمتعدد، وكثير من <bdi dir="ltr">threads</bdi> المستخدم بتتربط بعدد أقل أو مساوي من <bdi dir="ltr">threads</bdi> النواة، فهو مرن بس تنفيذه معقّد.</p><p>والمكتبات اللي بتتسمّى: <bdi dir="ltr">pthreads</bdi> وهي معيار بوزيكس وبتشتغل على لينكس وماك، وويندوز <bdi dir="ltr">threads</bdi>، وجافا <bdi dir="ltr">threads</bdi>.</p><p>وصيغة السؤال اختيار من متعدد: أنهي <bdi dir="ltr">model</bdi> بيدي توازي حقيقي، أو أنهي واحد بيستخدمه لينكس. الإجابة واحدة في الحالتين وهي واحد لواحد.</p>
     <div class="trap">فخ: الطالب بيختار متعدد لواحد لأنه «أكتر كفاءة». الكفاءة مش السؤال، السؤال عن التوازي الحقيقي، والإجابة واحد لواحد.</div>
     </div>
   </details>
@@ -374,4 +374,3 @@
 </section>
 
 </div></section>
-
