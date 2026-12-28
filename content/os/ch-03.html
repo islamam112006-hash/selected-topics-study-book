@@ -53,7 +53,7 @@
     <div class="ar-deep"><h5>📌 الجزئين في الذاكرة</h5>
       <ol>
         <li><bdi dir="ltr" class="nw">Text</bdi> = الـ <bdi dir="ltr">code</bdi>. <bdi dir="ltr" class="nw">Data</bdi> = المتغيرات العامة.</li>
-        <li><bdi dir="ltr" class="nw">Heap</bdi> = الذاكرة اللي بتتحجز وقت التشغيل. <bdi dir="ltr" class="nw">Stack</bdi> = باراميترات الدوال وعناوين الرجوع والمتغيرات المحلية.</li>
+        <li><bdi dir="ltr" class="nw">Heap</bdi> = الذاكرة اللي بتتحجز وقت التشغيل. <bdi dir="ltr" class="nw">Stack</bdi> = <bdi dir="ltr">parameters</bdi> الدوال وعناوين الرجوع والمتغيرات المحلية.</li>
         <li>الـ <bdi dir="ltr" class="nw">PC</bdi> والـ <bdi dir="ltr" class="nw">registers</bdi> = النشاط الحالي.</li>
         <li>برنامج واحد ممكن يبقى كذا عملية — نفس البرنامج عند كذا مستخدم.</li>
       </ol></div>
@@ -350,7 +350,7 @@
   <div class="part-k">PART 07 · CHAPTER 3 · الـ IPC</div>
   <h2>Two processes, <em>one conversation</em></h2>
   <p class="part-en">Independent processes share nothing; cooperating processes affect each other and need interprocess communication. There are two models: shared memory, which is faster, and message passing, which is easier across machines.</p>
-  <p class="part-ar" dir="rtl">آخر جزء: ليه العمليات بتتعاون، والموديلين اللي بتتكلم بيهم، ومشكلة المنتج والمستهلك.</p>
+  <p class="part-ar" dir="rtl">آخر جزء: ليه العمليات بتتعاون، والـ <bdi dir="ltr">model</bdi>ين اللي بتتكلم بيهم، ومشكلة المنتج والمستهلك.</p>
 </section>
 
 <article class="topic" id="topic-o308" data-topic="o308">
@@ -375,7 +375,7 @@
 <details class="ar-lesson" dir="rtl">
     <summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>الذاكرة المشتركة والـ producer-consumer</small></span><span class="ar-plus"></span></summary>
     <div class="ar-body">
-    <div class="ar-deep"><h5>📌 الموديلين</h5>
+    <div class="ar-deep"><h5>📌 الـ <bdi dir="ltr">model</bdi>ين</h5>
       <ol>
         <li><b>Shared memory</b> أسرع، لأن مفيش <bdi dir="ltr" class="nw">system call</bdi> لكل رسالة. بس العمليات نفسها مسؤولة إنها ما تكتبش في نفس المكان في نفس اللحظة.</li>
         <li><b>Message passing</b> أسهل في الأنظمة الموزّعة، وأحسن لداتا صغيرة.</li>
@@ -485,7 +485,7 @@
      <li>للجهاز: <b>resource allocation</b> · <b>logging</b> · <b>protection &amp; security</b>.</li>
      <li><b>System call</b> = الواجهة لخدمات الـ <bdi dir="ltr" class="nw">OS</bdi>؛ بتتكتب بـ <bdi dir="ltr" class="nw">C/C++</bdi> وبتتنده عن طريق <bdi dir="ltr" class="nw">API</bdi> (<bdi dir="ltr" class="nw">Win32</bdi> · <bdi dir="ltr" class="nw">Java API</bdi>).</li>
      <li>كل <bdi dir="ltr" class="nw">call</bdi> ليها رقم، والواجهة عندها <bdi dir="ltr" class="nw">table</bdi> بالفهارس.</li>
-     <li>الباراميترز: <b>registers</b> (محدود) · <b>block/table</b> (<bdi dir="ltr" class="nw">Linux</bdi> و<bdi dir="ltr" class="nw">Solaris</bdi>) · <b>stack</b>.</li>
+     <li>الـ <bdi dir="ltr">parameters</bdi>: <b>registers</b> (محدود) · <b>block/table</b> (<bdi dir="ltr" class="nw">Linux</bdi> و<bdi dir="ltr" class="nw">Solaris</bdi>) · <b>stack</b>.</li>
      <li>٦ أنواع: <bdi dir="ltr" class="nw">process control</bdi> · <bdi dir="ltr" class="nw">file</bdi> · <bdi dir="ltr" class="nw">device</bdi> · <bdi dir="ltr" class="nw">communications</bdi> · <bdi dir="ltr" class="wrap nw">information maintenance</bdi> · <span class="nb"><bdi dir="ltr" class="nw">protection</bdi>.</span></li></ul>
      <div class="kx-trap"><bdi dir="ltr" class="nw">API</bdi> مش هي الواجهة · الواجهة هي <span class="nb">الـ <bdi dir="ltr" class="nw">system call</bdi>نفسها.</span></div>
     </div></section>
@@ -508,7 +508,7 @@
      <div class="kx-trap">الـ <bdi dir="ltr" class="nw">PCBs</bdi> الحالية في <span class="nb">الـ <bdi dir="ltr" class="nw">ready queue</bdi>على طول.</span></div>
     </div></section>
 
-    <section class="kx-ch" id="kx-4" style="--kc:oklch(0.55 0.2 300)"><header><i>🔗</i><div><b>الإنشاء والـ IPC</b><small>fork · exec · wait + الموديلين</small></div></header><div class="kx-body" dir="rtl">
+    <section class="kx-ch" id="kx-4" style="--kc:oklch(0.55 0.2 300)"><header><i>🔗</i><div><b>الإنشاء والـ IPC</b><small>fork · exec · wait + الـ <bdi dir="ltr">model</bdi>ين</small></div></header><div class="kx-body" dir="rtl">
       <ul class="kx-pts"><li><bdi dir="ltr" class="nw">fork</bdi> ينشئ · <bdi dir="ltr" class="nw">exec</bdi> يستبدل الذاكرة · <bdi dir="ltr" class="nw">wait</bdi> يستنى وياخد الحالة · <bdi dir="ltr" class="nw">exit</bdi> تنهي نفسها · <bdi dir="ltr" class="nw">abort</bdi> الأب ينهي الابن.</li>
      <li>ليه تعاون؟ مشاركة معلومات · تسريع · <span class="nb"><bdi dir="ltr" class="nw">modularity</bdi>وكفاية.</span></li>
      <li><bdi dir="ltr" class="nw">shared memory</bdi> أسرع (مفيش <bdi dir="ltr" class="nw">system calls</bdi>) · <bdi dir="ltr" class="nw">message passing</bdi> أسهل موزّع وأحسن لداتا صغيرة.</li>
@@ -518,4 +518,3 @@
     </div></section>
   </div>
 </section>
-
