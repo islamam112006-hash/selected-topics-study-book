@@ -38,7 +38,7 @@
 <p class="hl">الجبر العلائقي زي الجبر العادي: عندك معطيات <bdi dir="ltr">operands</bdi> وعمليات <bdi dir="ltr">operators</bdi>، وبتركب منهم تعبيرات معقدة.</p>
 <table class="tb">
 <tr><th>المفهوم</th><th>معناه في الجبر العلائقي</th></tr>
-<tr><td><bdi dir="ltr">Atomic operands</bdi></td><td>المعطيات الأساسية اللي بنبني عليها، زي الأرقام في الرياضة أو الجداول في الداتابيز</td></tr>
+<tr><td><bdi dir="ltr">Atomic operands</bdi></td><td>المعطيات الأساسية اللي بنبني عليها، زي الأرقام في الرياضة أو الجداول في الـ <bdi dir="ltr">database</bdi></td></tr>
 <tr><td><bdi dir="ltr">Operators</bdi></td><td>العمليات اللي بتتطبق على المعطيات، زي الجمع والطرح، أو الاختيار والربط</td></tr>
 <tr><td>المعطيات الأساسية نوعين</td><td>متغيرات <bdi dir="ltr">variables</bdi> بتمثل جداول، زي <bdi dir="ltr">E</bdi> لجَدول الموظفين، وثوابت <bdi dir="ltr">constants</bdi> وهي جداول معرّفة بعدد صفوف محدود</td></tr>
 <tr><td>النتيجة</td><td>تعبير علائقي <bdi dir="ltr">relation expression</bdi> بينتج علاقة جديدة</td></tr>
@@ -74,12 +74,12 @@
 <div class="sub"><span class="num">3.3</span><h3>Selection: keep rows that satisfy a condition</h3></div>
 <p class="t-ar" dir="rtl">الاختيار: بتاخد الصفوف اللي تحقق شرط</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>σ · A UNARY OPERATION ON ROWS</span><span class="pb-src" dir="ltr">his chapter 3 deck · p.2</span></div><div class="pb-b" dir="rtl">
-<p class="hl">الاختيار <bdi dir="ltr">selection</bdi> عملية أحادية بتختار صفوف على حسب شرط، والإسكيما بتفضل زي ما هي.</p>
+<p class="hl">الاختيار <bdi dir="ltr">selection</bdi> عملية أحادية بتختار صفوف على حسب شرط، والـ <bdi dir="ltr">schema</bdi> بتفضل زي ما هي.</p>
 <table class="tb">
 <tr><th>النقطة</th><th>التفصيل</th></tr>
 <tr><td>النوع</td><td>عملية أحادية <bdi dir="ltr">unary</bdi> على علاقة واحدة</td></tr>
 <tr><td>الوظيفة</td><td>بتختار صفوف <bdi dir="ltr">tuples</bdi> على حسب شرط <bdi dir="ltr">condition</bdi></td></tr>
-<tr><td>النتيجة</td><td>جدول بالصفوف اللي بتحقق الشرط بس، وبنفس إسكيما العلاقة الأصلية</td></tr>
+<tr><td>النتيجة</td><td>جدول بالصفوف اللي بتحقق الشرط بس، وبنفس إ<bdi dir="ltr">schema</bdi> العلاقة الأصلية</td></tr>
 <tr><td>الرمز</td><td><bdi dir="ltr">σ condition (R)</bdi>، ومثالها <bdi dir="ltr">σ length ≥ 100 AND studioName = 'FOX' (Movies)</bdi></td></tr>
 <tr><td>ملاحظة الامتحان</td><td>الاختيار <bdi dir="ltr">commutative</bdi>، يعني ترتيب الشروط مش بيفرق، وممكن تدمج أكتر من شرط بـ <bdi dir="ltr">AND</bdi></td></tr>
 </table>
@@ -99,7 +99,7 @@
 <p class="hl">الضرب الديكارتي بيجيب كل صف من <bdi dir="ltr">R</bdi> مع كل صف من <bdi dir="ltr">S</bdi>، فعدد الصفوف بيبقى حاصل ضرب العددين.</p>
 <table class="tb">
 <tr><th>الخطوة</th><th>اللي بيتعمل</th></tr>
-<tr><td>١ · الأعمدة المتشابهة</td><td>الأعمدة اللي بنفس الاسم بتتكتب مرتين بأسماء مؤهلة، فلو <bdi dir="ltr">B</bdi> موجود في الجدولين بيبقى <bdi dir="ltr">a.B</bdi> و<bdi dir="ltr">b.B</bdi></td></tr>
+<tr><td>١ · الأعمدة المتشابهة</td><td>الأعمدة اللي بنفس الاسم بتتكتب مرتين بأسماء مؤهلة، <bdi dir="ltr">flow</bdi> <bdi dir="ltr">B</bdi> موجود في الجدولين بيبقى <bdi dir="ltr">a.B</bdi> و<bdi dir="ltr">b.B</bdi></td></tr>
 <tr><td>٢ · عدد الأعمدة</td><td>عدد أعمدة <bdi dir="ltr">R</bdi> زائد عدد أعمدة <bdi dir="ltr">S</bdi></td></tr>
 <tr><td>٣ · عدد الصفوف</td><td>عدد صفوف <bdi dir="ltr">R</bdi> مضروب في عدد صفوف <bdi dir="ltr">S</bdi></td></tr>
 <tr><td>٤ · تعبئة الداتا</td><td>بتاخد كل صف في الجدول <bdi dir="ltr">a</bdi> مع كل الصفوف في الجدول <bdi dir="ltr">b</bdi></td></tr>
@@ -153,7 +153,7 @@
 <div class="sub"><span class="num">3.7</span><h3>Set operations: union, intersection, difference</h3></div>
 <p class="t-ar" dir="rtl">عمليات المجموعات: الاتحاد والتقاطع والفرق</p>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>UNION-COMPATIBLE IS THE CONDITION</span><span class="pb-src" dir="ltr">his chapter 3 deck · p.5</span></div><div class="pb-b" dir="rtl">
-<p class="hl">عمليات المجموعات ليها شرطين: الإسكيما متطابقة، والأعمدة بنفس الترتيب في العلاقتين.</p>
+<p class="hl">عمليات المجموعات ليها شرطين: الـ <bdi dir="ltr">schema</bdi> متطابقة، والأعمدة بنفس الترتيب في العلاقتين.</p>
 <table class="tb">
 <tr><th>العملية</th><th>معناها</th><th>مثال</th></tr>
 <tr><td><bdi dir="ltr">Union</bdi> <bdi dir="ltr">R ∪ S</bdi></td><td>كل الصفوف اللي في أي واحدة من العلاقتين، والتكرار بيتشال</td><td>من <bdi dir="ltr">{1,2,3}</bdi> و<bdi dir="ltr">{2,3,4}</bdi> الناتج <bdi dir="ltr">{1,2,3,4}</bdi></td></tr>
