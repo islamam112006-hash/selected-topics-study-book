@@ -72,6 +72,14 @@
 <p class="hl">Choose NoSQL when the schema keeps changing, the data does not fit tables, and you need high speed at scale.</p>
 <p><b>Flexible or unstructured data</b> that would fight a table: social posts, event and click streams, raw text, JSON documents whose fields differ record to record. It scales by adding servers, and it gives up joins and strict transactions to get there.</p>
 </div></div>
+<div class="pb"><div class="pb-h pb-h-lg"><span class="pb-i"></span><span class="pb-t">DATA WAREHOUSE</span><span class="pb-src" dir="ltr">his Phase 0 summary · §0.3 · book pp.13–20</span></div><div class="pb-b" dir="ltr">
+<p class="hl">A warehouse holds structured data that has already been modelled: cleaned, transformed and loaded into tables for reporting.</p>
+<p>Because the shape is fixed before anything is loaded (schema-on-write), it only takes rows and columns. Formats that carry no rows, columns or schema of their own - <b>video, audio, raw logs</b> - have nowhere to go in it. That is its <b>major limitation</b>, and the price of its fast, consistent queries.</p>
+</div></div>
+<div class="pb"><div class="pb-h pb-h-lg"><span class="pb-i"></span><span class="pb-t">DATA LAKE</span><span class="pb-src" dir="ltr">his Phase 0 summary · §0.3 · book pp.13–20</span></div><div class="pb-b" dir="ltr">
+<p class="hl">A lake holds raw data of any shape, structured or not, and gives it structure only when someone reads it.</p>
+<p>Files land as they are - video, audio, logs, JSON - and the schema is applied on read (schema-on-read). So the formats a warehouse cannot take are exactly what a lake is for. The full three-way comparison with the lakehouse sits in <b>3.11.1 Warehouse, lake and lakehouse</b>.</p>
+</div></div>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>LAYER 1 · DATA STORAGE</span><span class="pb-src" dir="ltr">§1.4.1.2 · layer 1 · pp.21–22</span></div><div class="pb-b" dir="ltr">
 <p class="hl">Deploying reliable data repositories designed to match the specific volume, structure, and velocity of incoming data.</p>
 <p>It is the refrigerator where raw and processed data are kept securely until they are needed.</p>
@@ -93,6 +101,12 @@
 <li><b>SQL</b>: لما الداتا جدولية والعلاقات بينها مهمة، ومحتاج <b>joins</b> ومعاملات ودقة — زي القيود المالية والتقارير الثابتة. أي رقم نصه يتكتب أو يتعد مرتين مرفوض.</li>
 <li><b>NoSQL</b>: لما الشيما بتتغير كتير، والداتا مش بتدخل في جداول، ومحتاج <b>سرعة وتوسع</b> على سيرفرات كتير — زي البوستات، والأحداث، والنصوص، وملفات JSON اللي حقولها مختلفة من سجل لسجل.</li>
 <li>مفيش واحد أحسن في المطلق: NoSQL بتكسب السرعة والتوسع، وبتخسر الـ joins والمعاملات الصارمة.</li>
+</ul></div>
+<div class="ar-deep"><h5>🏞️ Warehouse ولا Lake؟</h5>
+<ul>
+<li><b>Data warehouse</b>: بياخد داتا <b>منظمة ومتحولة</b> جاهزة، الشيما بتتحدد قبل التحميل (schema-on-write)، فبيسأل بسرعة وبثبات. عشان كده أشكاله الثابتة هي <b>أكبر قيد فيه</b>: الفيديو والصوت والـ raw logs ملهمش مكان فيه.</li>
+<li><b>Data lake</b>: بياخد الداتا <b>خام</b> بأي شكل، والشيما بتتطبق وقت القراءة (schema-on-read). فالحاجات اللي المستودع مش بياخدها هي بالظبط شغل البحيرة.</li>
+<li>المقارنة الكاملة بينهم وبين الـ lakehouse في <b>3.11.1</b>.</li>
 </ul></div>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
 <p>قبل ما تختار تخزين، لازم تعرف داتاك: حجمها، سرعتها، شكلها. التخزين بيتظبط على مقاس الداتا، مش العكس.</p></div></div></div></details>
