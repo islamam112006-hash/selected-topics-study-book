@@ -1,6 +1,6 @@
 /* Service worker: يحفظ الموقع كله على الجهاز عشان يفتح من غير نت.
    لو غيّرت أي ملف في الموقع، غيّر رقم BUILD تحت (v1 -> v2) عشان الأجهزة تنزّل النسخة الجديدة. */
-const BUILD = 'v176';
+const BUILD = 'v177';
 const CORE = 'sb-core-' + BUILD;
 const MEDIA = 'sb-media-' + BUILD;
 
@@ -22,6 +22,7 @@ const CORE_FILES = ['./',
   'content/selected-topics/ch-01.html',
   'content/selected-topics/ch-10.html',
   'content/selected-topics/ch-11.html',
+  'content/selected-topics/ch-12.html',
 
   'content/os/ch-01.html',
   'content/os/ch-02.html',
