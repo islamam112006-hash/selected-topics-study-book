@@ -80,6 +80,14 @@
 <p class="hl">A lake holds raw data of any shape, structured or not, and gives it structure only when someone reads it.</p>
 <p>Files land as they are - video, audio, logs, JSON - and the schema is applied on read (schema-on-read). So the formats a warehouse cannot take are exactly what a lake is for. The full three-way comparison with the lakehouse sits in <b>3.11.1 Warehouse, lake and lakehouse</b>.</p>
 </div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>RELATIONAL PROPERTIES · ACID</span><span class="pb-src" dir="ltr">§1.4.1.2 · pp.21–22</span></div><div class="pb-b" dir="ltr">
+<p class="hl">A relational database guarantees four properties, together called ACID: atomicity, consistency, isolation and durability.</p>
+<p><b>Atomicity</b>: a transaction happens whole or not at all. <b>Consistency</b>: it moves the database from one valid state to another. <b>Isolation</b>: concurrent transactions do not see each other half-done. <b>Durability</b>: once committed, the result survives a crash. These are the guarantees NoSQL trades away for speed and scale.</p>
+</div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>NOSQL FAMILIES</span><span class="pb-src" dir="ltr">§1.4.1.2 · pp.21–22</span></div><div class="pb-b" dir="ltr">
+<p class="hl">NoSQL is not one model: it is four families, each shaped for a different kind of data.</p>
+<p><b>Document</b> stores keep records as documents in JSON or BSON - MongoDB is the example, and it is the family for semi-structured data. <b>Wide-column</b> stores keep rows with flexible columns across many servers - Cassandra, built for very high write throughput. <b>Key-value</b> stores keep one value per key. <b>Graph</b> stores keep nodes and edges.</p>
+</div></div>
 <div class="pb"><div class="pb-h"><span class="pb-i"></span><span>LAYER 1 · DATA STORAGE</span><span class="pb-src" dir="ltr">§1.4.1.2 · layer 1 · pp.21–22</span></div><div class="pb-b" dir="ltr">
 <p class="hl">Deploying reliable data repositories designed to match the specific volume, structure, and velocity of incoming data.</p>
 <p>It is the refrigerator where raw and processed data are kept securely until they are needed.</p>
@@ -107,6 +115,12 @@
 <li><b>Data warehouse</b>: بياخد داتا <b>منظمة ومتحولة</b> جاهزة، الشيما بتتحدد قبل التحميل (schema-on-write)، فبيسأل بسرعة وبثبات. عشان كده أشكاله الثابتة هي <b>أكبر قيد فيه</b>: الفيديو والصوت والـ raw logs ملهمش مكان فيه.</li>
 <li><b>Data lake</b>: بياخد الداتا <b>خام</b> بأي شكل، والشيما بتتطبق وقت القراءة (schema-on-read). فالحاجات اللي المستودع مش بياخدها هي بالظبط شغل البحيرة.</li>
 <li>المقارنة الكاملة بينهم وبين الـ lakehouse في <b>3.11.1</b>.</li>
+</ul></div>
+<div class="ar-deep"><h5>🔐 ACID وعائلات NoSQL</h5>
+<ul>
+<li><b>ACID</b> هي ضمانات الجداول العلائقية: <b>Atomicity</b> (المعاملة كلها أو ولا حاجة)، <b>Consistency</b> (من حالة صحيحة لحالة صحيحة)، <b>Isolation</b> (المعاملات المتزامنة مش بتشوف بعض ناقصة)، <b>Durability</b> (بعد الـ commit النتيجة بتفضل).</li>
+<li><b>NoSQL</b> مش موديل واحد: <b>Document</b> زي MongoDB بيخزن JSON أو BSON (وهو بيتاعة الداتا نصف المنظمة)، و<b>Wide-column</b> زي Cassandra بيوزع صفوف بأعمدة مرنة على سيرفرات كتير، و<b>Key-value</b>، و<b>Graph</b>.</li>
+<li>عشان كده لما السؤال يقول «مين الأنسب لكتابة كتير جداً؟» الجواب عائلة زي Cassandra، ولما يقول «JSON أو BSON؟» الجواب Document.</li>
 </ul></div>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
 <p>قبل ما تختار تخزين، لازم تعرف داتاك: حجمها، سرعتها، شكلها. التخزين بيتظبط على مقاس الداتا، مش العكس.</p></div></div></div></details>
