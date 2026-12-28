@@ -88,6 +88,10 @@
 <p>The book names two deployment architectures, and the choice follows how fast the answer is needed.</p>
 <div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Architecture</th><th>How it runs</th><th>When it fits</th></tr><tr><td data-h="Architecture">Batch deployment</td><td data-h="How it runs">scheduled and periodic, such as nightly or monthly ETL jobs that score bulk records and refresh reports</td><td data-h="When it fits">the answer is needed on a schedule</td></tr><tr><td data-h="Architecture">Real-time deployment</td><td data-h="How it runs">the model packaged as a microservice behind a REST API, built with FastAPI or Flask</td><td data-h="When it fits">apps and portals need an instant prediction, such as fraud scored in milliseconds at checkout</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.7.2 · p.44</p>
 </div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>DEPLOYMENT CONSIDERATIONS</span><span class="pb-src" dir="ltr">§1.4.7.2 · p.44</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Beyond batch or real-time, four considerations decide whether a deployment survives production.</p>
+<p><b>Model versioning</b>: a new version ships without breaking the applications that call it. <b>Rollback</b>: the previous version can be restored immediately if the new one fails. <b>Authentication</b>: the endpoint is protected, with API keys and OAuth. <b>Scalability</b>: the service holds up under traffic spikes; a canary release and a fallback protect the business when error rates jump.</p>
+</div></div>
 <details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>النشر: دفعات مجدولة أو خدمة لحطية</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <ol>
 <li>النشر يعني الـ <bdi dir="ltr">model</bdi> يخرج من بيئة التطوير ل<bdi dir="ltr">servers</bdi> الإن<bdi dir="ltr">tag</bdi>.</li>
@@ -95,6 +99,11 @@
 <li><b>Real-time</b>: الـ <bdi dir="ltr">model</bdi> كـ microservice وراء REST API بـ FastAPI أو Flask.</li>
 <li>مثال اللحطي: فحص احتيال كرت الدفع في ملي ثواني أثناء الشرا.</li>
 </ol>
+<div class="ar-deep"><h5>⚙️ حاجات النشر المهمة</h5>
+<ul>
+<li><b>Model versioning</b> و <b>rollback</b>: نسخة جديدة تنزل من غير ما تكسر التطبيقات، وترجع للأقدم فوراً لو فشلت.</li>
+<li><b>Authentication</b> بـ API keys و OAuth، و<b>scalability</b> تستحمل الزحمة، وcanary release مع fallback لو الأخطاء زادت.</li>
+</ul></div>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
 <p>اختيار النوع بيتحدد بسرعة الإجابة اللي البيزنس محتاجها.</p></div></div></div></details>
 <div class="trap" dir="ltr"><b>Trap:</b> Real-time deployment means the model is retrained every second. No: it means the trained model answers requests instantly through an API.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.7.2 · p.44</span></div>
@@ -108,6 +117,10 @@
 <p>The book separates the two drifts and gives the mitigation: automated monitoring pipelines that watch degradation metrics and trigger retraining on newly collected data.</p>
 <div class="tw-scroll"><table class="rb-cmp rbc-h"><tr><th>Term</th><th>What it means</th></tr><tr><td data-h="Term">Data drift</td><td data-h="What it means">the input data itself shifts: consumer behaviour, the economy, the feeds</td></tr><tr><td data-h="Term">Concept drift</td><td data-h="What it means">the relationship between the inputs and the target shifts</td></tr><tr><td data-h="Term">The result</td><td data-h="What it means">model accuracy decays over time</td></tr><tr><td data-h="Term">The mitigation</td><td data-h="What it means">monitor precision and recall and trigger automated retraining on new data</td></tr></table></div><p style="font:700 10px var(--mono);letter-spacing:.05em;opacity:.45;margin:-4px 0 10px" dir="ltr">§1.4.7.2 · pp.44–45</p>
 </div></div>
+<div class="pb"><div class="pb-h"><span class="pb-i"></span><span>MONITORING CATEGORIES</span><span class="pb-src" dir="ltr">§1.4.7.2 · pp.44–45</span></div><div class="pb-b" dir="ltr">
+<p class="hl">Production monitoring watches four things, and each catches a different failure.</p>
+<p><b>System monitoring</b>: the servers themselves - CPU, memory, uptime. <b>Data monitoring</b>: the inputs - missing values, schema and unit changes such as kilograms turning into grams. <b>Performance monitoring</b>: the model's own metrics, often through proxy metrics when the true label arrives late. <b>Drift vulnerability</b>: how far the inputs can move before the model must be retrained.</p>
+</div></div>
 <details class="ar-lesson" dir="rtl"><summary><span class="ar-ico">ع</span><span class="ar-t"><b>الشرح بالعربي</b><small>المراقبة: الانحراف هو الخطر</small></span><span class="ar-plus"></span></summary><div class="ar-body"><div class="ar-deep"><h5>📌 الفكرة الأساسية</h5>
 <ol>
 <li>البيئة بتتغير، فالدقة بتقل مع الوقت بشكل طبيعي.</li>
@@ -115,6 +128,11 @@
 <li><b>Concept Drift</b>: العلاقة بين المدخلات والهدف بتتغير.</li>
 <li>الحل: مراقبة آلية للـ precision و recall، وإعادة تدريب تلقائية على داتا جديدة.</li>
 </ol>
+<div class="ar-deep"><h5>📡 أنواع المراقبة</h5>
+<ul>
+<li><b>System monitoring</b> للسيرفرات (CPU، ذاكرة، uptime)، و<b>Data monitoring</b> للمدخلات (missing values، تغيّر الشيما أو الوحدات زي كيلو لجرام).</li>
+<li><b>Performance monitoring</b> لمقاييس الموديل، وأحياناً بـ proxy metrics لما الـ label الحقيقي يوصل متأخر، و<b>drift vulnerability</b> بتسأل المدخلات تقدر تتحرك قد إيه قبل إعادة التدريب.</li>
+</ul></div>
 <div class="ar-deep"><h5>🗣️ بالبلدي</h5>
 <p>الـ <bdi dir="ltr">model</bdi> مش حاجة تسلمها وتمشي — لازم حد يراقبه.</p></div></div></div></details>
 <div class="trap" dir="ltr"><b>Trap:</b> Once deployed, the model keeps its accuracy. No: accuracy decays as the world changes.<span style="display:block;font:700 10px var(--mono);letter-spacing:.05em;opacity:.5;margin-top:6px">§1.4.7.2 · p.45</span></div>
